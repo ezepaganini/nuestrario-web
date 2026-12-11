@@ -25,7 +25,7 @@
    PICTURE: portada limpia con el logo; más abajo, una franja de estampas recortadas de paquetes que se pegan y se despegan.
    COLOUR/TYPE: gris verdoso del logo sobre papel. Gloock títulos, Newsreader texto, Courier Prime rótulos, Raleway solo el logo.
    LAYOUT: hojas superpuestas: portada, kit, historias, nosotros y contacto; carrito en un panel lateral. */
-:root{color-scheme:light dark;--bg:light-dark(#E4EAEA,#2C3636);--paper:light-dark(#FBFCFB,#3C4848);--paper2:light-dark(#F1F4F3,#354141);--ink:light-dark(#4F5F5F,#EEF2F2);--soft:light-dark(#6F7E7E,#B9C5C5);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));--lo:light-dark(rgba(60,78,78,.16),rgba(0,0,0,.35))}
+:root{color-scheme:light dark;--bg:light-dark(#EEF2F2,#2C3636);--paper:light-dark(#FFFFFF,#3C4848);--paper2:light-dark(#F8FAF9,#354141);--ink:light-dark(#4F5F5F,#EEF2F2);--soft:light-dark(#6F7E7E,#B9C5C5);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));--lo:light-dark(rgba(60,78,78,.13),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
@@ -71,14 +71,14 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .hero{border-radius:0;margin-top:0;box-shadow:none;min-height:max(560px,calc(100svh - 76px));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0 90px;text-align:center}
 .lock{display:flex;flex-direction:column;align-items:center}
 .lock .trazo{width:min(360px,70vw);height:auto;aspect-ratio:2008/912;display:block}
-.lock h1{animation:aparece 1.4s 2.3s cubic-bezier(.2,.7,.2,1) both}
-.lock p{animation:aparece 1.4s 2.7s cubic-bezier(.2,.7,.2,1) both}
+.lock h1{animation:aparece 1.2s 1.35s cubic-bezier(.2,.7,.2,1) both}
+.lock p{animation:aparece 1.2s 1.65s cubic-bezier(.2,.7,.2,1) both}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
 .lock .iso{width:min(300px,62vw);height:auto;display:block}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .iso{filter:brightness(0) invert(1)}}:root[data-theme=dark] .iso{filter:brightness(0) invert(1)}
 .lock h1{margin:24px 0 0;font:400 clamp(38px,7vw,86px)/1 Raleway,sans-serif;letter-spacing:.28em;padding-left:.28em}
 .lock p{margin:14px 0 0;font:200 clamp(13px,1.7vw,21px) Raleway,sans-serif;letter-spacing:.42em;padding-left:.42em}
-.hero .go{margin-top:clamp(36px,5vw,56px);animation:aparece 1.4s 3.1s cubic-bezier(.2,.7,.2,1) both}
+.hero .go{margin-top:clamp(36px,5vw,56px);animation:aparece 1.2s 1.95s cubic-bezier(.2,.7,.2,1) both}
 </style>
 <section class="sheet hero" id="inicio">
 <div class="lock">
@@ -454,7 +454,7 @@ const $=s=>document.querySelector(s);
 
 /* ---------- isotipo que se dibuja solo ---------- */
 {
-  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=2008,IH=912,DUR=4200,FADE=9000;
+  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=2008,IH=912,DUR=2400,FADE=9000;
   const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
   const medir=()=>{const d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientWidth*d*IH/IW)};
   const pinta=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(off,0,0,cv.width,cv.height)};
@@ -470,7 +470,7 @@ const $=s=>document.querySelector(s);
     for(let i=0;i<n;i++){const v=(td[i*4]<<8)|td[i*4+1];if(v<65535){const k=cnt[v]++;orden[k]=i;tiempo[k]=v}}
     const out=new ImageData(IW,IH),o32=new Uint32Array(out.data.buffer);
     if(calm){for(let k=0;k<m;k++)o32[orden[k]]=src[orden[k]];octx.putImageData(out,0,0);pinta();return}
-    let hecho=0,cab=0,t0=performance.now()+250;
+    let hecho=0,cab=0,t0=performance.now()+150;
     const cuadro=now=>{
       const t=now-t0;if(t<0)return requestAnimationFrame(cuadro);
       const p=Math.min(1,t/DUR),v=suave(p)*(65000+FADE);
