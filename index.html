@@ -200,7 +200,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 
 <!-- Formulario oculto para que Netlify registre cada pedido (Netlify Forms) -->
 <form name="pedido" data-netlify="true" netlify-honeypot="bot" hidden>
-<input name="bot"><input name="pedido"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="piso"><input name="ciudad"><input name="provincia"><input name="cp"><input name="notas"><input name="kit"><input name="album"><input name="total"><input name="metodo">
+<input name="bot"><input name="pedido"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="piso"><input name="ciudad"><input name="provincia"><input name="cp"><input name="notas"><input name="kit"><input name="album"><input name="total"><input name="metodo"><input name="lat"><input name="lon"><input name="mapa">
 </form>
 
 <style>
@@ -250,6 +250,13 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .done h3{margin:0 0 12px;font:400 30px Gloock,Georgia,serif}
 .done p{margin:0 auto 10px;max-width:34ch;font-size:17px;line-height:1.6}
 .done .n{font-size:14px;color:var(--soft)}
+.mapa{display:flex;flex-direction:column;gap:10px}
+.ubicar{align-self:flex-start;padding-left:0;text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+#map{height:240px;border-radius:14px;overflow:hidden;background:var(--paper2);box-shadow:inset 2px 2px 6px var(--lo),0 8px 18px -10px rgba(30,45,45,.4)}
+#map[hidden]{display:none}
+.mp-s{margin:0;font-size:13px;color:var(--soft);line-height:1.5}
+.pin span{display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;background:#4F5F5F;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 4px 10px rgba(30,45,45,.45)}
+.leaflet-container{font:12px "Courier Prime",monospace}
 .wait{text-align:center;padding:80px 10px;font-style:italic;font-size:19px;color:var(--soft)}
 @media(max-width:520px){.drawer{border-radius:0}.fm{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -273,6 +280,11 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <label>Código postal<input name="cp" autocomplete="postal-code" inputmode="numeric" required></label>
 <label>Ciudad<input name="ciudad" autocomplete="address-level2" required></label>
 <label>Provincia<select name="provincia" autocomplete="address-level1" required><option value="">Elegí</option></select></label>
+<div class="w mapa">
+<button class="back ubicar" type="button" id="ubicar">Ubicar mi dirección en el mapa →</button>
+<div id="mapBox" hidden><div id="map" role="application" aria-label="Mapa para marcar la dirección de envío"></div><p class="mp-s mono" id="mapStatus" aria-live="polite"></p></div>
+<input type="hidden" name="lat"><input type="hidden" name="lon">
+</div>
 <label class="w">Notas para el envío (opcional)<textarea name="notas"></textarea></label>
 </form></div>
 <div class="df"><a class="btn dark" href="#" data-act="to-pago" data-check="datos">Ir a pagar</a><button class="back" type="button" data-go="cart">← Volver al carrito</button></div>
@@ -428,6 +440,49 @@ fm.provincia.insertAdjacentHTML('beforeend',provs.map(p=>'<option>'+p+'</option>
 for(const [k,v] of Object.entries(state.datos||{}))if(fm.elements[k])fm.elements[k].value=v;
 fm.addEventListener('input',()=>{state.datos=Object.fromEntries(new FormData(fm));save()});
 
+/* ---------- mapa de la dirección ---------- */
+const mapBox=$('#mapBox'),mapStatus=$('#mapStatus');let map=null,pin=null,mapT=0;
+const cargarLeaflet=()=>window.L?Promise.resolve():new Promise((res,rej)=>{
+  const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);
+  const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s);
+});
+function guardarPin(ll,manual){
+  fm.lat.value=ll.lat.toFixed(6);fm.lon.value=ll.lng.toFixed(6);
+  state.datos=Object.fromEntries(new FormData(fm));save();
+  if(manual)mapStatus.textContent='Listo, guardamos el punto que marcaste.';
+}
+async function buscar(q){
+  for(const u of ['/api/geo?q='+encodeURIComponent(q),'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=ar&q='+encodeURIComponent(q)]){
+    try{const r=await fetch(u,{headers:{'Accept-Language':'es'}});if(!r.ok)continue;const j=await r.json();if(Array.isArray(j))return j.length?{lat:+j[0].lat,lon:+j[0].lon}:null}catch(e){}
+  }
+  throw new Error('sin-servicio');
+}
+async function ubicar(){
+  const d=Object.fromEntries(new FormData(fm));
+  if(!d.direccion||!d.ciudad||!d.provincia){mapBox.hidden=false;$('#map').hidden=true;mapStatus.textContent='Completá calle y número, ciudad y provincia para ver el mapa.';return}
+  mapBox.hidden=false;mapStatus.textContent='Buscando tu dirección…';
+  try{await cargarLeaflet()}catch(e){$('#map').hidden=true;mapStatus.textContent='No pudimos cargar el mapa. Revisá que la dirección esté bien escrita y seguí.';return}
+  $('#map').hidden=false;
+  if(!map){
+    map=L.map('map',{scrollWheelZoom:false}).setView([-38.4,-63.6],4);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+    pin=L.marker([-38.4,-63.6],{draggable:true,icon:L.divIcon({className:'pin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,30]})}).addTo(map);
+    pin.on('dragend',()=>guardarPin(pin.getLatLng(),true));
+    map.on('click',e=>{pin.setLatLng(e.latlng);guardarPin(e.latlng,true)});
+  }
+  setTimeout(()=>map.invalidateSize(),60);
+  let res=null,exacta=true;
+  try{
+    res=await buscar(d.direccion+', '+d.ciudad+', '+d.provincia+', Argentina');
+    if(!res){exacta=false;res=await buscar(d.ciudad+', '+d.provincia+', Argentina')}
+  }catch(e){mapStatus.textContent='El buscador de direcciones no responde ahora. Marcá tu casa tocando el mapa.';return}
+  if(!res){mapStatus.textContent='No encontramos esa dirección. Revisala o marcá tu casa tocando el mapa.';return}
+  const ll=L.latLng(res.lat,res.lon);
+  map.setView(ll,exacta?17:13);pin.setLatLng(ll);guardarPin(ll,false);
+  mapStatus.textContent=exacta?'¿Es acá? Si el pin no quedó justo en tu puerta, arrastralo.':'Encontramos la ciudad pero no la calle exacta: arrastrá el pin hasta tu casa.';
+}
+$('#ubicar').addEventListener('click',ubicar);
+fm.addEventListener('change',e=>{if(['direccion','ciudad','provincia'].includes(e.target.name)){fm.lat.value='';fm.lon.value='';clearTimeout(mapT);mapT=setTimeout(()=>{const d=Object.fromEntries(new FormData(fm));if(d.direccion&&d.ciudad&&d.provincia)ubicar()},500)}});
 const cnt=$('#cnt');
 function badge(){const u=unidades();cnt.textContent=u;cnt.classList.toggle('on',u>0);$('#cartBtn').setAttribute('aria-label','Abrir carrito, '+u+(u===1?' producto':' productos'))}
 function renderCart(){
@@ -466,7 +521,7 @@ drawer.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change'
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderResumen(){
   const d=state.datos||{};
-  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')<br><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+'<br>Total: '+esc(total())+' · envío gratis';
+  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')'+(d.lat?'<br><span class="mono" style="font-size:13px">Ubicación marcada en el mapa ✓</span>':'')+'<br><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+'<br>Total: '+esc(total())+' · envío gratis';
 }
 function done(kind,id){
   const msgs={
@@ -486,7 +541,7 @@ async function pay(){
   const d=state.datos||{},metodo=pm();
   view('wait');
   let guardado=false;
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'pedido',pedido:id,...d,kit:state.items.kit||0,album:state.items.album||0,total:total(),metodo}).toString()});guardado=r.ok}catch(e){}
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'pedido',pedido:id,...d,kit:state.items.kit||0,album:state.items.album||0,total:total(),metodo,mapa:d.lat?'https://www.openstreetmap.org/?mlat='+d.lat+'&mlon='+d.lon+'#map=18/'+d.lat+'/'+d.lon:''}).toString()});guardado=r.ok}catch(e){}
   if(metodo==='mp'){
     try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:state.items,pedido:id,comprador:{nombre:d.nombre,email:d.email}})});const j=await r.json();if(r.ok&&j.url){location.href=j.url;return}}catch(e){}
     return done(guardado?'pendiente_cobro':'sinconexion',guardado?id:'');
