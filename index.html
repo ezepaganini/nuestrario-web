@@ -115,6 +115,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .qty output{min-width:28px;text-align:center;font:15px "Courier Prime",monospace}
 .buyrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .buyrow .btn{flex:1 1 220px}
+.buyrow .btn.est{flex:0 0 auto}
 details{border-top:1px solid var(--lo);border-bottom:1px solid var(--lo);padding:14px 0}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font:14px "Courier Prime",monospace;letter-spacing:.06em;min-height:32px}
 summary::-webkit-details-marker{display:none}
@@ -134,7 +135,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <p class="sub mono">Herramientas para crear tus estampas</p>
 <div class="price mono"><span data-precio="kit">Precio a definir</span><small>Envío gratis a todo el país</small></div>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
-<div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark" href="#kit" data-act="add" data-prod="kit">Agregar al carrito</a></div>
+<div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#kit" data-act="add" data-prod="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
 </div>
 </div>
@@ -151,7 +152,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
 <div class="price mono"><span data-precio="album">Precio a definir</span><small>Envío gratis a todo el país</small></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
-<div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark" href="#album" data-act="add" data-prod="album">Agregar al carrito</a></div>
+<div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#album" data-act="add" data-prod="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué trae</summary><ul><li>11 páginas de 25 casilleros: 275 estampas</li><li>Una página clave frente a cada página</li><li>6 consignas y 5 páginas libres</li><li>Formato A5</li></ul></details>
 </div>
 </div>
@@ -430,11 +431,19 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .sb.dark .in{background:#4F5F5F;color:#fff}
 .top .sb .in{padding:10px 20px;min-height:40px}
 .buyrow .sb .in,.df .sb .in{min-height:50px}
+.sb.est .in{width:88px;height:105px;min-height:0;padding:8px 6px;flex-direction:column;gap:7px;font-size:12px;line-height:1.25;text-align:center}
+.sb.est svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .lk .sb .in{justify-content:flex-start;padding:12px 18px}
 .hole{position:absolute;pointer-events:none;background:linear-gradient(145deg,rgba(60,78,78,.16),rgba(60,78,78,.07));z-index:5}
 .hole.fx{position:fixed;z-index:170}
 #bfx{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
 #bfx .sb{position:absolute;left:0;top:0;transition:none;will-change:transform;filter:none}
+.troq{position:fixed;left:0;top:0;z-index:215;pointer-events:none;height:auto;filter:drop-shadow(0 18px 22px rgba(30,45,45,.35));will-change:transform,opacity}
+.recorte,.hueco{--r:4px;-webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.recorte-w{position:fixed;left:0;top:0;z-index:212;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(30,45,45,.3));will-change:transform}
+.recorte{position:relative;overflow:hidden;background:#4F5F5F;width:100%;height:100%}
+.recorte .in{position:absolute;top:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 14px "Courier Prime",monospace;letter-spacing:.08em;white-space:nowrap}
+.hueco{position:absolute;z-index:6;pointer-events:none;background:linear-gradient(160deg,var(--paper2),var(--paper));box-shadow:none;transition:opacity .8s}
 </style>
 
 <script>
@@ -776,10 +785,60 @@ const doAction=b=>{
   if(h.startsWith('#')&&h.length>1){const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})}
   else if(h&&h!=='#')location.href=h;
 };
+/* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
+const TQ={src:'f/troqueladora-frente.png',w:309,h:569,vx:105,vy:101,vw:98,vh:117};
+const troqImg=new Image();troqImg.src=TQ.src;
+function cortarAlCarrito(b){
+  if(b.dataset.cut)return;b.dataset.cut='1';
+  const r=b.getBoundingClientRect(),k=r.width/TQ.vw,tw=TQ.w*k,th=TQ.h*k;
+  const tx=r.left-TQ.vx*k,ty=r.top-TQ.vy*k;
+  /* 1. la troqueladora llega y encuadra el botón con su ventanita */
+  const tq=document.createElement('img');tq.className='troq';tq.src=TQ.src;tq.alt='';tq.style.width=tw+'px';document.body.appendChild(tq);
+  const org=(TQ.vx+TQ.vw/2)/TQ.w*100+'% '+(TQ.vy+TQ.vh/2)/TQ.h*100+'%';tq.style.transformOrigin=org;
+  tq.animate([
+    {transform:'translate('+(tx+120)+'px,'+(ty+90)+'px) scale(1.12) rotate(7deg)',opacity:0},
+    {transform:'translate('+tx+'px,'+ty+'px) scale(1.035) rotate(0deg)',opacity:1,offset:.38},
+    {transform:'translate('+tx+'px,'+ty+'px) scale(1)',opacity:1,offset:.5},
+    {transform:'translate('+tx+'px,'+ty+'px) scale(.975)',opacity:1,offset:.58},
+    {transform:'translate('+tx+'px,'+ty+'px) scale(1.01)',opacity:1,offset:.66},
+    {transform:'translate('+tx+'px,'+ty+'px) scale(1)',opacity:1,offset:.72},
+    {transform:'translate('+(tx+90)+'px,'+(ty-160)+'px) scale(1.1) rotate(-6deg)',opacity:0}
+  ],{duration:1250,easing:'cubic-bezier(.3,.1,.25,1)',fill:'forwards'}).onfinish=()=>tq.remove();
+  /* 2. en el apretón el botón queda cortado: hueco en su lugar y la estampa suelta */
+  setTimeout(()=>{
+    b.animate([{filter:'brightness(1)'},{filter:'brightness(.7)'},{filter:'brightness(1)'}],{duration:200});
+  },660);
+  setTimeout(()=>{
+    const hole=document.createElement('div');hole.className='hueco';
+    hole.style.cssText='left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;height:'+r.height+'px';
+    document.body.appendChild(hole);
+    const w=b.cloneNode(true);w.removeAttribute('href');w.removeAttribute('data-act');w.classList.add('volando');
+    w.style.cssText='position:fixed;left:0;top:0;margin:0;z-index:212;pointer-events:none;transform:translate('+r.left+'px,'+r.top+'px)';
+    document.body.appendChild(w);b.style.visibility='hidden';
+    /* 3. la estampa se levanta, se acerca y viaja al carrito */
+    const c=$('#cartBtn').getBoundingClientRect(),ex=c.left+c.width/2-r.width/2,ey=c.top+c.height/2-r.height/2;
+    const zx=Math.min(innerWidth-r.width*2.2,Math.max(r.width,r.left-40)),zy=Math.max(r.height*1.2,r.top-150);
+    w.animate([
+      {transform:'translate('+r.left+'px,'+r.top+'px) scale(1) rotate(0deg)'},
+      {transform:'translate('+r.left+'px,'+(r.top-18)+'px) scale(1.25) rotate(-6deg)',offset:.2},
+      {transform:'translate('+zx+'px,'+zy+'px) scale(1.9) rotate(4deg)',offset:.48},
+      {transform:'translate('+((zx+ex)/2)+'px,'+(Math.min(zy,ey)-50)+'px) scale(1) rotate(-10deg)',offset:.76},
+      {transform:'translate('+ex+'px,'+ey+'px) scale(.22) rotate(-22deg)',opacity:.85}
+    ],{duration:1500,easing:'cubic-bezier(.45,0,.3,1)',fill:'forwards'}).onfinish=()=>{
+      w.remove();actions.add(b);
+      $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+      setTimeout(()=>{
+        hole.remove();b.style.visibility='';delete b.dataset.cut;
+        b.animate([{transform:'translateY(-14px) scale(1.1) rotate(-5deg)',opacity:0},{transform:'scale(.97)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:600,easing:'cubic-bezier(.3,.7,.3,1)'});
+      },900);
+    };
+  },780);
+}
 function cut(b){
   if(b.dataset.cut)return;
   if(b.dataset.check&&!checks[b.dataset.check]())return;
   if(calm){doAction(b);return}
+  if(b.dataset.act==='add'&&!b.closest('.drawer,.dlg'))return cortarAlCarrito(b);
   if(b.closest('.drawer,.dlg')){b.animate([{transform:'scale(1)'},{transform:'scale(.95,.92)'},{transform:'scale(1)'}],{duration:200,easing:'ease-out'});setTimeout(()=>doAction(b),160);return}
   b.dataset.cut='1';
   b.animate([{transform:'scale(1)'},{transform:'scale(.93,.9)'},{transform:'scale(1)'}],{duration:170,easing:'ease-out'});
