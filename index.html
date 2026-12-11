@@ -51,7 +51,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo.png" alt=""><span>nuestrario</span></a>
-<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#album">El álbum</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
 <button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
 <a class="btn dark" href="#kit" data-act="buy">Comprar</a></nav>
 </div></header>
@@ -80,10 +80,12 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 .gal{display:flex;flex-direction:column;gap:14px}
 .main{aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--paper2);box-shadow:14px 14px 34px var(--lo),-10px -10px 26px var(--hi);position:relative}
-.main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s ease}
+.main .mi{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s ease}
 .main .nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#4F5F5F;font:18px/1 Raleway,sans-serif;cursor:pointer;box-shadow:0 6px 16px -6px rgba(30,45,45,.4)}
 .main .nv:hover{background:#fff}.main .pv{left:14px}.main .nx{right:14px}
 .th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.gal[data-n="1"] .nv,.gal[data-n="1"] .th{display:none}
+#album{padding-top:clamp(60px,8vw,110px)}
 .th button{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);outline-offset:3px;opacity:.6;transition:opacity .3s,transform .3s}
 .th button img{width:100%;height:100%;object-fit:cover;display:block}
 .th button[aria-current=true],.th button:hover{opacity:1}
@@ -109,17 +111,34 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </style>
 <section class="sheet prod" id="kit">
 <div class="wrap pd">
-<div class="gal rise">
-<div class="main" tabindex="0" aria-label="Fotos del kit, usá las flechas para pasar"><img id="mainImg" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" id="gp" aria-label="Foto anterior">←</button><button class="nv nx" type="button" id="gn" aria-label="Foto siguiente">→</button></div>
-<div class="th" id="thumbs"></div>
+<div class="gal rise" data-gal="kit">
+<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
+<div class="th"></div>
 </div>
 <div class="inf rise">
 <h2>Kit Nuestrario</h2>
 <p class="sub mono">Herramientas para crear tus estampas</p>
-<div class="price mono"><span id="precio">Precio a definir</span><small>Envío gratis a todo el país</small></div>
+<div class="price mono"><span data-precio="kit">Precio a definir</span><small>Envío gratis a todo el país</small></div>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
-<div class="buyrow"><div class="qty"><button type="button" id="qm" aria-label="Restar">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Sumar">+</button></div><a class="btn dark" href="#kit" data-act="add">Agregar al carrito</a></div>
+<div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark" href="#kit" data-act="add" data-prod="kit">Agregar al carrito</a></div>
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
+</div>
+</div>
+</section>
+
+<section class="sheet prod" id="album">
+<div class="wrap pd">
+<div class="gal rise" data-gal="album">
+<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/album.webp" alt="Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
+<div class="th"></div>
+</div>
+<div class="inf rise">
+<h2>Nuestrario Personal</h2>
+<p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
+<div class="price mono"><span data-precio="album">Precio a definir</span><small>Envío gratis a todo el país</small></div>
+<p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
+<div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark" href="#album" data-act="add" data-prod="album">Agregar al carrito</a></div>
+<details open><summary>Qué trae</summary><ul><li>11 páginas de 25 casilleros: 275 estampas</li><li>Una página clave frente a cada página</li><li>6 consignas y 5 páginas libres</li><li>Formato A5</li></ul></details>
 </div>
 </div>
 </section>
@@ -181,7 +200,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 
 <!-- Formulario oculto para que Netlify registre cada pedido (Netlify Forms) -->
 <form name="pedido" data-netlify="true" netlify-honeypot="bot" hidden>
-<input name="bot"><input name="pedido"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="piso"><input name="ciudad"><input name="provincia"><input name="cp"><input name="notas"><input name="cantidad"><input name="total"><input name="metodo">
+<input name="bot"><input name="pedido"><input name="nombre"><input name="email"><input name="telefono"><input name="direccion"><input name="piso"><input name="ciudad"><input name="provincia"><input name="cp"><input name="notas"><input name="kit"><input name="album"><input name="total"><input name="metodo">
 </form>
 
 <style>
@@ -269,7 +288,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </div>
 
 <div class="view" data-v="wait" hidden><div class="db"><p class="wait">Preparando tu pago…</p></div></div>
-<div class="view" data-v="done" hidden><div class="db" id="doneBody"></div><div class="df"><a class="btn" href="#kit" data-act="close">Volver a la página</a></div></div>
+<div class="view" data-v="done" hidden><div class="db" id="doneBody"></div><div class="df"><a class="btn" href="#inicio" data-act="close">Volver a la página</a></div></div>
 </aside>
 
 <style>
@@ -368,27 +387,40 @@ if(!calm)setInterval(()=>{
   if(doFall&&full.length)fall(rnd(full));else if(empty.length)land(rnd(empty));
 },2200);
 
-/* ---------- galería del producto ---------- */
-const fotos=[['f/troqueladora.webp','Troqueladora de estampas blanca y celeste junto a una estampa recién cortada'],['f/troqueladora-dorso.webp','Dorso de la troqueladora con la ventanita y la traba'],['f/cinta.webp','Cinta doble faz en rodillo aplicándose sobre una estampa'],['f/pinza-uso.webp','Pinza levantando una pieza de papel en un cuaderno'],['f/pinzas.webp','Pinzas en cuatro colores']];
-const mainImg=$('#mainImg'),thumbs=$('#thumbs');let cur=0;
-thumbs.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0]+'" alt="" loading="lazy"></button>').join('');
-const show=i=>{cur=(i+fotos.length)%fotos.length;mainImg.style.opacity=0;setTimeout(()=>{mainImg.src=fotos[cur][0];mainImg.alt=fotos[cur][1];mainImg.style.opacity=1},calm?0:220);[...thumbs.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
-thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...thumbs.children].indexOf(b))});
-$('#gp').addEventListener('click',()=>show(cur-1));$('#gn').addEventListener('click',()=>show(cur+1));
-$('.main').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
-let q=1;const qv=$('#qv');
-$('#qm').addEventListener('click',()=>{q=Math.max(1,q-1);qv.textContent=q});
-$('#qp').addEventListener('click',()=>{q=Math.min(9,q+1);qv.textContent=q});
+/* ---------- galerías y cantidades ---------- */
+const FOTOS={
+  kit:[['f/troqueladora.webp','Troqueladora de estampas blanca y celeste junto a una estampa recién cortada'],['f/troqueladora-dorso.webp','Dorso de la troqueladora con la ventanita y la traba'],['f/cinta.webp','Cinta doble faz en rodillo aplicándose sobre una estampa'],['f/pinza-uso.webp','Pinza levantando una pieza de papel en un cuaderno'],['f/pinzas.webp','Pinzas en cuatro colores']],
+  album:[['f/album.webp','Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes']]
+};
+document.querySelectorAll('[data-gal]').forEach(g=>{
+  const fotos=FOTOS[g.dataset.gal],mi=g.querySelector('.mi'),th=g.querySelector('.th');let cur=0;
+  g.dataset.n=fotos.length;
+  th.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0]+'" alt="" loading="lazy"></button>').join('');
+  const show=i=>{cur=(i+fotos.length)%fotos.length;mi.style.opacity=0;setTimeout(()=>{mi.src=fotos[cur][0];mi.alt=fotos[cur][1];mi.style.opacity=1},calm?0:220);[...th.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
+  th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...th.children].indexOf(b))});
+  g.querySelector('.pv').addEventListener('click',()=>show(cur-1));g.querySelector('.nx').addEventListener('click',()=>show(cur+1));
+  g.querySelector('.main').addEventListener('keydown',e=>{if(fotos.length<2)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+});
+const elegida={};
+document.querySelectorAll('[data-q]').forEach(box=>{
+  const id=box.dataset.q,o=box.querySelector('output');elegida[id]=1;
+  box.querySelector('.m').addEventListener('click',()=>{elegida[id]=Math.max(1,elegida[id]-1);o.textContent=elegida[id]});
+  box.querySelector('.p').addEventListener('click',()=>{elegida[id]=Math.min(9,elegida[id]+1);o.textContent=elegida[id]});
+});
 
 /* ---------- carrito y pago ---------- */
+const PROD={kit:{nombre:'Kit Nuestrario',foto:'f/troqueladora.webp'},album:{nombre:'Nuestrario Vol. 1',foto:'f/album.webp'}};
 const KEY='nuestrario-carrito';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
-const state=Object.assign({q:0,datos:{}},load());
+const state=Object.assign({items:{},datos:{}},load());
+if(state.q){state.items.kit=(state.items.kit||0)+state.q;delete state.q}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-let PRECIO=null;
+const PRECIOS={kit:null,album:null};
 const fmt=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(v);
-const money=v=>PRECIO?fmt(v):'A definir';
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precio){PRECIO=+j.precio;$('#precio').textContent=fmt(PRECIO);renderCart()}}).catch(()=>{});
+const lineas=()=>Object.entries(state.items).filter(([id,n])=>PROD[id]&&n>0);
+const unidades=()=>lineas().reduce((a,[,n])=>a+n,0);
+const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(l.reduce((a,[id,n])=>a+PRECIOS[id]*n,0))};
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
@@ -397,16 +429,18 @@ for(const [k,v] of Object.entries(state.datos||{}))if(fm.elements[k])fm.elements
 fm.addEventListener('input',()=>{state.datos=Object.fromEntries(new FormData(fm));save()});
 
 const cnt=$('#cnt');
-function badge(){cnt.textContent=state.q;cnt.classList.toggle('on',state.q>0);$('#cartBtn').setAttribute('aria-label','Abrir carrito, '+state.q+(state.q===1?' producto':' productos'))}
+function badge(){const u=unidades();cnt.textContent=u;cnt.classList.toggle('on',u>0);$('#cartBtn').setAttribute('aria-label','Abrir carrito, '+u+(u===1?' producto':' productos'))}
 function renderCart(){
-  const body=$('#cartBody'),foot=$('#cartFoot');
-  if(!state.q){body.innerHTML='<div class="empty"><p>Tu carrito está vacío.</p></div>';foot.hidden=true;badge();return}
+  const body=$('#cartBody'),foot=$('#cartFoot'),l=lineas();
+  if(!l.length){body.innerHTML='<div class="empty"><p>Tu carrito está vacío.</p></div>';foot.hidden=true;badge();return}
   foot.hidden=false;
-  body.innerHTML='<div class="item"><img src="f/troqueladora.webp" alt=""><div><h3>Kit Nuestrario</h3><div class="u mono">'+(PRECIO?fmt(PRECIO)+' c/u':'Precio a definir')+'</div><button class="rm" type="button" id="rm">Quitar</button></div><div class="qty"><button type="button" id="cm" aria-label="Restar">−</button><output class="mono">'+state.q+'</output><button type="button" id="cp" aria-label="Sumar">+</button></div></div>'+
-    '<div class="sum mono"><div><span>Subtotal</span><span>'+money(PRECIO*state.q)+'</span></div><div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+money(PRECIO*state.q)+'</span></div></div>';
-  $('#cm').onclick=()=>{state.q=Math.max(1,state.q-1);save();renderCart()};
-  $('#cp').onclick=()=>{state.q=Math.min(9,state.q+1);save();renderCart()};
-  $('#rm').onclick=()=>{state.q=0;save();renderCart()};
+  body.innerHTML=l.map(([id,n])=>'<div class="item" data-id="'+id+'"><img src="'+PROD[id].foto+'" alt=""><div><h3>'+PROD[id].nombre+'</h3><div class="u mono">'+(PRECIOS[id]?fmt(PRECIOS[id])+' c/u':'Precio a definir')+'</div><button class="rm" type="button">Quitar</button></div><div class="qty"><button type="button" class="cm" aria-label="Restar">−</button><output class="mono">'+n+'</output><button type="button" class="cp" aria-label="Sumar">+</button></div></div>').join('')+
+    '<div class="sum mono"><div><span>Subtotal</span><span>'+total()+'</span></div><div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div></div>';
+  body.querySelectorAll('.item').forEach(it=>{const id=it.dataset.id;
+    it.querySelector('.cm').onclick=()=>{state.items[id]=Math.max(1,state.items[id]-1);save();renderCart()};
+    it.querySelector('.cp').onclick=()=>{state.items[id]=Math.min(9,state.items[id]+1);save();renderCart()};
+    it.querySelector('.rm').onclick=()=>{delete state.items[id];save();renderCart()};
+  });
   badge();
 }
 const drawer=$('#drawer'),ov=$('#ov');let lastFocus=null;
@@ -432,7 +466,7 @@ drawer.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change'
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderResumen(){
   const d=state.datos||{};
-  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')<br><br><b>Total</b>'+esc(state.q)+' × Kit Nuestrario · '+esc(money(PRECIO*state.q))+' · envío gratis';
+  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')<br><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+'<br>Total: '+esc(total())+' · envío gratis';
 }
 function done(kind,id){
   const msgs={
@@ -444,7 +478,7 @@ function done(kind,id){
     sinconexion:['No pudimos enviar tu pedido','Esta versión todavía no tiene conectados los pedidos ni el cobro. Escribinos por WhatsApp y lo resolvemos.']
   }[kind];
   $('#doneBody').innerHTML='<div class="done"><img class="sello" src="'+src(nextN())+'" alt=""><h3>'+msgs[0]+'</h3><p>'+msgs[1]+'</p>'+(id?'<p class="n mono">Pedido '+esc(id)+'</p>':'')+'</div>';
-  if(kind==='ok'||kind==='transf'||kind==='pendiente_cobro'){state.q=0;save();badge()}
+  if(kind==='ok'||kind==='transf'||kind==='pendiente_cobro'){state.items={};save();badge()}
   view('done');
 }
 async function pay(){
@@ -452,21 +486,21 @@ async function pay(){
   const d=state.datos||{},metodo=pm();
   view('wait');
   let guardado=false;
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'pedido',pedido:id,...d,cantidad:state.q,total:PRECIO?PRECIO*state.q:'a definir',metodo}).toString()});guardado=r.ok}catch(e){}
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'pedido',pedido:id,...d,kit:state.items.kit||0,album:state.items.album||0,total:total(),metodo}).toString()});guardado=r.ok}catch(e){}
   if(metodo==='mp'){
-    try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cantidad:state.q,pedido:id,comprador:{nombre:d.nombre,email:d.email}})});const j=await r.json();if(r.ok&&j.url){location.href=j.url;return}}catch(e){}
+    try{const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:state.items,pedido:id,comprador:{nombre:d.nombre,email:d.email}})});const j=await r.json();if(r.ok&&j.url){location.href=j.url;return}}catch(e){}
     return done(guardado?'pendiente_cobro':'sinconexion',guardado?id:'');
   }
   done(guardado?'transf':'sinconexion',guardado?id:'');
 }
 const checks={datos:()=>{const ok=fm.reportValidity();if(ok){state.datos=Object.fromEntries(new FormData(fm));save()}return ok}};
 const actions={
-  add:()=>{state.q=Math.min(9,(state.q||0)+q);save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
-  buy:()=>{if(!state.q){state.q=1;save()}openD('cart')},
+  add:b=>{const id=b.dataset.prod;state.items[id]=Math.min(9,(state.items[id]||0)+(elegida[id]||1));save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
+  buy:()=>{if(!unidades()){state.items.kit=1;save()}openD('cart')},
   'to-datos':()=>view('datos'),
   'to-pago':()=>view('pago'),
   pay:()=>pay(),
-  close:()=>{closeD();$('#kit').scrollIntoView({behavior:calm?'auto':'smooth'})}
+  close:()=>{closeD()}
 };
 badge();
 const vuelta=new URLSearchParams(location.search).get('pago');
@@ -475,7 +509,7 @@ if(vuelta&&['ok','pendiente','error'].includes(vuelta)){history.replaceState(nul
 /* ---------- botones estampa ---------- */
 const BFX=document.createElement('div');BFX.id='bfx';BFX.setAttribute('aria-hidden','true');document.body.appendChild(BFX);
 const doAction=b=>{
-  const a=b.dataset.act;if(a&&actions[a])return actions[a]();
+  const a=b.dataset.act;if(a&&actions[a])return actions[a](b);
   const h=b.getAttribute('href')||'';
   if(h.startsWith('#')&&h.length>1){const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})}
   else if(h&&h!=='#')location.href=h;
