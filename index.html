@@ -70,7 +70,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 <style>
 .hero{border-radius:0;margin-top:0;box-shadow:none;min-height:max(560px,calc(100svh - 76px));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 0 90px;text-align:center}
 .lock{display:flex;flex-direction:column;align-items:center}
-.lock .trazo{width:min(320px,64vw);height:auto;aspect-ratio:1004/456;display:block}
+.lock .trazo{width:min(360px,70vw);height:auto;aspect-ratio:2008/912;display:block}
 .lock h1{animation:aparece 1.4s 2.3s cubic-bezier(.2,.7,.2,1) both}
 .lock p{animation:aparece 1.4s 2.7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
@@ -82,7 +82,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 </style>
 <section class="sheet hero" id="inicio">
 <div class="lock">
-<canvas class="iso trazo" id="trazo" width="1004" height="456" role="img" aria-label="Isotipo de Nuestrario: un garabato de líneas finas que se dibuja solo"></canvas>
+<canvas class="iso trazo" id="trazo" role="img" aria-label="Isotipo de Nuestrario: un garabato de líneas finas que se dibuja solo"></canvas>
 <h1>nuestrario</h1>
 <p>pequeñas cosas de la vida</p>
 </div>
@@ -445,7 +445,11 @@ const $=s=>document.querySelector(s);
 
 /* ---------- isotipo que se dibuja solo ---------- */
 {
-  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=cv.width,IH=cv.height,DUR=4200,FADE=9000;
+  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=2008,IH=912,DUR=4200,FADE=9000;
+  const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
+  const medir=()=>{const d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientWidth*d*IH/IW)};
+  const pinta=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(off,0,0,cv.width,cv.height)};
+  medir();addEventListener('resize',()=>{medir();pinta()});
   const carga=s=>new Promise((ok,mal)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=mal;i.src=s});
   const px=im=>{const c=document.createElement('canvas');c.width=IW;c.height=IH;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,IW,IH);return x.getImageData(0,0,IW,IH).data};
   const suave=x=>x<=0?0:x>=1?1:x*x*(3-2*x)*.35+x*.65;
@@ -456,7 +460,7 @@ const $=s=>document.querySelector(s);
     const orden=new Uint32Array(m),tiempo=new Uint16Array(m);
     for(let i=0;i<n;i++){const v=(td[i*4]<<8)|td[i*4+1];if(v<65535){const k=cnt[v]++;orden[k]=i;tiempo[k]=v}}
     const out=new ImageData(IW,IH),o32=new Uint32Array(out.data.buffer);
-    if(calm){for(let k=0;k<m;k++)o32[orden[k]]=src[orden[k]];ctx.putImageData(out,0,0);return}
+    if(calm){for(let k=0;k<m;k++)o32[orden[k]]=src[orden[k]];octx.putImageData(out,0,0);pinta();return}
     let hecho=0,cab=0,t0=performance.now()+250;
     const cuadro=now=>{
       const t=now-t0;if(t<0)return requestAnimationFrame(cuadro);
@@ -464,11 +468,11 @@ const $=s=>document.querySelector(s);
       while(hecho<m&&tiempo[hecho]<=v-FADE){o32[orden[hecho]]=src[orden[hecho]];hecho++}
       while(cab<m&&tiempo[cab]<=v)cab++;
       for(let k=hecho;k<cab;k++){let a=(v-tiempo[k])/FADE;a=a*a*(3-2*a);const i=orden[k];o32[i]=(src[i]&0x00FFFFFF)|((255*a)<<24)}
-      ctx.putImageData(out,0,0);
+      octx.putImageData(out,0,0);pinta();
       if(p<1)requestAnimationFrame(cuadro);
     };
     requestAnimationFrame(cuadro);
-  }).catch(()=>{const i=new Image();i.src='isotipo.png';i.onload=()=>{ctx.drawImage(i,0,0,IW,IH)}});
+  }).catch(()=>{const i=new Image();i.src='isotipo.png';i.onload=()=>{octx.drawImage(i,0,0,IW,IH);pinta()}});
 }
 /* ---------- franja de estampas (más abajo, desenfocada) ---------- */
 const N=53;
