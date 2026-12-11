@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestrario</title>
+<meta name="claude:search" content="Sitio web de Nuestrario, una marca de kits para hacer estampas con forma de estampilla recortando envoltorios y packaging, y coleccionarlas en un álbum. La portada es una lámina de álbum de figuritas donde estampas recortadas de paquetes reales se pegan y se despegan con física. Muestra el álbum y el kit con fotos de producto, en gris verdoso y papel con tipografía Raleway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Raleway:wght@200;300;400;500&display=swap">
+<style>
+/* VOICE: sobria, íntima, lenta. IDEA: la web es un álbum físico; las hojas se apilan con relieve.
+   PICTURE: una lámina de casilleros donde estampas recortadas de paquetes reales se pegan y se despegan.
+   COLOUR/TYPE: gris verdoso del logo sobre papel; el color lo ponen las estampas y las fotos. Raleway espaciada en minúscula.
+   LAYOUT: hojas superpuestas: portada, álbum, kit, cierre oscuro. */
+:root{color-scheme:light dark;--bg:light-dark(#E4EAEA,#2C3636);--paper:light-dark(#FBFCFB,#3C4848);--paper2:light-dark(#F1F4F3,#354141);--ink:light-dark(#4F5F5F,#EEF2F2);--soft:light-dark(#6F7E7E,#B9C5C5);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));--lo:light-dark(rgba(60,78,78,.16),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Raleway,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}html{scroll-padding-top:80px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,18px)}
+img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#fx{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.piece{position:absolute;left:0;top:0;will-change:transform}
+.sheet{position:relative;background:linear-gradient(180deg,var(--paper),var(--paper2));border-radius:40px 40px 0 0;margin-top:-40px;box-shadow:inset 0 1px 0 var(--hi),0 -30px 60px -28px rgba(30,45,45,.35)}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,-20%),var(--hi),transparent 60%);opacity:.5}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 84%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+.brand{text-decoration:none;font-weight:500;font-size:17px;letter-spacing:.3em}
+.top nav{display:flex;gap:clamp(16px,3vw,36px);align-items:center;font-size:14px;flex-wrap:wrap}
+.top nav a{text-decoration:none;letter-spacing:.2em;position:relative}
+.top nav a:not(.btn){padding:10px 0}
+.top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:currentColor;transition:right .35s ease}
+.top nav a:not(.btn):hover::after{right:.2em}
+@media(max-width:600px){.top nav a:not(.btn){display:none}.top .wrap{flex-wrap:nowrap}}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;border-radius:999px;padding:13px 28px;font-size:14px;font-weight:500;letter-spacing:.22em;background:linear-gradient(145deg,var(--paper),var(--paper2));box-shadow:6px 6px 16px var(--lo),-6px -6px 16px var(--hi);transition:box-shadow .25s,transform .2s;cursor:pointer;border:0;color:var(--ink);font-family:inherit}
+.btn:hover{box-shadow:10px 10px 24px var(--lo),-8px -8px 20px var(--hi)}
+.btn:active{box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
+.btn.dark{background:linear-gradient(145deg,#64777A,#3F4C4C);color:#fff;box-shadow:0 12px 26px -10px rgba(30,45,45,.7)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.rise{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+</style>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio">nuestrario</a>
+<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a><a class="btn" href="#kit">Comprar</a></nav>
+</div></header>
+
+<style>
+.hero{border-radius:0;margin-top:0;box-shadow:none;min-height:max(620px,calc(100svh - 70px));display:flex;align-items:center;justify-content:center;overflow:hidden;padding-bottom:40px}
+.bgl{position:absolute;inset:-30px;filter:blur(5px) saturate(.9);opacity:.55;will-change:transform}
+.lfx{position:absolute;inset:0;pointer-events:none}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 42% at 50% 50%,var(--paper) 25%,color-mix(in srgb,var(--paper) 55%,transparent) 60%,transparent 100%)}
+.lock{position:relative;z-index:2}
+.lock{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,5vw,56px) 0 clamp(32px,4.5vw,56px);will-change:transform}
+.iso{width:min(280px,60vw);height:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .iso{filter:brightness(0) invert(1)}}:root[data-theme=dark] .iso{filter:brightness(0) invert(1)}
+.lock h1{margin:22px 0 0;font-weight:400;font-size:clamp(38px,7vw,86px);line-height:1;letter-spacing:.28em;padding-left:.28em}
+.lock p{margin:14px 0 0;font-weight:200;font-size:clamp(13px,1.7vw,21px);letter-spacing:.42em;padding-left:.42em}
+.page{background:linear-gradient(160deg,var(--paper),var(--paper2));border-radius:6px;padding:clamp(12px,2vw,26px);box-shadow:inset 0 1px 0 var(--hi),0 30px 60px -30px rgba(30,45,45,.45),0 8px 18px -10px rgba(30,45,45,.25);will-change:transform}
+.lam{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:clamp(8px,1.2vw,16px);padding:12px}
+.cell{appearance:none;border:0;padding:0;font-family:inherit;aspect-ratio:4/5;border-radius:3px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:8px;letter-spacing:1px;color:var(--soft);background:linear-gradient(145deg,var(--paper2),var(--paper));box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
+.cell span{opacity:.55;pointer-events:none}
+.st{position:absolute;inset:5%;transform:rotate(var(--t));transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .7s;filter:drop-shadow(0 1.5px 1.5px rgba(30,40,40,.3))}
+</style>
+<section class="sheet hero" id="inicio">
+<div class="bgl" id="bgl" aria-hidden="true"><div class="lam" id="lam"></div><div class="lfx" id="lfx"></div></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="lock" id="lock">
+<img class="iso" src="isotipo.png" alt="Isotipo de Nuestrario: un garabato de líneas finas">
+<h1>nuestrario</h1>
+<p>pequeñas cosas de la vida</p>
+</div>
+</section>
+
+<style>
+.prod{padding-block:clamp(80px,10vw,130px) clamp(110px,12vw,170px)}
+.pd{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.gal{display:flex;flex-direction:column;gap:14px}
+.main{aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--paper2);box-shadow:14px 14px 34px var(--lo),-10px -10px 26px var(--hi);position:relative}
+.main img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .45s ease}
+.main .nv{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#4F5F5F;font:18px/1 Raleway,sans-serif;cursor:pointer;box-shadow:0 6px 16px -6px rgba(30,45,45,.4)}
+.main .nv:hover{background:#fff}.main .pv{left:14px}.main .nx{right:14px}
+.th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.th button{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);outline-offset:3px;opacity:.6;transition:opacity .3s,transform .3s}
+.th button img{width:100%;height:100%;object-fit:cover;display:block}
+.th button[aria-current=true],.th button:hover{opacity:1}
+.th button[aria-current=true]{transform:translateY(-2px);box-shadow:0 0 0 2px var(--ink),6px 8px 14px var(--lo)}
+.inf{display:flex;flex-direction:column;gap:22px;position:sticky;top:96px}
+.inf h2{margin:0;font-weight:300;font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:.16em}
+.inf .sub{margin:-10px 0 0;font-weight:300;letter-spacing:.22em;font-size:13px;color:var(--soft)}
+.price{font-size:26px;font-weight:400;letter-spacing:.06em}
+.price small{display:block;font-size:13px;font-weight:300;letter-spacing:.16em;color:var(--soft);margin-top:4px}
+.inf p{margin:0;font-weight:300;font-size:16.5px;line-height:1.7;max-width:46ch}
+.qty{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
+.qty button{appearance:none;border:0;background:none;width:44px;height:44px;font:18px Raleway,sans-serif;color:var(--ink);cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-size:15px}
+.buyrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.buyrow .btn{flex:1 1 220px;min-height:52px}
+details{border-top:1px solid var(--lo);padding:14px 0}
+details:last-of-type{border-bottom:1px solid var(--lo)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;letter-spacing:.18em;font-size:14px;min-height:32px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:18px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
+.ship{display:flex;align-items:center;gap:10px;font-weight:300;font-size:14px;letter-spacing:.14em;color:var(--soft)}
+@media(max-width:900px){.pd{grid-template-columns:minmax(0,1fr)}.inf{position:static}}
+</style>
+<section class="sheet prod" id="kit">
+<div class="wrap pd">
+<div class="gal rise">
+<div class="main"><img id="mainImg" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" id="gp" aria-label="Foto anterior">←</button><button class="nv nx" type="button" id="gn" aria-label="Foto siguiente">→</button></div>
+<div class="th" id="thumbs"></div>
+</div>
+<div class="inf rise">
+<h2>Kit Nuestrario</h2>
+<p class="sub">Herramientas para crear tus estampas</p>
+<div class="price">Precio a definir<small>Envío gratis a todo el país</small></div>
+<p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
+<div class="buyrow"><div class="qty"><button type="button" id="qm" aria-label="Restar">−</button><output id="qv">1</output><button type="button" id="qp" aria-label="Sumar">+</button></div><a class="btn dark" href="#kit" id="add">Agregar al carrito</a></div>
+<div>
+<details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.info{padding-block:clamp(80px,10vw,130px) 36px}
+.about{margin-bottom:clamp(72px,9vw,120px)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ab .big{font-weight:200;font-size:clamp(26px,3.3vw,42px);line-height:1.3;letter-spacing:.04em;max-width:18ch;text-wrap:balance}
+.ab .txt{display:flex;flex-direction:column;gap:18px}
+.ab .k{padding-top:18px;border-top:1px solid var(--lo)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
+.cols .lk{max-width:420px}
+.info h2{margin:0 0 20px;font-weight:300;font-size:clamp(24px,2.6vw,32px);letter-spacing:.18em}
+.info p{margin:0;font-weight:300;font-size:16.5px;line-height:1.75;max-width:44ch}
+.lk{display:flex;flex-direction:column;gap:12px}
+.lk a{display:flex;align-items:center;gap:14px;text-decoration:none;letter-spacing:.16em;font-size:15px;padding:12px 18px;border-radius:16px;min-height:48px;background:linear-gradient(145deg,var(--paper),var(--paper2));box-shadow:6px 6px 16px var(--lo),-6px -6px 16px var(--hi);transition:box-shadow .3s,transform .3s}
+.lk a:hover{transform:translateY(-2px);box-shadow:10px 12px 22px var(--lo),-6px -6px 16px var(--hi)}
+.lk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.base{margin-top:clamp(64px,8vw,104px);padding-top:22px;border-top:1px solid var(--lo);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;letter-spacing:.16em;color:var(--soft)}
+@media(max-width:860px){.cols,.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sheet info">
+<div class="wrap">
+<div class="about rise" id="nosotros"><h2>Nosotros</h2>
+<div class="ab">
+<p class="big">Estamos hechos de historias, y también de lo que recordamos de ellas.</p>
+<div class="txt">
+<p>Las fotos guardan cómo se veía un momento. Nuestrario propone otra forma de recordar: quedarte con pequeños fragmentos de tu día a día. El envoltorio de lo que comiste en un viaje, la entrada de ese recital, la etiqueta del café que elegís siempre.</p>
+<p>Cada estampa le da un nuevo sentido a algo que iba a la basura, y juntas cuentan una historia: lo que usás, lo que consumís y lo que elegís. El día que alguien abra tu nuestrario, va a encontrar una parte de tu vida y de la época en que la viviste.</p>
+<p class="k">El kit son las herramientas para hacerlo: cortar cada fragmento, pegarlo y darle su lugar.</p>
+</div>
+</div>
+</div>
+<div class="cols">
+<div class="rise" id="redes"><h2>Redes</h2><div class="lk">
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 3 2.5 4.8 5.5 5"/></svg>TikTok</a>
+</div></div>
+<div class="rise" id="contacto"><h2>Contacto</h2><div class="lk">
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>WhatsApp</a>
+<a href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>Mail</a>
+</div></div>
+</div>
+<div class="base"><span>Nuestrario · Pequeñas cosas de la vida</span><span>Argentina</span></div>
+</div>
+</section>
+
+<style>
+/* TIPOGRAFÍA: Gloock para títulos (serif de etiqueta y estampilla grabada), Newsreader para leer (libro, álbum),
+   Courier Prime para rótulos (ticket, sello, máquina de escribir). Raleway queda solo para el logo. */
+body{font-family:"Newsreader",Georgia,serif;font-size:17px;font-optical-sizing:auto}
+.brand,.lock h1,.lock p{font-family:Raleway,sans-serif}
+.inf h2,.info h2{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.005em;line-height:1.02}
+.inf h2{font-size:clamp(40px,4.6vw,60px)}
+.info h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:24px}
+.top nav a,.btn,.inf .sub,.price,.price small,summary,.qty output,.lk a,.base,.ship{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.06em}
+.top nav a{font-size:14px}
+.btn{font-size:14px;font-weight:700;letter-spacing:.08em}
+.inf .sub{font-size:14px;letter-spacing:.04em;margin-top:-4px}
+.price{font-size:24px;font-weight:400}
+.price small{font-size:13px;letter-spacing:.06em}
+summary{font-size:14px;letter-spacing:.06em}
+.lk a{font-size:15px;letter-spacing:.06em}
+.base{font-size:13px}
+.inf p,.info p{font-size:18px;line-height:1.65;font-weight:300}
+details ul{font-size:17px;font-weight:300}
+.ab .big{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(30px,3.8vw,48px);line-height:1.18;letter-spacing:-.01em;max-width:16ch}
+.ab .k{font-style:italic}
+</style>
+<style>
+/* BOTONES ESTAMPA: borde troquelado; al hacer click se cortan, caen y se abre su destino */
+.sb{position:relative;display:inline-flex;align-items:stretch;justify-content:center;padding:0!important;min-height:0!important;background:none!important;box-shadow:none!important;border:0;border-radius:0!important;overflow:visible!important;filter:drop-shadow(0 1px 1.5px rgba(30,45,45,.25)) drop-shadow(0 6px 10px rgba(30,45,45,.1));transition:transform .35s cubic-bezier(.2,.8,.2,1);text-decoration:none;cursor:pointer;color:#4F5F5F}
+.sb:hover{transform:translateY(-2px) rotate(-.8deg)}
+.sb:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.sb .face,.hole{--r:4px;-webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.sb .face{display:flex;flex:1;padding:0;background:none}
+.sb .in{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;padding:13px 26px;min-height:44px;background:#D8E2E3;color:#3F4C4C}
+.sb.dark .in{background:#4F5F5F;color:#fff}
+.top .sb .in{background:#4F5F5F;color:#fff;padding:11px 22px;min-height:40px}
+.buyrow .sb .in{min-height:46px}
+.lk a.sb{justify-content:stretch}.lk a.sb .in{justify-content:flex-start;padding:12px 18px}
+.lk a.sb:hover{box-shadow:none!important}
+.hole{position:absolute;pointer-events:none;background:linear-gradient(145deg,rgba(60,78,78,.16),rgba(60,78,78,.07));z-index:5}
+#bfx{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden}
+#bfx .sb{position:absolute;left:0;top:0;transition:none;will-change:transform;filter:none}
+</style>
+<script>
+{
+const N=53;
+const src=n=>'e/'+String(n).padStart(2,'0')+'.webp';
+const img=n=>'<img class="e" src="'+src(n)+'" alt="" draggable="false">';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(let i=1;i<=N;i++){const p=new Image();p.src=src(i)}
+
+/* lámina */
+const lam=document.getElementById('lam'),bgl=document.getElementById('bgl'),lfx=document.getElementById('lfx');
+const cells=[];
+const COLS=innerWidth<760?5:10;lam.style.setProperty('--cols',COLS);
+const ROWS=Math.ceil(bgl.clientHeight/(bgl.clientWidth/COLS*1.25))+1;
+for(let r=1;r<=ROWS;r++)for(let c=1;c<=COLS;c++){
+  const d=document.createElement('div');d.className='cell';
+  const t=c>5?(c>10?'||||| ||||| '+'|'.repeat(c-10):'||||| '+'|'.repeat(c-5)):'|'.repeat(c);
+  d.innerHTML='<span>'+'•'.repeat(r)+'</span><span>'+t+'</span>';
+  lam.appendChild(d);cells.push(d);
+}
+let bag=[];
+const nextN=()=>{if(!bag.length)bag=Array.from({length:N},(_,i)=>i+1).sort(()=>Math.random()-.5);return bag.pop()};
+const tilt=()=>+(Math.random()*8-4).toFixed(1);
+function place(cell,n,t){
+  const s=document.createElement('div');s.className='st';s.dataset.n=n;s.style.setProperty('--t',t+'deg');
+  s.innerHTML=img(n);cell.appendChild(s);cell.dataset.full='1';return s;
+}
+cells.forEach(c=>{if(Math.random()<.64)place(c,nextN(),tilt())});
+
+/* física */
+const fx=lfx;
+const pieces=new Set();let raf=0;
+function loop(){for(const p of pieces)p.step();raf=pieces.size?requestAnimationFrame(loop):0}
+const run=()=>{if(!raf)raf=requestAnimationFrame(loop)};
+function makePiece(n,w,h){const el=document.createElement('div');el.className='piece';el.style.width=w+'px';el.style.height=h+'px';el.innerHTML=img(n);fx.appendChild(el);return el}
+const inner=cell=>{const r=cell.getBoundingClientRect(),B=bgl.getBoundingClientRect(),ix=r.width*.05,iy=r.height*.05;return {x:r.left-B.left+ix,y:r.top-B.top+iy,w:r.width-2*ix,h:r.height-2*iy}};
+const busy=new WeakSet();
+
+function fall(cell){
+  const s=cell.querySelector('.st');if(!s||busy.has(cell))return;
+  busy.add(cell);cell.dataset.full='';
+  const t=parseFloat(s.style.getPropertyValue('--t'))||0,n=+s.dataset.n,b=inner(cell);
+  const lift=s.animate([{transform:'rotate('+t+'deg)',transformOrigin:'0 0'},{transform:'perspective(420px) rotateX(28deg) rotateY(-18deg) rotate('+(t+7)+'deg) translateY(-3px)',transformOrigin:'0 0',filter:'drop-shadow(6px 10px 8px rgba(30,40,40,.3))'}],{duration:calm?0:1100,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});
+  lift.onfinish=()=>{
+    s.remove();busy.delete(cell);
+    if(calm)return;
+    const el=makePiece(n,b.w,b.h);
+    const p={x:b.x,y:b.y-3,vx:(Math.random()-.5)*.8,vy:-.9-Math.random()*.6,rz:t+7,vr:(Math.random()-.5)*1.2,age:0,ph:Math.random()*6.28,rx:28,ry:-18,s:1};
+    p.step=()=>{
+      p.age++;const sw=Math.sin(p.age*.028+p.ph);
+      p.vy=Math.min(p.vy+.075,2.6+p.s*.9);p.vx=(p.vx+sw*.07)*.99;
+      p.x+=p.vx;p.y+=p.vy;p.vr*=.995;p.rz+=p.vr+sw*.45;
+      p.rx+=(Math.sin(p.age*.022+p.ph)*50-p.rx)*.03;p.ry+=(Math.cos(p.age*.018+p.ph)*32-p.ry)*.03;
+      p.s=Math.min(1+p.age*.0025,1.5);
+      const sh=(p.s-1)*22,bl=Math.max(0,(p.s-1.9)*2.2);
+      el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) perspective(700px) rotateX('+p.rx.toFixed(1)+'deg) rotateY('+p.ry.toFixed(1)+'deg) rotate('+p.rz.toFixed(1)+'deg) scale('+p.s.toFixed(3)+')';
+      el.style.filter='drop-shadow('+(sh*.6).toFixed(1)+'px '+(sh+4).toFixed(1)+'px '+(sh*.8+5).toFixed(1)+'px rgba(25,35,35,.28)) blur('+bl.toFixed(2)+'px)';
+      if(p.y>bgl.clientHeight+b.h*p.s){el.remove();pieces.delete(p)}
+    };
+    pieces.add(p);run();
+  };
+}
+function land(cell){
+  if(busy.has(cell)||cell.dataset.full)return;
+  busy.add(cell);cell.dataset.full='1';
+  const n=nextN(),t=tilt();
+  if(calm){place(cell,n,t);busy.delete(cell);return}
+  const b=inner(cell),el=makePiece(n,b.w,b.h),side=Math.random()<.5?-1:1;
+  const p={x:b.x+side*(60+Math.random()*80),y:b.y-150-Math.random()*70,s:1.7,rz:t+side*-14,rx:30,o:0,vx:0,vy:0,vs:0,vr:0,vrx:0,age:0};
+  const K=.012,D=.9;
+  p.step=()=>{
+    p.age++;const tg=inner(cell);
+    p.vx=(p.vx+(tg.x-p.x)*K)*D;p.vy=(p.vy+(tg.y-p.y)*K)*D;p.vs=(p.vs+(1-p.s)*K)*D;p.vr=(p.vr+(t-p.rz)*K)*D;p.vrx=(p.vrx+(0-p.rx)*K)*D;
+    p.x+=p.vx;p.y+=p.vy;p.s+=p.vs;p.rz+=p.vr;p.rx+=p.vrx;p.o=Math.min(1,p.o+.025);
+    const sh=Math.max(0,p.s-1)*24;
+    el.style.opacity=p.o;
+    el.style.transform='translate3d('+p.x+'px,'+p.y+'px,0) perspective(700px) rotateX('+p.rx.toFixed(1)+'deg) rotate('+p.rz.toFixed(1)+'deg) scale('+p.s.toFixed(3)+')';
+    el.style.filter='drop-shadow('+(sh*.5).toFixed(1)+'px '+(sh+2).toFixed(1)+'px '+(sh*.8+3).toFixed(1)+'px rgba(25,35,35,.28))';
+    const done=Math.abs(tg.x-p.x)<.6&&Math.abs(tg.y-p.y)<.6&&Math.abs(1-p.s)<.004&&Math.abs(p.vx)+Math.abs(p.vy)<.4;
+    if(done||p.age>720){
+      pieces.delete(p);el.remove();busy.delete(cell);
+      const s=place(cell,n,t);
+      s.animate([{transform:'rotate('+t+'deg) scale(.97)'},{transform:'rotate('+t+'deg) scale(1.015)'},{transform:'rotate('+t+'deg) scale(1)'}],{duration:520,easing:'cubic-bezier(.3,.7,.3,1)'});
+    }
+  };
+  pieces.add(p);run();
+}
+let lamVisible=true;
+new IntersectionObserver(es=>{lamVisible=es[0].isIntersecting},{threshold:.3}).observe(bgl);
+if(!calm)setInterval(()=>{
+  if(document.hidden||!lamVisible||pieces.size>2)return;
+  const full=cells.filter(c=>c.dataset.full&&!busy.has(c)),empty=cells.filter(c=>!c.dataset.full&&!busy.has(c));
+  const ratio=full.length/cells.length;
+  const doFall=ratio>.72?true:ratio<.45?false:Math.random()<.5;
+  if(doFall&&full.length)fall(rnd(full));else if(empty.length)land(rnd(empty));
+},2200);
+
+/* galería del producto */
+const fotos=[['f/troqueladora.webp','Troqueladora de estampas blanca y celeste junto a una estampa recién cortada'],['f/troqueladora-dorso.webp','Dorso de la troqueladora con la ventanita y la traba'],['f/cinta.webp','Cinta doble faz en rodillo aplicándose sobre una estampa'],['f/pinza-uso.webp','Pinza levantando una pieza de papel en un cuaderno'],['f/pinzas.webp','Pinzas en cuatro colores']];
+const mainImg=document.getElementById('mainImg'),thumbs=document.getElementById('thumbs');let cur=0;
+thumbs.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0]+'" alt="" loading="lazy"></button>').join('');
+const show=i=>{cur=(i+fotos.length)%fotos.length;mainImg.style.opacity=0;setTimeout(()=>{mainImg.src=fotos[cur][0];mainImg.alt=fotos[cur][1];mainImg.style.opacity=1},calm?0:220);[...thumbs.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
+thumbs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...thumbs.children].indexOf(b))});
+document.getElementById('gp').addEventListener('click',()=>show(cur-1));document.getElementById('gn').addEventListener('click',()=>show(cur+1));
+document.querySelector('.main').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let q=1;const qv=document.getElementById('qv');
+document.getElementById('qm').addEventListener('click',()=>{q=Math.max(1,q-1);qv.textContent=q});
+document.getElementById('qp').addEventListener('click',()=>{q=Math.min(9,q+1);qv.textContent=q});
+
+if(!calm){
+  document.querySelectorAll('[data-tilt]').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform='perspective(900px) rotateX('+((.5-y)*10).toFixed(2)+'deg) rotateY('+((x-.5)*12).toFixed(2)+'deg) translateY(-6px)';
+      el.style.setProperty('--gx',(x*100)+'%');el.style.setProperty('--gy',(y*100)+'%')});
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  });
+  let tx=0,ty=0,cx=0,cy=0;
+  document.getElementById('inicio').addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+  const tick=()=>{cx+=(tx-cx)*.04;cy+=(ty-cy)*.04;bgl.style.transform='translate('+(-cx*22).toFixed(1)+'px,'+(-cy*16).toFixed(1)+'px)';requestAnimationFrame(tick)};tick();
+  document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',(e.clientX-r.left)+'px');s.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  const lock=document.getElementById('lock');
+  addEventListener('scroll',()=>{const y=scrollY;if(y<900){lock.style.transform='translateY('+(y*.35).toFixed(1)+'px)';lock.style.opacity=Math.max(0,1-y/520).toFixed(3)}},{passive:true});
+}
+/* botones estampa */
+const BFX=document.createElement('div');BFX.id='bfx';BFX.setAttribute('aria-hidden','true');document.body.appendChild(BFX);
+const doAction=b=>{
+  if(b.id==='add'){const t=b.querySelector('.in');t.textContent='Agregado ✓';setTimeout(()=>{t.textContent='Agregar al carrito'},2200);return}
+  const h=b.getAttribute('href')||'';
+  if(h.startsWith('#')&&h.length>1){const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})}
+  else if(h&&h!=='#'){location.href=h}
+};
+function cut(b){
+  if(b.dataset.cut)return;
+  if(calm){doAction(b);return}
+  b.dataset.cut='1';
+  b.animate([{transform:'scale(1)'},{transform:'scale(.93,.9)'},{transform:'scale(1)'}],{duration:170,easing:'ease-out'});
+  setTimeout(()=>{
+    const r=b.getBoundingClientRect();
+    const hole=document.createElement('div');hole.className='hole';
+    hole.style.cssText='left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;height:'+r.height+'px';
+    document.body.appendChild(hole);
+    const cl=b.cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('href');cl.style.width=r.width+'px';cl.style.height=r.height+'px';BFX.appendChild(cl);
+    b.style.visibility='hidden';
+    let x=r.left,y=r.top,vx=(Math.random()-.5)*2.2,vy=-3.4,rz=0,vr=(Math.random()<.5?-1:1)*(1.2+Math.random()*1.2),s=1,age=0;
+    const st=()=>{age++;vy=Math.min(vy+.3,12);x+=vx;y+=vy;rz+=vr;s=Math.min(1+age*.008,1.7);
+      cl.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotate('+rz.toFixed(1)+'deg) scale('+s.toFixed(3)+','+(s*(.86+.14*Math.cos(age*.09))).toFixed(3)+')';
+      if(y<innerHeight+260)requestAnimationFrame(st);else cl.remove()};
+    requestAnimationFrame(st);
+    setTimeout(()=>doAction(b),380);
+    setTimeout(()=>{b.style.visibility='';hole.remove();delete b.dataset.cut;
+      b.animate([{transform:'translateY(-16px) scale(1.12) rotate(-4deg)',opacity:0},{transform:'scale(.97)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:560,easing:'cubic-bezier(.3,.7,.3,1)'})},1500);
+  },150);
+}
+document.querySelectorAll('.btn,.lk a').forEach(b=>{
+  b.classList.add('sb');b.innerHTML='<span class="face"><span class="in">'+b.innerHTML+'</span></span>';
+  b.addEventListener('click',e=>{e.preventDefault();cut(b)});
+});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
+}
+</script>
+</body>
+</html>
