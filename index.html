@@ -198,7 +198,6 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <div class="fl rise">
 <details><summary>¿Qué tamaño tiene cada estampa?</summary><p>Cada estampa mide aproximadamente 2,1 × 2,5 cm, con el borde ondulado de una estampilla postal.</p></details>
 <details><summary>¿Qué puedo cortar con la troqueladora?</summary><p>Papel, cartulina y packaging fino: envoltorios, etiquetas, entradas, tickets, bolsitas. Los materiales gruesos, como el cartón corrugado o el plástico rígido, no se pueden cortar.</p></details>
-<details><summary>¿El álbum viene con el kit?</summary><p>No, se venden por separado: el kit trae las herramientas (troqueladora, cinta doble faz y pinza) y el álbum es donde guardás tus estampas. Podés sumar los dos al carrito.</p></details>
 <details><summary>¿Cuánto tarda en llegar?</summary><p>El envío es gratis a todo el país. Despachamos tu pedido dentro de los <mark class="tbd">X días hábiles</mark> de acreditado el pago, y según tu localidad llega en <mark class="tbd">X a X días hábiles</mark>. Te avisamos con el número de seguimiento.</p></details>
 <details><summary>¿Cómo puedo pagar?</summary><p>Con Mercado Pago (tarjeta de crédito, débito o dinero en cuenta) o por transferencia bancaria.</p></details>
 <details><summary>¿Y si me arrepiento de la compra?</summary><p>Tenés 10 días corridos desde que recibís tu pedido para arrepentirte, sin dar explicaciones y sin costo. Usá el <a href="#" data-dlg="arrepentimiento">botón de arrepentimiento</a>.</p></details>
@@ -217,11 +216,13 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
 .lk{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .lk svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.base{margin-top:clamp(64px,8vw,104px);padding-top:24px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:18px;font-size:13px;color:var(--soft)}
-.base a{color:var(--ink);text-underline-offset:3px}
-.legal,.reclamos,.fisc{display:flex;flex-wrap:wrap;gap:8px 24px}
-.fisc{justify-content:space-between}
-.arr-l{font-weight:700}
+.base{margin-top:clamp(64px,8vw,104px);padding-top:22px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--soft)}
+.base a{color:inherit;text-decoration:none}
+.base a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.b1{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.legal{display:flex;gap:6px 22px;flex-wrap:wrap}
+.b2{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:11.5px;opacity:.8}
+.base mark.tbd{background:none;color:inherit;padding:0;border-bottom:1px dashed #C9A24B}
 .arr-fix{position:fixed;left:14px;bottom:14px;z-index:30;font:700 12px "Courier Prime",monospace;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 4px 14px -6px rgba(30,45,45,.4)}
 .arr-fix:hover{text-decoration:underline}
 @media(max-width:860px){.cols,.txt{grid-template-columns:minmax(0,1fr)}}
@@ -246,9 +247,8 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 </div></div>
 </div>
 <div class="base mono">
-<nav class="legal" aria-label="Información legal"><a href="#" data-dlg="envios">Envíos</a><a href="#" data-dlg="cambios">Cambios y devoluciones</a><a href="#" data-dlg="privacidad">Privacidad</a><a href="#" data-dlg="terminos">Términos y condiciones</a><a href="#faq">Preguntas frecuentes</a></nav>
-<div class="reclamos"><a href="#" data-dlg="arrepentimiento" class="arr-l">Botón de arrepentimiento</a><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a></div>
-<div class="fisc"><span>Nuestrario · Pequeñas cosas de la vida · Argentina</span><span>Titular: <mark class="tbd">nombre o razón social</mark> · CUIT <mark class="tbd">XX-XXXXXXXX-X</mark> · <mark class="tbd">QR Data Fiscal de ARCA</mark></span></div>
+<div class="b1"><span>Nuestrario · Pequeñas cosas de la vida</span><nav class="legal" aria-label="Información legal"><a href="#" data-dlg="envios">Envíos</a><a href="#" data-dlg="cambios">Cambios</a><a href="#" data-dlg="privacidad">Privacidad</a><a href="#" data-dlg="terminos">Términos</a></nav></div>
+<div class="b2"><a href="#" data-dlg="arrepentimiento">Botón de arrepentimiento</a><span aria-hidden="true">·</span><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a><span aria-hidden="true">·</span><span><mark class="tbd">Titular</mark> · CUIT <mark class="tbd">XX-XXXXXXXX-X</mark> · <mark class="tbd">QR Data Fiscal</mark></span></div>
 </div>
 </div>
 </section>
