@@ -54,7 +54,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .cartb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .cnt{position:absolute;top:3px;right:1px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#4F5F5F;color:#fff;font:700 11px/19px "Courier Prime",monospace;text-align:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .cnt.on{transform:scale(1)}
-@media(max-width:640px){.top nav a:not(.btn){display:none}.brand span{display:none}}
+@media(max-width:640px){.top nav a:not(.btn){display:none}.brand img{display:none}.brand span{font-size:14px;letter-spacing:.24em}.top .wrap{padding-block:12px}.top nav{gap:10px}}
 .rise{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rise.in{opacity:1;transform:none}
 .btn{text-decoration:none;font:700 14px "Courier Prime",monospace;letter-spacing:.08em;border:0;background:none;cursor:pointer}
@@ -222,6 +222,12 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .b1{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
 .legal{display:flex;gap:6px 22px;flex-wrap:wrap}
 .b2{display:flex;gap:4px 10px;flex-wrap:wrap;font-size:11.5px;opacity:.8}
+@media(max-width:640px){
+.prod,.faq{padding-block:56px 96px}.info{padding-top:56px}.band{min-height:70svh;padding-block:60px}
+.b1{flex-direction:column}.b2{flex-direction:column;gap:6px}.b2>span[aria-hidden]{display:none}
+.arr-fix{font-size:10.5px;padding:6px 10px;left:10px;bottom:10px}
+.hero{padding-bottom:70px}
+}
 .base mark.tbd{background:none;color:inherit;padding:0;border-bottom:1px dashed #C9A24B}
 .arr-fix{position:fixed;left:14px;bottom:14px;z-index:30;font:700 12px "Courier Prime",monospace;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(6px);box-shadow:0 4px 14px -6px rgba(30,45,45,.4)}
 .arr-fix:hover{text-decoration:underline}
