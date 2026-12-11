@@ -467,7 +467,7 @@ const $=s=>document.querySelector(s);
       const p=Math.min(1,t/DUR),v=suave(p)*(65000+FADE);
       while(hecho<m&&tiempo[hecho]<=v-FADE){o32[orden[hecho]]=src[orden[hecho]];hecho++}
       while(cab<m&&tiempo[cab]<=v)cab++;
-      for(let k=hecho;k<cab;k++){let a=(v-tiempo[k])/FADE;a=a*a*(3-2*a);const i=orden[k];o32[i]=(src[i]&0x00FFFFFF)|((255*a)<<24)}
+      for(let k=hecho;k<cab;k++){let a=(v-tiempo[k])/FADE;a=a*a*(3-2*a);const i=orden[k];o32[i]=(src[i]&0x00FFFFFF)|(((src[i]>>>24)*a)<<24)}
       octx.putImageData(out,0,0);pinta();
       if(p<1)requestAnimationFrame(cuadro);
     };
