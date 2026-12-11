@@ -439,7 +439,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .buyrow .sb .in,.df .sb .in{min-height:50px}
 .sb.est .in{width:88px;height:102px;min-height:0;padding:8px 6px;flex-direction:column;gap:7px;font-size:12px;line-height:1.25;text-align:center}
 .sb.est svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.lk .sb .in{justify-content:flex-start;padding:12px 18px}
+.lk .sb .in,#bfx .sb.lkc .in{justify-content:flex-start;padding:12px 18px}
 .hole{position:absolute;pointer-events:none;background:linear-gradient(145deg,rgba(60,78,78,.16),rgba(60,78,78,.07));z-index:5}
 .hole.fx{position:fixed;z-index:170}
 #bfx{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
@@ -856,7 +856,7 @@ function cut(b){
     const hole=document.createElement('div');hole.className='hole'+(fixed?' fx':'');
     hole.style.cssText='left:'+(r.left+(fixed?0:scrollX))+'px;top:'+(r.top+(fixed?0:scrollY))+'px;width:'+r.width+'px;height:'+r.height+'px';
     document.body.appendChild(hole);
-    const cl=b.cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('href');cl.style.width=r.width+'px';cl.style.height=r.height+'px';BFX.appendChild(cl);
+    const cl=b.cloneNode(true);cl.removeAttribute('id');cl.removeAttribute('href');if(b.closest('.lk'))cl.classList.add('lkc');cl.style.width=r.width+'px';cl.style.height=r.height+'px';BFX.appendChild(cl);
     b.style.visibility='hidden';
     let x=r.left,y=r.top,vx=(Math.random()-.5)*2.2,vy=-3.4,rz=0,vr=(Math.random()<.5?-1:1)*(1.2+Math.random()*1.2),s=1,age=0;
     const st=()=>{age++;vy=Math.min(vy+.3,12);x+=vx;y+=vy;rz+=vr;s=Math.min(1+age*.008,1.7);
