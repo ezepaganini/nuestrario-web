@@ -826,7 +826,7 @@ function cortarAlCarrito(b){
   setTimeout(()=>{
     const c=$('#cartBtn').getBoundingClientRect(),ex=c.left+c.width/2-r.width/2,ey=c.top+c.height/2-r.height/2;
     const z=Math.min(2.8,innerHeight*.42/r.height),zx=innerWidth/2-r.width/2,zy=innerHeight/2-r.height/2;
-    const P=(x,y,s,rot)=>'translate('+x+'px,'+y+'px) scale('+s+') rotate('+rot+'deg)';
+    w.style.zIndex=216;const P=(x,y,s,rot)=>'translate('+x+'px,'+y+'px) scale('+s+') rotate('+rot+'deg)';
     w.animate([
       {transform:P(r.left,r.top,1,0),filter:'drop-shadow(0 1px 2px rgba(30,45,45,.25))',easing:'cubic-bezier(.3,0,.2,1)'},
       {transform:P(r.left,r.top-14,1.12,-4),filter:'drop-shadow(0 10px 12px rgba(30,45,45,.28))',offset:.13,easing:'cubic-bezier(.4,0,.2,1)'},
