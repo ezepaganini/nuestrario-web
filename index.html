@@ -61,7 +61,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 </style>
 
 <header class="top"><div class="wrap">
-<a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo.png" alt=""><span>nuestrario</span></a>
+<a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo-h.webp" alt="" width="44" height="20"><span>nuestrario</span></a>
 <nav aria-label="Principal"><a href="#kit">El kit</a><a href="#album">El álbum</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
 <button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
 <a class="btn dark" href="#kit" data-act="buy">Comprar</a></nav>
@@ -539,7 +539,7 @@ const $=s=>document.querySelector(s);
 
 /* ---------- isotipo que se dibuja solo ---------- */
 {
-  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=2008,IH=912,DUR=2400,FADE=9000;
+  const cv=$('#trazo'),ctx=cv.getContext('2d'),IW=1104,IH=502,DUR=2400,FADE=9000;
   const off=document.createElement('canvas');off.width=IW;off.height=IH;const octx=off.getContext('2d');
   const medir=()=>{const d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientWidth*d*IH/IW)};
   const pinta=()=>{ctx.clearRect(0,0,cv.width,cv.height);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(off,0,0,cv.width,cv.height)};
