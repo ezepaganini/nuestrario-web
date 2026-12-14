@@ -109,6 +109,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .inf .sub{margin:-6px 0 0;font-size:14px;color:var(--soft)}
 .price{font-size:26px}
 .price small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.price small.cuotas{color:var(--ink);font-size:14px;margin-top:6px}
 .inf p{margin:0;font-weight:300;font-size:18px;line-height:1.65;max-width:46ch}
 .qty{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
 .qty button{appearance:none;border:0;background:none;width:44px;height:44px;font:18px Raleway,sans-serif;color:var(--ink);cursor:pointer}
@@ -133,7 +134,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="inf rise">
 <h2>Kit Nuestrario</h2>
 <p class="sub mono">Herramientas para crear tus estampas</p>
-<div class="price mono"><span data-precio="kit">Precio a definir</span><small>Envío gratis a todo el país</small></div>
+<div class="price mono"><span data-precio="kit">Precio a definir</span><small class="cuotas" data-cuotas="kit" hidden></small><small>Envío gratis a todo el país</small></div>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
 <div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#kit" data-act="add" data-prod="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
@@ -150,7 +151,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="inf rise">
 <h2>Nuestrario Personal</h2>
 <p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
-<div class="price mono"><span data-precio="album">Precio a definir</span><small>Envío gratis a todo el país</small></div>
+<div class="price mono"><span data-precio="album">Precio a definir</span><small class="cuotas" data-cuotas="album" hidden></small><small>Envío gratis a todo el país</small></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#album" data-act="add" data-prod="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué trae</summary><ul><li>11 páginas de 25 casilleros: 275 estampas</li><li>Una página clave frente a cada página</li><li>6 consignas y 5 páginas libres</li><li>Formato A5</li></ul></details>
@@ -721,7 +722,7 @@ const fmt=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maxi
 const lineas=()=>Object.entries(state.items).filter(([id,n])=>PROD[id]&&n>0);
 const unidades=()=>lineas().reduce((a,[,n])=>a+n,0);
 const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(l.reduce((a,[id,n])=>a+PRECIOS[id]*n,0))};
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});renderCart()}}).catch(()=>{});
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.textContent='3 cuotas sin interés de '+fmt(Math.ceil(v/3));s.hidden=false}});renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
