@@ -182,7 +182,8 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .pk:hover span,.pk:focus-visible span{opacity:1;transform:none}
 .pk:focus-visible img{outline:2px solid var(--ink);outline-offset:6px;border-radius:6px}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-6px) rotate(.6deg)}}
-.work{touch-action:none;cursor:grab}
+.work{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.work img{-webkit-user-drag:none;user-drag:none}
 .work.drag{cursor:grabbing}
 .work .pkg{position:absolute;filter:drop-shadow(0 18px 22px rgba(30,45,45,.22))}
 .work .pkg img{display:block;width:100%;height:100%}
@@ -225,7 +226,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </div>
 <div class="cstage rise" id="cstage">
 <div class="shelf" id="shelf"></div>
-<div class="work" id="work" hidden><div class="pkg" id="cpkg"><img id="cimg" alt=""></div><img class="ctq" id="ctq" src="f/troqueladora-frente.webp" alt=""><span class="cdrag mono">Arrastrá la troqueladora</span></div>
+<div class="work" id="work" hidden><div class="pkg" id="cpkg"><img id="cimg" alt="" draggable="false"></div><img class="ctq" id="ctq" src="f/troqueladora-frente.webp" alt="" draggable="false"><span class="cdrag mono">Arrastrá la troqueladora</span></div>
 <div class="hojita" id="hojita" hidden><div class="pagina"><div class="pt mono"><span>Mi nuestrario</span><span>pág. 1</span></div><div class="slots" id="slots"></div></div></div>
 </div>
 <div class="cact" id="cact">
@@ -1039,8 +1040,9 @@ B.otro.addEventListener('click',()=>{if(!busy){SND('tick');paso(1)}});
 addEventListener('resize',()=>{if(!work.hidden)layout()});
 /* 2: arrastrar la troqueladora */
 let off=null;
+work.addEventListener('dragstart',e=>e.preventDefault());
 work.addEventListener('pointerdown',e=>{
-  if(busy)return;const r=work.getBoundingClientRect(),x=e.clientX-r.left-pb.x,y=e.clientY-r.top-pb.y;
+  if(busy)return;e.preventDefault();const r=work.getBoundingClientRect(),x=e.clientX-r.left-pb.x,y=e.clientY-r.top-pb.y;
   const dentro=Math.abs(x-win.x)<win.w*1.6&&y>win.y-win.h*1.2&&y<win.y+win.h*4;
   off=dentro?{x:win.x-x,y:win.y-y}:{x:0,y:0};if(!dentro)mover(x,y);
   work.setPointerCapture(e.pointerId);work.classList.add('drag','movido');
