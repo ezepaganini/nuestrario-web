@@ -1,10 +1,10 @@
-// Cobro con Mercado Pago (Checkout Pro).
+// Cobro con Mercado Pago (Checkout Pro vía API de Orders).
 // Variables de entorno en Netlify (Project configuration → Environment variables):
 //   MP_ACCESS_TOKEN  → Access Token de producción de tu cuenta de Mercado Pago (nunca va en el código)
 //   PRECIO_KIT       → precio del kit en pesos, solo el número (ej: 25000)
 //   PRECIO_ALBUM     → precio del álbum en pesos, solo el número (ej: 18000)
 // GET  /api/checkout  → devuelve los precios para mostrarlos en la página
-// POST /api/checkout  → crea la preferencia de pago y devuelve el link de Mercado Pago
+// POST /api/checkout  → crea la order de pago y devuelve el link de Mercado Pago
 
 const PRODUCTOS = {
   kit: { title: "Kit Nuestrario", env: "PRECIO_KIT" },
@@ -31,44 +31,58 @@ export default async (req) => {
 
   // Cantidades y precios se calculan acá: nunca se confía en lo que manda el navegador.
   const items = [];
+  let total = 0;
   for (const id of Object.keys(PRODUCTOS)) {
     const cantidad = Math.min(9, Math.max(0, parseInt((body.items || {})[id], 10) || 0));
     if (!cantidad) continue;
     const precio = precioDe(id);
     if (!precio) return Response.json({ error: "sin-precio" }, { status: 503 });
-    items.push({ id, title: PRODUCTOS[id].title, quantity: cantidad, unit_price: precio, currency_id: "ARS" });
+    const unit = Math.round(precio * 100) / 100;
+    total += unit * cantidad;
+    items.push({ title: PRODUCTOS[id].title, quantity: cantidad, unit_price: unit.toFixed(2), external_code: id });
   }
   if (!items.length) return Response.json({ error: "vacio" }, { status: 400 });
 
   const comprador = body.comprador || {};
   const origen = new URL(req.url).origin;
+  const email = String(comprador.email || "").trim().slice(0, 128);
 
-  const preferencia = {
+  // Checkout Pro vía API de Orders (la que recomienda Mercado Pago para integraciones nuevas)
+  const order = {
+    type: "online",
+    processing_mode: "manual",
+    total_amount: total.toFixed(2),
+    external_reference: String(body.pedido || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64),
     items,
-    payer: {
-      name: String(comprador.nombre || "").slice(0, 80),
-      email: String(comprador.email || "").slice(0, 120),
+    config: {
+      statement_descriptor: "NUESTRARIO",
+      online: {
+        success_url: origen + "/?pago=ok",
+        pending_url: origen + "/?pago=pendiente",
+        failure_url: origen + "/?pago=error",
+        auto_return: "approved",
+      },
     },
-    back_urls: {
-      success: origen + "/?pago=ok",
-      pending: origen + "/?pago=pendiente",
-      failure: origen + "/?pago=error",
-    },
-    auto_return: "approved",
-    external_reference: String(body.pedido || "").slice(0, 64),
-    statement_descriptor: "NUESTRARIO",
   };
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    order.payer = { email, first_name: String(comprador.nombre || "").slice(0, 80) };
+  }
 
-  const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
+  const r = await fetch("https://api.mercadopago.com/v1/orders", {
     method: "POST",
-    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
-    body: JSON.stringify(preferencia),
+    headers: {
+      Authorization: "Bearer " + token,
+      "Content-Type": "application/json",
+      "X-Idempotency-Key": crypto.randomUUID(),
+    },
+    body: JSON.stringify(order),
   });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.init_point) {
+  if (!r.ok || !j.checkout_url) {
+    console.error("Mercado Pago", r.status, JSON.stringify(j).slice(0, 500));
     return Response.json({ error: "mercadopago" }, { status: 502 });
   }
-  return Response.json({ url: j.init_point });
+  return Response.json({ url: j.checkout_url });
 };
 
 export const config = { path: "/api/checkout" };
