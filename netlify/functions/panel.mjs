@@ -6,7 +6,7 @@
 
 import { getStore } from "@netlify/blobs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos"];
 const DIAS_SESION = 30;
 
 const SEED = {

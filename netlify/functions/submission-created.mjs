@@ -7,20 +7,47 @@
 //   TRANSF_ALIAS / TRANSF_CBU / TRANSF_TITULAR → datos para transferir (opcionales)
 //   PRECIO_KIT / PRECIO_ALBUM → los mismos del cobro: el total se recalcula acá, no se toma del formulario
 
+import { getStore } from "@netlify/blobs";
+
 const PRODUCTOS = { kit: ["Kit Nuestrario", "PRECIO_KIT"], album: ["Nuestrario Personal Vol. 1", "PRECIO_ALBUM"] };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
 const emailOk = (e) => /^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,24}$/i.test(e);
 
-export default async (req) => {
-  const key = process.env.RESEND_API_KEY;
-  if (!key || !process.env.MAIL_FROM) return new Response("mail apagado");
+// Guarda el pedido en el panel privado (/panel → Ventas → Pedidos de la web) para confirmarlo con un toque.
+async function guardarPedido(d) {
+  const id = String(d.pedido || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
+  if (!id) return;
+  const t = (v, n = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+  const cant = (v) => Math.min(9, Math.max(0, parseInt(v, 10) || 0));
+  const precios = {};
+  for (const [k, [, env]] of Object.entries(PRODUCTOS)) precios[k] = Number(process.env[env] || 0);
+  const items = { kit: cant(d.kit), album: cant(d.album) };
+  const ar = new Date(Date.now() - 3 * 3600e3).toISOString();
+  const store = getStore({ name: "panel", consistency: "strong" });
+  const m = (await store.get("pedidos", { type: "json" })) || {};
+  if (m[id]) return;
+  m[id] = {
+    fecha: ar.slice(0, 10), hora: ar.slice(11, 16), creado: new Date().toISOString(), estado: "nuevo",
+    nombre: t(d.nombre, 80), email: t(d.email, 254), telefono: t(d.telefono, 40),
+    direccion: [t(d.direccion), t(d.piso, 30), t(d.ciudad, 60), t(d.provincia, 60), t(d.cp, 12)].filter(Boolean).join(", "),
+    notas: t(d.notas, 300), metodo: d.metodo === "transf" ? "transf" : "mp", items, precios,
+    total: items.kit * precios.kit + items.album * precios.album,
+  };
+  await store.setJSON("pedidos", m);
+}
 
+export default async (req) => {
   let payload;
   try { ({ payload } = await req.json()); } catch { return new Response("sin datos", { status: 400 }); }
   if (!payload || payload.form_name !== "pedido") return new Response("no es un pedido");
   const d = payload.data || {};
   if (d.bot) return new Response("bot");
+
+  try { await guardarPedido(d); } catch (e) { console.error("panel", e); }
+
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !process.env.MAIL_FROM) return new Response("mail apagado");
 
   const email = String(d.email || "").trim().slice(0, 254);
   if (!emailOk(email)) return new Response("mail inválido");

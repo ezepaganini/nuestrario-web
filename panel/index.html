@@ -168,10 +168,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="prods" id="prods"></div>
   <div class="pub">
     <p id="pubTxt">—</p>
-    <label>“Últimas unidades” desde <input class="in" id="umbral" type="number" min="0" max="999" inputmode="numeric"></label>
+    <label>Aviso de “últimas unidades” con <input class="in" id="umbral" type="number" min="0" max="999" inputmode="numeric"></label>
     <button class="btn" id="publicar" type="button">Actualizar página</button>
   </div>
-  <div class="card" style="margin-top:20px"><h2>Movimientos</h2><p class="sub">Lo que entró, lo que se vendió y las correcciones</p><ul class="filas" id="movLista"></ul></div>
+  <div class="card" style="margin-top:20px"><h2>Movimientos</h2><p class="sub">Lo que llegó, lo que vendimos y los recuentos</p><ul class="filas" id="movLista"></ul></div>
 </section>
 
 <section class="view" id="v-numeros" hidden>
@@ -198,7 +198,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="kpis"><div><div class="k">Entró</div><div class="v" id="kIng">—</div></div><div><div class="k">Costos</div><div class="v" id="kCos">—</div></div><div><div class="k">Kits vendidos</div><div class="v" id="sKits">—</div></div><div><div class="k">Álbumes vendidos</div><div class="v" id="sAlb">—</div></div></div>
   <div class="grid">
     <div class="card"><h2>A dónde va cada $100</h2><p class="sub">De lo que entró este mes</p><div class="bar100" id="bar"></div><ul class="leg" id="leg"></ul></div>
-    <div class="card"><h2>Reparto</h2><p class="sub">La ganancia del mes según los porcentajes de Ajustes</p><div class="socios" id="socios"></div><p class="nota" id="socNota"></p></div>
+    <div class="card"><h2>Reparto</h2><p class="sub">Lo que le toca a cada uno este mes</p><div class="socios" id="socios"></div><p class="nota" id="socNota"></p></div>
   </div>
   <div class="card" style="margin-top:20px"><h2>Mes por mes</h2><p class="sub">Los últimos 12 meses</p>
     <div class="cleg"><span><b style="background:var(--cel)"></b>Entró</span><span><b style="background:var(--c2)"></b>Costos</span><span><b style="background:var(--ok);border-radius:50%"></b>Ganancia</span></div>
@@ -207,9 +207,24 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 
 <section class="view" id="v-ventas" hidden>
   <div class="vh"><h1>Ventas</h1><div class="mes mono" data-mes><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><strong data-mestxt>—</strong><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div></div>
+  <style>
+  .peds{list-style:none;margin:0;padding:0}
+  .ped{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}
+  .ped:last-child{border-bottom:0}
+  .ped .l1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+  .ped .l1 b{font-weight:400;font-size:18px}
+  .ped .tt{font:400 20px Gloock,Georgia,serif}
+  .ped .acc{justify-content:flex-start}
+  .ped select{width:auto;min-width:200px}
+  </style>
+  <div class="card" id="pedCard" hidden>
+    <div class="cab"><h2>Pedidos de la web</h2><span class="fe" id="pedN"></span></div>
+    <p class="sub">Cuando confirmamos que se cobró, lo pasamos a ventas con un toque</p>
+    <ul class="peds" id="pedLista"></ul>
+  </div>
   <div class="card">
     <div class="cab"><h2 id="vTit">Nueva venta</h2><span class="edit" id="vEd" hidden>Editando</span></div>
-    <p class="sub">La comisión se calcula sola y el stock se descuenta al guardar</p>
+    <p class="sub">Para ventas por fuera de la web. La comisión y el stock se actualizan solos</p>
     <form class="alta" id="fVenta" autocomplete="off">
       <label class="f"><span>Fecha</span><input class="in" type="date" name="fecha" required></label>
       <label class="f c2"><span>Producto</span><select class="in" name="producto"><option>Kit</option><option>Álbum</option></select></label>
@@ -229,7 +244,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Gastos</h1><div class="mes mono" data-mes><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><strong data-mestxt>—</strong><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div></div>
   <div class="card">
     <div class="cab"><h2 id="gTit">Nuevo gasto</h2><span class="edit" id="gEd" hidden>Editando</span></div>
-    <p class="sub">El tipo define si es un costo fijo o variable</p>
+    <p class="sub">Según el tipo, cuenta como fijo o variable</p>
     <form class="alta" id="fGasto" autocomplete="off">
       <label class="f"><span>Fecha</span><input class="in" type="date" name="fecha" required></label>
       <label class="f c3 w2"><span>Concepto</span><input class="in" name="concepto" maxlength="80" required placeholder="Ej: 200 cajas"></label>
@@ -255,7 +270,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="grid">
     <div class="card">
       <div class="cab"><h2 id="fTit">Nuevo costo fijo</h2><span class="edit" id="fEd" hidden>Editando</span></div>
-      <p class="sub">Lo que pagan todos los meses o todos los años, vendan o no</p>
+      <p class="sub">Lo que pagamos todos los meses o todos los años, vendamos o no</p>
       <form class="alta" id="fFijo" autocomplete="off" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <label class="f c6"><span>Concepto</span><input class="in" name="concepto" maxlength="60" required placeholder="Ej: Netlify"></label>
         <label class="f c6"><span>Para qué</span><input class="in" name="para" maxlength="80"></label>
@@ -271,7 +286,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <div class="tot" style="margin:0;padding:0;border:0"><span>Por mes</span><span class="v" id="fTotM">—</span></div>
       <div class="tot"><span>Por año</span><span class="v" id="fTotA">—</span></div>
       <div class="cubrir" id="cubrir" hidden></div>
-      <p class="nota">Cuando paguen uno, tocá <b>Registrar pago</b>: se anota en Gastos y la fecha del próximo pago avanza sola.</p></div>
+      <p class="nota">Al pagar uno, <b>Registrar pago</b> lo anota en Gastos y corre la fecha del próximo.</p></div>
   </div>
   <div class="card" style="margin-top:20px"><h2>Lista</h2><p class="sub">Activos primero, por próximo pago</p><div id="fLista"></div></div>
 </section>
@@ -286,14 +301,14 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Ajustes</h1></div>
   <form id="fAj" autocomplete="off">
   <div class="grid">
-    <div class="card"><h2>Precios</h2><p class="sub">Se completan solos al cargar una venta. Los de la tienda se cambian en Netlify.</p>
+    <div class="card"><h2>Precios</h2><p class="sub">Los que usamos al cargar ventas. Los de la tienda se cambian en Netlify.</p>
       <div class="alta" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f"><span>Kit ($)</span><input class="in" type="number" name="pKit" min="0" step="1"></label><label class="f"><span>Álbum ($)</span><input class="in" type="number" name="pAlb" min="0" step="1"></label></div></div>
-    <div class="card"><h2>Socios</h2><p class="sub">Cómo se reparte la ganancia (tiene que sumar 100%)</p>
+    <div class="card"><h2>Socios</h2><p class="sub">Cómo repartimos la ganancia (tiene que sumar 100%)</p>
       <table class="tabla"><tbody id="ajSoc"></tbody></table>
       <div class="acc" style="justify-content:space-between;margin-top:8px"><button type="button" class="pill" id="addSoc">+ Socio</button><span class="msg mono" id="socSum"></span></div></div>
   </div>
   <div class="grid">
-    <div class="card"><h2>Comisiones</h2><p class="sub">Lo que se lleva cada medio de pago, con IVA</p><table class="tabla"><tbody id="ajCom"></tbody></table><button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button></div>
+    <div class="card"><h2>Comisiones</h2><p class="sub">Lo que nos cobra cada medio de pago, con IVA</p><table class="tabla"><tbody id="ajCom"></tbody></table><button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button></div>
     <div class="card"><h2>Tipos de gasto</h2><p class="sub">Y si cada uno es fijo o variable</p><table class="tabla"><tbody id="ajTip"></tbody></table><button type="button" class="pill" id="addTip" style="margin-top:8px">+ Tipo</button></div>
   </div>
   <div class="acc" style="margin-top:20px"><span class="msg" id="ajMsg"></span><button type="button" class="btn sec" id="ajReset">Descartar</button><button class="btn" id="ajSave">Guardar ajustes</button></div>
@@ -341,7 +356,7 @@ const fmtF = f => f ? String(f).split("-").reverse().join("/") : "";
 const ordFecha = (a,b) => ((a.fecha||"")+(a.creado||"")) < ((b.fecha||"")+(b.creado||"")) ? 1 : -1;
 const mesDe = f => { const [y,m] = f.split("-").map(Number); return y*12 + m - 1; };
 
-const S = { ventas:[], gastos:[], fijos:[], movs:[], cfg:{}, publico:null, listo:false };
+const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], cfg:{}, publico:null, listo:false };
 let vista = "inicio";
 const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pct:0.043},{medio:"Transferencia",pct:0}], socios:[{nombre:"Socio 1",pct:1}], tipos:[{nombre:"Otros",clase:"Variable"}], umbral:10 };
 const cfg = () => { const c = S.cfg || {}; return {
@@ -364,7 +379,7 @@ async function api(body){
   if (!r.ok) throw Object.assign(new Error(j.error || "error"), {code: j.error, status: r.status});
   return j;
 }
-function cargar(j){ Object.assign(S, {ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true}); pintar(); }
+function cargar(j){ Object.assign(S, {ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true}); pintar(); }
 async function escribir(body){
   try{ cargar(await api(body)); return true; }
   catch(e){ if (e.message !== "sesion") toast(e.code === "datos" ? "Revisá los datos: algo no se pudo guardar." : "No se pudo guardar. Revisá la conexión y probá de nuevo."); return false; }
@@ -412,8 +427,10 @@ function resumen(n){
 const porMes = f => (+f.monto||0) / (f.frecuencia === "Anual" ? 12 : 1);
 const fijosAct = () => S.fijos.filter(f => f.estado === "Activo");
 const totFijos = () => fijosAct().reduce((a,f)=>a+porMes(f),0);
+const plural = nom => nom === "Kit" ? "kits" : "álbumes";
+const quedan = nom => { const n = stockReal(nom); if (n < 0) return `${plural(nom)} en negativo: falta cargar la mercadería en Inventario`; return n === 1 ? `nos queda 1 ${nom === "Kit" ? "kit" : "álbum"}` : `nos quedan ${n} ${plural(nom)}`; };
 const stockReal = nom => S.movs.filter(m=>m.producto===nom).reduce((a,m)=>a+(+m.cantidad||0),0) - S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
-const textoWeb = (n, u) => n === null || n === undefined ? "No muestra stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
+const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
 
 function pintar(){
   $$("[data-mestxt]").forEach(e => e.textContent = ymNom(ym));
@@ -438,7 +455,7 @@ function pintarInicio(){
     numeros: S.listo ? `Ganancia ${pesos(R.gan)}` : "…",
     ajustes: "Precios, socios y comisiones"
   };
-  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}"><div class="perf"><div class="ar" style="--t:${t.c}">${t.svg}${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}</div><h2>${t.t}</h2><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
+  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}"><div class="perf"><div class="ar" style="--t:${t.c}">${t.svg}${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}</div><h2>${t.t}</h2><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
 }
 
@@ -450,12 +467,12 @@ function pintarInv(){
     $("#prods").innerHTML = PRODS.map(([k,nom]) => `<article class="prod" data-k="${k}" data-nom="${nom}">
       <h2>${nom}</h2>
       <div class="dos">
-        <div class="caja"><div class="k">Tienen</div><p class="big" data-real>0</p></div>
+        <div class="caja"><div class="k">Tenemos</div><p class="big" data-real>0</p></div>
         <label class="caja web"><div class="k">En la página</div><input class="in" type="number" min="0" max="99999" inputmode="numeric" placeholder="—" data-web></label>
       </div>
-      <p class="muestra"><span class="fe">Se ve así:</span><span class="chip" data-chip></span><button type="button" class="mini" data-igual>Usar lo que tienen</button></p>
+      <p class="muestra"><span class="fe">En la página dice:</span><span class="chip" data-chip></span><button type="button" class="mini" data-igual>Poner lo que tenemos</button></p>
       <p class="alerta" data-alerta hidden></p>
-      <div class="mov"><button type="button" class="vol" data-mov="Ingreso">+ Entró mercadería</button><button type="button" class="vol" data-mov="Conteo">Corregir conteo</button></div>
+      <div class="mov"><button type="button" class="vol" data-mov="Ingreso">+ Llegó mercadería</button><button type="button" class="vol" data-mov="Conteo">Contamos de nuevo</button></div>
       <form class="movf" data-movf hidden><input class="in" type="number" min="0" step="1" inputmode="numeric" required><button class="btn">Guardar</button><button type="button" class="mini" data-cerrar>Cancelar</button></form>
     </article>`).join("");
     PRODS.forEach(([k]) => { const i = $(`.prod[data-k="${k}"] [data-web]`); i.value = P[k] ?? ""; });
@@ -466,9 +483,9 @@ function pintarInv(){
   invPrev();
   const L = [...S.movs.map(m => ({...m, k:"m"})), ...S.ventas.map(v => ({...v, k:"v", tipo:"Venta", cantidad:-(+v.cantidad||0)}))].sort(ordFecha).slice(0, 20);
   const ul = $("#movLista");
-  ul.innerHTML = L.length ? "" : '<li class="vacio">Todavía no hay movimientos. Cuando llegue la mercadería, tocá “+ Entró mercadería”.</li>';
+  ul.innerHTML = L.length ? "" : '<li class="vacio">Todavía no hay movimientos.</li>';
   L.forEach(x => {
-    const html = `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(x.producto)} · ${esc(x.tipo)}</div><div class="d">${esc(x.notas || (x.k==="v" ? x.medio : ""))}</div></div><div class="m mono">${x.cantidad>0?"+":""}${esc(x.cantidad)}</div>`;
+    const html = `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(x.producto)} · ${esc(({Ingreso:"llegó mercadería",Conteo:"recuento",Venta:"venta"})[x.tipo] || x.tipo)}</div><div class="d">${esc(x.notas || (x.k==="v" ? x.medio : ""))}</div></div><div class="m mono">${x.cantidad>0?"+":""}${esc(x.cantidad)}</div>`;
     if (x.k === "m") fila(ul, html, null, () => borrar("movs", x.id).then(ok => ok && toast("Movimiento borrado")));
     else { const li = document.createElement("li"); li.innerHTML = html + "<span></span>"; ul.append(li); }
   });
@@ -479,15 +496,15 @@ function armarProd(p){
   p.querySelector("[data-igual]").onclick = () => { p.querySelector("[data-web]").value = Math.max(0, stockReal(nom)); invSucio = true; invPrev(); };
   p.querySelectorAll("[data-mov]").forEach(b => b.onclick = () => {
     tipo = b.dataset.mov; f.hidden = false; inp.value = tipo === "Conteo" ? Math.max(0, stockReal(nom)) : "";
-    inp.placeholder = tipo === "Conteo" ? "¿Cuántos hay?" : "¿Cuántos?"; inp.focus();
+    inp.placeholder = tipo === "Conteo" ? "¿Cuántos hay?" : "¿Cuántos llegaron?"; inp.focus();
   });
   f.querySelector("[data-cerrar]").onclick = () => { f.hidden = true; };
   f.addEventListener("submit", async e => {
     e.preventDefault(); const n = Math.round(+inp.value || 0);
     const cantidad = tipo === "Conteo" ? n - stockReal(nom) : n;
     if (!cantidad){ f.hidden = true; return; }
-    const ok = await guardar("movs", {fecha:hoyISO(), producto:nom, tipo, cantidad, notas: tipo === "Conteo" ? `Conteo: ${n}` : "", creado:new Date().toISOString()});
-    if (ok){ f.hidden = true; toast(tipo === "Conteo" ? `${nom}: ahora tienen ${n}` : `${nom}: +${n} cargados`); }
+    const ok = await guardar("movs", {fecha:hoyISO(), producto:nom, tipo, cantidad, notas: tipo === "Conteo" ? `Contamos ${n}` : "", creado:new Date().toISOString()});
+    if (ok){ f.hidden = true; toast(tipo === "Conteo" ? `${nom}: ahora tenemos ${n}` : `${nom}: sumamos ${n}`); }
   });
 }
 $("#umbral").addEventListener("input", () => { invSucio = true; invPrev(); });
@@ -499,18 +516,18 @@ function invPrev(){
     ch.textContent = textoWeb(n, u); ch.className = "chip" + (n !== null && n > 0 && n <= u ? " poco" : "");
     const a = p.querySelector("[data-alerta]");
     a.hidden = !(n !== null && n > Math.max(0, real));
-    a.textContent = real <= 0 ? "No tienen stock: la página todavía deja comprar." : "La página muestra más unidades de las que tienen.";
+    a.textContent = real <= 0 ? "Todavía no cargamos mercadería, pero la página ya deja comprar." : "La página muestra más de lo que tenemos.";
   });
   const cambio = PRODS.some(([k]) => webVal(k) !== (P[k] ?? null)) || u !== (P.umbral ?? cfg().umbral);
   $("#publicar").disabled = !cambio;
-  $("#pubTxt").innerHTML = (cambio ? "Hay cambios sin publicar." : "La página está al día.") +
-    `<small>Hoy muestra: ${PRODS.map(([k,nom]) => `${nom} ${esc(textoWeb(P[k], P.umbral ?? cfg().umbral))}`).join(" · ")}${P.fecha ? " · actualizada " + esc(new Date(P.fecha).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})) : ""}</small>`;
+  $("#pubTxt").innerHTML = (cambio ? "Hay cambios que todavía no se ven en la página." : "La página está al día.") +
+    `<small>Ahora dice: ${PRODS.map(([k,nom]) => `${nom}: ${esc(textoWeb(P[k], P.umbral ?? cfg().umbral))}`).join(" · ")}${P.fecha ? " · actualizada " + esc(new Date(P.fecha).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})) : ""}</small>`;
 }
 $("#publicar").onclick = async () => {
   const b = $("#publicar"); b.disabled = true; b.textContent = "Actualizando…";
   const ok = await escribir({op:"publicar", web:{kit:webVal("kit"), album:webVal("album")}, umbral:+$("#umbral").value || 0});
   b.textContent = "Actualizar página";
-  if (ok){ invSucio = false; pintar(); toast("Listo: la tienda ya muestra el stock nuevo"); } else invPrev();
+  if (ok){ invSucio = false; pintar(); toast("Listo, la página ya muestra el stock nuevo"); } else invPrev();
 };
 
 /* ---------- filas ---------- */
@@ -549,15 +566,15 @@ function pintarNum(){
   const pt = {}; R.g.forEach(x => { const t = x.tipo || "Otros"; pt[t] = (pt[t]||0) + (+x.monto||0); });
   Object.entries(pt).sort((a,b)=>b[1]-a[1]).forEach(p => partes.push(p));
   const bar = $("#bar"), leg = $("#leg");
-  if (!R.ing){ bar.innerHTML = ""; leg.innerHTML = '<li style="grid-template-columns:1fr;color:var(--soft)">Cuando haya ventas este mes, acá vas a ver en qué se va cada peso.</li>'; }
+  if (!R.ing){ bar.innerHTML = ""; leg.innerHTML = '<li style="grid-template-columns:1fr;color:var(--soft)">Cuando haya ventas, acá se ve en qué se va cada peso.</li>'; }
   else {
     const base = Math.max(R.ing, partes.reduce((a,p)=>a+p[1],0)), filas = partes.map((p,i) => [p[0], p[1], PAL[i%PAL.length]]);
-    filas.push(R.gan > 0 ? ["Les queda", R.gan, "var(--ok)"] : ["Faltante", -R.gan, "var(--bad)"]);
+    filas.push(R.gan > 0 ? ["Nos queda", R.gan, "var(--ok)"] : ["Faltante", -R.gan, "var(--bad)"]);
     bar.innerHTML = filas.map(f => `<span style="background:${f[2]};flex-basis:${f[1]/base*100}%" title="${esc(f[0])}"></span>`).join("");
     leg.innerHTML = filas.map((f,i) => `<li${i===filas.length-1?' style="font-weight:600"':""}><b style="background:${f[2]}"></b><span>${esc(f[0])}</span><span>${pesos(f[1])}</span><span class="p">${pct(f[1]/R.ing)}</span></li>`).join("");
   }
   $("#socios").innerHTML = cfg().socios.map(s => `<div class="socio perf"><div class="n">${esc(s.nombre)}</div><div class="p">${pct(s.pct)}</div><div class="v">${pesos(Math.max(R.gan,0)*(+s.pct||0))}</div></div>`).join("");
-  set("#socNota", R.gan < 0 ? `Este mes los costos superan lo que entró por ${pesos(-R.gan)}.` : "Antes de repartir, piensen si conviene reinvertir una parte en stock.");
+  set("#socNota", R.gan < 0 ? `Este mes los costos superan lo que entró por ${pesos(-R.gan)}.` : "Antes de repartir: ¿reinvertimos una parte en stock?");
   chart();
 }
 function chart(){
@@ -580,13 +597,46 @@ function chart(){
   svg.innerHTML = s;
 }
 
+/* ---------- pedidos de la web ---------- */
+const nuevos = () => S.pedidos.filter(p => p.estado === "nuevo").sort((a,b) => (a.creado||"") < (b.creado||"") ? -1 : 1);
+function pintarPedidos(){
+  const L = nuevos(), ul = $("#pedLista");
+  $("#pedCard").hidden = !L.length; set("#pedN", L.length === 1 ? "1 sin cargar" : `${L.length} sin cargar`);
+  const medios = cfg().comisiones.map(c => c.medio);
+  ul.innerHTML = L.map(p => {
+    const prods = PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom} × ${p.items[k]}`).join(" · ");
+    const def = p.metodo === "transf" ? (medios.find(m => /transf/i.test(m)) || medios[0]) : (medios.find(m => m === "Mercado Pago") || medios[0]);
+    return `<li class="ped" data-id="${esc(p.id)}">
+      <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
+      <div class="fe">${esc(prods)} · ${p.metodo === "transf" ? "eligió transferencia" : "eligió Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
+      ${p.direccion || p.telefono ? `<div class="fe">${esc(p.direccion)}${p.telefono ? " · " + esc(p.telefono) : ""}</div>` : ""}
+      <div class="acc"><select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
+        <button type="button" class="btn" data-ok>Cobrado, pasar a ventas</button><button type="button" class="mini" data-no>Descartar</button></div>
+    </li>`; }).join("");
+  ul.querySelectorAll(".ped").forEach(li => {
+    const p = S.pedidos.find(x => x.id === li.dataset.id), ok = li.querySelector("[data-ok]"), no = li.querySelector("[data-no]");
+    ok.onclick = async () => {
+      ok.disabled = true; const medio = li.querySelector("select").value, pc = comDe(medio);
+      for (const [k,nom] of PRODS){
+        const cant = +p.items?.[k] || 0; if (!cant) continue;
+        const precio = +p.precios?.[k] || cfg().precios[nom] || 0, total = cant*precio, com = Math.round(total*pc*100)/100;
+        if (!await guardar("ventas", { fecha: p.fecha || hoyISO(), producto: nom, cantidad: cant, precio, medio, comisionPct: pc, total, comision: com,
+          neto: Math.round((total-com)*100)/100, pedido: p.id, notas: p.nombre || "", creado: new Date().toISOString() }, `${p.id}-${k}`)){ ok.disabled = false; return; }
+      }
+      const {id, ...resto} = p;
+      if (await guardar("pedidos", {...resto, estado:"cargado", medio}, id)) toast(`Venta de ${p.nombre || "pedido " + id} cargada · ${PRODS.filter(([k]) => p.items?.[k]).map(([,nom]) => quedan(nom)).join(", ")}`);
+    };
+    no.onclick = () => { no.textContent = "¿Seguro? Tocá de nuevo"; no.onclick = () => { const {id, ...resto} = p; guardar("pedidos", {...resto, estado:"descartado"}, id).then(r => r && toast("Pedido descartado")); }; };
+  });
+}
+
 /* ---------- ventas ---------- */
 const fv = $("#fVenta"); let vEdit = null;
 function vReset(){ fv.reset(); vEdit = null; fv.fecha.value = hoyISO(); fv.cantidad.value = 1; fv.precio.value = cfg().precios[fv.producto.value] || "";
   set("#vTit", "Nueva venta"); $("#vEd").hidden = true; $("#vCancel").hidden = true; set("#vSave", "Guardar venta"); vPrev(); }
 function vPrev(){
   const t = (+fv.cantidad.value||0) * (+fv.precio.value||0), p = comDe(fv.medio.value), c = Math.round(t*p*100)/100;
-  $("#vPrev").innerHTML = `<span>Total <b>${pesos(t)}</b></span><span>Comisión (${esc(pct1(p))}) <b>${pesos(c)}</b></span><span>Les queda <b>${pesos(t-c)}</b></span><span>Stock de ${esc(fv.producto.value)}: <b>${S.listo ? stockReal(fv.producto.value) : "…"}</b></span>`;
+  $("#vPrev").innerHTML = `<span>Total <b>${pesos(t)}</b></span><span>Comisión (${esc(pct1(p))}) <b>${pesos(c)}</b></span><span>Nos queda <b>${pesos(t-c)}</b></span><span>En stock <b>${S.listo ? stockReal(fv.producto.value) : "…"}</b></span>`;
 }
 fv.addEventListener("input", vPrev);
 fv.producto.addEventListener("change", () => { if (!vEdit) fv.precio.value = cfg().precios[fv.producto.value] || ""; vPrev(); });
@@ -599,9 +649,10 @@ fv.addEventListener("submit", async e => {
   $("#vSave").disabled = true;
   const ed = vEdit, ok = await guardar("ventas", d, ed?.id);
   $("#vSave").disabled = false;
-  if (ok){ toast(`${ed ? "Venta actualizada" : "Venta guardada"} · quedan ${stockReal(d.producto)} de ${d.producto}`); ym = mesDe(d.fecha); vReset(); pintar(); }
+  if (ok){ toast(`${ed ? "Venta actualizada" : "Venta guardada"} · ${quedan(d.producto)}`); ym = mesDe(d.fecha); vReset(); pintar(); }
 });
 function pintarVentas(){
+  pintarPedidos();
   opciones($("#selMedio"), cfg().comisiones.map(c => ({v:c.medio, l:`${c.medio} · ${pct1(c.pct)}`})));
   if (!vEdit && !fv.precio.value) fv.precio.value = cfg().precios[fv.producto.value] || "";
   vPrev();
@@ -613,7 +664,7 @@ function pintarVentas(){
     `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(x.producto)}${x.cantidad>1?" × "+esc(x.cantidad):""}</div><div class="d">${esc(x.medio)}${x.pedido?" · "+esc(x.pedido):""}${x.notas?" · "+esc(x.notas):""}</div></div><div class="m">${pesos(x.total)}<small>neto ${pesos(x.neto)}</small></div>`,
     () => { vEdit = x; fv.fecha.value = x.fecha; fv.producto.value = x.producto; fv.cantidad.value = x.cantidad; fv.precio.value = x.precio; asegurar(fv.medio, x.medio);
       fv.pedido.value = x.pedido||""; fv.notas.value = x.notas||""; set("#vTit", "Editar venta"); $("#vEd").hidden = false; $("#vCancel").hidden = false; set("#vSave", "Guardar cambios"); vPrev(); fv.scrollIntoView({behavior:"smooth"}); },
-    () => borrar("ventas", x.id).then(ok => ok && toast("Venta borrada · el stock vuelve a sumar"))));
+    () => borrar("ventas", x.id).then(ok => ok && toast("Venta borrada, el stock vuelve a sumar"))));
 }
 
 /* ---------- gastos ---------- */
@@ -660,7 +711,7 @@ function pintarFijos(){
   const t = cfg().tipos; opciones($("#selTipoF"), t.filter(x=>x.clase==="Fijo").concat(t.filter(x=>x.clase!=="Fijo")).map(x => ({v:x.nombre, l:`${x.nombre} · ${String(x.clase).toLowerCase()}`})));
   const tot = totFijos(), pk = +cfg().precios["Kit"] || 0, neto = pk * (1 - comDe("Mercado Pago")), kits = tot && neto ? Math.ceil(tot/neto) : 0;
   set("#fTotM", pesos(tot)); set("#fTotA", pesos(tot*12));
-  $("#cubrir").hidden = !kits; if (kits) set("#cubrir", `Necesitan vender ${kits} ${kits===1?"kit":"kits"} por mes para cubrirlos (sin contar lo que cuesta hacer cada kit).`);
+  $("#cubrir").hidden = !kits; if (kits) set("#cubrir", `Con ${kits} ${kits===1?"kit vendido":"kits vendidos"} por mes cubrimos los costos fijos (sin contar lo que cuesta hacer cada kit).`);
   const box = $("#fLista"), orden = {Activo:0, Pendiente:1, Cancelado:2};
   const L = [...S.fijos].sort((a,b) => (orden[a.estado]??3)-(orden[b.estado]??3) || ((a.proximo||"9")<(b.proximo||"9")?-1:1));
   box.innerHTML = L.length ? "" : '<p class="nota">Todavía no hay costos fijos.</p>';
@@ -673,7 +724,7 @@ function pintarFijos(){
     if (f.estado === "Activo" && !sin){
       const rp = document.createElement("button"); rp.type = "button"; rp.className = "pill"; rp.textContent = "Registrar pago";
       rp.onclick = async () => {
-        if (rp.dataset.ok !== "1"){ rp.dataset.ok = "1"; rp.textContent = `¿Anotar ${pesos(f.monto)} hoy? Tocá de nuevo`; return; }
+        if (rp.dataset.ok !== "1"){ rp.dataset.ok = "1"; rp.textContent = `¿Anotamos ${pesos(f.monto)} hoy? Tocá de nuevo`; return; }
         rp.disabled = true; const fecha = hoyISO(), tipo = f.tipo || "Herramientas";
         if (await guardar("gastos", { fecha, concepto: f.concepto, tipo, clase: claseDe(tipo), monto: +f.monto, notas: "Pago de costo fijo", creado: new Date().toISOString() })){
           const {id, ...resto} = f;
