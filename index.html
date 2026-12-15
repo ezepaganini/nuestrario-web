@@ -129,10 +129,14 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .qty button{appearance:none;border:0;background:none;width:44px;height:44px;font:18px Raleway,sans-serif;color:var(--ink);cursor:pointer}
 .qty output{min-width:28px;text-align:center;font:15px "Courier Prime",monospace}
 .buyrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.cmp-hint{display:flex;align-items:center;gap:6px;color:#23935D;font:700 15px/1.1 "Courier Prime",monospace;animation:cmpflecha 1.6s ease-in-out infinite;margin-left:-4px}
-.cmp-hint svg{width:52px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes cmpflecha{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}
-@media (prefers-reduced-motion:reduce){.cmp-hint{animation:none}}
+.buyrow{align-items:flex-end}
+.buyrow .qty{margin-bottom:29px}
+.cmp-wrap{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.cmp-hint{display:flex;align-items:center;gap:4px;color:#23935D;font:700 12px/1 "Courier Prime",monospace;letter-spacing:.03em;white-space:nowrap}
+.cmp-hint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:cmpflecha 1.4s ease-in-out infinite}
+@keyframes cmpflecha{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.sb.comprar .in .cmp-t{font-size:15px;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.cmp-hint svg{animation:none}}
 .buyrow .btn{flex:1 1 220px}
 .buyrow .btn.est{flex:0 0 auto}
 details{border-top:1px solid var(--lo);border-bottom:1px solid var(--lo);padding:14px 0}
@@ -155,7 +159,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <p class="sub mono">Herramientas para crear tus estampas</p>
 <div class="price"><div class="pv" data-precio="kit">Precio a definir</div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
-<div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est comprar" href="#kit" data-act="add" data-prod="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a><span class="cmp-hint" aria-hidden="true"><svg viewBox="0 0 60 34"><path d="M56 26C44 30 26 28 12 14"/><path d="M8 22 11 12 21 13"/></svg><span>¡Comprá<br>acá!</span></span></div>
+<div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><span class="cmp-hint" aria-hidden="true">agregar al carrito<svg viewBox="0 0 20 20"><path d="M10 3v12M4 10l6 6 6-6"/></svg></span><a class="btn dark est comprar" href="#kit" data-act="add" data-prod="kit" aria-label="Comprar: agregar al carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
 </div>
 </div>
@@ -172,7 +176,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
 <div class="price"><div class="pv" data-precio="album">Precio a definir</div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
-<div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est comprar" href="#album" data-act="add" data-prod="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a><span class="cmp-hint" aria-hidden="true"><svg viewBox="0 0 60 34"><path d="M56 26C44 30 26 28 12 14"/><path d="M8 22 11 12 21 13"/></svg><span>¡Comprá<br>acá!</span></span></div>
+<div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><span class="cmp-hint" aria-hidden="true">agregar al carrito<svg viewBox="0 0 20 20"><path d="M10 3v12M4 10l6 6 6-6"/></svg></span><a class="btn dark est comprar" href="#album" data-act="add" data-prod="album" aria-label="Comprar: agregar al carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 </div>
 </div>
 </section>
@@ -781,7 +785,7 @@ function aplicarStock(st){
     li.hidden=false;
     el.innerHTML=n===0?'<span class="ag">Agotado por ahora</span><small>Volvé pronto, estamos reponiendo</small>':n<=st.umbral?'<span class="am">'+(n===1?'¡Queda la última unidad!':'¡Últimas '+n+' unidades!')+'</span>':'<span class="gr">Stock disponible</span><small>+'+n+' unidades</small>';
     const row=document.querySelector('[data-q="'+id+'"]').closest('.buyrow');
-    if(n===0&&!row.querySelector('.agot')){row.querySelector('.qty').style.display='none';row.querySelector('.est').style.display='none';row.querySelector('.cmp-hint')&&(row.querySelector('.cmp-hint').style.display='none');row.insertAdjacentHTML('beforeend','<span class="agot">Agotado</span>')}
+    if(n===0&&!row.querySelector('.agot')){row.querySelector('.qty').style.display='none';row.querySelector('.cmp-wrap').style.display='none';row.insertAdjacentHTML('beforeend','<span class="agot">Agotado</span>')}
     const box=row.querySelector('.qty');elegida[id]=Math.min(elegida[id]||1,Math.max(1,tope(id)));box.querySelector('output').textContent=elegida[id];
     if(state.items[id]){if(n===0)delete state.items[id];else state.items[id]=Math.min(state.items[id],tope(id))}
   });
