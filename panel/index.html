@@ -622,6 +622,68 @@ function luzDe(h){
   return LUZ[0].slice(1);
 }
 
+/* el paisaje nocturno se arma una sola vez por tamaño de pantalla */
+function semilla(n){ return () => (n = (n*16807) % 2147483647) / 2147483647; }
+function cordillera(rand, n, rugo){
+  const p = new Array(n).fill(0); let paso = n - 1, amp = 1; p[0] = rand(); p[n-1] = rand();
+  while (paso > 1){ const m = paso/2; for (let i = m; i < n; i += paso) p[i] = (p[i-m] + p[i+m])/2 + (rand() - .5)*amp; amp *= rugo; paso = m; }
+  const mn = Math.min(...p), mx = Math.max(...p); return p.map(v => (v - mn)/(mx - mn || 1));
+}
+function armarNoche(W, H){
+  const lienzo = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
+  const [cielo, cc] = lienzo(Math.max(2, Math.round(W/4)), Math.max(2, Math.round(H/4)));
+  const gc = cc.createLinearGradient(0, 0, 0, cielo.height);
+  gc.addColorStop(0, "#070B12"); gc.addColorStop(.45, "#111A28"); gc.addColorStop(.72, "#1E2A3C"); gc.addColorStop(1, "#273347");
+  cc.fillStyle = gc; cc.fillRect(0, 0, cielo.width, cielo.height);
+  const [luna, lc] = lienzo(128, 128);
+  let g = lc.createRadialGradient(56, 56, 4, 64, 64, 40); g.addColorStop(0, "#FBF8F0"); g.addColorStop(.8, "#E7E3D8"); g.addColorStop(1, "#D2CEC4");
+  lc.shadowColor = "rgba(225,232,245,.9)"; lc.shadowBlur = 22; lc.fillStyle = g; lc.beginPath(); lc.arc(64, 64, 40, 0, Math.PI*2); lc.fill(); lc.shadowBlur = 0;
+  const r1 = semilla(11);
+  lc.globalCompositeOperation = "source-atop";
+  for (let i = 0; i < 7; i++){ const x = 38 + r1()*52, y = 38 + r1()*52, r = 6 + r1()*12, gk2 = lc.createRadialGradient(x, y, 0, x, y, r);
+    gk2.addColorStop(0, `rgba(160,156,148,${.07 + r1()*.06})`); gk2.addColorStop(1, "rgba(160,156,148,0)"); lc.fillStyle = gk2; lc.fillRect(x - r, y - r, r*2, r*2); }
+  const [nube, nc] = lienzo(256, 64);
+  for (let i = 0; i < 18; i++){ const x = 30 + i*11 + Math.sin(i)*8, y = 32 + Math.sin(i*1.7)*7, r = 14 + Math.sin(i*2.3)*6 + 8;
+    const gn = nc.createRadialGradient(x, y, 0, x, y, r); gn.addColorStop(0, "rgba(170,186,212,.18)"); gn.addColorStop(1, "rgba(170,186,212,0)"); nc.fillStyle = gn; nc.fillRect(x - r, y - r, r*2, r*2); }
+  const rs = semilla(7);
+  const estrellas = Array.from({length:Math.round(W*H/7000)}, () => { const x = rs(), y = rs()**1.5*.62, lejos = Math.hypot(x - .8, (y - .17)*.6);
+    return {x, y, s:rs() < .08 ? 1.6 : rs()*.9 + .5, b:Math.min(1, lejos*1.8)*(.35 + rs()*.55), v:.3 + rs()*1.2, f:rs()*6.28}; });
+  const nubes = [{x:.1,y:.15,w:.42,h:.07,v:.004,a:.55},{x:.7,y:.22,w:.55,h:.06,v:.0028,a:.4},{x:1.1,y:.1,w:.35,h:.05,v:.0035,a:.45}];
+  // tres cordones: lejos más claro y con bruma, cerca casi negro
+  const capas = [
+    {base:.64, amp:.27, col:"#3A475E", pie:"#1A2333", filo:"rgba(196,210,232,.22)", sem:3, rugo:.6},
+    {base:.75, amp:.21, col:"#232D3D", pie:"#10161F", filo:"rgba(196,210,232,.26)", sem:5, rugo:.62},
+    {base:.88, amp:.14, col:"#10161F", pie:"#05080C", filo:"rgba(200,212,232,.16)", sem:9, rugo:.66}].map(c => {
+    const pts = cordillera(semilla(c.sem*977), 513, c.rugo), top = Math.max(0, Math.floor(H*(c.base - c.amp) - 4));
+    const [img, ic] = lienzo(Math.round(W*1.06/2), Math.round((H - top)/2)), [calida, kc] = lienzo(Math.round(W*1.06/4), Math.round((H - top)/4));
+    ic.scale(.5, .5); ic.translate(0, -top); kc.scale(.25, .25); kc.translate(0, -top);
+    const w = W*1.06, yAt = i => H*c.base - pts[i]*H*c.amp;
+    const camino = ctx => { ctx.beginPath(); ctx.moveTo(0, H); for (let i = 0; i < 513; i++) ctx.lineTo(i/512*w, yAt(i)); ctx.lineTo(w, H); ctx.closePath(); };
+    camino(ic); const gm = ic.createLinearGradient(0, H*(c.base - c.amp), 0, H*c.base + H*.08); gm.addColorStop(0, c.col); gm.addColorStop(1, c.pie); ic.fillStyle = gm; ic.fill();
+    // filo iluminado por la luna: más fuerte del lado de la luna (derecha)
+    const gl = ic.createLinearGradient(0, 0, w, 0); gl.addColorStop(0, "rgba(190,205,228,.06)"); gl.addColorStop(.8, c.filo); gl.addColorStop(1, c.filo);
+    ic.strokeStyle = gl; ic.lineWidth = 1.6; ic.beginPath(); for (let i = 0; i < 513; i++) ic.lineTo(i/512*w, yAt(i)); ic.stroke();
+    // máscara de luz cálida: la parte de la montaña que mira a la esfera, para iluminarla después
+    camino(kc); kc.save(); kc.clip();
+    const gk = kc.createRadialGradient(w/2, H*.42, 0, w/2, H*.42, Math.max(W, H)*.6); gk.addColorStop(0, "rgba(255,170,110,1)"); gk.addColorStop(.5, "rgba(255,150,90,.35)"); gk.addColorStop(1, "rgba(255,150,90,0)");
+    kc.fillStyle = gk; kc.fillRect(0, 0, w, H); kc.restore();
+    return {...c, img, calida, top};
+  });
+  // todo lo quieto en una sola imagen: cielo, resplandor de la luna, montañas y bruma
+  const [fondo, fc] = lienzo(W, H);
+  fc.drawImage(cielo, 0, 0, W, H);
+  const mxL = W*.8, myL = H*.17, gh = fc.createRadialGradient(mxL, myL, Math.min(W, H)*.04, mxL, myL, Math.max(W, H)*.55);
+  gh.addColorStop(0, "rgba(200,214,236,.21)"); gh.addColorStop(.25, "rgba(160,178,206,.07)"); gh.addColorStop(1, "rgba(120,140,170,0)"); fc.fillStyle = gh; fc.fillRect(0, 0, W, H);
+  const [calida, kc] = lienzo(Math.round(W/4), Math.round(H/4));
+  capas.forEach((c, i) => {
+    fc.drawImage(c.img, -W*.03, c.top, W*1.06, H - c.top);
+    if (i < 2){ const yb = c.base*H, gb = fc.createLinearGradient(0, yb - H*.1, 0, yb + H*.06);
+      gb.addColorStop(0, "rgba(120,138,165,0)"); gb.addColorStop(.6, "rgba(120,138,165,.14)"); gb.addColorStop(1, "rgba(120,138,165,0)"); fc.fillStyle = gb; fc.fillRect(0, yb - H*.1, W, H*.16); }
+    kc.globalAlpha = .35 + .65*i/2; kc.drawImage(c.calida, -W*.03/4, c.top/4, W*1.06/4, (H - c.top)/4);
+  });
+  return {W, H, fondo, calida, luna, nube, estrellas, nubes, mxL, myL};
+}
+
 function dibujar(t, dt, now){
   const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1);
   if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
@@ -636,27 +698,45 @@ function dibujar(t, dt, now){
     if (k >= 0 && f.tipo === "llega" && k > .55) impulso = Math.max(impulso, Math.sin((k-.55)/.45*Math.PI)*.6);
     return true; });
 
-  // 1. fondo de estudio con horizonte y piso
-  const [c1, c2, c3, c4] = luzDe(hora), lum = (c2[0]+c2[1]+c2[2])/3, oscuro = lum < 120;
-  if (document.body.dataset.cielo !== (oscuro ? "oscuro" : "claro")) document.body.dataset.cielo = oscuro ? "oscuro" : "claro";
-  const hz = H*.84;
-  let g = cx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, `rgb(${c1})`); g.addColorStop(.62, `rgb(${c2})`); g.addColorStop(hz/H, `rgb(${c3})`); g.addColorStop(Math.min(1, hz/H + .012), `rgb(${mixC(c3, c4, .5)})`); g.addColorStop(1, `rgb(${c4})`);
-  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  // 1. noche: cielo, luna, estrellas, nubes y montañas
+  const oscuro = true;
+  if (document.body.dataset.cielo !== "oscuro") document.body.dataset.cielo = "oscuro";
+  const hz = H*.9;
+  if (!PL.noche || PL.noche.W !== W || PL.noche.H !== H) PL.noche = armarNoche(W, H);
+  const N = PL.noche, mxL = N.mxL, myL = N.myL, rL = Math.min(W, H)*.042;
+  cx.drawImage(N.fondo, 0, 0, W, H);
+  // estrellas: pocas, titilan despacio, menos cerca de la luna
+  for (const e of N.estrellas){
+    const a = e.b*(.55 + .45*Math.sin(t*e.v + e.f));
+    cx.fillStyle = `rgba(235,240,250,${a})`; cx.fillRect(e.x*W - PL.px*3, e.y*H - PL.py*3, e.s, e.s);
+  }
+  // estrella fugaz, muy de vez en cuando
+  if (!calma && !PL.fugaz && Math.random() < dt/70) PL.fugaz = {t0:t, x:rnd(.15,.7), y:rnd(.05,.25), d:rnd(.9,1.4)};
+  if (PL.fugaz){ const k = (t - PL.fugaz.t0)/PL.fugaz.d; if (k >= 1) PL.fugaz = null; else {
+    const L = Math.min(W, H), x = PL.fugaz.x*W + k*L*.35, y = PL.fugaz.y*H + k*L*.13, gf = cx.createLinearGradient(x, y, x - L*.09, y - L*.034);
+    gf.addColorStop(0, `rgba(240,244,255,${.8*Math.sin(k*Math.PI)})`); gf.addColorStop(1, "rgba(240,244,255,0)");
+    cx.strokeStyle = gf; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - L*.09, y - L*.034); cx.stroke(); } }
+  // la luna
+  cx.drawImage(N.luna, mxL - rL*1.6, myL - rL*1.6, rL*3.2, rL*3.2);
+  // nubes finas que pasan delante de la luna, iluminadas por ella
+  for (const n of N.nubes){
+    const x = ((n.x + t*n.v) % 1.6 - .3)*W, y = n.y*H, cerca = Math.max(0, 1 - Math.hypot(x - mxL, y - myL)/(W*.45));
+    cx.globalAlpha = n.a*(.55 + .9*cerca); cx.drawImage(N.nube, x - n.w*W/2, y - n.h*H/2, n.w*W, n.h*H); cx.globalAlpha = 1;
+  }
 
   // 2. la esfera: tamaño, luz y respiración
-  const R = Math.min(W*.24, H*.34), C = W/2 + PL.px*-10, CY = H*.43 + PL.py*-8;
+  const R = Math.min(W*.2, H*.27), C = W/2 + PL.px*-10, CY = H*.42 + PL.py*-8;
   const resp = .5 + .5*Math.sin(t*2*Math.PI/7);                       // respira cada 7 segundos
   const luz = Math.min(1.25, .12 + .88*PL.ver + impulso*.5);            // cuánta luz tiene: la meta
   const calido = mixC([214,228,240], [255,166,96], Math.min(1, .15 + PL.ver*1.1 + impulso*.3));
   const cNuc = PL.ver >= 1 ? mixC(calido, [255,196,110], .35) : calido;
 
-  // reflejo cálido en el piso y halo en el aire
-  g = cx.createRadialGradient(C, hz + H*.012, 0, C, hz + H*.012, R*1.9);
-  g.addColorStop(0, `rgba(${cNuc},${(.22 + .25*luz)*(.85 + .15*resp)})`); g.addColorStop(.5, `rgba(${cNuc},${.08*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
-  cx.save(); cx.translate(C, hz + H*.012); cx.scale(1, .1); cx.translate(-C, -(hz + H*.012)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, hz + H*.012, R*1.9, 0, Math.PI*2); cx.fill(); cx.restore();
-  g = cx.createRadialGradient(C, CY, R*.6, C, CY, R*2.3);
-  g.addColorStop(0, `rgba(${cNuc},${.12*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
+  // la luz cálida de la esfera sobre las montañas (más cuanto más cerca de la meta)
+  cx.save(); cx.globalCompositeOperation = "lighter"; cx.globalAlpha = (.06 + .3*Math.min(1, luz))*(.85 + .15*resp);
+  cx.drawImage(N.calida, 0, 0, W, H); cx.restore();
+  // halo de la esfera en el aire de la noche
+  g = cx.createRadialGradient(C, CY, R*.6, C, CY, R*2.6);
+  g.addColorStop(0, `rgba(${cNuc},${.16*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
 
   // cuerpo esmerilado, casi transparente
