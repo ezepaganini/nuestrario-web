@@ -695,6 +695,7 @@ function armarPixel(W, H){
   for (let i = 0; i < Math.round(lw*.35); i++){ const lado = rf() < .5 ? rf()*.32 : .68 + rf()*.32, x = Math.round(lado*lw), y0 = frente[Math.min(lw-1, x)] ?? lh*.85, y = Math.round(y0 + 3 + rf()*(lh - y0 - 3));
     flores.push({x, y, tipo: rf() < .55 ? 1 : 0, col: ["#E8A33A","#C97A22","#F2C14E","#D98B2B"][Math.floor(rf()*4)], ph: rf()*6, t: rf() < .5 ? 2 : 3}); }
   flores.sort((a, c) => a.y - c.y);
+  { const x1 = Math.round(lw*.56) - 3, x2 = Math.round(lw*.56) + 40*2 + 13, y1 = lh - 9 - 18; for (let i = flores.length - 1; i >= 0; i--) if (flores[i].x > x1 && flores[i].x < x2 && flores[i].y > y1 && flores[i].y < lh - 6) flores.splice(i, 1); }
   // nubes en franjas (lienzo más ancho, se desplaza)
   const [nub, nc] = lienzo(lw*2, hz);
   { const rr = semilla(55); for (let y = 0; y < hz*.8; y++) for (let x = 0; x < lw*2; x++){
@@ -702,8 +703,51 @@ function armarPixel(W, H){
       if (v > .75 && rr() < .9){ nc.fillStyle = v > 1.35 ? "#20393E" : v > 1.05 ? "#182E35" : "#12232B"; nc.fillRect(x, y, 1, 1); } } }
   const rs = semilla(91), estrellas = Array.from({length: Math.round(lw*lh/260)}, () => ({x: Math.floor(rs()*lw), y: Math.floor(rs()*hz*.85), f: rs()*6, v: .5 + rs()*1.5, b: rs()}));
   const rl = semilla(13), luciernagas = Array.from({length: 14}, () => ({x: rl()*lw, y: hz + 6 + rl()*(lh - hz - 10), f: rl()*6, vx: rl() - .5, vy: rl() - .5}));
+  // dos autos deportivos (genéricos, sin marcas) estacionados nariz con nariz, y dos chicos con capucha apoyados en ellos
+  const [gente, gc] = lienzo(lw, lh), gp = (x, y, col) => { gc.fillStyle = col; gc.fillRect(Math.round(x), Math.round(y), 1, 1); };
+  const suelo = lh - 9, L = 40;
+  const auto = (x0, mira, pal) => {            // mira: 1 = la trompa a la derecha, -1 = a la izquierda
+    const X = i => mira > 0 ? x0 + i : x0 + L - 1 - i;      // i = 0 es la cola, i = L-1 la trompa
+    const alto = i => { const k = i/(L-1);                   // perfil: cola alta corta, techo bajo y largo, trompa baja
+      return k < .04 ? 4.2 : k < .22 ? 4.8 + (k > .17 ? .6 : 0) : k < .38 ? 4.8 + (k - .22)/.16*2.6 : k < .52 ? 7.4 : k < .64 ? 7.4 - (k - .52)/.12*2.8 : k < .95 ? 4.6 - (k - .64)/.31*1.2 : 3.2; };
+    const r1 = Math.round(L*.2), r2 = Math.round(L*.78);
+    for (let i = 0; i < L; i++){
+      const h = Math.round(alto(i)), top = suelo - 1 - h;
+      for (let y = top; y < suelo - 1; y++){
+        const fila = y - top, k = i/(L-1);
+        let col = fila === 0 ? pal.luz : fila < 2 ? pal.alto : y > suelo - 4 ? pal.bajo : pal.cuerpo;
+        const vidrio = k > .29 && k < .62 && fila >= 1 && y < suelo - 5;    // ventanillas
+        if (vidrio) col = (i === Math.round(L*.46)) ? pal.cuerpo : (fila === 1 && i % 4 === 0 ? "#6E7F92" : "#141C26");
+        if (y === suelo - 4 && k > .06 && k < .94 && !vidrio) col = pal.filete;         // línea de cintura brillante
+        if (k > .66 && k < .9 && fila === 0 && i % 6 === 0) col = "#FFFFFF";              // reflejo en el capó
+        gp(X(i), y, col);
+      }
+    }
+    // ruedas con llanta y pasos de rueda
+    for (const rc of [r1, r2]) for (let dy = -3; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++){ const d = Math.hypot(dx, dy + .5);
+      if (d < 3.4) gp(X(rc) + dx*mira, suelo - 2 + dy, d < .9 ? "#E1E6EB" : d < 2.2 ? ((dx + dy) % 2 ? "#9AA4AF" : "#4C5560") : "#07090B"); }
+    gp(X(L - 1), suelo - 4, "#FFF6D8"); gp(X(L - 2), suelo - 4, "#FFE7A8"); gp(X(L - 3), suelo - 4, "#FFE7A8");   // faros finitos
+    gp(X(0), suelo - 6, "#D63A2E"); gp(X(1), suelo - 6, "#D63A2E"); gp(X(0), suelo - 5, "#A82820");             // luz trasera
+    for (const i of [L - 4, 1]) gp(X(i), suelo - 2, "#0B0D10");                                                   // difusor y labio
+    for (let i = 2; i < L - 2; i++) gp(X(i), suelo - 1, "rgba(0,0,0,.55)");             // sombra en el pasto
+    return {faro: [X(L - 1) + mira, suelo - 4], cola: [X(0), suelo - 6], mira};
+  };
+  const ax = Math.round(lw*.56), bx = ax + L + 10;
+  const A = auto(ax, 1, {cuerpo: "#11151C", alto: "#2B3442", luz: "#5C6878", bajo: "#090C10", filete: "#7A8796"});
+  const B = auto(bx, -1, {cuerpo: "#C8CDD3", alto: "#E3E7EB", luz: "#F6F8FA", bajo: "#8A929B", filete: "#FFFFFF"});
+  // chicos: 7 de ancho por 16 de alto, capucha puesta; se inclinan un pixel hacia su auto
+  const CH = {
+    cruzado: ["..HHH..",".HHHHH.",".HFFFH.",".HFSFH.","..HHH..",".JJJJJ.","JJJJJJJ","JJAAAJJ","JJAAAJJ",".JJJJJ.",".JJJJJ.",".PP.PP.",".PP.PP.",".PP.PP.",".PP.PP.","ZZZ.ZZZ"],
+    celular: ["..HHH..",".HHHHH.",".HLLLH.",".HLSLH.","..HHH.C",".JJJJSC","JJJJJS.","JJJJJJ.","JAJJJJ.",".JJJJJ.",".JJJJJ.",".PP.PP.",".PP.PP.",".PP.PP.",".PP.PP.","ZZZ.ZZZ"]};
+  const chico = (x0, mapa, ropa, inclina) => {
+    const col = {H: ropa[0], J: ropa[1], A: ropa[2], P: "#1A1D24", Z: "#D9DCE0", F: "#2A1E18", S: "#6E4E3C", L: "#7C8EA6", C: "#CFE8FF"};
+    CH[mapa].forEach((fila, y) => [...fila].forEach((c, x) => { if (c !== ".") gp(x0 + x + (y < 11 ? inclina : 0), suelo - 16 + y, col[c]); }));
+  };
+  chico(ax + L - 11, "cruzado", ["#2B2F36", "#33383F", "#454B54"], 1);
+  chico(bx + 4, "celular", ["#3B2F2A", "#463830", "#574638"], -1);
+  const telefono = [bx + 4 + 6 - 1, suelo - 16 + 4];
   const [cuadro, q] = lienzo(lw, lh);
-  return {lw, lh, hz, base, nub, cuadro, q, ventanas, ventRancho, faroles, flores, estrellas, luciernagas, mo, rancho:{x: rx + 13, y: ry - 16}, W, H};
+  return {lw, lh, hz, base, nub, cuadro, q, gente, autos: [A, B], telefono, ventanas, ventRancho, faroles, flores, estrellas, luciernagas, mo, rancho:{x: rx + 13, y: ry - 16}, W, H};
 }
 
 function dibujarPixel(P, t, dt, luz, cNuc, W, H){
@@ -730,6 +774,7 @@ function dibujarPixel(P, t, dt, luz, cNuc, W, H){
     q.fillStyle = "#1E3A25"; q.fillRect(fl.x, fl.y - fl.t + 1, 1, fl.t);
     if (fl.tipo){ q.fillStyle = fl.col; q.fillRect(fl.x + sw - 1, fl.y - fl.t, 3, 1); q.fillRect(fl.x + sw, fl.y - fl.t - 1, 1, 3); q.fillStyle = "#6B3D12"; q.fillRect(fl.x + sw, fl.y - fl.t, 1, 1); }
     else { q.fillStyle = "#24452C"; q.fillRect(fl.x + sw, fl.y - fl.t - 1, 1, 1); } }
+  q.drawImage(P.gente, 0, 0);
   // luciérnagas
   for (const l of P.luciernagas){ l.x += Math.sin(t*.4 + l.f)*dt*2; l.y += Math.cos(t*.33 + l.f*2)*dt*1.2; if (Math.sin(t*1.7 + l.f*3) > .2){ q.fillStyle = "#E8F07A"; q.fillRect(Math.round(l.x), Math.round(l.y), 1, 1); } }
 
@@ -739,6 +784,8 @@ function dibujarPixel(P, t, dt, luz, cNuc, W, H){
   const halo = (x, y, rad, col, a) => { const g = cx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.4, `rgba(${col},${a*.35})`); g.addColorStop(1, `rgba(${col},0)`); cx.fillStyle = g; cx.fillRect(x - rad, y - rad, rad*2, rad*2); };
   for (const f of P.faroles){ const fl = .92 + .08*Math.sin(t*7 + f.x) * Math.sin(t*3.1 + f.y); halo((f.x + .5)*U, (f.y + .5)*U, U*(5 + f.s*14), "255,150,60", .5*f.s*fl); halo((f.x + .5)*U, (f.y + 6*f.s)*U, U*(4 + f.s*10), "255,120,40", .12*f.s); }
   halo((P.ventRancho.x + 2)*U, (P.ventRancho.y + 1.5)*U, U*9, "255,160,70", .35);
+  for (const a of P.autos){ halo((a.faro[0] + .5)*U, (a.faro[1] + .5)*U, U*5, "255,240,200", .5); halo((a.faro[0] + a.mira*6)*U, (a.faro[1] + 2)*U, U*9, "255,236,190", .12); halo((a.cola[0] + .5)*U, (a.cola[1] + .5)*U, U*3.5, "230,60,40", .4); }
+  halo((P.telefono[0] + .5)*U, (P.telefono[1] + .5)*U, U*(4 + .6*Math.sin(t*1.3)), "170,210,255", .4);
   halo(P.lw*.7*U, P.hz*U, U*lw*.12, "255,170,90", .08);
   // la luz de la esfera sobre el campo: crece con la meta
   halo(W/2, H*.4, Math.max(W, H)*.55, cNuc.join(","), .05 + .14*Math.min(1, luz));
