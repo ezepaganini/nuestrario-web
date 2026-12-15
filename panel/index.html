@@ -634,10 +634,18 @@ function dibujar(t, dt, now){
   const R = Rb * (1 + PL.beat*.07);
   const oro = tiene(10) ? PL.goldK : 0;
 
+  // flota: la esfera sube y baja despacio; la sombra del piso no se mueve
+  const bob = calma ? 0 : Math.sin(t*.8)*R*.035;
+  let g = cx.createRadialGradient(C, C + R*1.42, 0, C, C + R*1.42, R*1.05);
+  g.addColorStop(0, `rgba(60,78,78,${.2 - bob/R*.8})`); g.addColorStop(1, "rgba(60,78,78,0)");
+  cx.save(); cx.translate(C, C + R*1.42); cx.scale(1, .14); cx.translate(-C, -(C + R*1.42)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, C + R*1.42, R*1.05, 0, Math.PI*2); cx.fill(); cx.restore();
+  cx.save(); cx.translate(0, bob);
   // halo
-  let g = cx.createRadialGradient(C, C, R*.8, C, C, R*1.9);
-  g.addColorStop(0, oro ? `rgba(233,196,106,${.3*oro})` : "rgba(156,203,218,.30)"); g.addColorStop(1, "rgba(156,203,218,0)");
-  cx.fillStyle = g; cx.fillRect(0,0,W,W);
+  const calido = Math.min(1, PL.ver*2.2), mix = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
+  const nucleo = oro ? mix(mix([156,203,218],[255,158,108],calido), [240,190,80], oro) : mix([156,203,218],[255,158,108],calido);
+  g = cx.createRadialGradient(C, C, R*.7, C, C, R*1.9);
+  g.addColorStop(0, `rgba(${nucleo},${.16 + .14*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  cx.fillStyle = g; cx.fillRect(0,-R,W,W+R*2);
   // aurora
   if (tiene(7)){
     for (let k = 0; k < 3; k++){
@@ -687,59 +695,51 @@ function dibujar(t, dt, now){
   };
   orbita(false); anillo(false); luna(false);
 
-  // esfera
+  // esfera esmerilada
   cx.save(); cx.beginPath(); cx.arc(C, C, R, 0, Math.PI*2); cx.clip();
-  g = cx.createRadialGradient(C - R*.35, C - R*.4, R*.1, C, C, R*1.15);
-  g.addColorStop(0, "#F7FBFC"); g.addColorStop(.6, "#D7EAF0"); g.addColorStop(1, "#A9C7D1");
+  g = cx.createRadialGradient(C - R*.18, C - R*.22, R*.05, C, C, R*1.02);
+  g.addColorStop(0, "rgba(255,255,255,.97)"); g.addColorStop(.72, "rgba(243,245,246,.95)"); g.addColorStop(1, "rgba(220,227,229,.95)");
   cx.fillStyle = g; cx.fillRect(C-R, C-R, R*2, R*2);
-  const Y = C + R - 2*R*PL.ver, amp = R*.035;
-  const ola = (fase, a, alpha, c1, c2) => {
-    cx.beginPath(); cx.moveTo(C-R, C+R);
-    for (let x = C-R; x <= C+R+4; x += 4) cx.lineTo(x, Y + Math.sin(x*.035/(W/500) + t*1.6 + fase)*a + Math.sin(x*.06/(W/500) - t*2.1 + fase)*a*.5);
-    cx.lineTo(C+R, C+R); cx.closePath();
-    const gf = cx.createLinearGradient(0, Y - a, 0, C + R); gf.addColorStop(0, c1); gf.addColorStop(1, c2);
-    cx.globalAlpha = alpha; cx.fillStyle = gf; cx.fill(); cx.globalAlpha = 1;
-  };
-  const mix = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
-  const c1 = mix([127,196,214],[243,210,122],oro), c2 = mix([52,112,132],[201,150,58],oro);
-  ola(2.2, amp*1.2, .45, `rgb(${c1})`, `rgb(${c2})`);
-  ola(0, amp, 1, `rgb(${c1})`, `rgb(${c2})`);
-  // bandas tipo planeta y un remolino
-  cx.globalAlpha = .13; cx.strokeStyle = "#fff"; cx.lineWidth = R*.06;
-  for (let k = 1; k <= 4; k++){
-    const yb = Y + (C + R - Y)*k/5; if (yb < Y + 8) continue;
-    cx.beginPath(); for (let x = C-R; x <= C+R; x += 6) cx.lineTo(x, yb + Math.sin(x*.02/(W/500) + t*(.6 + k*.15) + k)*R*.04); cx.stroke();
+  // brillo interior: crece con la meta
+  const respira = 1 + .035*Math.sin(t*1.4), gR = R*(.22 + .9*PL.ver)*respira;
+  g = cx.createRadialGradient(C, C + R*.04, 0, C, C + R*.04, gR);
+  g.addColorStop(0, `rgba(${nucleo},${.55 + .35*PL.ver})`); g.addColorStop(.45, `rgba(${nucleo},${.22 + .25*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  cx.fillStyle = g; cx.fillRect(C-R, C-R, R*2, R*2);
+  // grano
+  if (!PL.grano){
+    const n = document.createElement("canvas"); n.width = n.height = 256; const nx = n.getContext("2d"), im = nx.createImageData(256, 256);
+    for (let k = 0; k < im.data.length; k += 4){ const v = Math.random() < .5 ? 255 : 120; im.data[k] = im.data[k+1] = im.data[k+2] = v; im.data[k+3] = Math.random()*70; }
+    nx.putImageData(im, 0, 0); PL.grano = n;
   }
-  cx.globalAlpha = 1;
-  if (PL.ver > .45){
-    const sx = C + Math.sin(t*.25)*R*.45, sy = Math.max(Y + R*.25, C + R*.3);
-    cx.save(); cx.translate(sx, sy); cx.rotate(t*.8); cx.strokeStyle = "rgba(255,255,255,.28)"; cx.lineWidth = R*.025;
-    for (let k = 1; k <= 3; k++){ cx.beginPath(); cx.ellipse(0, 0, R*.06*k, R*.035*k, 0, 0, Math.PI*1.6); cx.stroke(); }
-    cx.restore();
-  }
-  // burbujas
-  cx.fillStyle = "rgba(255,255,255,.45)";
-  for (let k = 0; k < 7; k++){
-    const fase = (t*.12 + k*.143) % 1, bx = C + Math.sin(k*2.3 + t*.7)*R*.6, by = C + R - fase*(C + R - Y);
-    if (by > Y + 4) { cx.beginPath(); cx.arc(bx, by, R*.012*(1 + k%3), 0, Math.PI*2); cx.fill(); }
-  }
+  cx.globalAlpha = .55; cx.drawImage(PL.grano, C-R, C-R, R*2, R*2); cx.globalAlpha = 1;
   cx.restore();
-  // brillo de vidrio y borde
-  g = cx.createRadialGradient(C - R*.4, C - R*.45, 0, C - R*.4, C - R*.45, R*.7);
-  g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(1, "rgba(255,255,255,0)");
-  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C, R, 0, Math.PI*2); cx.fill();
-  cx.strokeStyle = "rgba(79,95,95,.18)"; cx.lineWidth = 1.5; cx.stroke();
+  // partículas que giran sobre la superficie (y un poco por fuera, para el borde difuso)
+  if (!PL.pts){
+    const N = 1600, ga = Math.PI*(3 - Math.sqrt(5)); PL.pts = [];
+    for (let k = 0; k < N; k++){
+      const y = 1 - (k + .5)/N*2, rr = Math.sqrt(1 - y*y), a = k*ga, rad = k % 7 === 0 ? rnd(.35,.95) : rnd(.965,1.045);
+      PL.pts.push([Math.cos(a)*rr*rad, y*rad, Math.sin(a)*rr*rad, rnd(.6,1.5)]);
+    }
+  }
+  const ry = t*.16, rx = .32, cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx);
+  for (const [x, y, z, sz] of PL.pts){
+    const x1 = x*cy1 - z*sy1, z1 = x*sy1 + z*cy1, y2 = y*cx1 - z1*sx1, z2 = y*sx1 + z1*cx1;
+    const px = C + x1*R, py = C + y2*R, f = (z2 + 1)/2, dd = Math.hypot(x1, y2);
+    const tib = dd*R < gR*.9 ? .6 : 0;
+    cx.fillStyle = tib ? `rgba(${mix([255,255,255], nucleo, tib)},${.25 + .6*f})` : `rgba(255,255,255,${.18 + .72*f})`;
+    const s2 = sz*(.6 + .7*f)*(W/560);
+    cx.fillRect(px - s2/2, py - s2/2, s2, s2);
+  }
+  // borde suave
+  cx.strokeStyle = "rgba(255,255,255,.7)"; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(C, C, R*.995, 0, Math.PI*2); cx.stroke();
   // número
-  const sobre = Y < C;
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  cx.fillStyle = sobre ? "#FFFFFF" : "#3C4848";
-  cx.shadowColor = sobre ? "rgba(20,50,60,.35)" : "transparent"; cx.shadowBlur = sobre ? 12 : 0;
-  cx.font = `400 ${R*.66}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.06);
+  cx.fillStyle = "#3C4848"; cx.shadowColor = "rgba(255,255,255,.8)"; cx.shadowBlur = 14;
+  cx.font = `400 ${R*.62}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.07);
   cx.shadowBlur = 0;
-  cx.font = `${Math.max(11, R*.105)}px "Courier Prime", monospace`;
-  cx.fillStyle = sobre ? "rgba(255,255,255,.9)" : "#5F6F6F";
-  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.36);
-  cx.fillText(`meta ${PL.meta}`, C, C + R*.52);
+  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = "#56676A";
+  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.34);
+  cx.fillText(`meta ${PL.meta}`, C, C + R*.5);
 
   anillo(true); luna(true); orbita(true);
   // chispitas permanentes (90%)
@@ -755,6 +755,7 @@ function dibujar(t, dt, now){
   if (tiene(8)) cometa(((t*.08) % 1), .5, C, R, 18);
   // efectos de un rato
   for (const f of PL.fx) efecto(f, C, R, W, t);
+  cx.restore();
 }
 
 function cometa(k, alpha, C, R, largo){
