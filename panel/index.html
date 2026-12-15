@@ -70,45 +70,48 @@ button,input,select{font:inherit;color:inherit}
 </header>
 
 <style>
-#v-inicio{text-align:center}
-.pl-cab{font:13px "Courier Prime",monospace;color:var(--soft);letter-spacing:.08em;margin:0}
-.pl-tit{margin:6px 0 0;font:400 clamp(30px,5vw,44px)/1.05 Gloock,Georgia,serif}
-.pl-box{position:relative;width:min(560px,100%);margin:8px auto 0;aspect-ratio:1}
-#planeta{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
-.pl-msg{position:absolute;left:50%;top:8%;transform:translate(-50%,-10px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:var(--ink);color:var(--paper);font:700 14px "Courier Prime",monospace;letter-spacing:.06em;padding:10px 18px;border-radius:99px;white-space:nowrap}
-.pl-msg.on{opacity:1;transform:translate(-50%,0)}
-.meta{display:inline-flex;align-items:center;gap:10px;margin:2px 0 18px;font:15px "Courier Prime",monospace}
+#vivo{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;touch-action:manipulation}
+body.en-inicio{overflow:hidden}
+body.en-inicio .top{position:relative;z-index:3;transition:opacity 1.2s}
+body.en-inicio[data-cielo=claro]{--ink:#2F3B3B;--soft:#5A6B6B}
+body.en-inicio[data-cielo=oscuro]{--ink:#EEF2F2;--soft:#B9C5C5}
+body.en-inicio[data-cielo=claro] .top img{filter:none}
+body.en-inicio[data-cielo=oscuro] .top img{filter:invert(1) brightness(1.4)}
+#v-inicio .vv-ui{position:fixed;z-index:2;left:0;right:0;transition:opacity 1.2s}
+.vv-arr{top:76px;text-align:center;pointer-events:none}
+.vv-arr span{font:13px "Courier Prime",monospace;letter-spacing:.12em;color:var(--soft)}
+.vv-aba{bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}
+body.quieto.en-inicio .top,body.quieto #v-inicio .vv-ui{opacity:0;pointer-events:none}
+body.quieto.en-inicio{cursor:none}
+.vv-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.vv-b{appearance:none;border:0;cursor:pointer;font:13px "Courier Prime",monospace;color:var(--ink);padding:11px 16px;min-height:44px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.vv-b:hover{background:rgba(255,255,255,.34)}
+.vv-b.fuerte{background:var(--ink);color:light-dark(#fff,#2F3B3B);box-shadow:none;font-weight:700}
+body.en-inicio[data-cielo=oscuro] .vv-b.fuerte{color:#2F3B3B}
+body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
+.meta{display:inline-flex;align-items:center;gap:8px;font:13px "Courier Prime",monospace;color:var(--ink)}
 .meta b{font-weight:700}
-.meta input{width:84px;text-align:center;min-height:42px}
-.hitos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,1.2vw,10px);margin:0 auto 26px;max-width:520px}
-.hito{appearance:none;border:0;padding:0;cursor:default;width:100%;aspect-ratio:4/5;font-size:clamp(9px,2.4vw,11px)!important;background:var(--paper2);color:var(--soft);font:700 11px "Courier Prime",monospace;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.hito.ok{background:var(--cel);color:#25393f;cursor:pointer}
+.meta input{width:84px;text-align:center;min-height:40px}
+.hitos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;width:min(420px,92vw)}
+.hito{appearance:none;border:0;padding:0;cursor:default;width:100%;aspect-ratio:4/5;font:700 10px "Courier Prime",monospace;background:rgba(255,255,255,.2);color:var(--soft);display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hito.ok{background:rgba(255,255,255,.75);color:#2F3B3B;cursor:pointer}
 .hito.ok:hover{transform:translateY(-3px) rotate(-3deg)}
 .hito:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
-.hist{max-width:560px;margin:0 auto 30px;text-align:left}
-.hist h2{margin:0 0 12px;font:400 21px Gloock,Georgia,serif;text-align:center}
-.barras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:150px;position:relative}
-.barras .b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
-.barras .b i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:var(--cel2);min-height:4px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
-.barras .b.cur i{background:var(--cel)}
-.barras .b.lleno i{background:var(--ok)}
-.barras .b span{color:var(--ink)}
-.barras .ml{position:absolute;left:0;right:0;border-top:1.5px dashed var(--soft);opacity:.6;pointer-events:none}
-.barras .ml small{position:absolute;left:0;top:-18px;font:11px "Courier Prime",monospace;color:var(--soft)}
-.ir{min-width:220px}
+.pl-msg{position:fixed;z-index:4;left:50%;top:16%;transform:translate(-50%,-10px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:rgba(47,59,59,.88);color:#fff;font:700 15px "Courier Prime",monospace;letter-spacing:.06em;padding:12px 20px;border-radius:99px;white-space:nowrap;backdrop-filter:blur(6px)}
+.pl-msg.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <section class="view" id="v-inicio">
-  <p class="pl-cab" id="plCab">—</p>
-  <h1 class="pl-tit" id="plTit">Este mes</h1>
-  <div class="pl-box">
-    <canvas id="planeta" role="img" aria-label="Planeta de ventas del mes"></canvas>
-    <div class="pl-msg" id="plMsg"></div>
+  <canvas id="vivo" aria-label="Fondo animado con las ventas del mes"></canvas>
+  <div class="vv-ui vv-arr"><span id="vvMes">—</span></div>
+  <div class="vv-ui vv-aba">
+    <div class="hitos" id="hitos"></div>
+    <div class="vv-fila">
+      <span class="meta"><span>Meta</span><b id="metaTxt">40</b><span>por mes</span><button type="button" class="mini" id="metaEd">cambiar</button></span>
+      <form class="meta" id="metaF" hidden><span>Meta</span><input class="in" type="number" min="1" max="9999" inputmode="numeric" required aria-label="Meta de compras por mes"><button class="vv-b fuerte">Guardar</button></form>
+    </div>
+    <div class="vv-fila"><button type="button" class="vv-b" id="vvFull">Pantalla completa</button><button type="button" class="vv-b fuerte" id="irMenu">Ir al panel →</button></div>
   </div>
-  <div class="meta"><span>Meta:</span><b id="metaTxt">40</b><span>al mes</span><button type="button" class="mini" id="metaEd">cambiar</button></div>
-  <form class="meta" id="metaF" hidden><span>Meta:</span><input class="in" type="number" min="1" max="9999" inputmode="numeric" required aria-label="Meta de compras por mes"><span>al mes</span><button class="btn">Guardar</button></form>
-  <div class="hitos" id="hitos"></div>
-  <div class="hist"><h2>Últimos 6 meses</h2><div class="barras" id="barras"></div></div>
-  <button class="btn ir" type="button" id="irMenu">Ir al panel →</button>
+  <div class="pl-msg" id="plMsg" role="status"></div>
 </section>
 
 <style>
@@ -486,6 +489,7 @@ const VISTAS = ["inicio", "menu", "ajustes", ...TILES.map(t => t.v)];
 function ruta(){
   const v = location.hash.slice(1); vista = VISTAS.includes(v) ? v : "inicio";
   $$("section.view").forEach(s => s.hidden = s.id !== "v-" + vista);
+  document.body.classList.toggle("en-inicio", vista === "inicio"); if (vista === "inicio") despertar?.(); else document.body.classList.remove("quieto");
   scrollTo(0,0); pintar();
 }
 addEventListener("hashchange", ruta);
@@ -537,37 +541,56 @@ function pintarInicio(){
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
 }
 
-/* ---------- planeta ---------- */
+/* ---------- inicio vivo: fondo de pantalla motivador ---------- */
 const HITOS = ["¡Arrancamos! 10% de la meta", "20%: esto ya se mueve", "30%: nos salió una luna", "40%: lluvia de estrellas", "¡Mitad de camino!",
   "60%: fuegos artificiales", "70%: se prendió la aurora", "80%: pasó un cometa", "90%: ¡ya casi!", "¡Meta cumplida!"];
 const COLS_EST = ["#9CCBDA","#E3B47A","#B9A7D6","#9CC9A8","#E59A8E","#D6C27A","#7FA8C9","#C9A3B8"];
 const curYM = () => ahora().getFullYear()*12 + ahora().getMonth();
 const personasMes = n => new Set(delMes(S.ventas, n).map(x => x.pedido || x.id)).size;
-const unidadesMes = n => delMes(S.ventas, n).reduce((a,x) => a + (+x.cantidad||0), 0);
 const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rnd = (a, b) => a + Math.random()*(b-a);
 const ease = k => 1 - (1-k)**3;
-const PL = { p:0, ver:0, n:0, u:0, meta:40, nivel:0, fx:[], cola:[], ocultos:new Set(), orb:[], raf:0, last:0, moonA:1, comet:0, ringK:1, moonK:1, auroraK:1, goldK:1, beat:0, chis:[] };
-const cv = $("#planeta"), cx = cv.getContext("2d");
+const mixC = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
+const PL = { p:0, ver:0, n:0, meta:40, nivel:0, fx:[], cola:[], ocultos:new Set(), raf:0, last:0, moonA:1, energia:0, enV:0, racha:0, dias:[], frases:[], fi:0, escena:0, escT:0, llegadas:[], prevN:null, px:0, py:0, tpx:0, tpy:0, ringA:0 };
+const cv = $("#vivo"), cx = cv.getContext("2d");
 let msgT;
-function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 2800); }
+function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 3200); }
 
+/* datos que alimentan la pantalla */
+const diaISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+function ventasDelDia(iso){ return new Set(S.ventas.filter(v => v.fecha === iso).map(v => v.pedido || v.id)).size; }
 function pintarPlaneta(){
-  const cur = curYM(), c = cfg();
-  PL.n = personasMes(cur); PL.u = unidadesMes(cur); PL.meta = c.meta;
+  const cur = curYM(), c = cfg(), hoy = ahora();
+  PL.n = personasMes(cur); PL.meta = c.meta;
   PL.p = Math.min(1, PL.n / PL.meta); PL.nivel = Math.min(10, Math.floor(PL.p*10 + 1e-9));
-  set("#plCab", `${MESES[cur%12]} ${Math.floor(cur/12)}`);
-  set("#plTit", !S.listo ? "Cargando…" : PL.n ? `${Math.round(PL.p*100)}% de la meta` : "Todavía no compró nadie este mes");
+  // últimos 14 días y racha
+  PL.dias = Array.from({length:14}, (_,i) => { const d = new Date(hoy); d.setDate(d.getDate() - (13 - i)); return ventasDelDia(diaISO(d)); });
+  let r = 0; for (let i = 13; i >= 0; i--){ if (PL.dias[i]) r++; else if (i === 13) continue; else break; } PL.racha = r;
+  const sem = PL.dias.slice(7).reduce((a,b) => a+b, 0);
+  PL.energia = Math.min(1, sem / Math.max(1, PL.meta/4.3));
+  // llegó una compra nueva mientras la pantalla estaba abierta
+  if (S.listo && PL.prevN !== null && PL.n > PL.prevN) for (let k = PL.prevN; k < PL.n; k++) PL.llegadas.push({slot:k, t0:performance.now() + (k - PL.prevN)*900, x0:rnd(0,1) < .5 ? -.05 : 1.05, y0:rnd(.15,.85)});
+  if (S.listo) PL.prevN = PL.n;
+  // frases: pocas, con los números reales
+  const falta = Math.max(0, PL.meta - PL.n), dMes = new Date(hoy.getFullYear(), hoy.getMonth()+1, 0).getDate(), d = hoy.getDate();
+  const ritmo = PL.n ? Math.round(PL.n / d * dMes) : 0, ing = resumen(cur).ing;
+  const ult = S.ventas.map(v => v.creado || v.fecha).filter(Boolean).sort().pop();
+  const F = [];
+  if (!PL.n) F.push("Toda colección empieza con una estampa.", "Hoy puede ser la primera del mes.");
+  else F.push(PL.n === 1 ? "Ya nos compró 1 persona este mes." : `Ya nos compraron ${PL.n} personas este mes.`);
+  if (falta && PL.n) F.push(falta === 1 ? "Falta 1 para la meta." : `Faltan ${falta} para la meta.`);
+  if (!falta) F.push("Meta cumplida. Lo que viene es extra.");
+  if (ritmo && falta) F.push(ritmo >= PL.meta ? `A este ritmo llegamos a ${ritmo}.` : `A este ritmo cerramos en ${ritmo}. Vamos por más.`);
+  if (PL.racha >= 2) F.push(`${PL.racha} días seguidos vendiendo.`);
+  if (ing) F.push(`Este mes ya entraron ${pesos(ing)}.`);
+  if (ult){ const h = (Date.now() - new Date(ult.length > 10 ? ult : ult + "T12:00:00").getTime()) / 36e5; if (h > 0 && h < 72) F.push(h < 1 ? "La última compra fue hace un rato." : h < 24 ? `La última compra fue hace ${Math.round(h)} h.` : "La última compra fue ayer."); }
+  F.push("Pequeñas cosas, todos los días.", "Cada venta es una historia que alguien va a guardar.", "Lo que hacemos hoy se nota a fin de mes.");
+  PL.frases = F;
+  set("#vvMes", `${MESES[cur%12]} ${Math.floor(cur/12)}`);
   set("#metaTxt", c.meta);
   $("#hitos").innerHTML = HITOS.map((h,i) => { const ok = i < PL.nivel;
     return `<button type="button" class="hito perf${ok?" ok":""}" data-i="${i+1}" ${ok?`title="${esc(h)}" aria-label="Ver de nuevo: ${esc(h)}"`:'aria-label="Todavía no" tabindex="-1"'}>${ok ? (i+1)*10 + "%" : "?"}</button>`; }).join("");
   $$(".hito.ok").forEach(b => b.onclick = () => lanzar(+b.dataset.i));
-  const ms = Array.from({length:6}, (_,i) => cur-5+i).map(m => ({m, n:personasMes(m)}));
-  const top = Math.max(c.meta, ...ms.map(x => x.n)) * 1.08;
-  $("#barras").innerHTML = ms.map(x => `<div class="b${x.m===cur?" cur":""}${x.n>=c.meta?" lleno":""}" title="${x.n} en ${esc(ymNom(x.m))}"><span>${x.n}</span><i style="height:${Math.max(3, x.n/top*100*0.82)}%"></i>${esc(MESES[x.m%12].slice(0,3))}</div>`).join("")
-    + `<div class="ml" style="bottom:calc(${c.meta/top*82}% + 20px)"><small>meta ${c.meta}</small></div>`;
-  const N = Math.min(PL.u, 160);
-  if (PL.orb.length !== N) PL.orb = Array.from({length:N}, (_,i) => ({a: i/N*Math.PI*2 + rnd(-.08,.08), r: rnd(.95,1.12), s: rnd(5,8), c: COLS_EST[i % COLS_EST.length], sp: rnd(.22,.32), rot: rnd(-.4,.4)}));
   if (S.listo){
     const key = "nuestrario-hitos-" + ymStr(cur); let visto = 0;
     try{ visto = +localStorage.getItem(key) || 0; }catch(e){}
@@ -575,25 +598,33 @@ function pintarPlaneta(){
     for (let i = visto + 1; i <= PL.nivel; i++) if (!PL.cola.includes(i)){ PL.cola.push(i); PL.ocultos.add(i); }
     try{ localStorage.setItem(key, String(PL.nivel)); }catch(e){}
   }
-  if (!PL.raf) PL.raf = requestAnimationFrame(loop);
+  if (!PL.raf){ PL.last = 0; PL.raf = requestAnimationFrame(loop); }
 }
-$("#planeta").onclick = () => PL.fx.push({tipo:0, t0:performance.now(), dur:1100});
 $("#irMenu").onclick = () => { location.hash = "menu"; };
 $("#metaEd").onclick = () => { const f = $("#metaF"); f.hidden = false; $("#metaEd").parentElement.hidden = true; f.querySelector("input").value = cfg().meta; f.querySelector("input").focus(); };
 $("#metaF").addEventListener("submit", async e => {
   e.preventDefault(); const v = Math.max(1, Math.round(+e.target.querySelector("input").value || 0));
   if (await escribir({op:"ajustes", data:{meta:v}})){ e.target.hidden = true; $("#metaEd").parentElement.hidden = false; toast(`Meta: ${v} por mes`); }
 });
+$("#vvFull").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast("Este navegador no deja usar pantalla completa acá.")); }catch(e){ toast("Este navegador no deja usar pantalla completa acá."); } };
+// los controles se esconden solos: queda solo el fondo
+let quietoT;
+function despertar(){ document.body.classList.remove("quieto"); clearTimeout(quietoT); quietoT = setTimeout(() => { if (vista === "inicio" && !$("#v-inicio").contains(document.activeElement)) document.body.classList.add("quieto"); }, 5000); }
+["pointermove","pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, despertar, {passive:true}));
+addEventListener("pointermove", e => { PL.tpx = e.clientX/innerWidth - .5; PL.tpy = e.clientY/innerHeight - .5; }, {passive:true});
+cv.addEventListener("click", () => PL.fx.push({tipo:0, t0:performance.now(), dur:1100}));
+// cada minuto y medio mira si hubo compras nuevas (solo con el inicio abierto)
+setInterval(async () => { if (vista === "inicio" && !document.hidden && token){ try{ cargar(await api()); }catch(e){} } }, 90000);
 
 function lanzar(i){
   const f = {tipo:i, t0:performance.now(), dur:[0,2200,3600,2600,3200,2600,4200,3000,3400,2600,5200][i]};
-  if (i === 2) f.par = Array.from({length:70}, () => ({x:rnd(0,1), y:rnd(-.6,0), v:rnd(.25,.45), w:rnd(1,3), c:COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
-  if (i === 4) f.par = Array.from({length:7}, () => ({d:rnd(0,.6), y:rnd(.05,.5), x:rnd(.3,1.1)}));
-  if (i === 6) f.par = Array.from({length:5}, (_,k) => ({d:k*.15+rnd(0,.05), x:rnd(.12,.88), y:rnd(.12,.45), c:COLS_EST[k%8], ps:Array.from({length:42}, () => ({a:rnd(0,Math.PI*2), v:rnd(.5,1)}))}));
-  if (i === 9) f.par = Array.from({length:40}, () => ({a:rnd(0,Math.PI*2), v:rnd(.6,1.4), c:COLS_EST[Math.floor(rnd(0,8))]}));
-  if (i === 10) f.par = Array.from({length:150}, () => ({x:rnd(0,1), y:rnd(-1,0), v:rnd(.2,.45), w:rnd(1,3), c:rnd(0,1)<.5 ? "#E9C46A" : COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
+  if (i === 2) f.par = Array.from({length:90}, () => ({x:rnd(0,1), y:rnd(-.6,0), v:rnd(.25,.45), w:rnd(1,3), c:COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
+  if (i === 4) f.par = Array.from({length:9}, () => ({d:rnd(0,.6), y:rnd(.05,.5), x:rnd(.3,1.1)}));
+  if (i === 6) f.par = Array.from({length:6}, (_,k) => ({d:k*.13+rnd(0,.05), x:rnd(.12,.88), y:rnd(.12,.45), c:COLS_EST[k%8], ps:Array.from({length:46}, () => ({a:rnd(0,Math.PI*2), v:rnd(.5,1)}))}));
+  if (i === 9) f.par = Array.from({length:50}, () => ({a:rnd(0,Math.PI*2), v:rnd(.6,1.4), c:COLS_EST[Math.floor(rnd(0,8))]}));
+  if (i === 10) f.par = Array.from({length:180}, () => ({x:rnd(0,1), y:rnd(-1,0), v:rnd(.2,.45), w:rnd(1,3), c:rnd(0,1)<.5 ? "#E9C46A" : COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
   PL.ocultos.delete(i);
-  PL.fx.push(f); avisoPl(HITOS[i-1]);
+  PL.fx.push(f); avisoPl(HITOS[i-1]); despertar();
 }
 
 function loop(now){
@@ -611,226 +642,321 @@ function estampa(x, y, w, col, rot, alpha){
   cx.fillStyle = col; cx.fillRect(-w/2, -w*.62, w, w*1.24); cx.restore();
 }
 
+/* el cielo según la hora: [hora, color de arriba, color de abajo] */
+const CIELO = [[0,[12,22,34],[26,40,56]],[4.5,[16,26,44],[44,48,74]],[6.2,[104,128,170],[236,186,160]],[7.5,[176,210,230],[246,222,204]],[10,[198,226,238],[240,246,247]],
+  [15,[190,222,236],[242,246,244]],[17.6,[214,196,170],[248,226,200]],[19.2,[92,92,134],[234,160,132]],[20.6,[30,40,70],[70,66,98]],[22,[14,24,38],[30,42,58]],[24,[12,22,34],[26,40,56]]];
+function cielo(h){
+  for (let i = 0; i < CIELO.length-1; i++){ const a = CIELO[i], b = CIELO[i+1]; if (h >= a[0] && h <= b[0]){ const k = (h - a[0])/(b[0]-a[0]), s = k*k*(3-2*k); return [mixC(a[1], b[1], s), mixC(a[2], b[2], s)]; } }
+  return [CIELO[0][1], CIELO[0][2]];
+}
+const ESCENAS = ["calma", "constelación", "pulso", "polvo", "cintas"];
+const SPR = Object.fromEntries([["blanca","255,255,255"],["calida","255,214,140"]].map(([k, c]) => {
+  const n = document.createElement("canvas"); n.width = n.height = 64; const x = n.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+  g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(.35, `rgba(${c},.45)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return [k, n]; }));
+
 function dibujar(t, dt, now){
-  if (!PL.temaT || now - PL.temaT > 1000){ PL.temaT = now; const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255,255,255]; PL.tema = (+m[0] + +m[1] + +m[2]) < 300 ? "oscuro" : "claro"; }
-  const W = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
-  if (!W) return;
-  if (cv.width !== Math.round(W*dpr)){ cv.width = cv.height = Math.round(W*dpr); }
-  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,W);
-  const C = W/2, Rb = W*.25;
-  PL.ver += (Math.max(PL.p, PL.n ? .06 : .03) - PL.ver) * Math.min(1, dt*2.2);
-  // efectos persistentes según el nivel (se esconden hasta que su animación se estrena)
+  const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1);
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); PL.motas = null; PL.estrellas = null; }
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  const d0 = ahora(), hora = d0.getHours() + d0.getMinutes()/60 + d0.getSeconds()/3600;
+  PL.enV += (PL.energia - PL.enV) * Math.min(1, dt*.5);
+  PL.ver += (Math.max(PL.p, PL.n ? .06 : .03) - PL.ver) * Math.min(1, dt*1.5);
+  PL.px += (PL.tpx - PL.px) * Math.min(1, dt*2); PL.py += (PL.tpy - PL.py) * Math.min(1, dt*2);
   const tiene = i => PL.nivel >= i && !PL.ocultos.has(i);
-  PL.ringK = PL.moonK = PL.auroraK = PL.goldK = 1; PL.beat = 0;
+  let moonK = 1, auroraK = 1, goldK = 1, beatFx = 0;
   const vivos = [];
   for (const f of PL.fx){
     const k = (now - f.t0) / f.dur; if (k >= 1) continue; vivos.push(f); f.k = Math.max(0, k);
-    if (f.tipo === 3) PL.moonK = ease(f.k);
-    if (f.tipo === 5) PL.ringK = ease(f.k);
-    if (f.tipo === 7) PL.auroraK = ease(f.k);
-    if (f.tipo === 10) PL.goldK = ease(Math.min(1, f.k*1.6));
-    if (f.tipo === 9) PL.beat = Math.max(0, Math.sin(f.k*Math.PI*6)) * (1-f.k);
+    if (f.tipo === 3) moonK = ease(f.k);
+    if (f.tipo === 7) auroraK = ease(f.k);
+    if (f.tipo === 10) goldK = ease(Math.min(1, f.k*1.6));
+    if (f.tipo === 9) beatFx = Math.max(0, Math.sin(f.k*Math.PI*6)) * (1-f.k);
   }
   PL.fx = vivos;
-  const R = Rb * (1 + PL.beat*.07);
-  const oro = tiene(10) ? PL.goldK : 0;
+  const oro = tiene(10) ? goldK : 0;
 
-  // flota: la esfera sube y baja despacio; la sombra del piso no se mueve
-  const bob = calma ? 0 : Math.sin(t*.8)*R*.035;
-  let g = cx.createRadialGradient(C, C + R*1.42, 0, C, C + R*1.42, R*1.05);
-  g.addColorStop(0, `rgba(60,78,78,${.2 - bob/R*.8})`); g.addColorStop(1, "rgba(60,78,78,0)");
-  cx.save(); cx.translate(C, C + R*1.42); cx.scale(1, .14); cx.translate(-C, -(C + R*1.42)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, C + R*1.42, R*1.05, 0, Math.PI*2); cx.fill(); cx.restore();
-  cx.save(); cx.translate(0, bob);
-  // halo
-  const calido = Math.min(1, PL.ver*2.2), mix = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
-  const nucleo = oro ? mix(mix([156,203,218],[255,158,108],calido), [240,190,80], oro) : mix([156,203,218],[255,158,108],calido);
-  g = cx.createRadialGradient(C, C, R*.7, C, C, R*1.9);
-  g.addColorStop(0, `rgba(${nucleo},${.16 + .14*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
-  cx.fillStyle = g; cx.fillRect(0,-R,W,W+R*2);
-  // aurora
-  if (tiene(7)){
-    for (let k = 0; k < 3; k++){
-      const a = .16 * PL.auroraK * (0.7 + .3*Math.sin(t*1.3 + k*2));
-      const gr = cx.createRadialGradient(C, C, R*.95, C, C, R*(1.45 + .12*Math.sin(t*.9+k)));
-      const hue = (150 + k*60 + t*20) % 360;
-      gr.addColorStop(0, `hsla(${hue},70%,65%,${a})`); gr.addColorStop(1, `hsla(${hue},70%,65%,0)`);
-      cx.save(); cx.translate(C, C); cx.rotate(t*.15 + k*2.1); cx.scale(1, .82); cx.fillStyle = gr; cx.beginPath(); cx.arc(0, 0, R*1.6, 0, Math.PI*2); cx.fill(); cx.restore();
+  // 1. cielo
+  let [arriba, abajo] = cielo(hora);
+  const calor = PL.enV*.18; arriba = mixC(arriba, [246,206,170], calor*.5); abajo = mixC(abajo, [250,214,180], calor);
+  const lum = (arriba[0]+arriba[1]+arriba[2] + abajo[0]+abajo[1]+abajo[2]) / 6, noche = Math.max(0, Math.min(1, (120 - lum)/70));
+  const oscuro = lum < 140;
+  if (document.body.dataset.cielo !== (oscuro ? "oscuro" : "claro")) document.body.dataset.cielo = oscuro ? "oscuro" : "claro";
+  let g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `rgb(${arriba})`); g.addColorStop(1, `rgb(${abajo})`);
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+
+  // 2. estrellas de noche, rayos de luz de día
+  if (!PL.estrellas) PL.estrellas = Array.from({length:Math.round(W*H/5200)}, () => ({x:rnd(0,1), y:rnd(0,.85)**1.4, s:rnd(.4,1.6), f:rnd(0,6.28), v:rnd(.5,2)}));
+  if (noche > .02){
+    for (const s of PL.estrellas){
+      const a = noche * (.35 + .65*Math.max(0, Math.sin(t*s.v + s.f))) * (1 - s.y*.6);
+      cx.fillStyle = `rgba(255,255,245,${a})`; cx.fillRect(s.x*W - PL.px*8, s.y*H - PL.py*8, s.s, s.s);
     }
+    if (!calma && Math.random() < dt*.05*noche) PL.fx.push({tipo:4, t0:now, dur:1800, par:[{d:0, y:rnd(.04,.3), x:rnd(.4,1.1)}], amb:1});
   }
-  // órbita: estampas (las de atrás primero)
-  const tilt = -.2, ct = Math.cos(tilt), st = Math.sin(tilt);
-  const pos = (a, rx, ry, tl) => { const x = Math.cos(a)*rx, y = Math.sin(a)*ry, c2 = Math.cos(tl), s2 = Math.sin(tl); return [C + x*c2 - y*s2, C + x*s2 + y*c2, Math.sin(a)]; };
-  for (const o of PL.orb) o.a += o.sp*dt*(calma ? 0 : 1);
-  const orbita = frente => {
-    if (!PL.orb.length && !frente){ cx.save(); cx.translate(C, C); cx.rotate(tilt); cx.setLineDash([3,7]); cx.strokeStyle = "rgba(122,136,136,.35)"; cx.beginPath(); cx.ellipse(0, 0, R*1.6, R*.48, 0, Math.PI, Math.PI*2); cx.stroke(); cx.restore(); }
-    if (!PL.orb.length && frente){ cx.save(); cx.translate(C, C); cx.rotate(tilt); cx.setLineDash([3,7]); cx.strokeStyle = "rgba(122,136,136,.35)"; cx.beginPath(); cx.ellipse(0, 0, R*1.6, R*.48, 0, 0, Math.PI); cx.stroke(); cx.restore(); }
-    for (const o of PL.orb){
-      const [x, y, d] = pos(o.a, R*1.6*o.r, R*.48*o.r, tilt);
-      if ((d > 0) !== frente) continue;
-      estampa(x, y, o.s*(.75 + .35*(d+1)/2), o.c, o.rot + o.a*.3, .55 + .45*(d+1)/2);
-    }
-  };
-  // anillo
-  const anillo = frente => {
-    if (!tiene(5)) return;
-    cx.save(); cx.translate(C, C); cx.rotate(.32);
+  const dia = 1 - noche;
+  if (dia > .05){
+    cx.save(); cx.globalCompositeOperation = "lighter";
     for (let k = 0; k < 4; k++){
-      cx.strokeStyle = oro ? `rgba(233,196,106,${.55 - k*.1})` : `rgba(${[227,185,167,156][k]},${[180,167,201,203][k]},${[122,214,168,218][k]},${.65 - k*.08})`;
-      cx.lineWidth = R*.05; cx.beginPath();
-      cx.ellipse(0, 0, R*(1.32 + k*.1)*PL.ringK, R*(.28 + k*.02)*PL.ringK, 0, frente ? 0 : Math.PI, frente ? Math.PI : Math.PI*2); cx.stroke();
+      const ang = -.55 + k*.16 + Math.sin(t*.07 + k*1.7)*.05, a = dia*(.05 + .03*Math.sin(t*.25 + k*2));
+      cx.save(); cx.translate(W*(.12 + k*.05) + PL.px*-20, -H*.08); cx.rotate(ang);
+      const gr = cx.createLinearGradient(0, 0, 0, H*1.3); gr.addColorStop(0, `rgba(255,248,232,${a})`); gr.addColorStop(1, "rgba(255,248,232,0)");
+      cx.fillStyle = gr; cx.beginPath(); cx.moveTo(-W*.02, 0); cx.lineTo(W*.02, 0); cx.lineTo(W*(.09 + k*.02), H*1.3); cx.lineTo(-W*(.05 + k*.01), H*1.3); cx.closePath(); cx.fill(); cx.restore();
     }
     cx.restore();
+  }
+
+  // 3. motas: polen al sol, luciérnagas de noche (dan la sensación de aire vivo)
+  if (!PL.motas) PL.motas = Array.from({length:Math.round(W*H/26000) + 18}, () => ({x:rnd(0,1), y:rnd(0,1), r:rnd(1,3.4), z:rnd(.3,1), f:rnd(0,6.28), vx:rnd(-.008,.008), vy:rnd(-.022,-.006)}));
+  cx.save();
+  for (const m of PL.motas){
+    m.x += m.vx*dt*(calma?0:1) + Math.sin(t*.3 + m.f)*.0002; m.y += m.vy*dt*(calma?0:1)*(1 + PL.enV);
+    if (m.y < -.05){ m.y = 1.05; m.x = rnd(0,1); } if (m.x < -.05) m.x = 1.05; if (m.x > 1.05) m.x = -.05;
+    const x = m.x*W - PL.px*40*m.z, y = m.y*H - PL.py*40*m.z, tw = .5 + .5*Math.sin(t*(1 + m.z) + m.f);
+    const sz = (m.r*4*m.z + 2)*2;
+    cx.globalAlpha = (noche > .5 ? .6 : .55) * tw * m.z; cx.drawImage(noche > .5 ? SPR.calida : SPR.blanca, x - sz/2, y - sz/2, sz, sz);
+  }
+
+  cx.restore();
+  // 4. la esfera: luz propia que ilumina todo y late como un corazón
+  const R = Math.min(W*.3, H*.21, 240), C = W/2 + PL.px*-14, CY = H*.45 + PL.py*-10;
+  const periodo = 1.55 - .55*PL.enV, fase = (t % periodo)/periodo;
+  const latido = Math.exp(-((fase-.08)**2)/.0018) + .6*Math.exp(-((fase-.24)**2)/.0025);
+  const nucleo = oro ? mixC(mixC([156,203,218],[255,158,108],Math.min(1,PL.ver*2.2)), [240,190,80], oro) : mixC([156,203,218],[255,158,108], Math.min(1, PL.ver*2.2));
+  const brillo = .55 + .45*PL.ver + .25*PL.enV;
+  g = cx.createRadialGradient(C, CY, R*.4, C, CY, Math.max(W,H)*.75);
+  g.addColorStop(0, `rgba(${nucleo},${(.22 + .1*latido)*brillo})`); g.addColorStop(.35, `rgba(${nucleo},${.08*brillo})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  // sombra en el piso
+  g = cx.createRadialGradient(C, CY + R*1.55, 0, C, CY + R*1.55, R*1.2);
+  g.addColorStop(0, `rgba(${oscuro ? "0,0,0" : "50,66,66"},${oscuro ? .35 : .18})`); g.addColorStop(1, "rgba(0,0,0,0)");
+  cx.save(); cx.translate(C, CY + R*1.55); cx.scale(1, .14); cx.translate(-C, -(CY + R*1.55)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY + R*1.55, R*1.2, 0, Math.PI*2); cx.fill(); cx.restore();
+
+  // escena que rota cada 40 segundos
+  PL.escT += dt; if (PL.escT > 40){ PL.escT = 0; PL.escena = (PL.escena + 1) % ESCENAS.length; }
+  const esc = ESCENAS[PL.escena], escK = Math.min(1, PL.escT/3, (40 - PL.escT)/3);
+  if (esc === "cintas" || (tiene(7))){
+    const k = esc === "cintas" ? escK : 0, kk = Math.max(k, tiene(7) ? .7*auroraK : 0);
+    for (let j = 0; j < 3; j++){
+      cx.beginPath();
+      for (let x = 0; x <= W; x += 12){ const y = H*(.16 + j*.07) + Math.sin(x*.004 + t*.4 + j*2)*H*.05 + Math.sin(x*.011 - t*.6 + j)*H*.018; x ? cx.lineTo(x, y) : cx.moveTo(x, y); }
+      const hue = (160 + j*55 + t*8) % 360;
+      cx.strokeStyle = `hsla(${hue},70%,${oscuro ? 68 : 60}%,${.18*kk})`; cx.lineWidth = H*.05; cx.lineCap = "round"; cx.stroke();
+    }
+  }
+  if (esc === "pulso" && escK > 0){
+    for (let j = 0; j < 3; j++){ const k = ((t*.45 + j/3) % 1); cx.strokeStyle = `rgba(${nucleo},${(1-k)*.45*escK})`; cx.lineWidth = 2; cx.beginPath(); cx.arc(C, CY, R*(1.05 + k*2.4), 0, Math.PI*2); cx.stroke(); }
+  }
+
+  // anillo-álbum de la meta: una estampilla por venta
+  const slots = Math.min(PL.meta, 60), porSlot = PL.meta / slots, llenos = Math.floor(PL.n / porSlot);
+  PL.ringA += dt*(.05 + .08*PL.enV)*(calma?0:1);
+  const rx = Math.min(R*1.85, W*.46), ry = R*.5, tilt = -.12;
+  const slotPos = i => { const a = PL.ringA + i/slots*Math.PI*2, x = Math.cos(a)*rx, y = Math.sin(a)*ry; return [C + x*Math.cos(tilt) - y*Math.sin(tilt), CY + x*Math.sin(tilt) + y*Math.cos(tilt), Math.sin(a), a]; };
+  const llegando = new Set(PL.llegadas.map(l => l.slot));
+  const anillo = frente => {
+    const sw = Math.max(7, R*.085);
+    for (let i = 0; i < slots; i++){
+      const [x, y, dz] = slotPos(i); if ((dz > 0) !== frente) continue;
+      const sc = .7 + .45*(dz+1)/2, w = sw*sc, al = .45 + .55*(dz+1)/2;
+      if (i < llenos && !llegando.has(i)){
+        if (tiene(5)){ cx.fillStyle = `rgba(255,220,140,${.25*al})`; cx.beginPath(); cx.arc(x, y, w*1.1, 0, Math.PI*2); cx.fill(); }
+        estampa(x, y, w, oro ? (i % 2 ? "#E9C46A" : "#F3D27A") : COLS_EST[i % COLS_EST.length], Math.sin(i*7.1)*.2, al);
+      } else if (i === llenos){
+        const pul = .5 + .5*Math.sin(t*3);
+        cx.save(); cx.translate(x, y); cx.globalAlpha = al;
+        cx.shadowColor = `rgba(${nucleo},.9)`; cx.shadowBlur = 10 + 10*pul;
+        cx.strokeStyle = oscuro ? "rgba(255,255,255,.9)" : "rgba(60,72,72,.75)"; cx.lineWidth = 1.5; cx.setLineDash([2.5,2.5]);
+        cx.strokeRect(-w*.55*(1+.12*pul), -w*.68*(1+.12*pul), w*1.1*(1+.12*pul), w*1.36*(1+.12*pul)); cx.restore();
+      } else {
+        cx.save(); cx.translate(x, y); cx.globalAlpha = al*.5; cx.strokeStyle = oscuro ? "rgba(255,255,255,.55)" : "rgba(60,72,72,.4)"; cx.lineWidth = 1; cx.setLineDash([2,3]);
+        cx.strokeRect(-w*.5, -w*.62, w, w*1.24); cx.restore();
+      }
+    }
   };
-  // luna
-  PL.moonA += dt*.45*(calma ? 0 : 1);
+  // luna (30%)
+  PL.moonA += dt*.35*(calma?0:1);
   const luna = frente => {
     if (!tiene(3)) return;
-    const k = PL.moonK, [x0, y0, d] = pos(PL.moonA, R*2.05, R*.62, .4);
-    if ((d > 0) !== frente) return;
-    const x = C + (x0 - C)*(1 + 2*(1-k)), y = C + (y0 - C)*(1 + 2*(1-k)), r = R*.13*(.8 + .3*(d+1)/2)*k;
+    const a = PL.moonA, dz = Math.sin(a); if ((dz > 0) !== frente) return;
+    const k = moonK, x0 = Math.cos(a)*R*2.6, y0 = Math.sin(a)*R*.9, x = C + (x0*.94 - y0*.34)*(1 + 2*(1-k)), y = CY + (x0*.34 + y0*.94)*(1 + 2*(1-k)), r = R*.14*(.8 + .3*(dz+1)/2)*k;
     if (r <= 0) return;
-    const gl = cx.createRadialGradient(x - r*.4, y - r*.4, r*.1, x, y, r);
-    gl.addColorStop(0, "#FFFFFF"); gl.addColorStop(1, "#AEB9BA");
+    const gl = cx.createRadialGradient(x - r*.4, y - r*.4, r*.1, x, y, r); gl.addColorStop(0, "#FFFFFF"); gl.addColorStop(1, "#AEB9BA");
     cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill();
-    cx.fillStyle = "rgba(79,95,95,.18)"; cx.beginPath(); cx.arc(x + r*.25, y + r*.1, r*.22, 0, Math.PI*2); cx.arc(x - r*.3, y + r*.35, r*.13, 0, Math.PI*2); cx.fill();
   };
-  orbita(false); anillo(false); luna(false);
+  anillo(false); luna(false);
 
-  // cuerpo apenas insinuado: la forma la dan las partículas
-  g = cx.createRadialGradient(C, C, R*.2, C, C, R*1.05);
-  g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(.85, "rgba(255,255,255,.16)"); g.addColorStop(1, "rgba(255,255,255,0)");
-  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C, R*1.05, 0, Math.PI*2); cx.fill();
-  // brillo interior: crece con la meta
-  const respira = 1 + .035*Math.sin(t*1.4), gR = R*(.22 + .9*PL.ver)*respira;
-  g = cx.createRadialGradient(C, C + R*.04, 0, C, C + R*.04, gR);
-  g.addColorStop(0, `rgba(${nucleo},${.38 + .3*PL.ver})`); g.addColorStop(.5, `rgba(${nucleo},${.12 + .16*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
-  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C + R*.04, gR, 0, Math.PI*2); cx.fill();
-  // remolino de partículas: giran alrededor de un eje inclinado, más rápido en el ecuador
+  // cuerpo apenas insinuado + núcleo que late
+  const Rl = R*(1 + .018*latido + .07*beatFx);
+  g = cx.createRadialGradient(C, CY, Rl*.2, C, CY, Rl*1.05);
+  g.addColorStop(0, "rgba(255,255,255,.08)"); g.addColorStop(.85, "rgba(255,255,255,.14)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, Rl*1.05, 0, Math.PI*2); cx.fill();
+  const gR = Rl*(.26 + .86*PL.ver)*(1 + .06*latido);
+  g = cx.createRadialGradient(C, CY, 0, C, CY, gR);
+  g.addColorStop(0, `rgba(${nucleo},${.45 + .3*PL.ver + .15*latido})`); g.addColorStop(.5, `rgba(${nucleo},${.14 + .16*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, gR, 0, Math.PI*2); cx.fill();
+
+  // remolino de partículas
   if (!PL.pts){
     PL.pts = [];
     const add = (n, f) => { for (let q = 0; q < n; q++) PL.pts.push(f()); };
     const lat = () => Math.asin(rnd(-1,1));
-    add(2600, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(.97,1.03), s:rnd(.8,1.8), cap:0}));
-    add(700, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(1.03,1.12), s:rnd(.6,1.4), cap:0}));
-    add(800, () => ({lon:rnd(0,6.283), lat:lat(), r:Math.cbrt(Math.random())*.95, s:rnd(.7,1.6), cap:0}));
-    add(650, () => ({lon:rnd(0,6.283), lat:rnd(-.32,.32)*Math.random(), r:rnd(1.18,1.75), s:rnd(.6,1.5), cap:1}));
+    add(2300, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(.97,1.03), s:rnd(.8,1.8), cap:0}));
+    add(600, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(1.03,1.12), s:rnd(.6,1.4), cap:0}));
+    add(700, () => ({lon:rnd(0,6.283), lat:lat(), r:Math.cbrt(Math.random())*.95, s:rnd(.7,1.6), cap:0}));
+    add(600, () => ({lon:rnd(0,6.283), lat:rnd(-.32,.32)*Math.random(), r:rnd(1.25,1.65), s:rnd(.6,1.5), cap:1}));
     PL.cubos = Array.from({length:20}, () => []);
   }
-  const oscuro = PL.tema === "oscuro", vel = calma ? 0 : 1, esc2 = W/560;
-  const ejes = [[.38, -.22], [.62, .18]].map(([a, b]) => [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]);
+  const vel = (calma ? 0 : 1)*(.7 + .9*PL.enV), esc2 = R/110;
+  const ejes = [[.38 + Math.sin(t*.05)*.1, -.22], [.62, .18 + Math.sin(t*.04)*.1]].map(([a, b]) => [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]);
   for (const c of PL.cubos) c.length = 0;
+  const frenteXY = [];
+  const polvo = esc === "polvo" ? escK : 0;
   for (const q of PL.pts){
     const cl = Math.cos(q.lat);
     q.lon += dt*vel*(q.cap ? .35 + .8/q.r : .8 + 1.5*cl + (q.r < .95 ? .4 : 0));
     const ola = q.cap ? Math.sin(q.lon*2 + t*.7)*.05 : Math.sin(q.lon*3 - t*1.2)*.035*cl;
     const la = q.lat + ola, cla = Math.cos(la);
-    let x = cla*Math.cos(q.lon)*q.r, y = Math.sin(la)*q.r, z = cla*Math.sin(q.lon)*q.r;
+    let rr = q.r;
+    if (polvo && !q.cap && q.r > .96){ const ph = ((t*.25 + q.lon*.159) % 1); rr = q.r + polvo*ph*ph*.9; }
+    const x = cla*Math.cos(q.lon)*rr, y = Math.sin(la)*rr, z = cla*Math.sin(q.lon)*rr;
     const [ca, sa, cb, sb] = ejes[q.cap];
-    let y1 = y*ca - z*sa, z1 = y*sa + z*ca;
+    let y1 = y*ca - z*sa; const z1 = y*sa + z*ca;
     const x1 = x*cb - y1*sb; y1 = x*sb + y1*cb;
-    const f = (z1/q.r + 1)/2, cal = Math.hypot(x1, y1)*R < gR*.85 && !q.cap ? 10 : 0;
-    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*(q.cap ? 6 : 10))))].push(C + x1*R, C + y1*R, q.s*(.55 + .75*f)*esc2);
+    const f = (z1/rr + 1)/2, cal = Math.hypot(x1, y1)*Rl < gR*.85 && !q.cap ? 10 : 0;
+    const px = C + x1*Rl, py = CY + y1*Rl;
+    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*(q.cap ? 6 : 10))))].push(px, py, q.s*(.55 + .75*f)*esc2);
+    if (esc === "constelación" && f > .7 && !q.cap && q.r > .96 && frenteXY.length < 520) frenteXY.push(px, py);
+  }
+  if (frenteXY.length && escK > 0){
+    cx.strokeStyle = oscuro ? `rgba(255,255,255,${.22*escK})` : `rgba(70,90,95,${.22*escK})`; cx.lineWidth = .6; cx.beginPath();
+    const lim = (R*.16)**2;
+    for (let i = 0; i < frenteXY.length; i += 2) for (let j = i + 2; j < Math.min(frenteXY.length, i + 40); j += 2){
+      const dx = frenteXY[i] - frenteXY[j], dy = frenteXY[i+1] - frenteXY[j+1];
+      if (dx*dx + dy*dy < lim){ cx.moveTo(frenteXY[i], frenteXY[i+1]); cx.lineTo(frenteXY[j], frenteXY[j+1]); }
+    }
+    cx.stroke();
   }
   PL.cubos.forEach((c, b) => {
     if (!c.length) return;
     const lvl = (b % 10 + .5)/10, warm = b >= 10;
-    cx.fillStyle = warm ? `rgba(${mix([255,255,255], nucleo, .75)},${.12 + .78*lvl})`
+    cx.fillStyle = warm ? `rgba(${mixC([255,255,255], nucleo, .75)},${.12 + .78*lvl})`
       : oscuro ? `rgba(${lvl > .55 ? "255,255,255" : "176,190,193"},${.1 + .8*lvl})`
       : `rgba(${lvl > .7 ? "255,255,255" : lvl > .4 ? "150,166,170" : "112,130,134"},${lvl > .7 ? .95 : .18 + .7*lvl})`;
     for (let k = 0; k < c.length; k += 3){ const z = c[k+2]; cx.fillRect(c[k] - z/2, c[k+1] - z/2, z, z); }
   });
-  anillo(true); luna(true); orbita(true);
-  // chispitas permanentes (90%)
+
+  anillo(true); luna(true);
+
+  // racha: 14 puntitos arriba de la esfera, uno por día (hoy late)
+  for (let i = 0; i < 14; i++){
+    const a = -Math.PI/2 + (i - 6.5)*.085, x = C + Math.cos(a)*R*1.32, y = CY + Math.sin(a)*R*1.32, on = PL.dias[i] > 0, hoy = i === 13;
+    const r = (on ? 3.2 : 2) * (hoy ? 1 + .35*Math.sin(t*4) : 1) * (R/110);
+    cx.fillStyle = on ? `rgba(${nucleo},.95)` : (oscuro ? "rgba(255,255,255,.28)" : "rgba(60,72,72,.25)");
+    if (on){ cx.shadowColor = `rgba(${nucleo},.9)`; cx.shadowBlur = 8; }
+    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill(); cx.shadowBlur = 0;
+  }
+
+  // chispas permanentes (90%) y cometa (80%)
   if (tiene(9)){
-    if (PL.chis.length < 26) PL.chis = Array.from({length:26}, () => ({a:rnd(0,Math.PI*2), r:rnd(1.25,2.1), f:rnd(0,6), s:rnd(2,4)}));
+    if (!PL.chis) PL.chis = Array.from({length:30}, () => ({a:rnd(0,Math.PI*2), r:rnd(1.3,2.4), f:rnd(0,6), s:rnd(2,4)}));
     for (const s of PL.chis){
-      const al = Math.max(0, Math.sin(t*2 + s.f)), x = C + Math.cos(s.a + t*.05)*R*s.r, y = C + Math.sin(s.a + t*.05)*R*s.r*.9;
-      cx.fillStyle = `rgba(255,236,170,${al*.9})`; cx.beginPath();
-      cx.moveTo(x, y - s.s*2); cx.lineTo(x + s.s*.5, y); cx.lineTo(x, y + s.s*2); cx.lineTo(x - s.s*.5, y); cx.closePath(); cx.fill();
+      const al = Math.max(0, Math.sin(t*2 + s.f)), x = C + Math.cos(s.a + t*.05)*R*s.r, y = CY + Math.sin(s.a + t*.05)*R*s.r*.85;
+      cx.fillStyle = `rgba(255,236,170,${al*.9})`; cx.beginPath(); cx.moveTo(x, y - s.s*2); cx.lineTo(x + s.s*.5, y); cx.lineTo(x, y + s.s*2); cx.lineTo(x - s.s*.5, y); cx.closePath(); cx.fill();
     }
   }
-  // cometa permanente desde el 80%: uno chiquito cada tanto
-  if (tiene(8)) cometa(((t*.08) % 1), .5, C, R, 18);
-  // efectos de un rato
-  for (const f of PL.fx) efecto(f, C, R, W, t);
-  cx.restore();
+  if (tiene(8)) cometa(((t*.06) % 1), .55, C, CY, R, 22);
+
+  // compras nuevas: la estampilla entra volando y se pega en su lugar del anillo
+  PL.llegadas = PL.llegadas.filter(l => {
+    const k = (now - l.t0)/1600; if (k < 0) return true; if (k >= 1){ PL.fx.push({tipo:0, t0:now, dur:900, x:slotPos(l.slot)[0], y:slotPos(l.slot)[1]}); return false; }
+    const [tx, ty] = slotPos(l.slot), e = ease(k), sx = l.x0*W, sy = l.y0*H;
+    const x = sx + (tx - sx)*e, y = sy + (ty - sy)*e - Math.sin(k*Math.PI)*H*.18;
+    for (let j = 1; j < 8; j++){ const kk = Math.max(0, k - j*.025), ee = ease(kk); cx.fillStyle = `rgba(${nucleo},${.5*(1 - j/8)})`; cx.beginPath(); cx.arc(sx + (tx - sx)*ee, sy + (ty - sy)*ee - Math.sin(kk*Math.PI)*H*.18, 4*(1 - j/8) + 1, 0, Math.PI*2); cx.fill(); }
+    estampa(x, y, Math.max(9, R*.11)*(1.6 - .6*e), COLS_EST[l.slot % COLS_EST.length], k*8, 1);
+    if (k < .05) avisoPl("¡Nueva compra!");
+    return true;
+  });
+
+  // efectos de un rato (hitos, toques, estrellas fugaces)
+  for (const f of PL.fx) efecto(f, C, CY, R, W, H);
+
   // número: quieto y arriba de todo
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  cx.fillStyle = oscuro ? "#F2F6F6" : "#3C4848"; cx.shadowColor = oscuro ? "rgba(20,30,30,.8)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 14;
-  cx.font = `400 ${R*.62}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.07);
+  cx.fillStyle = oscuro ? "#F2F6F6" : "#2F3B3B"; cx.shadowColor = oscuro ? "rgba(10,20,25,.7)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 16;
+  cx.font = `400 ${R*.66}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", W/2, H*.45 - R*.05);
   cx.shadowBlur = 0;
-  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "#C9D4D4" : "#56676A";
-  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.34);
-  cx.fillText(`meta ${PL.meta}`, C, C + R*.5);
+  cx.font = `${Math.max(12, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "rgba(235,242,242,.85)" : "rgba(47,59,59,.75)";
+  cx.fillText(`de ${PL.meta}`, W/2, H*.45 + R*.36);
 
-}
-
-function cometa(k, alpha, C, R, largo){
-  const pts = [];
-  for (let j = 0; j < largo; j++){
-    const a = (k - j*.006) * Math.PI*2, x = C + Math.cos(a)*R*2.3, y = C + Math.sin(a)*R*1.05;
-    pts.push([x, y]);
+  // frase que cambia cada 12 segundos
+  if (PL.frases.length){
+    const per = 12, k = (t % per)/per, idx = Math.floor(t/per) % PL.frases.length;
+    const al = Math.min(1, k*6, (1 - k)*6);
+    cx.globalAlpha = al; cx.font = `400 ${Math.max(18, Math.min(30, W*.026))}px Gloock, Georgia, serif`;
+    cx.fillStyle = oscuro ? "rgba(240,246,246,.92)" : "rgba(47,59,59,.85)";
+    cx.fillText(PL.frases[idx], W/2, Math.min(document.body.classList.contains("quieto") ? H - 60 : H - 260, CY + R*1.75) + (1 - Math.min(1, k*6))*8);
+    cx.globalAlpha = 1;
   }
-  pts.forEach(([x,y], j) => { cx.fillStyle = `rgba(255,250,235,${alpha*(1 - j/largo)})`; cx.beginPath(); cx.arc(x, y, R*.03*(1 - j/largo) + .6, 0, Math.PI*2); cx.fill(); });
 }
 
-function efecto(f, C, R, W, t){
-  const k = f.k;
+function cometa(k, alpha, C, CY, R, largo){
+  for (let j = 0; j < largo; j++){
+    const a = (k - j*.006) * Math.PI*2, x = C + Math.cos(a)*R*2.9, y = CY + Math.sin(a)*R*1.2;
+    cx.fillStyle = `rgba(255,250,235,${alpha*(1 - j/largo)})`; cx.beginPath(); cx.arc(x, y, R*.03*(1 - j/largo) + .6, 0, Math.PI*2); cx.fill();
+  }
+}
+
+function efecto(f, C, CY, R, W, H){
+  const k = f.k ?? 0;
   if (f.tipo === 0 || f.tipo === 1 || f.tipo === 7){
-    const n = f.tipo === 0 ? 1 : 3;
+    const n = f.tipo === 0 ? 1 : 3, ox = f.x ?? C, oy = f.y ?? CY, r0 = f.x ? R*.08 : R;
     for (let j = 0; j < n; j++){
       const kk = k*1.4 - j*.2; if (kk <= 0 || kk >= 1) continue;
       cx.strokeStyle = `rgba(127,196,214,${(1-kk)*.8})`; cx.lineWidth = 3*(1-kk) + 1;
-      cx.beginPath(); cx.arc(C, C, R*(1 + kk*(f.tipo === 0 ? .5 : 1.4)), 0, Math.PI*2); cx.stroke();
+      cx.beginPath(); cx.arc(ox, oy, r0*(1 + kk*(f.tipo === 0 ? (f.x ? 4 : .5) : 1.4)), 0, Math.PI*2); cx.stroke();
     }
   }
   if (f.tipo === 2 || f.tipo === 10){
     for (const p of f.par){
-      const y = (p.y + k*p.v*3.2) * W, x = p.x*W + Math.sin(k*10*p.w + p.r)*14;
-      if (y > -10 && y < W + 10) estampa(x, y, 7, p.c, k*6*p.w + p.r, k > .8 ? (1-k)*5 : 1);
+      const y = (p.y + k*p.v*3.2) * H, x = p.x*W + Math.sin(k*10*p.w + p.r)*14;
+      if (y > -10 && y < H + 10) estampa(x, y, 8, p.c, k*6*p.w + p.r, k > .8 ? (1-k)*5 : 1);
     }
   }
   if (f.tipo === 3 || f.tipo === 5){
     const a = Math.max(0, 1 - k*2.2);
-    if (a){ cx.fillStyle = `rgba(255,255,255,${a*.55})`; cx.beginPath(); cx.arc(C, C, R*1.02, 0, Math.PI*2); cx.fill(); }
+    if (a){ cx.fillStyle = `rgba(255,255,255,${a*.5})`; cx.beginPath(); cx.arc(C, CY, R*1.05, 0, Math.PI*2); cx.fill(); }
   }
   if (f.tipo === 4){
     for (const s of f.par){
-      const kk = (k - s.d) / .35; if (kk <= 0 || kk >= 1) continue;
-      const x0 = s.x*W, y0 = s.y*W, x = x0 - kk*W*.55, y = y0 + kk*W*.32;
-      const gr = cx.createLinearGradient(x, y, x + W*.12, y - W*.07);
+      const kk = f.amb ? k : (k - s.d) / .35; if (kk <= 0 || kk >= 1) continue;
+      const L = Math.min(W, H), x = s.x*W - kk*L*.6, y = s.y*H + kk*L*.35;
+      const gr = cx.createLinearGradient(x, y, x + L*.12, y - L*.07);
       gr.addColorStop(0, `rgba(255,255,255,${(1-kk)})`); gr.addColorStop(1, "rgba(255,255,255,0)");
-      cx.strokeStyle = gr; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + W*.12, y - W*.07); cx.stroke();
-      cx.fillStyle = `rgba(255,255,240,${1-kk})`; cx.beginPath(); cx.arc(x, y, 2.4, 0, Math.PI*2); cx.fill();
+      cx.strokeStyle = gr; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + L*.12, y - L*.07); cx.stroke();
     }
   }
   if (f.tipo === 6){
     for (const b of f.par){
       const kk = (k - b.d) / .55; if (kk <= 0 || kk >= 1) continue;
-      const bx = b.x*W, by = b.y*W;
-      if (kk < .15){ cx.fillStyle = b.c; cx.beginPath(); cx.arc(bx, by + (1 - kk/.15)*W*.3, 3, 0, Math.PI*2); cx.fill(); continue; }
+      const bx = b.x*W, by = b.y*H, L = Math.min(W, H);
+      if (kk < .15){ cx.fillStyle = b.c; cx.beginPath(); cx.arc(bx, by + (1 - kk/.15)*L*.3, 3, 0, Math.PI*2); cx.fill(); continue; }
       const e = ease((kk - .15)/.85);
-      for (const p of b.ps){
-        const d = e*W*.13*p.v, x = bx + Math.cos(p.a)*d, y = by + Math.sin(p.a)*d + e*e*W*.05;
-        cx.fillStyle = b.c; cx.globalAlpha = 1 - e; cx.beginPath(); cx.arc(x, y, 2.3, 0, Math.PI*2); cx.fill();
-      }
+      cx.fillStyle = b.c; cx.globalAlpha = 1 - e;
+      for (const p of b.ps){ const d = e*L*.14*p.v; cx.beginPath(); cx.arc(bx + Math.cos(p.a)*d, by + Math.sin(p.a)*d + e*e*L*.05, 2.4, 0, Math.PI*2); cx.fill(); }
       cx.globalAlpha = 1;
     }
   }
-  if (f.tipo === 8) cometa(k*1.1 % 1, Math.min(1, (1-k)*3), C, R, 46);
+  if (f.tipo === 8) cometa(k*1.1 % 1, Math.min(1, (1-k)*3), C, CY, R, 46);
   if (f.tipo === 9){
-    for (const p of f.par){
-      const d = R*(1.05 + ease(k)*p.v*.9);
-      cx.globalAlpha = 1 - k; estampa(C + Math.cos(p.a)*d, C + Math.sin(p.a)*d, 6, p.c, p.a + k*4, 1 - k);
-    }
-    cx.globalAlpha = 1;
+    for (const p of f.par){ const d = R*(1.05 + ease(k)*p.v*1.1); estampa(C + Math.cos(p.a)*d, CY + Math.sin(p.a)*d, 7, p.c, p.a + k*4, 1 - k); }
   }
   if (f.tipo === 10){
     const fl = Math.max(0, 1 - k*3);
-    if (fl){ cx.fillStyle = `rgba(255,248,225,${fl*.85})`; cx.fillRect(0, 0, W, W); }
+    if (fl){ cx.fillStyle = `rgba(255,248,225,${fl*.85})`; cx.fillRect(0, 0, W, H); }
     const kk = Math.min(1, k*1.5);
     cx.strokeStyle = `rgba(233,196,106,${(1-kk)*.9})`; cx.lineWidth = 6*(1-kk) + 1;
-    cx.beginPath(); cx.arc(C, C, R + kk*W*.6, 0, Math.PI*2); cx.stroke();
+    cx.beginPath(); cx.arc(C, CY, R + kk*Math.max(W,H)*.7, 0, Math.PI*2); cx.stroke();
   }
 }
 
