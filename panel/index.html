@@ -705,23 +705,31 @@ function dibujar(t, dt, now){
   g = cx.createRadialGradient(C, C + R*.04, 0, C, C + R*.04, gR);
   g.addColorStop(0, `rgba(${nucleo},${.38 + .3*PL.ver})`); g.addColorStop(.5, `rgba(${nucleo},${.12 + .16*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
   cx.fillStyle = g; cx.beginPath(); cx.arc(C, C + R*.04, gR, 0, Math.PI*2); cx.fill();
-  // nube de partículas: superficie, un poco por fuera (borde difuso) y volumen adentro
+  // remolino de partículas: giran alrededor de un eje inclinado, más rápido en el ecuador
   if (!PL.pts){
-    const N = 4200, ga = Math.PI*(3 - Math.sqrt(5)); PL.pts = [];
-    for (let k = 0; k < N; k++){
-      const y = 1 - (k + .5)/N*2, rr = Math.sqrt(1 - y*y), a = k*ga + rnd(-.02,.02);
-      const u = Math.random(), rad = u < .62 ? rnd(.97,1.03) : u < .8 ? rnd(1.03,1.14) : Math.cbrt(Math.random())*.95;
-      PL.pts.push([Math.cos(a)*rr*rad, y*rad, Math.sin(a)*rr*rad, rnd(.7,1.9), rnd(0, Math.PI*2)]);
-    }
+    PL.pts = [];
+    const add = (n, f) => { for (let q = 0; q < n; q++) PL.pts.push(f()); };
+    const lat = () => Math.asin(rnd(-1,1));
+    add(2600, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(.97,1.03), s:rnd(.8,1.8), cap:0}));
+    add(700, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(1.03,1.12), s:rnd(.6,1.4), cap:0}));
+    add(800, () => ({lon:rnd(0,6.283), lat:lat(), r:Math.cbrt(Math.random())*.95, s:rnd(.7,1.6), cap:0}));
+    add(650, () => ({lon:rnd(0,6.283), lat:rnd(-.32,.32)*Math.random(), r:rnd(1.18,1.75), s:rnd(.6,1.5), cap:1}));
     PL.cubos = Array.from({length:20}, () => []);
   }
-  const oscuro = PL.tema === "oscuro", ry = t*.14, rx = .32, cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx), esc2 = W/560;
+  const oscuro = PL.tema === "oscuro", vel = calma ? 0 : 1, esc2 = W/560;
+  const ejes = [[.38, -.22], [.62, .18]].map(([a, b]) => [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]);
   for (const c of PL.cubos) c.length = 0;
   for (const q of PL.pts){
-    const [x, y, z, sz, ph] = q, x1 = x*cy1 - z*sy1, z1 = x*sy1 + z*cy1, y2 = y*cx1 - z1*sx1, z2 = y*sx1 + z1*cx1;
-    const f = (z2 + 1.15)/2.3, cal = Math.hypot(x1, y2)*R < gR*.85 ? 10 : 0;
-    const tw = calma ? 1 : .75 + .25*Math.sin(t*2 + ph);
-    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*tw*10)))].push(C + x1*R, C + y2*R, sz*(.55 + .75*f)*esc2);
+    const cl = Math.cos(q.lat);
+    q.lon += dt*vel*(q.cap ? .22 + .5/q.r : .45 + .85*cl + (q.r < .95 ? .25 : 0));
+    const ola = q.cap ? Math.sin(q.lon*2 + t*.7)*.05 : Math.sin(q.lon*3 - t*1.2)*.035*cl;
+    const la = q.lat + ola, cla = Math.cos(la);
+    let x = cla*Math.cos(q.lon)*q.r, y = Math.sin(la)*q.r, z = cla*Math.sin(q.lon)*q.r;
+    const [ca, sa, cb, sb] = ejes[q.cap];
+    let y1 = y*ca - z*sa, z1 = y*sa + z*ca;
+    const x1 = x*cb - y1*sb; y1 = x*sb + y1*cb;
+    const f = (z1/q.r + 1)/2, cal = Math.hypot(x1, y1)*R < gR*.85 && !q.cap ? 10 : 0;
+    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*(q.cap ? 6 : 10))))].push(C + x1*R, C + y1*R, q.s*(.55 + .75*f)*esc2);
   }
   PL.cubos.forEach((c, b) => {
     if (!c.length) return;
@@ -731,15 +739,6 @@ function dibujar(t, dt, now){
       : `rgba(${lvl > .7 ? "255,255,255" : lvl > .4 ? "150,166,170" : "112,130,134"},${lvl > .7 ? .95 : .18 + .7*lvl})`;
     for (let k = 0; k < c.length; k += 3){ const z = c[k+2]; cx.fillRect(c[k] - z/2, c[k+1] - z/2, z, z); }
   });
-  // número
-  cx.textAlign = "center"; cx.textBaseline = "middle";
-  cx.fillStyle = oscuro ? "#F2F6F6" : "#3C4848"; cx.shadowColor = oscuro ? "rgba(20,30,30,.8)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 14;
-  cx.font = `400 ${R*.62}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.07);
-  cx.shadowBlur = 0;
-  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "#C9D4D4" : "#56676A";
-  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.34);
-  cx.fillText(`meta ${PL.meta}`, C, C + R*.5);
-
   anillo(true); luna(true); orbita(true);
   // chispitas permanentes (90%)
   if (tiene(9)){
@@ -755,6 +754,15 @@ function dibujar(t, dt, now){
   // efectos de un rato
   for (const f of PL.fx) efecto(f, C, R, W, t);
   cx.restore();
+  // número: quieto y arriba de todo
+  cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.fillStyle = oscuro ? "#F2F6F6" : "#3C4848"; cx.shadowColor = oscuro ? "rgba(20,30,30,.8)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 14;
+  cx.font = `400 ${R*.62}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.07);
+  cx.shadowBlur = 0;
+  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "#C9D4D4" : "#56676A";
+  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.34);
+  cx.fillText(`meta ${PL.meta}`, C, C + R*.5);
+
 }
 
 function cometa(k, alpha, C, R, largo){
