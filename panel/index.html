@@ -470,7 +470,7 @@ const porMes = f => (+f.monto||0) / (f.frecuencia === "Anual" ? 12 : 1);
 const fijosAct = () => S.fijos.filter(f => f.estado === "Activo");
 const totFijos = () => fijosAct().reduce((a,f)=>a+porMes(f),0);
 const plural = nom => nom === "Kit" ? "kits" : "álbumes";
-const quedan = nom => { const n = stockReal(nom); if (n < 0) return `${plural(nom)} en negativo: falta cargar la mercadería en Inventario`; return n === 1 ? `nos queda 1 ${nom === "Kit" ? "kit" : "álbum"}` : `nos quedan ${n} ${plural(nom)}`; };
+const quedan = nom => { const n = stockReal(nom); if (n < 0) return -n === 1 ? `1 ${nom === "Kit" ? "kit" : "álbum"} vendido antes de cargar la mercadería` : `${-n} ${plural(nom)} vendidos antes de cargar la mercadería`; return n === 1 ? `nos queda 1 ${nom === "Kit" ? "kit" : "álbum"}` : `nos quedan ${n} ${plural(nom)}`; };
 const stockReal = nom => S.movs.filter(m=>m.producto===nom).reduce((a,m)=>a+(+m.cantidad||0),0) - S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
 const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
 
@@ -489,7 +489,7 @@ function pintarInicio(){
   $("#hoyTxt").textContent = `Hoy es ${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}.`;
   const cur = ahora().getFullYear()*12 + ahora().getMonth(), R = resumen(cur), P = S.publico || {};
   const prox = fijosAct().filter(f=>f.proximo && +f.monto).sort((a,b)=>a.proximo<b.proximo?-1:1)[0];
-  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && P[k] > Math.max(0, stockReal(nom)));
+  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && S.movs.some(m => m.producto === nom) && P[k] > Math.max(0, stockReal(nom)));
   const dato = {
     inventario: S.listo ? PRODS.map(([,nom]) => `${nom} ${stockReal(nom)}`).join(" · ") : "…",
     ventas: S.listo ? `${R.v.length} ${R.v.length===1?"venta":"ventas"} · ${pesos(R.ing)}` : "…",
