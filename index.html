@@ -113,6 +113,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .cuo b,.ben .gr{color:var(--verde);font-weight:600}
 .ben{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--lo);display:grid;gap:12px;font-size:15px;line-height:1.35}
 .ben li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start}
+.ben li[hidden]{display:none}
 .ben svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;color:var(--soft);margin-top:-1px}
 .ben small{display:block;font-size:13px;color:var(--soft);margin-top:3px}
 .ben .am{color:var(--ambar);font-weight:600}
@@ -143,6 +144,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="gal rise" data-gal="kit">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
 <div class="th"></div>
+<div class="probar"><a class="btn" href="#crear" data-act="probar">Probame</a><span class="mono">Cortá una estampa virtual con la troqueladora</span></div>
 </div>
 <div class="inf rise">
 <h2>Kit Nuestrario</h2>
@@ -167,13 +169,23 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="price"><div class="pv" data-precio="album">Precio a definir</div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#album" data-act="add" data-prod="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
-<details open><summary>Qué trae</summary><ul><li>11 páginas de 25 casilleros: 275 estampas</li><li>Una página clave frente a cada página</li><li>6 consignas y 5 páginas libres</li><li>Formato A5</li></ul></details>
 </div>
 </div>
 </section>
 
 <style>
 .crear{padding-block:clamp(80px,10vw,130px) clamp(110px,12vw,170px)}
+.crear:not(.full){display:none}
+.crear.full{position:fixed;inset:0;z-index:165;margin:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain;padding-block:0 40px}
+.crear.full .rise{opacity:1;transform:none}
+.cbar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:clamp(14px,3vw,28px)}
+.cbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.cbar .lnk{font-size:15px;color:var(--ink);padding:12px 4px}
+.brand-s{font:500 14px Raleway,sans-serif;letter-spacing:.3em;color:var(--soft)}
+.crear.full .cstage{height:clamp(380px,calc(100svh - 300px),620px)}
+.probar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.probar span{font-size:12px;color:var(--soft)}
+html.lock{overflow:hidden}
 .crear .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .crear .ch h2{margin:0}
 .crear .ch .sub{margin:10px 0 0}
@@ -232,7 +244,8 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 }
 @media (prefers-reduced-motion:reduce){.pk img{animation:none}}
 </style>
-<section class="sheet crear" id="crear">
+<section class="sheet crear" id="crear" aria-hidden="true">
+<div class="cbar"><div class="wrap"><button class="lnk mono" type="button" id="cvolver">← Volver</button><span class="brand-s">nuestrario</span></div></div>
 <div class="wrap">
 <div class="ch rise">
 <div><h2>Creá tu estampa</h2><p class="sub mono">Probá la troqueladora antes de tenerla</p></div>
@@ -1063,6 +1076,7 @@ shelf.addEventListener('click',e=>{
   win=null;work.classList.remove('movido');cpkg.querySelectorAll('.cagujero').forEach(h=>h.remove());
   cimg.src=src.src;cimg.alt=src.alt;SND('tick');
   const go=()=>{
+    ctq.getAnimations().forEach(a=>a.cancel());cpkg.getAnimations().forEach(a=>a.cancel());
     paso(2);layout();
     if(calm)return;
     const r1=cpkg.getBoundingClientRect();
@@ -1137,7 +1151,16 @@ actions['crear-cortar']=()=>{
   },260*D);
 };
 actions['crear-otra']=()=>{if(!busy)paso(1)};
-actions['crear-kit']=()=>$('#kit').scrollIntoView({behavior:calm?'auto':'smooth'});
+const sec=$('#crear');let abierto=false;
+const abrir=()=>{if(abierto)return;abierto=true;sec.classList.add('full');sec.setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');sec.scrollTop=0;paso(1);try{history.pushState({crear:1},'')}catch(e){}$('#cvolver').focus({preventScroll:true});
+  if(!calm)sec.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
+const cerrar=(desdeHist)=>{if(!abierto)return;abierto=false;sec.classList.remove('full');sec.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock');
+  document.querySelectorAll('.cst').forEach(e=>e.remove());busy=false;if(!desdeHist&&history.state&&history.state.crear)history.back()};
+actions.probar=abrir;
+$('#cvolver').addEventListener('click',()=>{SND('tick');cerrar(false)});
+addEventListener('popstate',()=>cerrar(true));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto)cerrar(false)});
+actions['crear-kit']=()=>{cerrar(false);setTimeout(()=>$('#kit').scrollIntoView({behavior:calm?'auto':'smooth'}),60)};
 paso(1);
 }
 renderCart();
