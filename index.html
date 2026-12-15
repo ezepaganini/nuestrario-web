@@ -109,6 +109,10 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .inf .sub{margin:-6px 0 0;font-size:14px;color:var(--soft)}
 .price{font-size:26px}
 .price small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.tdatos{margin:18px auto 6px;max-width:340px;text-align:left;display:grid;gap:8px;font-size:14px}
+.tdatos div{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:10px;background:var(--paper);border-radius:10px;padding:9px 12px;box-shadow:0 1px 2px var(--lo)}
+.tdatos dt{color:var(--soft);font-size:12px}.tdatos dd{margin:0;word-break:break-all;color:var(--ink)}
+.copiar{appearance:none;border:0;background:var(--paper2);color:var(--ink);font:12px "Courier Prime",monospace;padding:6px 10px;border-radius:8px;cursor:pointer}
 .price small.cuotas{color:var(--ink);font-size:14px;margin-top:6px}
 .inf p{margin:0;font-weight:300;font-size:18px;line-height:1.65;max-width:46ch}
 .qty{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
@@ -279,7 +283,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <div class="fl rise">
 <details><summary>¿Qué tamaño tiene cada estampa?</summary><p>Cada estampa mide aproximadamente 2,1 × 2,5 cm, con el borde ondulado de una estampilla postal.</p></details>
 <details><summary>¿Qué puedo cortar con la troqueladora?</summary><p>Papel, cartulina y packaging fino: envoltorios, etiquetas, entradas, tickets, bolsitas. Los materiales gruesos, como el cartón corrugado o el plástico rígido, no se pueden cortar.</p></details>
-<details><summary>¿Cuánto tarda en llegar?</summary><p>El envío es gratis a todo el país. Despachamos tu pedido dentro de los <mark class="tbd">X días hábiles</mark> de acreditado el pago, y según tu localidad llega en <mark class="tbd">X a X días hábiles</mark>. Te avisamos con el número de seguimiento.</p></details>
+<details><summary>¿Cuánto tarda en llegar?</summary><p>El envío es gratis a todo el país, por Correo Argentino. Despachamos tu pedido dentro de los <mark class="tbd">X días hábiles</mark> de acreditado el pago, y llega en 3 a 7 días hábiles desde el despacho. Te avisamos con el número de seguimiento.</p></details>
 <details><summary>¿Cómo puedo pagar?</summary><p>Con Mercado Pago (tarjeta de crédito, débito o dinero en cuenta) o por transferencia bancaria.</p></details>
 <details><summary>¿Y si me arrepiento de la compra?</summary><p>Tenés 10 días corridos desde que recibís tu pedido para arrepentirte, sin dar explicaciones y sin costo. Usá el <a href="#" data-dlg="arrepentimiento">botón de arrepentimiento</a>.</p></details>
 <details><summary>¿Va a haber más álbumes?</summary><p>Sí. Cuando completes tu Vol. 1 vas a poder seguir con el Vol. 2, y estamos preparando álbumes con consignas para parejas, viajes, amigos y familia.</p></details>
@@ -461,15 +465,15 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <dialog class="dlg" id="d-envios" aria-labelledby="t-envios"><div class="dh2"><h2 id="t-envios">Envíos</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="dc">
 <p>El envío es gratis a todo el país.</p>
 <h3>Cuándo despachamos</h3><p>Preparamos y despachamos tu pedido dentro de los <mark class="tbd">X días hábiles</mark> de acreditado el pago. Si pagás por transferencia, el plazo corre desde que la recibimos.</p>
-<h3>Cómo enviamos</h3><p>Enviamos por <mark class="tbd">empresa de envíos</mark> a la dirección que cargaste. Te mandamos el número de seguimiento por WhatsApp o mail.</p>
-<h3>Cuánto tarda</h3><p>Según tu localidad, el pedido llega en <mark class="tbd">X a X días hábiles</mark> desde el despacho.</p>
+<h3>Cómo enviamos</h3><p>Enviamos por Correo Argentino a la dirección que cargaste. Te mandamos el número de seguimiento por WhatsApp o mail.</p>
+<h3>Cuánto tarda</h3><p>Según tu localidad, el pedido llega en 3 a 7 días hábiles desde el despacho.</p>
 <h3>Si algo sale mal</h3><p>Si el paquete llega dañado o no llega, escribinos y lo resolvemos sin costo para vos.</p>
 </div></dialog>
 
 <dialog class="dlg" id="d-cambios" aria-labelledby="t-cambios"><div class="dh2"><h2 id="t-cambios">Cambios y devoluciones</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="dc">
 <h3>Derecho de arrepentimiento</h3><p>Tenés 10 días corridos desde que recibís tu pedido para arrepentirte de la compra, sin dar explicaciones (artículo 34 de la Ley 24.240 y artículo 1110 del Código Civil y Comercial). Podés pedirlo con el <a href="#" data-dlg="arrepentimiento">botón de arrepentimiento</a>, sin registrarte. El producto tiene que volver en el mismo estado en que lo recibiste. El envío de vuelta corre por nuestra cuenta y te devolvemos el dinero por el mismo medio con el que pagaste.</p>
 <h3>Productos fallados</h3><p>Si un producto llega fallado o deja de funcionar por un defecto, rige la garantía legal de la Ley 24.240. Escribinos con una foto y lo cambiamos o te devolvemos el dinero.</p>
-<h3>Cambios</h3><p><mark class="tbd">Definí si aceptás cambios por otro producto, en qué plazo y quién paga el envío.</mark></p>
+<h3>Cambios</h3><p>Aceptamos cambios por rotura o fallas del producto. Mandanos fotos del producto dañado o con fallas y te enviamos uno nuevo de inmediato, sin costo para vos.</p>
 </div></dialog>
 
 <dialog class="dlg" id="d-privacidad" aria-labelledby="t-privacidad"><div class="dh2"><h2 id="t-privacidad">Privacidad</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></div><div class="dc">
@@ -813,16 +817,19 @@ function renderResumen(){
   const d=state.datos||{};
   $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')'+(d.lat?'<br><span class="mono" style="font-size:13px">Ubicación marcada en el mapa ✓</span>':'')+'<br><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+'<br>Total: '+esc(total())+' · envío gratis';
 }
+const TRANSF={alias:'nuestrario.arg',cvu:'0000003100096075796487',titular:'Ezequiel Paganini'};
 function done(kind,id){
   const msgs={
     ok:['¡Gracias!','Tu pago se aprobó. Te vamos a escribir para coordinar el envío.'],
     pendiente:['Pago pendiente','Tu pago quedó en proceso. Apenas se acredite, te avisamos.'],
     error:['El pago no se completó','No se realizó ningún cobro. Podés volver a intentarlo cuando quieras.'],
-    transf:['¡Pedido recibido!','Te escribimos por WhatsApp o mail con los datos para transferir. Tu kit queda reservado.'],
+    transf:['¡Pedido recibido!','Para confirmarlo, transferí el total a estos datos y mandanos el comprobante. Apenas lo recibimos, preparamos tu envío.'],
     pendiente_cobro:['Pedido registrado','El cobro online todavía no está activo. Te escribimos para coordinar el pago.'],
     sinconexion:['No pudimos enviar tu pedido','Esta versión todavía no tiene conectados los pedidos ni el cobro. Escribinos por WhatsApp y lo resolvemos.']
   }[kind];
-  $('#doneBody').innerHTML='<div class="done"><img class="sello" src="'+src(nextN())+'" alt=""><h3>'+msgs[0]+'</h3><p>'+msgs[1]+'</p>'+(id?'<p class="n mono">Pedido '+esc(id)+'</p>':'')+'</div>';
+  const tf=kind==='transf'?'<dl class="tdatos mono">'+[['Alias',TRANSF.alias],['CVU',TRANSF.cvu],['Titular',TRANSF.titular],['Total',total()]].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd>'+(k==='Alias'||k==='CVU'?'<button type="button" class="copiar" data-copiar="'+esc(v)+'">Copiar</button>':'')+'</div>').join('')+'</dl>':'';
+  $('#doneBody').innerHTML='<div class="done"><img class="sello" src="'+src(nextN())+'" alt=""><h3>'+msgs[0]+'</h3><p>'+msgs[1]+'</p>'+tf+(id?'<p class="n mono">Pedido '+esc(id)+'</p>':'')+'</div>';
+  $('#doneBody').querySelectorAll('[data-copiar]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copiar);b.textContent='Copiado'}catch(e){b.textContent='Mantené apretado para copiar'}setTimeout(()=>b.textContent='Copiar',2000)});
   if(kind==='ok'||kind==='transf'||kind==='pendiente_cobro'){state.items={};save();badge()}
   view('done');
 }
