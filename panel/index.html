@@ -70,6 +70,48 @@ button,input,select{font:inherit;color:inherit}
 </header>
 
 <style>
+#v-inicio{text-align:center}
+.pl-cab{font:13px "Courier Prime",monospace;color:var(--soft);letter-spacing:.08em;margin:0}
+.pl-tit{margin:6px 0 0;font:400 clamp(30px,5vw,44px)/1.05 Gloock,Georgia,serif}
+.pl-box{position:relative;width:min(560px,100%);margin:8px auto 0;aspect-ratio:1}
+#planeta{width:100%;height:100%;display:block;cursor:pointer;touch-action:manipulation}
+.pl-msg{position:absolute;left:50%;top:8%;transform:translate(-50%,-10px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:var(--ink);color:var(--paper);font:700 14px "Courier Prime",monospace;letter-spacing:.06em;padding:10px 18px;border-radius:99px;white-space:nowrap}
+.pl-msg.on{opacity:1;transform:translate(-50%,0)}
+.meta{display:inline-flex;align-items:center;gap:10px;margin:2px 0 18px;font:15px "Courier Prime",monospace}
+.meta b{font-weight:700}
+.meta input{width:84px;text-align:center;min-height:42px}
+.hitos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,1.2vw,10px);margin:0 auto 26px;max-width:520px}
+.hito{appearance:none;border:0;padding:0;cursor:default;width:100%;aspect-ratio:4/5;font-size:clamp(9px,2.4vw,11px)!important;background:var(--paper2);color:var(--soft);font:700 11px "Courier Prime",monospace;display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.hito.ok{background:var(--cel);color:#25393f;cursor:pointer}
+.hito.ok:hover{transform:translateY(-3px) rotate(-3deg)}
+.hito:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
+.hist{max-width:560px;margin:0 auto 30px;text-align:left}
+.hist h2{margin:0 0 12px;font:400 21px Gloock,Georgia,serif;text-align:center}
+.barras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:150px;position:relative}
+.barras .b{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+.barras .b i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:var(--cel2);min-height:4px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.barras .b.cur i{background:var(--cel)}
+.barras .b.lleno i{background:var(--ok)}
+.barras .b span{color:var(--ink)}
+.barras .ml{position:absolute;left:0;right:0;border-top:1.5px dashed var(--soft);opacity:.6;pointer-events:none}
+.barras .ml small{position:absolute;left:0;top:-18px;font:11px "Courier Prime",monospace;color:var(--soft)}
+.ir{min-width:220px}
+</style>
+<section class="view" id="v-inicio">
+  <p class="pl-cab" id="plCab">—</p>
+  <h1 class="pl-tit" id="plTit">Este mes</h1>
+  <div class="pl-box">
+    <canvas id="planeta" role="img" aria-label="Planeta de ventas del mes"></canvas>
+    <div class="pl-msg" id="plMsg"></div>
+  </div>
+  <div class="meta"><span>Meta:</span><b id="metaTxt">40</b><span>al mes</span><button type="button" class="mini" id="metaEd">cambiar</button></div>
+  <form class="meta" id="metaF" hidden><span>Meta:</span><input class="in" type="number" min="1" max="9999" inputmode="numeric" required aria-label="Meta de compras por mes"><span>al mes</span><button class="btn">Guardar</button></form>
+  <div class="hitos" id="hitos"></div>
+  <div class="hist"><h2>Últimos 6 meses</h2><div class="barras" id="barras"></div></div>
+  <button class="btn ir" type="button" id="irMenu">Ir al panel →</button>
+</section>
+
+<style>
 .hola{margin:0 0 6px;font:400 clamp(34px,6vw,54px)/1.05 Gloock,Georgia,serif}
 .hoy{margin:0 0 clamp(22px,4vw,36px);color:var(--soft);font-size:18px;font-weight:300}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.6vw,26px)}
@@ -85,7 +127,7 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .perf{aspect-ratio:auto;min-height:190px}.tile p{white-space:normal}}
 @media(prefers-color-scheme:dark){.top img,.login img{filter:invert(1) brightness(1.3)}}
 </style>
-<section class="view" id="v-inicio">
+<section class="view" id="v-menu" hidden>
   <h1 class="hola" id="hola">Hola</h1>
   <p class="hoy" id="hoyTxt"></p>
   <div class="tiles" id="tiles"></div>
@@ -362,7 +404,7 @@ const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pc
 const cfg = () => { const c = S.cfg || {}; return {
   precios:{...DEF.precios, ...(c.precios||{})},
   comisiones: c.comisiones?.length ? c.comisiones : DEF.comisiones, socios: c.socios?.length ? c.socios : DEF.socios,
-  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral }; };
+  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40 }; };
 const comDe = m => +(cfg().comisiones.find(x => x.medio === m)?.pct || 0);
 const claseDe = t => cfg().tipos.find(x => x.nombre === t)?.clase || "Variable";
 
@@ -405,15 +447,15 @@ async function iniciar(){
 }
 
 /* ---------- navegación ---------- */
-const VISTAS = ["inicio", ...TILES.map(t => t.v)];
+const VISTAS = ["inicio", "menu", ...TILES.map(t => t.v)];
 function ruta(){
   const v = location.hash.slice(1); vista = VISTAS.includes(v) ? v : "inicio";
   $$("section.view").forEach(s => s.hidden = s.id !== "v-" + vista);
   scrollTo(0,0); pintar();
 }
 addEventListener("hashchange", ruta);
-$$("section.view:not(#v-inicio) .vh").forEach(h => h.insertAdjacentHTML("beforebegin", '<button class="vol volver" type="button">← Inicio</button>'));
-$$(".volver").forEach(b => b.onclick = () => { location.hash = "inicio"; });
+$$("section.view:not(#v-inicio):not(#v-menu) .vh").forEach(h => h.insertAdjacentHTML("beforebegin", '<button class="vol volver" type="button">← Menú</button>'));
+$$(".volver").forEach(b => b.onclick = () => { location.hash = "menu"; });
 $$("[data-mes] button").forEach(b => b.onclick = () => { ym += +b.dataset.d; pintar(); });
 
 /* ---------- cálculos ---------- */
@@ -434,7 +476,8 @@ const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" 
 
 function pintar(){
   $$("[data-mestxt]").forEach(e => e.textContent = ymNom(ym));
-  if (vista === "inicio") pintarInicio();
+  if (vista === "menu") pintarInicio();
+  if (vista === "inicio") pintarPlaneta();
   if (!S.listo) return;
   ({inventario:pintarInv, numeros:pintarNum, ventas:pintarVentas, gastos:pintarGastos, fijos:pintarFijos, ajustes:() => { if (!ajSucio) pintarAjustes(); }})[vista]?.();
 }
@@ -457,6 +500,295 @@ function pintarInicio(){
   };
   $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}"><div class="perf"><div class="ar" style="--t:${t.c}">${t.svg}${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}</div><h2>${t.t}</h2><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
+}
+
+/* ---------- planeta ---------- */
+const HITOS = ["¡Arrancamos! 10% de la meta", "20%: esto ya se mueve", "30%: nos salió una luna", "40%: lluvia de estrellas", "¡Mitad de camino!",
+  "60%: fuegos artificiales", "70%: se prendió la aurora", "80%: pasó un cometa", "90%: ¡ya casi!", "¡Meta cumplida!"];
+const COLS_EST = ["#9CCBDA","#E3B47A","#B9A7D6","#9CC9A8","#E59A8E","#D6C27A","#7FA8C9","#C9A3B8"];
+const curYM = () => ahora().getFullYear()*12 + ahora().getMonth();
+const personasMes = n => new Set(delMes(S.ventas, n).map(x => x.pedido || x.id)).size;
+const unidadesMes = n => delMes(S.ventas, n).reduce((a,x) => a + (+x.cantidad||0), 0);
+const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rnd = (a, b) => a + Math.random()*(b-a);
+const ease = k => 1 - (1-k)**3;
+const PL = { p:0, ver:0, n:0, u:0, meta:40, nivel:0, fx:[], cola:[], ocultos:new Set(), orb:[], raf:0, last:0, moonA:1, comet:0, ringK:1, moonK:1, auroraK:1, goldK:1, beat:0, chis:[] };
+const cv = $("#planeta"), cx = cv.getContext("2d");
+let msgT;
+function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 2800); }
+
+function pintarPlaneta(){
+  const cur = curYM(), c = cfg();
+  PL.n = personasMes(cur); PL.u = unidadesMes(cur); PL.meta = c.meta;
+  PL.p = Math.min(1, PL.n / PL.meta); PL.nivel = Math.min(10, Math.floor(PL.p*10 + 1e-9));
+  set("#plCab", `${MESES[cur%12]} ${Math.floor(cur/12)}`);
+  set("#plTit", !S.listo ? "Cargando…" : PL.n ? `${Math.round(PL.p*100)}% de la meta` : "Todavía no compró nadie este mes");
+  set("#metaTxt", c.meta);
+  $("#hitos").innerHTML = HITOS.map((h,i) => { const ok = i < PL.nivel;
+    return `<button type="button" class="hito perf${ok?" ok":""}" data-i="${i+1}" ${ok?`title="${esc(h)}" aria-label="Ver de nuevo: ${esc(h)}"`:'aria-label="Todavía no" tabindex="-1"'}>${ok ? (i+1)*10 + "%" : "?"}</button>`; }).join("");
+  $$(".hito.ok").forEach(b => b.onclick = () => lanzar(+b.dataset.i));
+  const ms = Array.from({length:6}, (_,i) => cur-5+i).map(m => ({m, n:personasMes(m)}));
+  const top = Math.max(c.meta, ...ms.map(x => x.n)) * 1.08;
+  $("#barras").innerHTML = ms.map(x => `<div class="b${x.m===cur?" cur":""}${x.n>=c.meta?" lleno":""}" title="${x.n} en ${esc(ymNom(x.m))}"><span>${x.n}</span><i style="height:${Math.max(3, x.n/top*100*0.82)}%"></i>${esc(MESES[x.m%12].slice(0,3))}</div>`).join("")
+    + `<div class="ml" style="bottom:calc(${c.meta/top*82}% + 20px)"><small>meta ${c.meta}</small></div>`;
+  const N = Math.min(PL.u, 160);
+  if (PL.orb.length !== N) PL.orb = Array.from({length:N}, (_,i) => ({a: i/N*Math.PI*2 + rnd(-.08,.08), r: rnd(.95,1.12), s: rnd(5,8), c: COLS_EST[i % COLS_EST.length], sp: rnd(.22,.32), rot: rnd(-.4,.4)}));
+  if (S.listo){
+    const key = "nuestrario-hitos-" + ymStr(cur); let visto = 0;
+    try{ visto = +localStorage.getItem(key) || 0; }catch(e){}
+    if (PL.nivel < visto) visto = PL.nivel;
+    for (let i = visto + 1; i <= PL.nivel; i++) if (!PL.cola.includes(i)){ PL.cola.push(i); PL.ocultos.add(i); }
+    try{ localStorage.setItem(key, String(PL.nivel)); }catch(e){}
+  }
+  if (!PL.raf) PL.raf = requestAnimationFrame(loop);
+}
+$("#planeta").onclick = () => PL.fx.push({tipo:0, t0:performance.now(), dur:1100});
+$("#irMenu").onclick = () => { location.hash = "menu"; };
+$("#metaEd").onclick = () => { const f = $("#metaF"); f.hidden = false; $("#metaEd").parentElement.hidden = true; f.querySelector("input").value = cfg().meta; f.querySelector("input").focus(); };
+$("#metaF").addEventListener("submit", async e => {
+  e.preventDefault(); const v = Math.max(1, Math.round(+e.target.querySelector("input").value || 0));
+  if (await escribir({op:"ajustes", data:{meta:v}})){ e.target.hidden = true; $("#metaEd").parentElement.hidden = false; toast(`Meta: ${v} por mes`); }
+});
+
+function lanzar(i){
+  const f = {tipo:i, t0:performance.now(), dur:[0,2200,3600,2600,3200,2600,4200,3000,3400,2600,5200][i]};
+  if (i === 2) f.par = Array.from({length:70}, () => ({x:rnd(0,1), y:rnd(-.6,0), v:rnd(.25,.45), w:rnd(1,3), c:COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
+  if (i === 4) f.par = Array.from({length:7}, () => ({d:rnd(0,.6), y:rnd(.05,.5), x:rnd(.3,1.1)}));
+  if (i === 6) f.par = Array.from({length:5}, (_,k) => ({d:k*.15+rnd(0,.05), x:rnd(.12,.88), y:rnd(.12,.45), c:COLS_EST[k%8], ps:Array.from({length:42}, () => ({a:rnd(0,Math.PI*2), v:rnd(.5,1)}))}));
+  if (i === 9) f.par = Array.from({length:40}, () => ({a:rnd(0,Math.PI*2), v:rnd(.6,1.4), c:COLS_EST[Math.floor(rnd(0,8))]}));
+  if (i === 10) f.par = Array.from({length:150}, () => ({x:rnd(0,1), y:rnd(-1,0), v:rnd(.2,.45), w:rnd(1,3), c:rnd(0,1)<.5 ? "#E9C46A" : COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
+  PL.ocultos.delete(i);
+  PL.fx.push(f); avisoPl(HITOS[i-1]);
+}
+
+function loop(now){
+  if (vista !== "inicio" || document.hidden){ PL.raf = 0; return; }
+  const dt = Math.min(.05, (now - (PL.last || now)) / 1000); PL.last = now;
+  if (PL.cola.length && !PL.fx.some(f => f.tipo > 0) && S.listo) lanzar(PL.cola.shift());
+  dibujar(now/1000, dt, now);
+  PL.raf = calma ? 0 : requestAnimationFrame(loop);
+}
+addEventListener("visibilitychange", () => { if (!document.hidden && vista === "inicio" && !PL.raf){ PL.last = 0; PL.raf = requestAnimationFrame(loop); } });
+
+function estampa(x, y, w, col, rot, alpha){
+  cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = alpha;
+  cx.fillStyle = "#fff"; cx.fillRect(-w/2-1.2, -w*.62-1.2, w+2.4, w*1.24+2.4);
+  cx.fillStyle = col; cx.fillRect(-w/2, -w*.62, w, w*1.24); cx.restore();
+}
+
+function dibujar(t, dt, now){
+  const W = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
+  if (!W) return;
+  if (cv.width !== Math.round(W*dpr)){ cv.width = cv.height = Math.round(W*dpr); }
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,W);
+  const C = W/2, Rb = W*.25;
+  PL.ver += (Math.max(PL.p, PL.n ? .06 : .03) - PL.ver) * Math.min(1, dt*2.2);
+  // efectos persistentes según el nivel (se esconden hasta que su animación se estrena)
+  const tiene = i => PL.nivel >= i && !PL.ocultos.has(i);
+  PL.ringK = PL.moonK = PL.auroraK = PL.goldK = 1; PL.beat = 0;
+  const vivos = [];
+  for (const f of PL.fx){
+    const k = (now - f.t0) / f.dur; if (k >= 1) continue; vivos.push(f); f.k = Math.max(0, k);
+    if (f.tipo === 3) PL.moonK = ease(f.k);
+    if (f.tipo === 5) PL.ringK = ease(f.k);
+    if (f.tipo === 7) PL.auroraK = ease(f.k);
+    if (f.tipo === 10) PL.goldK = ease(Math.min(1, f.k*1.6));
+    if (f.tipo === 9) PL.beat = Math.max(0, Math.sin(f.k*Math.PI*6)) * (1-f.k);
+  }
+  PL.fx = vivos;
+  const R = Rb * (1 + PL.beat*.07);
+  const oro = tiene(10) ? PL.goldK : 0;
+
+  // halo
+  let g = cx.createRadialGradient(C, C, R*.8, C, C, R*1.9);
+  g.addColorStop(0, oro ? `rgba(233,196,106,${.3*oro})` : "rgba(156,203,218,.30)"); g.addColorStop(1, "rgba(156,203,218,0)");
+  cx.fillStyle = g; cx.fillRect(0,0,W,W);
+  // aurora
+  if (tiene(7)){
+    for (let k = 0; k < 3; k++){
+      const a = .16 * PL.auroraK * (0.7 + .3*Math.sin(t*1.3 + k*2));
+      const gr = cx.createRadialGradient(C, C, R*.95, C, C, R*(1.45 + .12*Math.sin(t*.9+k)));
+      const hue = (150 + k*60 + t*20) % 360;
+      gr.addColorStop(0, `hsla(${hue},70%,65%,${a})`); gr.addColorStop(1, `hsla(${hue},70%,65%,0)`);
+      cx.save(); cx.translate(C, C); cx.rotate(t*.15 + k*2.1); cx.scale(1, .82); cx.fillStyle = gr; cx.beginPath(); cx.arc(0, 0, R*1.6, 0, Math.PI*2); cx.fill(); cx.restore();
+    }
+  }
+  // órbita: estampas (las de atrás primero)
+  const tilt = -.2, ct = Math.cos(tilt), st = Math.sin(tilt);
+  const pos = (a, rx, ry, tl) => { const x = Math.cos(a)*rx, y = Math.sin(a)*ry, c2 = Math.cos(tl), s2 = Math.sin(tl); return [C + x*c2 - y*s2, C + x*s2 + y*c2, Math.sin(a)]; };
+  for (const o of PL.orb) o.a += o.sp*dt*(calma ? 0 : 1);
+  const orbita = frente => {
+    if (!PL.orb.length && !frente){ cx.save(); cx.translate(C, C); cx.rotate(tilt); cx.setLineDash([3,7]); cx.strokeStyle = "rgba(122,136,136,.35)"; cx.beginPath(); cx.ellipse(0, 0, R*1.6, R*.48, 0, Math.PI, Math.PI*2); cx.stroke(); cx.restore(); }
+    if (!PL.orb.length && frente){ cx.save(); cx.translate(C, C); cx.rotate(tilt); cx.setLineDash([3,7]); cx.strokeStyle = "rgba(122,136,136,.35)"; cx.beginPath(); cx.ellipse(0, 0, R*1.6, R*.48, 0, 0, Math.PI); cx.stroke(); cx.restore(); }
+    for (const o of PL.orb){
+      const [x, y, d] = pos(o.a, R*1.6*o.r, R*.48*o.r, tilt);
+      if ((d > 0) !== frente) continue;
+      estampa(x, y, o.s*(.75 + .35*(d+1)/2), o.c, o.rot + o.a*.3, .55 + .45*(d+1)/2);
+    }
+  };
+  // anillo
+  const anillo = frente => {
+    if (!tiene(5)) return;
+    cx.save(); cx.translate(C, C); cx.rotate(.32);
+    for (let k = 0; k < 4; k++){
+      cx.strokeStyle = oro ? `rgba(233,196,106,${.55 - k*.1})` : `rgba(${[227,185,167,156][k]},${[180,167,201,203][k]},${[122,214,168,218][k]},${.65 - k*.08})`;
+      cx.lineWidth = R*.05; cx.beginPath();
+      cx.ellipse(0, 0, R*(1.32 + k*.1)*PL.ringK, R*(.28 + k*.02)*PL.ringK, 0, frente ? 0 : Math.PI, frente ? Math.PI : Math.PI*2); cx.stroke();
+    }
+    cx.restore();
+  };
+  // luna
+  PL.moonA += dt*.45*(calma ? 0 : 1);
+  const luna = frente => {
+    if (!tiene(3)) return;
+    const k = PL.moonK, [x0, y0, d] = pos(PL.moonA, R*2.05, R*.62, .4);
+    if ((d > 0) !== frente) return;
+    const x = C + (x0 - C)*(1 + 2*(1-k)), y = C + (y0 - C)*(1 + 2*(1-k)), r = R*.13*(.8 + .3*(d+1)/2)*k;
+    if (r <= 0) return;
+    const gl = cx.createRadialGradient(x - r*.4, y - r*.4, r*.1, x, y, r);
+    gl.addColorStop(0, "#FFFFFF"); gl.addColorStop(1, "#AEB9BA");
+    cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill();
+    cx.fillStyle = "rgba(79,95,95,.18)"; cx.beginPath(); cx.arc(x + r*.25, y + r*.1, r*.22, 0, Math.PI*2); cx.arc(x - r*.3, y + r*.35, r*.13, 0, Math.PI*2); cx.fill();
+  };
+  orbita(false); anillo(false); luna(false);
+
+  // esfera
+  cx.save(); cx.beginPath(); cx.arc(C, C, R, 0, Math.PI*2); cx.clip();
+  g = cx.createRadialGradient(C - R*.35, C - R*.4, R*.1, C, C, R*1.15);
+  g.addColorStop(0, "#F7FBFC"); g.addColorStop(.6, "#D7EAF0"); g.addColorStop(1, "#A9C7D1");
+  cx.fillStyle = g; cx.fillRect(C-R, C-R, R*2, R*2);
+  const Y = C + R - 2*R*PL.ver, amp = R*.035;
+  const ola = (fase, a, alpha, c1, c2) => {
+    cx.beginPath(); cx.moveTo(C-R, C+R);
+    for (let x = C-R; x <= C+R+4; x += 4) cx.lineTo(x, Y + Math.sin(x*.035/(W/500) + t*1.6 + fase)*a + Math.sin(x*.06/(W/500) - t*2.1 + fase)*a*.5);
+    cx.lineTo(C+R, C+R); cx.closePath();
+    const gf = cx.createLinearGradient(0, Y - a, 0, C + R); gf.addColorStop(0, c1); gf.addColorStop(1, c2);
+    cx.globalAlpha = alpha; cx.fillStyle = gf; cx.fill(); cx.globalAlpha = 1;
+  };
+  const mix = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
+  const c1 = mix([127,196,214],[243,210,122],oro), c2 = mix([52,112,132],[201,150,58],oro);
+  ola(2.2, amp*1.2, .45, `rgb(${c1})`, `rgb(${c2})`);
+  ola(0, amp, 1, `rgb(${c1})`, `rgb(${c2})`);
+  // bandas tipo planeta y un remolino
+  cx.globalAlpha = .13; cx.strokeStyle = "#fff"; cx.lineWidth = R*.06;
+  for (let k = 1; k <= 4; k++){
+    const yb = Y + (C + R - Y)*k/5; if (yb < Y + 8) continue;
+    cx.beginPath(); for (let x = C-R; x <= C+R; x += 6) cx.lineTo(x, yb + Math.sin(x*.02/(W/500) + t*(.6 + k*.15) + k)*R*.04); cx.stroke();
+  }
+  cx.globalAlpha = 1;
+  if (PL.ver > .45){
+    const sx = C + Math.sin(t*.25)*R*.45, sy = Math.max(Y + R*.25, C + R*.3);
+    cx.save(); cx.translate(sx, sy); cx.rotate(t*.8); cx.strokeStyle = "rgba(255,255,255,.28)"; cx.lineWidth = R*.025;
+    for (let k = 1; k <= 3; k++){ cx.beginPath(); cx.ellipse(0, 0, R*.06*k, R*.035*k, 0, 0, Math.PI*1.6); cx.stroke(); }
+    cx.restore();
+  }
+  // burbujas
+  cx.fillStyle = "rgba(255,255,255,.45)";
+  for (let k = 0; k < 7; k++){
+    const fase = (t*.12 + k*.143) % 1, bx = C + Math.sin(k*2.3 + t*.7)*R*.6, by = C + R - fase*(C + R - Y);
+    if (by > Y + 4) { cx.beginPath(); cx.arc(bx, by, R*.012*(1 + k%3), 0, Math.PI*2); cx.fill(); }
+  }
+  cx.restore();
+  // brillo de vidrio y borde
+  g = cx.createRadialGradient(C - R*.4, C - R*.45, 0, C - R*.4, C - R*.45, R*.7);
+  g.addColorStop(0, "rgba(255,255,255,.75)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C, R, 0, Math.PI*2); cx.fill();
+  cx.strokeStyle = "rgba(79,95,95,.18)"; cx.lineWidth = 1.5; cx.stroke();
+  // número
+  const sobre = Y < C;
+  cx.textAlign = "center"; cx.textBaseline = "middle";
+  cx.fillStyle = sobre ? "#FFFFFF" : "#3C4848";
+  cx.shadowColor = sobre ? "rgba(20,50,60,.35)" : "transparent"; cx.shadowBlur = sobre ? 12 : 0;
+  cx.font = `400 ${R*.66}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.06);
+  cx.shadowBlur = 0;
+  cx.font = `${Math.max(11, R*.105)}px "Courier Prime", monospace`;
+  cx.fillStyle = sobre ? "rgba(255,255,255,.9)" : "#5F6F6F";
+  cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.36);
+  cx.fillText(`meta ${PL.meta}`, C, C + R*.52);
+
+  anillo(true); luna(true); orbita(true);
+  // chispitas permanentes (90%)
+  if (tiene(9)){
+    if (PL.chis.length < 26) PL.chis = Array.from({length:26}, () => ({a:rnd(0,Math.PI*2), r:rnd(1.25,2.1), f:rnd(0,6), s:rnd(2,4)}));
+    for (const s of PL.chis){
+      const al = Math.max(0, Math.sin(t*2 + s.f)), x = C + Math.cos(s.a + t*.05)*R*s.r, y = C + Math.sin(s.a + t*.05)*R*s.r*.9;
+      cx.fillStyle = `rgba(255,236,170,${al*.9})`; cx.beginPath();
+      cx.moveTo(x, y - s.s*2); cx.lineTo(x + s.s*.5, y); cx.lineTo(x, y + s.s*2); cx.lineTo(x - s.s*.5, y); cx.closePath(); cx.fill();
+    }
+  }
+  // cometa permanente desde el 80%: uno chiquito cada tanto
+  if (tiene(8)) cometa(((t*.08) % 1), .5, C, R, 18);
+  // efectos de un rato
+  for (const f of PL.fx) efecto(f, C, R, W, t);
+}
+
+function cometa(k, alpha, C, R, largo){
+  const pts = [];
+  for (let j = 0; j < largo; j++){
+    const a = (k - j*.006) * Math.PI*2, x = C + Math.cos(a)*R*2.3, y = C + Math.sin(a)*R*1.05;
+    pts.push([x, y]);
+  }
+  pts.forEach(([x,y], j) => { cx.fillStyle = `rgba(255,250,235,${alpha*(1 - j/largo)})`; cx.beginPath(); cx.arc(x, y, R*.03*(1 - j/largo) + .6, 0, Math.PI*2); cx.fill(); });
+}
+
+function efecto(f, C, R, W, t){
+  const k = f.k;
+  if (f.tipo === 0 || f.tipo === 1 || f.tipo === 7){
+    const n = f.tipo === 0 ? 1 : 3;
+    for (let j = 0; j < n; j++){
+      const kk = k*1.4 - j*.2; if (kk <= 0 || kk >= 1) continue;
+      cx.strokeStyle = `rgba(127,196,214,${(1-kk)*.8})`; cx.lineWidth = 3*(1-kk) + 1;
+      cx.beginPath(); cx.arc(C, C, R*(1 + kk*(f.tipo === 0 ? .5 : 1.4)), 0, Math.PI*2); cx.stroke();
+    }
+  }
+  if (f.tipo === 2 || f.tipo === 10){
+    for (const p of f.par){
+      const y = (p.y + k*p.v*3.2) * W, x = p.x*W + Math.sin(k*10*p.w + p.r)*14;
+      if (y > -10 && y < W + 10) estampa(x, y, 7, p.c, k*6*p.w + p.r, k > .8 ? (1-k)*5 : 1);
+    }
+  }
+  if (f.tipo === 3 || f.tipo === 5){
+    const a = Math.max(0, 1 - k*2.2);
+    if (a){ cx.fillStyle = `rgba(255,255,255,${a*.55})`; cx.beginPath(); cx.arc(C, C, R*1.02, 0, Math.PI*2); cx.fill(); }
+  }
+  if (f.tipo === 4){
+    for (const s of f.par){
+      const kk = (k - s.d) / .35; if (kk <= 0 || kk >= 1) continue;
+      const x0 = s.x*W, y0 = s.y*W, x = x0 - kk*W*.55, y = y0 + kk*W*.32;
+      const gr = cx.createLinearGradient(x, y, x + W*.12, y - W*.07);
+      gr.addColorStop(0, `rgba(255,255,255,${(1-kk)})`); gr.addColorStop(1, "rgba(255,255,255,0)");
+      cx.strokeStyle = gr; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + W*.12, y - W*.07); cx.stroke();
+      cx.fillStyle = `rgba(255,255,240,${1-kk})`; cx.beginPath(); cx.arc(x, y, 2.4, 0, Math.PI*2); cx.fill();
+    }
+  }
+  if (f.tipo === 6){
+    for (const b of f.par){
+      const kk = (k - b.d) / .55; if (kk <= 0 || kk >= 1) continue;
+      const bx = b.x*W, by = b.y*W;
+      if (kk < .15){ cx.fillStyle = b.c; cx.beginPath(); cx.arc(bx, by + (1 - kk/.15)*W*.3, 3, 0, Math.PI*2); cx.fill(); continue; }
+      const e = ease((kk - .15)/.85);
+      for (const p of b.ps){
+        const d = e*W*.13*p.v, x = bx + Math.cos(p.a)*d, y = by + Math.sin(p.a)*d + e*e*W*.05;
+        cx.fillStyle = b.c; cx.globalAlpha = 1 - e; cx.beginPath(); cx.arc(x, y, 2.3, 0, Math.PI*2); cx.fill();
+      }
+      cx.globalAlpha = 1;
+    }
+  }
+  if (f.tipo === 8) cometa(k*1.1 % 1, Math.min(1, (1-k)*3), C, R, 46);
+  if (f.tipo === 9){
+    for (const p of f.par){
+      const d = R*(1.05 + ease(k)*p.v*.9);
+      cx.globalAlpha = 1 - k; estampa(C + Math.cos(p.a)*d, C + Math.sin(p.a)*d, 6, p.c, p.a + k*4, 1 - k);
+    }
+    cx.globalAlpha = 1;
+  }
+  if (f.tipo === 10){
+    const fl = Math.max(0, 1 - k*3);
+    if (fl){ cx.fillStyle = `rgba(255,248,225,${fl*.85})`; cx.fillRect(0, 0, W, W); }
+    const kk = Math.min(1, k*1.5);
+    cx.strokeStyle = `rgba(233,196,106,${(1-kk)*.9})`; cx.lineWidth = 6*(1-kk) + 1;
+    cx.beginPath(); cx.arc(C, C, R + kk*W*.6, 0, Math.PI*2); cx.stroke();
+  }
 }
 
 /* ---------- inventario ---------- */

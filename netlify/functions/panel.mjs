@@ -22,6 +22,7 @@ const SEED = {
       ["Monotributo", "Fijo"], ["Netlify", "Fijo"], ["Dominio", "Fijo"], ["Herramientas", "Fijo"],
     ].map(([nombre, clase]) => ({ nombre, clase })),
     umbral: 10,
+    meta: 40,
   },
   ventas: {},
   movs: {},
