@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nuestrario · pequeñas cosas de la vida">
 <meta property="og:description" content="Convertí envoltorios, etiquetas y entradas en estampas, y guardalas en tu álbum.">
 <meta property="og:url" content="https://nuestrario.netlify.app/">
-<meta property="og:image" content="https://nuestrario.netlify.app/og.jpg">
+<meta property="og:image" content="https://nuestrario.netlify.app/og-nuestrario.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
@@ -144,7 +144,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="gal rise" data-gal="kit">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
 <div class="th"></div>
-<button type="button" class="probar" id="probarBtn"><span class="pr-ico"><img src="f/troqueladora-frente.webp" alt="" draggable="false"></span><span class="pr-tx"><b>Probame</b><small>Cortá una estampa virtual antes de comprar</small></span><span class="pr-go" aria-hidden="true">→</span></button>
+<button type="button" class="probar" id="probarBtn" aria-label="Probame: cortá una estampa virtual">Probame <span aria-hidden="true">→</span></button>
 </div>
 <div class="inf rise">
 <h2>Kit Nuestrario</h2>
@@ -183,20 +183,19 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .cbar .lnk{font-size:15px;color:var(--ink);padding:12px 4px}
 .brand-s{font:500 14px Raleway,sans-serif;letter-spacing:.3em;color:var(--soft)}
 .crear.full .cstage{height:clamp(380px,calc(100svh - 300px),620px)}
-.probar{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;margin-top:4px;padding:12px 14px 12px 12px;border-radius:18px;color:var(--ink);
-  background:linear-gradient(115deg,light-dark(#C9E6F0,#35525C),light-dark(#E6F4F8,#3A4A4E) 62%,var(--paper));box-shadow:0 12px 26px -16px rgba(30,80,100,.55),inset 0 0 0 1px light-dark(rgba(79,95,95,.08),rgba(255,255,255,.08));transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
-.probar:hover{transform:translateY(-3px);box-shadow:0 18px 30px -16px rgba(30,80,100,.6),inset 0 0 0 1px rgba(79,95,95,.1)}
+.probar{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:62px;margin-top:4px;border-radius:18px;
+  font:400 26px/1 Gloock,Georgia,serif;letter-spacing:.01em;color:#fff;text-shadow:0 1px 3px rgba(20,40,50,.35);
+  background:linear-gradient(110deg,#4C8CA2,#5FA2B8 38%,#C98468 80%,#D99A6E);background-size:200% 100%;animation:prfondo 7s ease-in-out infinite alternate;
+  box-shadow:0 14px 28px -16px rgba(60,110,130,.7);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.probar span{font:400 22px Raleway,sans-serif;transition:transform .3s}
+.probar:hover{transform:translateY(-3px);box-shadow:0 20px 32px -16px rgba(60,110,130,.75)}
+.probar:hover span{transform:translateX(5px)}
 .probar:active{transform:scale(.98)}
-.probar:focus-visible{outline:3px solid #7FB4C6;outline-offset:3px}
-.probar::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);animation:prbrillo 5s ease-in-out infinite;pointer-events:none}
+.probar:focus-visible{outline:3px solid #4F5F5F;outline-offset:3px}
+.probar::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:prbrillo 5s ease-in-out infinite;pointer-events:none}
 @keyframes prbrillo{0%,62%{left:-60%}100%{left:130%}}
-.pr-ico{width:58px;height:58px;border-radius:14px;background:#fff;overflow:hidden;display:flex;justify-content:center;box-shadow:0 4px 10px -6px rgba(30,45,45,.4)}
-.pr-ico img{height:96px;width:auto;margin-top:6px;transform:rotate(-14deg)}
-.pr-tx b{display:block;font:400 24px/1.1 Gloock,Georgia,serif}
-.pr-tx small{display:block;margin-top:3px;font:13px/1.35 "Courier Prime",monospace;color:var(--soft)}
-.pr-go{width:46px;height:46px;border-radius:50%;background:#4F5F5F;color:#fff;display:grid;place-items:center;font:20px Raleway,sans-serif;animation:prlatido 2.6s ease-out infinite}
-@keyframes prlatido{0%{box-shadow:0 0 0 0 rgba(79,95,95,.45)}60%,100%{box-shadow:0 0 0 12px rgba(79,95,95,0)}}
-@media (prefers-reduced-motion:reduce){.probar::after,.pr-go{animation:none}}
+@keyframes prfondo{to{background-position:100% 0}}
+@media (prefers-reduced-motion:reduce){.probar,.probar::after{animation:none}}
 html.lock{overflow:hidden}
 .crear .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .crear .ch h2{margin:0}
