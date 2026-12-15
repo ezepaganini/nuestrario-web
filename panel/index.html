@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/panel/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Raleway:wght@200;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Raleway:wght@200;300;400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#EEF2F2,#2C3636);--paper:light-dark(#FFFFFF,#3C4848);--paper2:light-dark(#F6F8F8,#354141);--ink:light-dark(#4F5F5F,#EEF2F2);--soft:light-dark(#7A8888,#B9C5C5);--line:light-dark(#DDE4E4,#4A5757);--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.07));--lo:light-dark(rgba(60,78,78,.13),rgba(0,0,0,.35));--cel:light-dark(#9CCBDA,#7FB4C6);--cel2:light-dark(#DCEEF3,#3A5560);--ok:light-dark(#3F8F72,#7CCFAD);--bad:light-dark(#B9564A,#F0968A);--miel:light-dark(#F3E3B5,#5A4D27);--miel2:light-dark(#4A3F1E,#F3E3B5);--c2:#E3B47A;--c3:#B9A7D6;--c4:#9CC9A8;--c5:#E59A8E;--c6:#D6C27A;--c7:#7FA8C9;--c8:#C9A3B8;--c9:#A9B8B8}
 *{box-sizing:border-box;min-width:0}
@@ -79,25 +79,26 @@ body.en-inicio[data-cielo=claro] .top img{filter:none}
 body.en-inicio[data-cielo=oscuro] .top img{filter:invert(1) brightness(1.4)}
 #v-inicio .vv-ui{position:fixed;z-index:2;left:0;right:0;transition:opacity 1.2s}
 .vv-arr{top:76px;text-align:center;pointer-events:none}
-.vv-arr span{font:13px "Courier Prime",monospace;letter-spacing:.12em;color:var(--soft)}
+.vv-arr span{font:300 12px Raleway,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--soft)}
 .vv-aba{bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 16px}
 body.quieto.en-inicio .top,body.quieto #v-inicio .vv-ui{opacity:0;pointer-events:none}
 body.quieto.en-inicio{cursor:none}
 .vv-fila{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
-.vv-b{appearance:none;border:0;cursor:pointer;font:13px "Courier Prime",monospace;color:var(--ink);padding:11px 16px;min-height:44px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.vv-b{appearance:none;border:0;cursor:pointer;font:400 13px Raleway,sans-serif;letter-spacing:.04em;color:var(--ink);padding:11px 16px;min-height:44px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .vv-b:hover{background:rgba(255,255,255,.34)}
 .vv-b.fuerte{background:var(--ink);color:light-dark(#fff,#2F3B3B);box-shadow:none;font-weight:700}
 body.en-inicio[data-cielo=oscuro] .vv-b.fuerte{color:#2F3B3B}
 body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
-.meta{display:inline-flex;align-items:center;gap:8px;font:13px "Courier Prime",monospace;color:var(--ink)}
+.meta{display:inline-flex;align-items:center;gap:8px;font:300 13px Raleway,sans-serif;letter-spacing:.06em;color:var(--ink)}
 .meta b{font-weight:700}
 .meta input{width:84px;text-align:center;min-height:40px}
-.hitos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;width:min(420px,92vw)}
-.hito{appearance:none;border:0;padding:0;cursor:default;width:100%;aspect-ratio:4/5;font:700 10px "Courier Prime",monospace;background:rgba(255,255,255,.2);color:var(--soft);display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-.hito.ok{background:rgba(255,255,255,.75);color:#2F3B3B;cursor:pointer}
-.hito.ok:hover{transform:translateY(-3px) rotate(-3deg)}
+.hitos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;width:min(260px,70vw)}
+.hito{appearance:none;border:0;padding:10px 0;cursor:default;background:none;display:block}
+.hito::before{content:"";display:block;height:2px;border-radius:2px;background:var(--soft);opacity:.35;transition:opacity .3s,transform .3s}
+.hito.ok{cursor:pointer}.hito.ok::before{opacity:.95;background:var(--ink)}
+.hito.ok:hover::before{transform:scaleY(2)}
 .hito:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
-.pl-msg{position:fixed;z-index:4;left:50%;top:16%;transform:translate(-50%,-10px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none;background:rgba(47,59,59,.88);color:#fff;font:700 15px "Courier Prime",monospace;letter-spacing:.06em;padding:12px 20px;border-radius:99px;white-space:nowrap;backdrop-filter:blur(6px)}
+.pl-msg{position:fixed;z-index:4;left:50%;top:14%;transform:translate(-50%,-6px);opacity:0;transition:opacity 1.2s,transform 1.2s;pointer-events:none;color:var(--ink);font:300 15px Raleway,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .pl-msg.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <section class="view" id="v-inicio">
@@ -541,61 +542,43 @@ function pintarInicio(){
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
 }
 
-/* ---------- inicio vivo: fondo de pantalla motivador ---------- */
-const HITOS = ["¡Arrancamos! 10% de la meta", "20%: esto ya se mueve", "30%: nos salió una luna", "40%: lluvia de estrellas", "¡Mitad de camino!",
-  "60%: fuegos artificiales", "70%: se prendió la aurora", "80%: pasó un cometa", "90%: ¡ya casi!", "¡Meta cumplida!"];
-const COLS_EST = ["#9CCBDA","#E3B47A","#B9A7D6","#9CC9A8","#E59A8E","#D6C27A","#7FA8C9","#C9A3B8"];
+/* ---------- inicio: esfera de luz (fondo de pantalla sereno) ---------- */
+const HITOS = ["10% de la meta", "20% de la meta", "30% de la meta", "40% de la meta", "Mitad de la meta",
+  "60% de la meta", "70% de la meta", "80% de la meta", "90% de la meta", "Meta cumplida"];
 const curYM = () => ahora().getFullYear()*12 + ahora().getMonth();
 const personasMes = n => new Set(delMes(S.ventas, n).map(x => x.pedido || x.id)).size;
 const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rnd = (a, b) => a + Math.random()*(b-a);
 const ease = k => 1 - (1-k)**3;
 const mixC = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
-const PL = { p:0, ver:0, n:0, meta:40, nivel:0, fx:[], cola:[], ocultos:new Set(), raf:0, last:0, moonA:1, energia:0, enV:0, racha:0, dias:[], frases:[], fi:0, escena:0, escT:0, llegadas:[], prevN:null, px:0, py:0, tpx:0, tpy:0, ringA:0 };
+const PL = { p:0, ver:0, n:0, meta:40, nivel:0, fx:[], cola:[], raf:0, last:0, frases:[], prevN:null, px:0, py:0, tpx:0, tpy:0, flash:0 };
 const cv = $("#vivo"), cx = cv.getContext("2d");
 let msgT;
-function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 3200); }
+function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 3600); }
 
-/* datos que alimentan la pantalla */
-const diaISO = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-function ventasDelDia(iso){ return new Set(S.ventas.filter(v => v.fecha === iso).map(v => v.pedido || v.id)).size; }
 function pintarPlaneta(){
   const cur = curYM(), c = cfg(), hoy = ahora();
   PL.n = personasMes(cur); PL.meta = c.meta;
   PL.p = Math.min(1, PL.n / PL.meta); PL.nivel = Math.min(10, Math.floor(PL.p*10 + 1e-9));
-  // últimos 14 días y racha
-  PL.dias = Array.from({length:14}, (_,i) => { const d = new Date(hoy); d.setDate(d.getDate() - (13 - i)); return ventasDelDia(diaISO(d)); });
-  let r = 0; for (let i = 13; i >= 0; i--){ if (PL.dias[i]) r++; else if (i === 13) continue; else break; } PL.racha = r;
-  const sem = PL.dias.slice(7).reduce((a,b) => a+b, 0);
-  PL.energia = Math.min(1, sem / Math.max(1, PL.meta/4.3));
-  // llegó una compra nueva mientras la pantalla estaba abierta
-  if (S.listo && PL.prevN !== null && PL.n > PL.prevN) for (let k = PL.prevN; k < PL.n; k++) PL.llegadas.push({slot:k, t0:performance.now() + (k - PL.prevN)*900, x0:rnd(0,1) < .5 ? -.05 : 1.05, y0:rnd(.15,.85)});
+  if (S.listo && PL.prevN !== null && PL.n > PL.prevN){ for (let k = 0; k < PL.n - PL.prevN; k++) PL.fx.push({tipo:"llega", t0:performance.now() + k*1400, dur:2600, a:rnd(0, Math.PI*2)}); }
   if (S.listo) PL.prevN = PL.n;
-  // frases: pocas, con los números reales
-  const falta = Math.max(0, PL.meta - PL.n), dMes = new Date(hoy.getFullYear(), hoy.getMonth()+1, 0).getDate(), d = hoy.getDate();
-  const ritmo = PL.n ? Math.round(PL.n / d * dMes) : 0, ing = resumen(cur).ing;
-  const ult = S.ventas.map(v => v.creado || v.fecha).filter(Boolean).sort().pop();
+  const falta = Math.max(0, PL.meta - PL.n), dMes = new Date(hoy.getFullYear(), hoy.getMonth()+1, 0).getDate(), ritmo = PL.n ? Math.round(PL.n / hoy.getDate() * dMes) : 0;
   const F = [];
-  if (!PL.n) F.push("Toda colección empieza con una estampa.", "Hoy puede ser la primera del mes.");
-  else F.push(PL.n === 1 ? "Ya nos compró 1 persona este mes." : `Ya nos compraron ${PL.n} personas este mes.`);
-  if (falta && PL.n) F.push(falta === 1 ? "Falta 1 para la meta." : `Faltan ${falta} para la meta.`);
-  if (!falta) F.push("Meta cumplida. Lo que viene es extra.");
-  if (ritmo && falta) F.push(ritmo >= PL.meta ? `A este ritmo llegamos a ${ritmo}.` : `A este ritmo cerramos en ${ritmo}. Vamos por más.`);
-  if (PL.racha >= 2) F.push(`${PL.racha} días seguidos vendiendo.`);
-  if (ing) F.push(`Este mes ya entraron ${pesos(ing)}.`);
-  if (ult){ const h = (Date.now() - new Date(ult.length > 10 ? ult : ult + "T12:00:00").getTime()) / 36e5; if (h > 0 && h < 72) F.push(h < 1 ? "La última compra fue hace un rato." : h < 24 ? `La última compra fue hace ${Math.round(h)} h.` : "La última compra fue ayer."); }
-  F.push("Pequeñas cosas, todos los días.", "Cada venta es una historia que alguien va a guardar.", "Lo que hacemos hoy se nota a fin de mes.");
+  if (!PL.n) F.push("Toda colección empieza con una estampa.");
+  else if (falta) F.push(falta === 1 ? "Falta una." : `Faltan ${falta}.`);
+  else F.push("Meta cumplida.");
+  if (ritmo && falta) F.push(`A este ritmo, ${ritmo} a fin de mes.`);
+  F.push("Pequeñas cosas, todos los días.");
   PL.frases = F;
   set("#vvMes", `${MESES[cur%12]} ${Math.floor(cur/12)}`);
   set("#metaTxt", c.meta);
-  $("#hitos").innerHTML = HITOS.map((h,i) => { const ok = i < PL.nivel;
-    return `<button type="button" class="hito perf${ok?" ok":""}" data-i="${i+1}" ${ok?`title="${esc(h)}" aria-label="Ver de nuevo: ${esc(h)}"`:'aria-label="Todavía no" tabindex="-1"'}>${ok ? (i+1)*10 + "%" : "?"}</button>`; }).join("");
+  $("#hitos").innerHTML = HITOS.map((h,i) => `<button type="button" class="hito${i < PL.nivel ? " ok" : ""}" data-i="${i+1}" aria-label="${esc(h)}${i < PL.nivel ? ", ver de nuevo" : ", todavía no"}" ${i < PL.nivel ? "" : 'tabindex="-1"'}></button>`).join("");
   $$(".hito.ok").forEach(b => b.onclick = () => lanzar(+b.dataset.i));
   if (S.listo){
     const key = "nuestrario-hitos-" + ymStr(cur); let visto = 0;
     try{ visto = +localStorage.getItem(key) || 0; }catch(e){}
     if (PL.nivel < visto) visto = PL.nivel;
-    for (let i = visto + 1; i <= PL.nivel; i++) if (!PL.cola.includes(i)){ PL.cola.push(i); PL.ocultos.add(i); }
+    if (PL.nivel > visto && !PL.cola.includes(PL.nivel)) PL.cola.push(PL.nivel);
     try{ localStorage.setItem(key, String(PL.nivel)); }catch(e){}
   }
   if (!PL.raf){ PL.last = 0; PL.raf = requestAnimationFrame(loop); }
@@ -607,356 +590,195 @@ $("#metaF").addEventListener("submit", async e => {
   if (await escribir({op:"ajustes", data:{meta:v}})){ e.target.hidden = true; $("#metaEd").parentElement.hidden = false; toast(`Meta: ${v} por mes`); }
 });
 $("#vvFull").onclick = () => { try{ document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => toast("Este navegador no deja usar pantalla completa acá.")); }catch(e){ toast("Este navegador no deja usar pantalla completa acá."); } };
-// los controles se esconden solos: queda solo el fondo
 let quietoT;
 function despertar(){ document.body.classList.remove("quieto"); clearTimeout(quietoT); quietoT = setTimeout(() => { if (vista === "inicio" && !$("#v-inicio").contains(document.activeElement)) document.body.classList.add("quieto"); }, 5000); }
 ["pointermove","pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, despertar, {passive:true}));
 addEventListener("pointermove", e => { PL.tpx = e.clientX/innerWidth - .5; PL.tpy = e.clientY/innerHeight - .5; }, {passive:true});
-cv.addEventListener("click", () => PL.fx.push({tipo:0, t0:performance.now(), dur:1100}));
-// cada minuto y medio mira si hubo compras nuevas (solo con el inicio abierto)
 setInterval(async () => { if (vista === "inicio" && !document.hidden && token){ try{ cargar(await api()); }catch(e){} } }, 90000);
 
-function lanzar(i){
-  const f = {tipo:i, t0:performance.now(), dur:[0,2200,3600,2600,3200,2600,4200,3000,3400,2600,5200][i]};
-  if (i === 2) f.par = Array.from({length:90}, () => ({x:rnd(0,1), y:rnd(-.6,0), v:rnd(.25,.45), w:rnd(1,3), c:COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
-  if (i === 4) f.par = Array.from({length:9}, () => ({d:rnd(0,.6), y:rnd(.05,.5), x:rnd(.3,1.1)}));
-  if (i === 6) f.par = Array.from({length:6}, (_,k) => ({d:k*.13+rnd(0,.05), x:rnd(.12,.88), y:rnd(.12,.45), c:COLS_EST[k%8], ps:Array.from({length:46}, () => ({a:rnd(0,Math.PI*2), v:rnd(.5,1)}))}));
-  if (i === 9) f.par = Array.from({length:50}, () => ({a:rnd(0,Math.PI*2), v:rnd(.6,1.4), c:COLS_EST[Math.floor(rnd(0,8))]}));
-  if (i === 10) f.par = Array.from({length:180}, () => ({x:rnd(0,1), y:rnd(-1,0), v:rnd(.2,.45), w:rnd(1,3), c:rnd(0,1)<.5 ? "#E9C46A" : COLS_EST[Math.floor(rnd(0,8))], r:rnd(0,6)}));
-  PL.ocultos.delete(i);
-  PL.fx.push(f); avisoPl(HITOS[i-1]); despertar();
-}
+// un hito: la luz sube, una onda suave atraviesa la esfera y una línea lo nombra
+function lanzar(i){ PL.fx.push({tipo:"hito", t0:performance.now(), dur:4200, i}); avisoPl(HITOS[i-1]); }
 
 function loop(now){
   if (vista !== "inicio" || document.hidden){ PL.raf = 0; return; }
   const dt = Math.min(.05, (now - (PL.last || now)) / 1000); PL.last = now;
-  if (PL.cola.length && !PL.fx.some(f => f.tipo > 0) && S.listo) lanzar(PL.cola.shift());
+  if (PL.cola.length && !PL.fx.some(f => f.tipo === "hito") && S.listo) lanzar(PL.cola.shift());
   dibujar(now/1000, dt, now);
   PL.raf = calma ? 0 : requestAnimationFrame(loop);
 }
 addEventListener("visibilitychange", () => { if (!document.hidden && vista === "inicio" && !PL.raf){ PL.last = 0; PL.raf = requestAnimationFrame(loop); } });
 
-function estampa(x, y, w, col, rot, alpha){
-  cx.save(); cx.translate(x, y); cx.rotate(rot); cx.globalAlpha = alpha;
-  cx.fillStyle = "#fff"; cx.fillRect(-w/2-1.2, -w*.62-1.2, w+2.4, w*1.24+2.4);
-  cx.fillStyle = col; cx.fillRect(-w/2, -w*.62, w, w*1.24); cx.restore();
+/* fondo de estudio: arriba, medio, horizonte, piso (cambia apenas con la hora) */
+const LUZ = [
+  [0,  [24,29,36],[36,42,50],[46,52,61],[30,35,42]],
+  [5.5,[30,35,44],[48,52,62],[62,64,72],[38,42,50]],
+  [7.5,[176,184,196],[214,218,225],[232,233,236],[208,211,217]],
+  [12, [188,197,208],[220,225,231],[234,236,240],[212,216,222]],
+  [17.5,[192,193,200],[226,222,222],[238,233,229],[216,212,210]],
+  [19.5,[120,118,132],[170,160,160],[196,182,172],[140,134,136]],
+  [21, [36,41,50],[52,58,68],[64,70,80],[40,45,53]],
+  [24, [24,29,36],[36,42,50],[46,52,61],[30,35,42]]];
+function luzDe(h){
+  for (let i = 0; i < LUZ.length-1; i++){ const a = LUZ[i], b = LUZ[i+1]; if (h >= a[0] && h <= b[0]){ const k = (h-a[0])/(b[0]-a[0]), s = k*k*(3-2*k); return [1,2,3,4].map(j => mixC(a[j], b[j], s)); } }
+  return LUZ[0].slice(1);
 }
-
-/* el cielo según la hora: [hora, color de arriba, color de abajo] */
-const CIELO = [[0,[12,22,34],[26,40,56]],[4.5,[16,26,44],[44,48,74]],[6.2,[104,128,170],[236,186,160]],[7.5,[176,210,230],[246,222,204]],[10,[198,226,238],[240,246,247]],
-  [15,[190,222,236],[242,246,244]],[17.6,[214,196,170],[248,226,200]],[19.2,[92,92,134],[234,160,132]],[20.6,[30,40,70],[70,66,98]],[22,[14,24,38],[30,42,58]],[24,[12,22,34],[26,40,56]]];
-function cielo(h){
-  for (let i = 0; i < CIELO.length-1; i++){ const a = CIELO[i], b = CIELO[i+1]; if (h >= a[0] && h <= b[0]){ const k = (h - a[0])/(b[0]-a[0]), s = k*k*(3-2*k); return [mixC(a[1], b[1], s), mixC(a[2], b[2], s)]; } }
-  return [CIELO[0][1], CIELO[0][2]];
-}
-const ESCENAS = ["calma", "constelación", "pulso", "polvo", "cintas"];
-const SPR = Object.fromEntries([["blanca","255,255,255"],["calida","255,214,140"]].map(([k, c]) => {
-  const n = document.createElement("canvas"); n.width = n.height = 64; const x = n.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
-  g.addColorStop(0, `rgba(${c},1)`); g.addColorStop(.35, `rgba(${c},.45)`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return [k, n]; }));
 
 function dibujar(t, dt, now){
   const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1);
-  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); PL.motas = null; PL.estrellas = null; }
+  if (cv.width !== Math.round(W*dpr) || cv.height !== Math.round(H*dpr)){ cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr); }
   cx.setTransform(dpr,0,0,dpr,0,0);
-  const d0 = ahora(), hora = d0.getHours() + d0.getMinutes()/60 + d0.getSeconds()/3600;
-  PL.enV += (PL.energia - PL.enV) * Math.min(1, dt*.5);
-  PL.ver += (Math.max(PL.p, PL.n ? .06 : .03) - PL.ver) * Math.min(1, dt*1.5);
-  PL.px += (PL.tpx - PL.px) * Math.min(1, dt*2); PL.py += (PL.tpy - PL.py) * Math.min(1, dt*2);
-  const tiene = i => PL.nivel >= i && !PL.ocultos.has(i);
-  let moonK = 1, auroraK = 1, goldK = 1, beatFx = 0;
-  const vivos = [];
-  for (const f of PL.fx){
-    const k = (now - f.t0) / f.dur; if (k >= 1) continue; vivos.push(f); f.k = Math.max(0, k);
-    if (f.tipo === 3) moonK = ease(f.k);
-    if (f.tipo === 7) auroraK = ease(f.k);
-    if (f.tipo === 10) goldK = ease(Math.min(1, f.k*1.6));
-    if (f.tipo === 9) beatFx = Math.max(0, Math.sin(f.k*Math.PI*6)) * (1-f.k);
-  }
-  PL.fx = vivos;
-  const oro = tiene(10) ? goldK : 0;
+  const d0 = ahora(), hora = d0.getHours() + d0.getMinutes()/60;
+  PL.ver += (PL.p - PL.ver) * Math.min(1, dt*.8);
+  PL.px += (PL.tpx - PL.px) * Math.min(1, dt*1.5); PL.py += (PL.tpy - PL.py) * Math.min(1, dt*1.5);
+  // efectos activos: suben la luz un rato
+  let impulso = 0, onda = -1;
+  PL.fx = PL.fx.filter(f => { const k = (now - f.t0)/f.dur; if (k >= 1) return false; f.k = Math.max(0, k);
+    if (k >= 0 && f.tipo === "hito"){ impulso = Math.max(impulso, Math.sin(Math.min(1, k)*Math.PI)*.8); onda = Math.max(onda, k); }
+    if (k >= 0 && f.tipo === "llega" && k > .55) impulso = Math.max(impulso, Math.sin((k-.55)/.45*Math.PI)*.6);
+    return true; });
 
-  // 1. cielo
-  let [arriba, abajo] = cielo(hora);
-  const calor = PL.enV*.18; arriba = mixC(arriba, [246,206,170], calor*.5); abajo = mixC(abajo, [250,214,180], calor);
-  const lum = (arriba[0]+arriba[1]+arriba[2] + abajo[0]+abajo[1]+abajo[2]) / 6, noche = Math.max(0, Math.min(1, (120 - lum)/70));
-  const oscuro = lum < 140;
+  // 1. fondo de estudio con horizonte y piso
+  const [c1, c2, c3, c4] = luzDe(hora), lum = (c2[0]+c2[1]+c2[2])/3, oscuro = lum < 120;
   if (document.body.dataset.cielo !== (oscuro ? "oscuro" : "claro")) document.body.dataset.cielo = oscuro ? "oscuro" : "claro";
+  const hz = H*.84;
   let g = cx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, `rgb(${arriba})`); g.addColorStop(1, `rgb(${abajo})`);
+  g.addColorStop(0, `rgb(${c1})`); g.addColorStop(.62, `rgb(${c2})`); g.addColorStop(hz/H, `rgb(${c3})`); g.addColorStop(Math.min(1, hz/H + .012), `rgb(${mixC(c3, c4, .5)})`); g.addColorStop(1, `rgb(${c4})`);
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
 
-  // 2. estrellas de noche, rayos de luz de día
-  if (!PL.estrellas) PL.estrellas = Array.from({length:Math.round(W*H/5200)}, () => ({x:rnd(0,1), y:rnd(0,.85)**1.4, s:rnd(.4,1.6), f:rnd(0,6.28), v:rnd(.5,2)}));
-  if (noche > .02){
-    for (const s of PL.estrellas){
-      const a = noche * (.35 + .65*Math.max(0, Math.sin(t*s.v + s.f))) * (1 - s.y*.6);
-      cx.fillStyle = `rgba(255,255,245,${a})`; cx.fillRect(s.x*W - PL.px*8, s.y*H - PL.py*8, s.s, s.s);
-    }
-    if (!calma && Math.random() < dt*.05*noche) PL.fx.push({tipo:4, t0:now, dur:1800, par:[{d:0, y:rnd(.04,.3), x:rnd(.4,1.1)}], amb:1});
-  }
-  const dia = 1 - noche;
-  if (dia > .05){
-    cx.save(); cx.globalCompositeOperation = "lighter";
-    for (let k = 0; k < 4; k++){
-      const ang = -.55 + k*.16 + Math.sin(t*.07 + k*1.7)*.05, a = dia*(.05 + .03*Math.sin(t*.25 + k*2));
-      cx.save(); cx.translate(W*(.12 + k*.05) + PL.px*-20, -H*.08); cx.rotate(ang);
-      const gr = cx.createLinearGradient(0, 0, 0, H*1.3); gr.addColorStop(0, `rgba(255,248,232,${a})`); gr.addColorStop(1, "rgba(255,248,232,0)");
-      cx.fillStyle = gr; cx.beginPath(); cx.moveTo(-W*.02, 0); cx.lineTo(W*.02, 0); cx.lineTo(W*(.09 + k*.02), H*1.3); cx.lineTo(-W*(.05 + k*.01), H*1.3); cx.closePath(); cx.fill(); cx.restore();
-    }
-    cx.restore();
-  }
+  // 2. la esfera: tamaño, luz y respiración
+  const R = Math.min(W*.24, H*.34), C = W/2 + PL.px*-10, CY = H*.43 + PL.py*-8;
+  const resp = .5 + .5*Math.sin(t*2*Math.PI/7);                       // respira cada 7 segundos
+  const luz = Math.min(1.25, .12 + .88*PL.ver + impulso*.5);            // cuánta luz tiene: la meta
+  const calido = mixC([214,228,240], [255,166,96], Math.min(1, .15 + PL.ver*1.1 + impulso*.3));
+  const cNuc = PL.ver >= 1 ? mixC(calido, [255,196,110], .35) : calido;
 
-  // 3. motas: polen al sol, luciérnagas de noche (dan la sensación de aire vivo)
-  if (!PL.motas) PL.motas = Array.from({length:Math.round(W*H/26000) + 18}, () => ({x:rnd(0,1), y:rnd(0,1), r:rnd(1,3.4), z:rnd(.3,1), f:rnd(0,6.28), vx:rnd(-.008,.008), vy:rnd(-.022,-.006)}));
-  cx.save();
-  for (const m of PL.motas){
-    m.x += m.vx*dt*(calma?0:1) + Math.sin(t*.3 + m.f)*.0002; m.y += m.vy*dt*(calma?0:1)*(1 + PL.enV);
-    if (m.y < -.05){ m.y = 1.05; m.x = rnd(0,1); } if (m.x < -.05) m.x = 1.05; if (m.x > 1.05) m.x = -.05;
-    const x = m.x*W - PL.px*40*m.z, y = m.y*H - PL.py*40*m.z, tw = .5 + .5*Math.sin(t*(1 + m.z) + m.f);
-    const sz = (m.r*4*m.z + 2)*2;
-    cx.globalAlpha = (noche > .5 ? .6 : .55) * tw * m.z; cx.drawImage(noche > .5 ? SPR.calida : SPR.blanca, x - sz/2, y - sz/2, sz, sz);
-  }
-
-  cx.restore();
-  // 4. la esfera: luz propia que ilumina todo y late como un corazón
-  const R = Math.min(W*.3, H*.21, 240), C = W/2 + PL.px*-14, CY = H*.45 + PL.py*-10;
-  const periodo = 1.55 - .55*PL.enV, fase = (t % periodo)/periodo;
-  const latido = Math.exp(-((fase-.08)**2)/.0018) + .6*Math.exp(-((fase-.24)**2)/.0025);
-  const nucleo = oro ? mixC(mixC([156,203,218],[255,158,108],Math.min(1,PL.ver*2.2)), [240,190,80], oro) : mixC([156,203,218],[255,158,108], Math.min(1, PL.ver*2.2));
-  const brillo = .55 + .45*PL.ver + .25*PL.enV;
-  g = cx.createRadialGradient(C, CY, R*.4, C, CY, Math.max(W,H)*.75);
-  g.addColorStop(0, `rgba(${nucleo},${(.22 + .1*latido)*brillo})`); g.addColorStop(.35, `rgba(${nucleo},${.08*brillo})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  // reflejo cálido en el piso y halo en el aire
+  g = cx.createRadialGradient(C, hz + H*.012, 0, C, hz + H*.012, R*1.9);
+  g.addColorStop(0, `rgba(${cNuc},${(.22 + .25*luz)*(.85 + .15*resp)})`); g.addColorStop(.5, `rgba(${cNuc},${.08*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
+  cx.save(); cx.translate(C, hz + H*.012); cx.scale(1, .1); cx.translate(-C, -(hz + H*.012)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, hz + H*.012, R*1.9, 0, Math.PI*2); cx.fill(); cx.restore();
+  g = cx.createRadialGradient(C, CY, R*.6, C, CY, R*2.3);
+  g.addColorStop(0, `rgba(${cNuc},${.12*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
   cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-  // sombra en el piso
-  g = cx.createRadialGradient(C, CY + R*1.55, 0, C, CY + R*1.55, R*1.2);
-  g.addColorStop(0, `rgba(${oscuro ? "0,0,0" : "50,66,66"},${oscuro ? .35 : .18})`); g.addColorStop(1, "rgba(0,0,0,0)");
-  cx.save(); cx.translate(C, CY + R*1.55); cx.scale(1, .14); cx.translate(-C, -(CY + R*1.55)); cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY + R*1.55, R*1.2, 0, Math.PI*2); cx.fill(); cx.restore();
 
-  // escena que rota cada 40 segundos
-  PL.escT += dt; if (PL.escT > 40){ PL.escT = 0; PL.escena = (PL.escena + 1) % ESCENAS.length; }
-  const esc = ESCENAS[PL.escena], escK = Math.min(1, PL.escT/3, (40 - PL.escT)/3);
-  if (esc === "cintas" || (tiene(7))){
-    const k = esc === "cintas" ? escK : 0, kk = Math.max(k, tiene(7) ? .7*auroraK : 0);
-    for (let j = 0; j < 3; j++){
-      cx.beginPath();
-      for (let x = 0; x <= W; x += 12){ const y = H*(.16 + j*.07) + Math.sin(x*.004 + t*.4 + j*2)*H*.05 + Math.sin(x*.011 - t*.6 + j)*H*.018; x ? cx.lineTo(x, y) : cx.moveTo(x, y); }
-      const hue = (160 + j*55 + t*8) % 360;
-      cx.strokeStyle = `hsla(${hue},70%,${oscuro ? 68 : 60}%,${.18*kk})`; cx.lineWidth = H*.05; cx.lineCap = "round"; cx.stroke();
+  // cuerpo esmerilado, casi transparente
+  g = cx.createRadialGradient(C - R*.2, CY - R*.25, R*.1, C, CY, R);
+  g.addColorStop(0, oscuro ? "rgba(255,255,255,.05)" : "rgba(214,220,228,.30)"); g.addColorStop(.72, oscuro ? "rgba(200,210,222,.08)" : "rgba(158,168,184,.38)"); g.addColorStop(.96, oscuro ? "rgba(220,228,236,.12)" : "rgba(226,231,237,.5)"); g.addColorStop(1, "rgba(230,235,240,0)");
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, R, 0, Math.PI*2); cx.fill();
+  // núcleo de luz
+  const gR = R*(.35 + .6*Math.min(1, luz))*(.96 + .06*resp), nx = C - R*.04, ny = CY - R*.06;
+  g = cx.createRadialGradient(nx, ny, 0, nx, ny, gR);
+  g.addColorStop(0, `rgba(${mixC(cNuc, [255,240,215], .45)},${Math.min(1, .35 + .6*luz)})`); g.addColorStop(.35, `rgba(${cNuc},${.32*luz + .1})`); g.addColorStop(1, `rgba(${cNuc},0)`);
+  cx.fillStyle = g; cx.beginPath(); cx.arc(nx, ny, gR, 0, Math.PI*2); cx.fill();
+
+  // 3. hebras de partículas: cada una sigue una corriente que se tuerce, como seda
+  if (!PL.hilos){
+    PL.hilos = [];
+    for (let q = 0; q < 2400; q++){
+      const nb = q % 7, banda = [-1.12,-.78,-.42,-.05,.32,.7,1.08][nb], gauss = (Math.random()+Math.random()+Math.random()-1.5)*.11;
+      // las hebras de una misma banda comparten la corriente: por eso se ven paralelas, como seda
+      PL.hilos.push({nb, lon:rnd(0,6.283), lat0:Math.random() < .9 ? banda + gauss : Math.asin(rnd(-.97,.97)), r:rnd(.97,1.02), sd:nb*1.9 + rnd(-.15,.15), w:[1,-.7,1.3,.8,-1.1,1.2,.9][nb]*(1 + rnd(-.06,.06)), largo:rnd(.35,.8)});
     }
+    PL.dentro = Array.from({length:900}, () => ({lon:rnd(0,6.283), lat:Math.asin(rnd(-1,1)), r:Math.cbrt(Math.random())*.92}));
+    PL.polvo = Array.from({length:520}, () => ({lon:rnd(0,6.283), lat:Math.asin(rnd(-1,1)), r:1.03 + Math.random()**2.2*.32, s:rnd(.5,1.4), f:rnd(0,6.283)}));
+    PL.cubos = Array.from({length:16}, () => []);
   }
-  if (esc === "pulso" && escK > 0){
-    for (let j = 0; j < 3; j++){ const k = ((t*.45 + j/3) % 1); cx.strokeStyle = `rgba(${nucleo},${(1-k)*.45*escK})`; cx.lineWidth = 2; cx.beginPath(); cx.arc(C, CY, R*(1.05 + k*2.4), 0, Math.PI*2); cx.stroke(); }
-  }
-
-  // anillo-álbum de la meta: una estampilla por venta
-  const slots = Math.min(PL.meta, 60), porSlot = PL.meta / slots, llenos = Math.floor(PL.n / porSlot);
-  PL.ringA += dt*(.05 + .08*PL.enV)*(calma?0:1);
-  const rx = Math.min(R*1.85, W*.46), ry = R*.5, tilt = -.12;
-  const slotPos = i => { const a = PL.ringA + i/slots*Math.PI*2, x = Math.cos(a)*rx, y = Math.sin(a)*ry; return [C + x*Math.cos(tilt) - y*Math.sin(tilt), CY + x*Math.sin(tilt) + y*Math.cos(tilt), Math.sin(a), a]; };
-  const llegando = new Set(PL.llegadas.map(l => l.slot));
-  const anillo = frente => {
-    const sw = Math.max(7, R*.085);
-    for (let i = 0; i < slots; i++){
-      const [x, y, dz] = slotPos(i); if ((dz > 0) !== frente) continue;
-      const sc = .7 + .45*(dz+1)/2, w = sw*sc, al = .45 + .55*(dz+1)/2;
-      if (i < llenos && !llegando.has(i)){
-        if (tiene(5)){ cx.fillStyle = `rgba(255,220,140,${.25*al})`; cx.beginPath(); cx.arc(x, y, w*1.1, 0, Math.PI*2); cx.fill(); }
-        estampa(x, y, w, oro ? (i % 2 ? "#E9C46A" : "#F3D27A") : COLS_EST[i % COLS_EST.length], Math.sin(i*7.1)*.2, al);
-      } else if (i === llenos){
-        const pul = .5 + .5*Math.sin(t*3);
-        cx.save(); cx.translate(x, y); cx.globalAlpha = al;
-        cx.shadowColor = `rgba(${nucleo},.9)`; cx.shadowBlur = 10 + 10*pul;
-        cx.strokeStyle = oscuro ? "rgba(255,255,255,.9)" : "rgba(60,72,72,.75)"; cx.lineWidth = 1.5; cx.setLineDash([2.5,2.5]);
-        cx.strokeRect(-w*.55*(1+.12*pul), -w*.68*(1+.12*pul), w*1.1*(1+.12*pul), w*1.36*(1+.12*pul)); cx.restore();
-      } else {
-        cx.save(); cx.translate(x, y); cx.globalAlpha = al*.5; cx.strokeStyle = oscuro ? "rgba(255,255,255,.55)" : "rgba(60,72,72,.4)"; cx.lineWidth = 1; cx.setLineDash([2,3]);
-        cx.strokeRect(-w*.5, -w*.62, w, w*1.24); cx.restore();
-      }
-    }
-  };
-  // luna (30%)
-  PL.moonA += dt*.35*(calma?0:1);
-  const luna = frente => {
-    if (!tiene(3)) return;
-    const a = PL.moonA, dz = Math.sin(a); if ((dz > 0) !== frente) return;
-    const k = moonK, x0 = Math.cos(a)*R*2.6, y0 = Math.sin(a)*R*.9, x = C + (x0*.94 - y0*.34)*(1 + 2*(1-k)), y = CY + (x0*.34 + y0*.94)*(1 + 2*(1-k)), r = R*.14*(.8 + .3*(dz+1)/2)*k;
-    if (r <= 0) return;
-    const gl = cx.createRadialGradient(x - r*.4, y - r*.4, r*.1, x, y, r); gl.addColorStop(0, "#FFFFFF"); gl.addColorStop(1, "#AEB9BA");
-    cx.fillStyle = gl; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill();
-  };
-  anillo(false); luna(false);
-
-  // cuerpo apenas insinuado + núcleo que late
-  const Rl = R*(1 + .018*latido + .07*beatFx);
-  g = cx.createRadialGradient(C, CY, Rl*.2, C, CY, Rl*1.05);
-  g.addColorStop(0, "rgba(255,255,255,.08)"); g.addColorStop(.85, "rgba(255,255,255,.14)"); g.addColorStop(1, "rgba(255,255,255,0)");
-  cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, Rl*1.05, 0, Math.PI*2); cx.fill();
-  const gR = Rl*(.26 + .86*PL.ver)*(1 + .06*latido);
-  g = cx.createRadialGradient(C, CY, 0, C, CY, gR);
-  g.addColorStop(0, `rgba(${nucleo},${.45 + .3*PL.ver + .15*latido})`); g.addColorStop(.5, `rgba(${nucleo},${.14 + .16*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
-  cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, gR, 0, Math.PI*2); cx.fill();
-
-  // remolino de partículas
-  if (!PL.pts){
-    PL.pts = [];
-    const add = (n, f) => { for (let q = 0; q < n; q++) PL.pts.push(f()); };
-    const lat = () => Math.asin(rnd(-1,1));
-    add(2300, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(.97,1.03), s:rnd(.8,1.8), cap:0}));
-    add(600, () => ({lon:rnd(0,6.283), lat:lat(), r:rnd(1.03,1.12), s:rnd(.6,1.4), cap:0}));
-    add(700, () => ({lon:rnd(0,6.283), lat:lat(), r:Math.cbrt(Math.random())*.95, s:rnd(.7,1.6), cap:0}));
-    add(600, () => ({lon:rnd(0,6.283), lat:rnd(-.32,.32)*Math.random(), r:rnd(1.25,1.65), s:rnd(.6,1.5), cap:1}));
-    PL.cubos = Array.from({length:20}, () => []);
-  }
-  const vel = (calma ? 0 : 1)*(.7 + .9*PL.enV), esc2 = R/110;
-  const ejes = [[.38 + Math.sin(t*.05)*.1, -.22], [.62, .18 + Math.sin(t*.04)*.1]].map(([a, b]) => [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b)]);
+  const vel = calma ? 0 : 1, ta = .42 + Math.sin(t*.031)*.06, tb = -.32 + Math.sin(t*.023)*.05;
+  const ca = Math.cos(ta), sa = Math.sin(ta), cb = Math.cos(tb), sb = Math.sin(tb);
+  const proy = (lon, lat, r) => { const cl = Math.cos(lat), x = cl*Math.cos(lon)*r, y = Math.sin(lat)*r, z = cl*Math.sin(lon)*r;
+    const y1 = y*ca - z*sa, z1 = y*sa + z*ca, x2 = x*cb - y1*sb, y2 = x*sb + y1*cb; return [C + x2*R, CY + y2*R, z1/r]; };
+  // cada banda tiene su propio eje, que se inclina despacio a su ritmo
+  const ejesB = Array.from({length:7}, (_, b) => { const a1 = ta + .28*Math.sin(t*.021 + b*1.1), b1 = tb + .22*Math.cos(t*.017 + b*1.7); return [Math.cos(a1), Math.sin(a1), Math.cos(b1), Math.sin(b1)]; });
+  const proyB = (lon, lat, r, e) => { const cl = Math.cos(lat), x = cl*Math.cos(lon)*r, y = Math.sin(lat)*r, z = cl*Math.sin(lon)*r;
+    const y1 = y*e[0] - z*e[1], z1 = y*e[1] + z*e[0], x2 = x*e[2] - y1*e[3], y2 = x*e[3] + y1*e[2]; return [C + x2*R, CY + y2*R, z1/r]; };
+  // corrientes de luz: un paquete de brillo recorre cada banda, más rápido que las partículas
+  const paquete = Array.from({length:7}, (_, b) => ((t*(.55 + b*.07)*(b % 3 ? 1 : -1) + b*2.3) % 6.283 + 6.283) % 6.283);
+  const latDe = (h, lon) => Math.max(-1.42, Math.min(1.42, h.lat0 + .2*Math.sin(2*lon + t*.06 + h.sd) + .08*Math.sin(5*lon - t*.05 + h.sd*2)));
   for (const c of PL.cubos) c.length = 0;
-  const frenteXY = [];
-  const polvo = esc === "polvo" ? escK : 0;
-  for (const q of PL.pts){
-    const cl = Math.cos(q.lat);
-    q.lon += dt*vel*(q.cap ? .35 + .8/q.r : .8 + 1.5*cl + (q.r < .95 ? .4 : 0));
-    const ola = q.cap ? Math.sin(q.lon*2 + t*.7)*.05 : Math.sin(q.lon*3 - t*1.2)*.035*cl;
-    const la = q.lat + ola, cla = Math.cos(la);
-    let rr = q.r;
-    if (polvo && !q.cap && q.r > .96){ const ph = ((t*.25 + q.lon*.159) % 1); rr = q.r + polvo*ph*ph*.9; }
-    const x = cla*Math.cos(q.lon)*rr, y = Math.sin(la)*rr, z = cla*Math.sin(q.lon)*rr;
-    const [ca, sa, cb, sb] = ejes[q.cap];
-    let y1 = y*ca - z*sa; const z1 = y*sa + z*ca;
-    const x1 = x*cb - y1*sb; y1 = x*sb + y1*cb;
-    const f = (z1/rr + 1)/2, cal = Math.hypot(x1, y1)*Rl < gR*.85 && !q.cap ? 10 : 0;
-    const px = C + x1*Rl, py = CY + y1*Rl;
-    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*(q.cap ? 6 : 10))))].push(px, py, q.s*(.55 + .75*f)*esc2);
-    if (esc === "constelación" && f > .7 && !q.cap && q.r > .96 && frenteXY.length < 520) frenteXY.push(px, py);
+  const ondaR = onda >= 0 ? ease(onda)*1.6 : -9, PASOS = 7;
+  for (const h of PL.hilos){
+    h.lon += dt*vel*.2*h.w*(1 + .35*Math.sin(3*h.lat0 + t*.08 + h.sd));
+    const e = ejesB[h.nb], [x, y, z] = proyB(h.lon, latDe(h, h.lon), h.r, e);
+    const f = (z + 1)/2, dc = Math.hypot(x - nx, y - ny)/gR;
+    let a = .06 + .62*f*f;
+    if (Math.abs(Math.hypot(x - C, y - CY)/R - ondaR) < .14) a = Math.min(1, a + .45);
+    let dl = Math.abs((((h.lon - paquete[h.nb]) % 6.283) + 6.283) % 6.283); dl = Math.min(dl, 6.283 - dl);
+    if (dl < .4) a = Math.min(1, a + .45*(1 - dl/.4)*f);
+    const b = (dc < 1 ? 8 : 0) + Math.min(7, Math.floor(a*8)), arr = PL.cubos[b];
+    arr.push(x, y);
+    const dir = h.w > 0 ? 1 : -1;
+    for (let j = 1; j <= PASOS; j++){ const lo = h.lon - dir*j*h.largo/PASOS, [px2, py2, z2] = proyB(lo, latDe(h, lo), h.r, e); if ((z2 + 1)/2 > .08) arr.push(px2, py2); }
   }
-  if (frenteXY.length && escK > 0){
-    cx.strokeStyle = oscuro ? `rgba(255,255,255,${.22*escK})` : `rgba(70,90,95,${.22*escK})`; cx.lineWidth = .6; cx.beginPath();
-    const lim = (R*.16)**2;
-    for (let i = 0; i < frenteXY.length; i += 2) for (let j = i + 2; j < Math.min(frenteXY.length, i + 40); j += 2){
-      const dx = frenteXY[i] - frenteXY[j], dy = frenteXY[i+1] - frenteXY[j+1];
-      if (dx*dx + dy*dy < lim){ cx.moveTo(frenteXY[i], frenteXY[i+1]); cx.lineTo(frenteXY[j], frenteXY[j+1]); }
-    }
-    cx.stroke();
-  }
+  cx.lineCap = "round"; cx.lineJoin = "round";
   PL.cubos.forEach((c, b) => {
     if (!c.length) return;
-    const lvl = (b % 10 + .5)/10, warm = b >= 10;
-    cx.fillStyle = warm ? `rgba(${mixC([255,255,255], nucleo, .75)},${.12 + .78*lvl})`
-      : oscuro ? `rgba(${lvl > .55 ? "255,255,255" : "176,190,193"},${.1 + .8*lvl})`
-      : `rgba(${lvl > .7 ? "255,255,255" : lvl > .4 ? "150,166,170" : "112,130,134"},${lvl > .7 ? .95 : .18 + .7*lvl})`;
-    for (let k = 0; k < c.length; k += 3){ const z = c[k+2]; cx.fillRect(c[k] - z/2, c[k+1] - z/2, z, z); }
+    const lvl = (b % 8 + .5)/8, tib = b >= 8;
+    const col = tib ? mixC([255,250,240], cNuc, .5) : mixC(oscuro ? [222,230,238] : [255,255,255], cNuc, .14*luz);
+    cx.fillStyle = `rgba(${col},${(tib ? .35 + .6*lvl : .25 + .7*lvl)*(tib ? Math.min(1, .55 + luz*.6) : 1)})`;
+    const sz = (.7 + .9*lvl)*(R/220);
+    for (let k = 0; k < c.length; k += 2) cx.fillRect(c[k] - sz/2, c[k+1] - sz/2, sz, sz);
   });
-
-  anillo(true); luna(true);
-
-  // racha: 14 puntitos arriba de la esfera, uno por día (hoy late)
-  for (let i = 0; i < 14; i++){
-    const a = -Math.PI/2 + (i - 6.5)*.085, x = C + Math.cos(a)*R*1.32, y = CY + Math.sin(a)*R*1.32, on = PL.dias[i] > 0, hoy = i === 13;
-    const r = (on ? 3.2 : 2) * (hoy ? 1 + .35*Math.sin(t*4) : 1) * (R/110);
-    cx.fillStyle = on ? `rgba(${nucleo},.95)` : (oscuro ? "rgba(255,255,255,.28)" : "rgba(60,72,72,.25)");
-    if (on){ cx.shadowColor = `rgba(${nucleo},.9)`; cx.shadowBlur = 8; }
-    cx.beginPath(); cx.arc(x, y, r, 0, Math.PI*2); cx.fill(); cx.shadowBlur = 0;
+  // granitos adentro: el volumen
+  for (const d of PL.dentro){
+    d.lon += dt*vel*.12; const [x, y, z] = proy(d.lon, d.lat, d.r), dc = Math.hypot(x - nx, y - ny)/gR;
+    cx.fillStyle = dc < 1 ? `rgba(${mixC([255,248,236], cNuc, .4)},${.25 + .5*(z+1)/2})` : `rgba(255,255,255,${.12 + .3*(z+1)/2})`;
+    const sz = (R/220)*1.1; cx.fillRect(x - sz/2, y - sz/2, sz, sz);
+  }
+  // halos de luz independientes: cada uno con su órbita y su respiración
+  cx.save(); cx.globalCompositeOperation = oscuro ? "lighter" : "screen";
+  const HAL = [[9.1,.32,.24,.11,0,.5,cNuc,.30,1],[5.3,.52,.38,-.17,2,.3,[255,236,210],.24,1],[12.7,.22,.5,.07,4,.62,[214,228,244],.2,0],[7.7,.74,.7,.23,1,.17,[255,250,240],.34,0],[15.3,.6,.15,-.05,3,.4,mixC(cNuc,[255,210,170],.5),.18,1]];
+  for (const [per, ox, oy, sp, ph, rr, col, al, sigue] of HAL){
+    const hx = C + R*ox*Math.cos(t*sp + ph), hy = CY + R*oy*Math.sin(t*sp*1.31 + ph*1.7), resp2 = .5 + .5*Math.sin(t*2*Math.PI/per + ph);
+    const k = al*(.35 + .65*resp2)*(sigue ? .3 + .7*Math.min(1, luz) : 1), rad = R*rr*(.85 + .3*resp2);
+    const gh = cx.createRadialGradient(hx, hy, 0, hx, hy, rad); gh.addColorStop(0, `rgba(${col},${k})`); gh.addColorStop(1, `rgba(${col},0)`);
+    cx.fillStyle = gh; cx.beginPath(); cx.arc(hx, hy, rad, 0, Math.PI*2); cx.fill();
+  }
+  // brillo que recorre el borde, en sentido contrario al de las bandas
+  const ab = -t*.13 + 1.2;
+  cx.lineCap = "round";
+  for (let j = 0; j < 14; j++){ const a0 = ab + j*.07; cx.strokeStyle = `rgba(255,248,236,${.28*Math.sin(j/13*Math.PI)})`; cx.lineWidth = 2*(R/220); cx.beginPath(); cx.arc(C, CY, R*1.005, a0, a0 + .075); cx.stroke(); }
+  cx.restore();
+  // polvo suelto alrededor, con algún destello
+  for (const d of PL.polvo){
+    d.lon -= dt*vel*.04; d.lat += dt*vel*.01*Math.sin(t*.2 + d.f);
+    const [x, y, z] = proy(d.lon, d.lat, d.r*(1 + .03*Math.sin(t*.45 + d.f)));
+    const tw = Math.max(0, Math.sin(t*.9 + d.f)), a = (.15 + .45*(z+1)/2)*(.5 + .5*tw)*(1.25 - (d.r - 1)*2.5);
+    cx.fillStyle = `rgba(${tw > .97 ? "255,236,200" : (oscuro ? "222,230,238" : "255,255,255")},${Math.max(0, a)})`;
+    const s = d.s*(R/220)*(tw > .97 ? 2.2 : 1); cx.fillRect(x - s/2, y - s/2, s, s);
   }
 
-  // chispas permanentes (90%) y cometa (80%)
-  if (tiene(9)){
-    if (!PL.chis) PL.chis = Array.from({length:30}, () => ({a:rnd(0,Math.PI*2), r:rnd(1.3,2.4), f:rnd(0,6), s:rnd(2,4)}));
-    for (const s of PL.chis){
-      const al = Math.max(0, Math.sin(t*2 + s.f)), x = C + Math.cos(s.a + t*.05)*R*s.r, y = CY + Math.sin(s.a + t*.05)*R*s.r*.85;
-      cx.fillStyle = `rgba(255,236,170,${al*.9})`; cx.beginPath(); cx.moveTo(x, y - s.s*2); cx.lineTo(x + s.s*.5, y); cx.lineTo(x, y + s.s*2); cx.lineTo(x - s.s*.5, y); cx.closePath(); cx.fill();
-    }
+  // 4. compra nueva: una línea de luz llega desde lejos y se funde en la esfera
+  for (const f of PL.fx){
+    if (f.tipo !== "llega" || f.k === undefined) continue;
+    const k = Math.min(1, f.k/.6); if (k <= 0 || k >= 1) continue;
+    const dist = Math.max(W, H)*.7*(1 - ease(k)), x = C + Math.cos(f.a)*(R + dist), y = CY + Math.sin(f.a)*(R + dist)*.6;
+    const x0 = C + Math.cos(f.a)*(R + dist + 90), y0 = CY + Math.sin(f.a)*(R + dist + 90)*.6;
+    g = cx.createLinearGradient(x0, y0, x, y); g.addColorStop(0, `rgba(${cNuc},0)`); g.addColorStop(1, `rgba(255,240,215,.9)`);
+    cx.strokeStyle = g; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x, y); cx.stroke();
   }
-  if (tiene(8)) cometa(((t*.06) % 1), .55, C, CY, R, 22);
 
-  // compras nuevas: la estampilla entra volando y se pega en su lugar del anillo
-  PL.llegadas = PL.llegadas.filter(l => {
-    const k = (now - l.t0)/1600; if (k < 0) return true; if (k >= 1){ PL.fx.push({tipo:0, t0:now, dur:900, x:slotPos(l.slot)[0], y:slotPos(l.slot)[1]}); return false; }
-    const [tx, ty] = slotPos(l.slot), e = ease(k), sx = l.x0*W, sy = l.y0*H;
-    const x = sx + (tx - sx)*e, y = sy + (ty - sy)*e - Math.sin(k*Math.PI)*H*.18;
-    for (let j = 1; j < 8; j++){ const kk = Math.max(0, k - j*.025), ee = ease(kk); cx.fillStyle = `rgba(${nucleo},${.5*(1 - j/8)})`; cx.beginPath(); cx.arc(sx + (tx - sx)*ee, sy + (ty - sy)*ee - Math.sin(kk*Math.PI)*H*.18, 4*(1 - j/8) + 1, 0, Math.PI*2); cx.fill(); }
-    estampa(x, y, Math.max(9, R*.11)*(1.6 - .6*e), COLS_EST[l.slot % COLS_EST.length], k*8, 1);
-    if (k < .05) avisoPl("¡Nueva compra!");
-    return true;
-  });
-
-  // efectos de un rato (hitos, toques, estrellas fugaces)
-  for (const f of PL.fx) efecto(f, C, CY, R, W, H);
-
-  // número: quieto y arriba de todo
+  // 5. número y meta: quietos, finos, sobre la luz
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  cx.fillStyle = oscuro ? "#F2F6F6" : "#2F3B3B"; cx.shadowColor = oscuro ? "rgba(10,20,25,.7)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 16;
-  cx.font = `400 ${R*.66}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", W/2, H*.45 - R*.05);
+  const fy = H*.43;
+  cx.shadowColor = oscuro ? "rgba(0,0,0,.45)" : "rgba(120,70,30,.28)"; cx.shadowBlur = 24;
+  cx.fillStyle = "rgba(255,255,255,.96)"; cx.font = `200 ${R*.5}px Raleway, sans-serif`;
+  cx.fillText(S.listo ? PL.n : "·", W/2, fy - R*.02);
+  cx.shadowBlur = 12;
+  cx.font = `300 ${Math.max(12, R*.075)}px Raleway, sans-serif`; cx.fillStyle = "rgba(255,255,255,.85)";
+  if ("letterSpacing" in cx) cx.letterSpacing = `${Math.round(R*.02)}px`;
+  cx.fillText(`DE ${PL.meta}`, W/2, fy + R*.3);
+  if ("letterSpacing" in cx) cx.letterSpacing = "0px";
   cx.shadowBlur = 0;
-  cx.font = `${Math.max(12, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "rgba(235,242,242,.85)" : "rgba(47,59,59,.75)";
-  cx.fillText(`de ${PL.meta}`, W/2, H*.45 + R*.36);
 
-  // frase que cambia cada 12 segundos
+  // 6. una sola línea, muy tranquila, debajo del piso
   if (PL.frases.length){
-    const per = 12, k = (t % per)/per, idx = Math.floor(t/per) % PL.frases.length;
-    const al = Math.min(1, k*6, (1 - k)*6);
-    cx.globalAlpha = al; cx.font = `400 ${Math.max(18, Math.min(30, W*.026))}px Gloock, Georgia, serif`;
-    cx.fillStyle = oscuro ? "rgba(240,246,246,.92)" : "rgba(47,59,59,.85)";
-    cx.fillText(PL.frases[idx], W/2, Math.min(document.body.classList.contains("quieto") ? H - 60 : H - 260, CY + R*1.75) + (1 - Math.min(1, k*6))*8);
+    const per = 20, k = (t % per)/per, idx = Math.floor(t/per) % PL.frases.length, al = Math.min(1, k*5, (1 - k)*5);
+    PL.qk = (PL.qk || 0) + ((document.body.classList.contains("quieto") ? 1 : 0) - (PL.qk || 0))*Math.min(1, dt*1.5);
+    cx.globalAlpha = al*.85*PL.qk; cx.font = `300 ${Math.max(14, Math.min(19, W*.014))}px Raleway, sans-serif`;
+    cx.fillStyle = oscuro ? "rgba(225,232,238,.9)" : "rgba(60,72,78,.8)";
+    if ("letterSpacing" in cx) cx.letterSpacing = "1px";
+    cx.fillText(PL.frases[idx], W/2, hz + (H - hz)*.42);
+    if ("letterSpacing" in cx) cx.letterSpacing = "0px";
     cx.globalAlpha = 1;
-  }
-}
-
-function cometa(k, alpha, C, CY, R, largo){
-  for (let j = 0; j < largo; j++){
-    const a = (k - j*.006) * Math.PI*2, x = C + Math.cos(a)*R*2.9, y = CY + Math.sin(a)*R*1.2;
-    cx.fillStyle = `rgba(255,250,235,${alpha*(1 - j/largo)})`; cx.beginPath(); cx.arc(x, y, R*.03*(1 - j/largo) + .6, 0, Math.PI*2); cx.fill();
-  }
-}
-
-function efecto(f, C, CY, R, W, H){
-  const k = f.k ?? 0;
-  if (f.tipo === 0 || f.tipo === 1 || f.tipo === 7){
-    const n = f.tipo === 0 ? 1 : 3, ox = f.x ?? C, oy = f.y ?? CY, r0 = f.x ? R*.08 : R;
-    for (let j = 0; j < n; j++){
-      const kk = k*1.4 - j*.2; if (kk <= 0 || kk >= 1) continue;
-      cx.strokeStyle = `rgba(127,196,214,${(1-kk)*.8})`; cx.lineWidth = 3*(1-kk) + 1;
-      cx.beginPath(); cx.arc(ox, oy, r0*(1 + kk*(f.tipo === 0 ? (f.x ? 4 : .5) : 1.4)), 0, Math.PI*2); cx.stroke();
-    }
-  }
-  if (f.tipo === 2 || f.tipo === 10){
-    for (const p of f.par){
-      const y = (p.y + k*p.v*3.2) * H, x = p.x*W + Math.sin(k*10*p.w + p.r)*14;
-      if (y > -10 && y < H + 10) estampa(x, y, 8, p.c, k*6*p.w + p.r, k > .8 ? (1-k)*5 : 1);
-    }
-  }
-  if (f.tipo === 3 || f.tipo === 5){
-    const a = Math.max(0, 1 - k*2.2);
-    if (a){ cx.fillStyle = `rgba(255,255,255,${a*.5})`; cx.beginPath(); cx.arc(C, CY, R*1.05, 0, Math.PI*2); cx.fill(); }
-  }
-  if (f.tipo === 4){
-    for (const s of f.par){
-      const kk = f.amb ? k : (k - s.d) / .35; if (kk <= 0 || kk >= 1) continue;
-      const L = Math.min(W, H), x = s.x*W - kk*L*.6, y = s.y*H + kk*L*.35;
-      const gr = cx.createLinearGradient(x, y, x + L*.12, y - L*.07);
-      gr.addColorStop(0, `rgba(255,255,255,${(1-kk)})`); gr.addColorStop(1, "rgba(255,255,255,0)");
-      cx.strokeStyle = gr; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + L*.12, y - L*.07); cx.stroke();
-    }
-  }
-  if (f.tipo === 6){
-    for (const b of f.par){
-      const kk = (k - b.d) / .55; if (kk <= 0 || kk >= 1) continue;
-      const bx = b.x*W, by = b.y*H, L = Math.min(W, H);
-      if (kk < .15){ cx.fillStyle = b.c; cx.beginPath(); cx.arc(bx, by + (1 - kk/.15)*L*.3, 3, 0, Math.PI*2); cx.fill(); continue; }
-      const e = ease((kk - .15)/.85);
-      cx.fillStyle = b.c; cx.globalAlpha = 1 - e;
-      for (const p of b.ps){ const d = e*L*.14*p.v; cx.beginPath(); cx.arc(bx + Math.cos(p.a)*d, by + Math.sin(p.a)*d + e*e*L*.05, 2.4, 0, Math.PI*2); cx.fill(); }
-      cx.globalAlpha = 1;
-    }
-  }
-  if (f.tipo === 8) cometa(k*1.1 % 1, Math.min(1, (1-k)*3), C, CY, R, 46);
-  if (f.tipo === 9){
-    for (const p of f.par){ const d = R*(1.05 + ease(k)*p.v*1.1); estampa(C + Math.cos(p.a)*d, CY + Math.sin(p.a)*d, 7, p.c, p.a + k*4, 1 - k); }
-  }
-  if (f.tipo === 10){
-    const fl = Math.max(0, 1 - k*3);
-    if (fl){ cx.fillStyle = `rgba(255,248,225,${fl*.85})`; cx.fillRect(0, 0, W, H); }
-    const kk = Math.min(1, k*1.5);
-    cx.strokeStyle = `rgba(233,196,106,${(1-kk)*.9})`; cx.lineWidth = 6*(1-kk) + 1;
-    cx.beginPath(); cx.arc(C, CY, R + kk*Math.max(W,H)*.7, 0, Math.PI*2); cx.stroke();
   }
 }
 
