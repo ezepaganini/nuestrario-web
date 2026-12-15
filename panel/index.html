@@ -622,66 +622,127 @@ function luzDe(h){
   return LUZ[0].slice(1);
 }
 
-/* el paisaje nocturno se arma una sola vez por tamaño de pantalla */
+/* ---------- escena pixel art: campo de noche (se dibuja en baja resolución y se agranda sin suavizar) ---------- */
 function semilla(n){ return () => (n = (n*16807) % 2147483647) / 2147483647; }
-function cordillera(rand, n, rugo){
-  const p = new Array(n).fill(0); let paso = n - 1, amp = 1; p[0] = rand(); p[n-1] = rand();
-  while (paso > 1){ const m = paso/2; for (let i = m; i < n; i += paso) p[i] = (p[i-m] + p[i+m])/2 + (rand() - .5)*amp; amp *= rugo; paso = m; }
-  const mn = Math.min(...p), mx = Math.max(...p); return p.map(v => (v - mn)/(mx - mn || 1));
+const BAYER = [[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function armarPixel(W, H){
+  const lw = W < 700 ? 200 : 340, lh = Math.round(lw*H/W), r = semilla(1234);
+  const lienzo = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.imageSmoothingEnabled = false; return [c, x]; };
+  const [base, b] = lienzo(lw, lh), px = (x, y, col) => { b.fillStyle = col; b.fillRect(Math.round(x), Math.round(y), 1, 1); };
+  const hz = Math.round(lh*.64);
+  b.fillStyle = "#0B161C"; b.fillRect(0, 0, lw, lh);              // base opaca: ningún píxel queda sin pintar
+  // cielo con tramado, de azul muy oscuro a verde azulado en el horizonte
+  const CIE = ["#060A12","#08101A","#0B1622","#0E1C29","#11232F","#152B34","#1A3439"];
+  for (let y = 0; y < hz + 4; y++){ const f = y/(hz + 4)*(CIE.length - 1), i = Math.floor(f), fr = f - i;
+    for (let x = 0; x < lw; x++) px(x, y, CIE[Math.min(CIE.length-1, i + (fr*16 > BAYER[y%4][x%4] ? 1 : 0))]); }
+  // luna chiquita con su aro
+  const mx = Math.round(lw*.84), my = Math.round(lh*.14), mr = Math.max(4, Math.round(lw*.016));
+  for (let y = -mr - 3; y <= mr + 3; y++) for (let x = -mr - 3; x <= mr + 3; x++){ const d = Math.hypot(x, y);
+    if (d <= mr) px(mx + x, my + y, d > mr - 1 ? "#CFCBBE" : (x + y > 2 ? "#E4E0D2" : "#F3F0E4"));
+    else if (d <= mr + 3 && (BAYER[(y+8)%4][(x+8)%4] < 5 - (d - mr)*1.5)) px(mx + x, my + y, "#2A3B44"); }
+  // lomas lejanas
+  const loma = (y0, amp, f, col, sd) => { const rr = semilla(sd); const ph = rr()*6;
+    for (let x = 0; x < lw; x++){ const y = Math.round(y0 - amp*(.5 + .5*Math.sin(x*f + ph)) - amp*.4*Math.sin(x*f*2.7 + ph*2));
+      for (let yy = y; yy < lh; yy++) px(x, yy, col); } };
+  loma(hz + 2, lh*.035, .035, "#0E1D24", 5);
+  // pueblito en el horizonte: casas, campanario, tanque de agua
+  const ventanas = [], pueblo = Math.round(lw*.6);
+  for (let x = pueblo; x < pueblo + lw*.22; x += 1){
+    if (r() < .5) continue;
+    const h = 2 + Math.floor(r()*5), w = 2 + Math.floor(r()*4);
+    b.fillStyle = "#0A151B"; b.fillRect(x, hz - h + 2, w, h);
+    if (h > 3 && r() < .55) ventanas.push({x: x + 1, y: hz - h + 3, f: r()*6, v: .1 + r()*.3});
+    x += w;
+  }
+  const igl = Math.round(pueblo + lw*.1);
+  b.fillStyle = "#0A151B"; b.fillRect(igl, hz - 12, 3, 14); b.fillRect(igl - 1, hz - 9, 5, 2); b.fillRect(igl + 1, hz - 15, 1, 3); b.fillRect(igl, hz - 14, 3, 1);
+  ventanas.push({x: igl + 1, y: hz - 8, f: 1, v: 0, fija: 1});
+  const tq = Math.round(pueblo + lw*.18); b.fillRect(tq - 2, hz - 11, 5, 3); b.fillRect(tq - 1, hz - 8, 1, 9); b.fillRect(tq + 1, hz - 8, 1, 9);
+  // lomas medias (oscuras) con el camino
+  loma(hz + lh*.07, lh*.05, .02, "#0B161C", 9);
+  // camino de tierra que va hacia el pueblo, con su resplandor tibio
+  const camino = [];
+  for (let y = hz + 2; y < lh; y++){ const k = (y - hz)/(lh - hz), cxr = pueblo + lw*.06 + (lw*.44 - (pueblo + lw*.06))*(k*k*(3 - 2*k)) + Math.sin(k*Math.PI)*lw*.04, w = 1 + k*k*lw*.16;
+    camino.push([cxr, y, w]); for (let x = Math.round(cxr - w/2); x < cxr + w/2; x++) px(x, y, (x + y) % 3 ? "#1A1714" : "#211C17"); }
+  // loma del frente con pasto
+  const frente = []; { const rr = semilla(21);
+    for (let x = 0; x < lw; x++){ const k = x/lw, y = Math.round(lh*.84 - Math.sin(k*Math.PI*.9 + .2)*lh*.08 + (rr() < .3 ? 1 : 0)); frente.push(y);
+      const enCamino = camino.find(c => c[1] === y); for (let yy = y; yy < lh; yy++){ const cam = camino.find(c => c[1] === yy); if (cam && Math.abs(x - cam[0]) < cam[2]/2) continue; px(x, yy, (rr() < .12) ? "#13261F" : (yy - y < 2 ? "#0F1F1A" : "#08110E")); } } }
+  // alambrado al costado del camino
+  const postes = [];
+  for (let i = 0; i < 9; i++){ const k = (i + 1)/10, idx = Math.min(camino.length - 1, Math.floor(k*k*camino.length)), c = camino[idx];
+    if (!c) continue; const x = Math.round(c[0] + c[2]/2 + 2 + k*6), y = c[1], h = Math.max(2, Math.round(2 + k*9));
+    b.fillStyle = "#14100D"; b.fillRect(x, y - h, 1 + (k > .6 ? 1 : 0), h); postes.push([x, y - h + 1, k]); }
+  b.fillStyle = "#1B1612"; for (let i = 1; i < postes.length; i++){ const [x0, y0] = postes[i-1], [x1, y1] = postes[i]; for (let s = 0; s <= 1; s += .02) b.fillRect(Math.round(x0 + (x1 - x0)*s), Math.round(y0 + (y1 - y0)*s + Math.sin(s*Math.PI)*1), 1, 1); }
+  // rancho con ventana encendida y chimenea
+  const rx = Math.round(lw*.13), ry = Math.round(hz + lh*.07);
+  b.fillStyle = "#11171C"; b.fillRect(rx, ry - 9, 18, 10);
+  b.fillStyle = "#0B0F12"; for (let i = 0; i < 6; i++) b.fillRect(rx - 2 + i, ry - 10 - i, 22 - i*2, 1);
+  b.fillRect(rx + 13, ry - 16, 2, 5);
+  b.fillStyle = "#3A2A18"; b.fillRect(rx + 4, ry - 6, 4, 3); b.fillStyle = "#0B0F12"; b.fillRect(rx + 11, ry - 6, 3, 7);
+  const ventRancho = {x: rx + 4, y: ry - 6, w: 4, h: 3};
+  // árbol grande (ombú) al lado del rancho
+  { const tx = rx - 8, ty = ry; b.fillStyle = "#050A08"; b.fillRect(tx, ty - 9, 3, 10); const rr = semilla(33);
+    for (let i = 0; i < 380; i++){ const a = rr()*Math.PI*2, d = Math.sqrt(rr())*11, x = tx + 1 + Math.cos(a)*d*1.3, y = ty - 15 + Math.sin(a)*d*.75; px(x, y, rr() < .15 ? "#0C1612" : "#060C09"); } }
+  // molino: la torre (las aspas giran aparte)
+  const mo = {x: Math.round(lw*.3), y: Math.round(hz + lh*.05), h: Math.round(lh*.17)};
+  b.fillStyle = "#0B1014"; for (let y = 0; y < mo.h; y++){ const sp = Math.round((1 - y/mo.h)*3); b.fillRect(mo.x - sp, mo.y - y, 1, 1); b.fillRect(mo.x + sp + 1, mo.y - y, 1, 1); if (y % 4 === 0) b.fillRect(mo.x - sp, mo.y - y, sp*2 + 2, 1); }
+  // faroles a lo largo del camino
+  const faroles = [[.86, 1], [.5, .62], [.22, .38]].map(([k, s]) => { const c = camino[Math.floor(k*camino.length)]; const x = Math.round(c[0] - c[2]/2 - 3 - (1-k)*2), y = c[1], h = Math.round(5 + s*14);
+    b.fillStyle = "#120F0C"; b.fillRect(x, y - h, 1 + (s > .8 ? 1 : 0), h); b.fillRect(x, y - h, Math.round(3*s) + 1, 1); return {x: x + Math.round(3*s), y: y - h + 1, s}; });
+  // flores y pastos del frente: se dibujan cada cuadro para que se muevan
+  const flores = [], rf = semilla(77);
+  for (let i = 0; i < Math.round(lw*.35); i++){ const lado = rf() < .5 ? rf()*.32 : .68 + rf()*.32, x = Math.round(lado*lw), y0 = frente[Math.min(lw-1, x)] ?? lh*.85, y = Math.round(y0 + 3 + rf()*(lh - y0 - 3));
+    flores.push({x, y, tipo: rf() < .55 ? 1 : 0, col: ["#E8A33A","#C97A22","#F2C14E","#D98B2B"][Math.floor(rf()*4)], ph: rf()*6, t: rf() < .5 ? 2 : 3}); }
+  flores.sort((a, c) => a.y - c.y);
+  // nubes en franjas (lienzo más ancho, se desplaza)
+  const [nub, nc] = lienzo(lw*2, hz);
+  { const rr = semilla(55); for (let y = 0; y < hz*.8; y++) for (let x = 0; x < lw*2; x++){
+      const v = Math.sin(x*.018 + Math.sin(y*.21)*2 + y*.05) + Math.sin(x*.041 - y*.13) * .6 + Math.sin(y*.37 + x*.007)*.5;
+      if (v > .75 && rr() < .9){ nc.fillStyle = v > 1.35 ? "#20393E" : v > 1.05 ? "#182E35" : "#12232B"; nc.fillRect(x, y, 1, 1); } } }
+  const rs = semilla(91), estrellas = Array.from({length: Math.round(lw*lh/260)}, () => ({x: Math.floor(rs()*lw), y: Math.floor(rs()*hz*.85), f: rs()*6, v: .5 + rs()*1.5, b: rs()}));
+  const rl = semilla(13), luciernagas = Array.from({length: 14}, () => ({x: rl()*lw, y: hz + 6 + rl()*(lh - hz - 10), f: rl()*6, vx: rl() - .5, vy: rl() - .5}));
+  const [cuadro, q] = lienzo(lw, lh);
+  return {lw, lh, hz, base, nub, cuadro, q, ventanas, ventRancho, faroles, flores, estrellas, luciernagas, mo, rancho:{x: rx + 13, y: ry - 16}, W, H};
 }
-function armarNoche(W, H){
-  const lienzo = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
-  const [cielo, cc] = lienzo(Math.max(2, Math.round(W/4)), Math.max(2, Math.round(H/4)));
-  const gc = cc.createLinearGradient(0, 0, 0, cielo.height);
-  gc.addColorStop(0, "#070B12"); gc.addColorStop(.45, "#111A28"); gc.addColorStop(.72, "#1E2A3C"); gc.addColorStop(1, "#273347");
-  cc.fillStyle = gc; cc.fillRect(0, 0, cielo.width, cielo.height);
-  const [luna, lc] = lienzo(128, 128);
-  let g = lc.createRadialGradient(56, 56, 4, 64, 64, 40); g.addColorStop(0, "#FBF8F0"); g.addColorStop(.8, "#E7E3D8"); g.addColorStop(1, "#D2CEC4");
-  lc.shadowColor = "rgba(225,232,245,.9)"; lc.shadowBlur = 22; lc.fillStyle = g; lc.beginPath(); lc.arc(64, 64, 40, 0, Math.PI*2); lc.fill(); lc.shadowBlur = 0;
-  const r1 = semilla(11);
-  lc.globalCompositeOperation = "source-atop";
-  for (let i = 0; i < 7; i++){ const x = 38 + r1()*52, y = 38 + r1()*52, r = 6 + r1()*12, gk2 = lc.createRadialGradient(x, y, 0, x, y, r);
-    gk2.addColorStop(0, `rgba(160,156,148,${.07 + r1()*.06})`); gk2.addColorStop(1, "rgba(160,156,148,0)"); lc.fillStyle = gk2; lc.fillRect(x - r, y - r, r*2, r*2); }
-  const [nube, nc] = lienzo(256, 64);
-  for (let i = 0; i < 18; i++){ const x = 30 + i*11 + Math.sin(i)*8, y = 32 + Math.sin(i*1.7)*7, r = 14 + Math.sin(i*2.3)*6 + 8;
-    const gn = nc.createRadialGradient(x, y, 0, x, y, r); gn.addColorStop(0, "rgba(170,186,212,.18)"); gn.addColorStop(1, "rgba(170,186,212,0)"); nc.fillStyle = gn; nc.fillRect(x - r, y - r, r*2, r*2); }
-  const rs = semilla(7);
-  const estrellas = Array.from({length:Math.round(W*H/7000)}, () => { const x = rs(), y = rs()**1.5*.62, lejos = Math.hypot(x - .8, (y - .17)*.6);
-    return {x, y, s:rs() < .08 ? 1.6 : rs()*.9 + .5, b:Math.min(1, lejos*1.8)*(.35 + rs()*.55), v:.3 + rs()*1.2, f:rs()*6.28}; });
-  const nubes = [{x:.1,y:.15,w:.42,h:.07,v:.004,a:.55},{x:.7,y:.22,w:.55,h:.06,v:.0028,a:.4},{x:1.1,y:.1,w:.35,h:.05,v:.0035,a:.45}];
-  // tres cordones: lejos más claro y con bruma, cerca casi negro
-  const capas = [
-    {base:.64, amp:.27, col:"#3A475E", pie:"#1A2333", filo:"rgba(196,210,232,.22)", sem:3, rugo:.6},
-    {base:.75, amp:.21, col:"#232D3D", pie:"#10161F", filo:"rgba(196,210,232,.26)", sem:5, rugo:.62},
-    {base:.88, amp:.14, col:"#10161F", pie:"#05080C", filo:"rgba(200,212,232,.16)", sem:9, rugo:.66}].map(c => {
-    const pts = cordillera(semilla(c.sem*977), 513, c.rugo), top = Math.max(0, Math.floor(H*(c.base - c.amp) - 4));
-    const [img, ic] = lienzo(Math.round(W*1.06/2), Math.round((H - top)/2)), [calida, kc] = lienzo(Math.round(W*1.06/4), Math.round((H - top)/4));
-    ic.scale(.5, .5); ic.translate(0, -top); kc.scale(.25, .25); kc.translate(0, -top);
-    const w = W*1.06, yAt = i => H*c.base - pts[i]*H*c.amp;
-    const camino = ctx => { ctx.beginPath(); ctx.moveTo(0, H); for (let i = 0; i < 513; i++) ctx.lineTo(i/512*w, yAt(i)); ctx.lineTo(w, H); ctx.closePath(); };
-    camino(ic); const gm = ic.createLinearGradient(0, H*(c.base - c.amp), 0, H*c.base + H*.08); gm.addColorStop(0, c.col); gm.addColorStop(1, c.pie); ic.fillStyle = gm; ic.fill();
-    // filo iluminado por la luna: más fuerte del lado de la luna (derecha)
-    const gl = ic.createLinearGradient(0, 0, w, 0); gl.addColorStop(0, "rgba(190,205,228,.06)"); gl.addColorStop(.8, c.filo); gl.addColorStop(1, c.filo);
-    ic.strokeStyle = gl; ic.lineWidth = 1.6; ic.beginPath(); for (let i = 0; i < 513; i++) ic.lineTo(i/512*w, yAt(i)); ic.stroke();
-    // máscara de luz cálida: la parte de la montaña que mira a la esfera, para iluminarla después
-    camino(kc); kc.save(); kc.clip();
-    const gk = kc.createRadialGradient(w/2, H*.42, 0, w/2, H*.42, Math.max(W, H)*.6); gk.addColorStop(0, "rgba(255,170,110,1)"); gk.addColorStop(.5, "rgba(255,150,90,.35)"); gk.addColorStop(1, "rgba(255,150,90,0)");
-    kc.fillStyle = gk; kc.fillRect(0, 0, w, H); kc.restore();
-    return {...c, img, calida, top};
-  });
-  // todo lo quieto en una sola imagen: cielo, resplandor de la luna, montañas y bruma
-  const [fondo, fc] = lienzo(W, H);
-  fc.drawImage(cielo, 0, 0, W, H);
-  const mxL = W*.8, myL = H*.17, gh = fc.createRadialGradient(mxL, myL, Math.min(W, H)*.04, mxL, myL, Math.max(W, H)*.55);
-  gh.addColorStop(0, "rgba(200,214,236,.21)"); gh.addColorStop(.25, "rgba(160,178,206,.07)"); gh.addColorStop(1, "rgba(120,140,170,0)"); fc.fillStyle = gh; fc.fillRect(0, 0, W, H);
-  const [calida, kc] = lienzo(Math.round(W/4), Math.round(H/4));
-  capas.forEach((c, i) => {
-    fc.drawImage(c.img, -W*.03, c.top, W*1.06, H - c.top);
-    if (i < 2){ const yb = c.base*H, gb = fc.createLinearGradient(0, yb - H*.1, 0, yb + H*.06);
-      gb.addColorStop(0, "rgba(120,138,165,0)"); gb.addColorStop(.6, "rgba(120,138,165,.14)"); gb.addColorStop(1, "rgba(120,138,165,0)"); fc.fillStyle = gb; fc.fillRect(0, yb - H*.1, W, H*.16); }
-    kc.globalAlpha = .35 + .65*i/2; kc.drawImage(c.calida, -W*.03/4, c.top/4, W*1.06/4, (H - c.top)/4);
-  });
-  return {W, H, fondo, calida, luna, nube, estrellas, nubes, mxL, myL};
+
+function dibujarPixel(P, t, dt, luz, cNuc, W, H){
+  const {q, lw, lh, hz} = P, U = W/lw;
+  q.drawImage(P.base, 0, 0);
+  // nubes que se desplazan despacio (detrás de las estrellas más brillantes)
+  const off = Math.floor((t*1.2) % lw);
+  q.globalAlpha = .9; q.drawImage(P.nub, -off, 0); q.drawImage(P.nub, lw*2 - off, 0); q.globalAlpha = 1;
+  for (const e of P.estrellas){ const a = Math.sin(t*e.v + e.f); if (a > .35 || e.b > .9){ q.fillStyle = e.b > .92 && a > .7 ? "#F4F2E8" : "#9FB0B8"; q.fillRect(e.x, e.y, 1, 1); } }
+  // ventanas del pueblo que se prenden y se apagan
+  for (const v of P.ventanas){ if (v.fija || Math.sin(t*v.v + v.f) > -.6){ q.fillStyle = "#FFC062"; q.fillRect(v.x, v.y, 1, 1); } }
+  q.fillStyle = "#FFB54E"; q.fillRect(P.ventRancho.x, P.ventRancho.y, P.ventRancho.w, P.ventRancho.h);
+  // humo de la chimenea
+  for (let i = 0; i < 9; i++){ const k = ((t*.25 + i/9) % 1), x = P.rancho.x + Math.round(Math.sin(k*5 + i)*2 + k*6), y = P.rancho.y - Math.round(k*16);
+    q.fillStyle = `rgba(120,138,150,${.35*(1 - k)})`; q.fillRect(x, y, k > .5 ? 2 : 1, 1); }
+  // aspas del molino
+  { const {x, y, h} = P.mo, cx0 = x + 1, cy0 = y - h - 2, a0 = t*1.3; q.fillStyle = "#0E1419";
+    for (let k = 0; k < 12; k++){ const a = a0 + k*Math.PI/6; for (let d = 1; d <= 5; d++) q.fillRect(Math.round(cx0 + Math.cos(a)*d), Math.round(cy0 + Math.sin(a)*d*.9), 1, 1); }
+    q.fillRect(cx0 - 7, cy0, 6, 1); q.fillRect(cx0 - 8, cy0 - 2, 2, 4); }
+  // faroles encendidos
+  for (const f of P.faroles){ q.fillStyle = "#FFD27A"; q.fillRect(f.x - (f.s > .8 ? 1 : 0), f.y, f.s > .8 ? 2 : 1, f.s > .6 ? 2 : 1); }
+  // pastos y flores que se mecen
+  for (const fl of P.flores){ const sw = Math.round(Math.sin(t*.9 + fl.ph + fl.x*.05)*.8);
+    q.fillStyle = "#1E3A25"; q.fillRect(fl.x, fl.y - fl.t + 1, 1, fl.t);
+    if (fl.tipo){ q.fillStyle = fl.col; q.fillRect(fl.x + sw - 1, fl.y - fl.t, 3, 1); q.fillRect(fl.x + sw, fl.y - fl.t - 1, 1, 3); q.fillStyle = "#6B3D12"; q.fillRect(fl.x + sw, fl.y - fl.t, 1, 1); }
+    else { q.fillStyle = "#24452C"; q.fillRect(fl.x + sw, fl.y - fl.t - 1, 1, 1); } }
+  // luciérnagas
+  for (const l of P.luciernagas){ l.x += Math.sin(t*.4 + l.f)*dt*2; l.y += Math.cos(t*.33 + l.f*2)*dt*1.2; if (Math.sin(t*1.7 + l.f*3) > .2){ q.fillStyle = "#E8F07A"; q.fillRect(Math.round(l.x), Math.round(l.y), 1, 1); } }
+
+  cx.imageSmoothingEnabled = false; cx.drawImage(P.cuadro, 0, 0, W, H); cx.imageSmoothingEnabled = true;
+  // halos de luz (suaves, a resolución completa): faroles, rancho, pueblo
+  cx.save(); cx.globalCompositeOperation = "lighter";
+  const halo = (x, y, rad, col, a) => { const g = cx.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.4, `rgba(${col},${a*.35})`); g.addColorStop(1, `rgba(${col},0)`); cx.fillStyle = g; cx.fillRect(x - rad, y - rad, rad*2, rad*2); };
+  for (const f of P.faroles){ const fl = .92 + .08*Math.sin(t*7 + f.x) * Math.sin(t*3.1 + f.y); halo((f.x + .5)*U, (f.y + .5)*U, U*(5 + f.s*14), "255,150,60", .5*f.s*fl); halo((f.x + .5)*U, (f.y + 6*f.s)*U, U*(4 + f.s*10), "255,120,40", .12*f.s); }
+  halo((P.ventRancho.x + 2)*U, (P.ventRancho.y + 1.5)*U, U*9, "255,160,70", .35);
+  halo(P.lw*.7*U, P.hz*U, U*lw*.12, "255,170,90", .08);
+  // la luz de la esfera sobre el campo: crece con la meta
+  halo(W/2, H*.4, Math.max(W, H)*.55, cNuc.join(","), .05 + .14*Math.min(1, luz));
+  cx.restore();
 }
 
 function dibujar(t, dt, now){
@@ -698,42 +759,19 @@ function dibujar(t, dt, now){
     if (k >= 0 && f.tipo === "llega" && k > .55) impulso = Math.max(impulso, Math.sin((k-.55)/.45*Math.PI)*.6);
     return true; });
 
-  // 1. noche: cielo, luna, estrellas, nubes y montañas
+  // 1. la esfera: tamaño, luz y respiración (se calcula antes porque ilumina el campo)
   const oscuro = true;
   if (document.body.dataset.cielo !== "oscuro") document.body.dataset.cielo = "oscuro";
   const hz = H*.9;
-  if (!PL.noche || PL.noche.W !== W || PL.noche.H !== H) PL.noche = armarNoche(W, H);
-  const N = PL.noche, mxL = N.mxL, myL = N.myL, rL = Math.min(W, H)*.042;
-  cx.drawImage(N.fondo, 0, 0, W, H);
-  // estrellas: pocas, titilan despacio, menos cerca de la luna
-  for (const e of N.estrellas){
-    const a = e.b*(.55 + .45*Math.sin(t*e.v + e.f));
-    cx.fillStyle = `rgba(235,240,250,${a})`; cx.fillRect(e.x*W - PL.px*3, e.y*H - PL.py*3, e.s, e.s);
-  }
-  // estrella fugaz, muy de vez en cuando
-  if (!calma && !PL.fugaz && Math.random() < dt/70) PL.fugaz = {t0:t, x:rnd(.15,.7), y:rnd(.05,.25), d:rnd(.9,1.4)};
-  if (PL.fugaz){ const k = (t - PL.fugaz.t0)/PL.fugaz.d; if (k >= 1) PL.fugaz = null; else {
-    const L = Math.min(W, H), x = PL.fugaz.x*W + k*L*.35, y = PL.fugaz.y*H + k*L*.13, gf = cx.createLinearGradient(x, y, x - L*.09, y - L*.034);
-    gf.addColorStop(0, `rgba(240,244,255,${.8*Math.sin(k*Math.PI)})`); gf.addColorStop(1, "rgba(240,244,255,0)");
-    cx.strokeStyle = gf; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x - L*.09, y - L*.034); cx.stroke(); } }
-  // la luna
-  cx.drawImage(N.luna, mxL - rL*1.6, myL - rL*1.6, rL*3.2, rL*3.2);
-  // nubes finas que pasan delante de la luna, iluminadas por ella
-  for (const n of N.nubes){
-    const x = ((n.x + t*n.v) % 1.6 - .3)*W, y = n.y*H, cerca = Math.max(0, 1 - Math.hypot(x - mxL, y - myL)/(W*.45));
-    cx.globalAlpha = n.a*(.55 + .9*cerca); cx.drawImage(N.nube, x - n.w*W/2, y - n.h*H/2, n.w*W, n.h*H); cx.globalAlpha = 1;
-  }
-
-  // 2. la esfera: tamaño, luz y respiración
-  const R = Math.min(W*.2, H*.27), C = W/2 + PL.px*-10, CY = H*.42 + PL.py*-8;
+  const R = Math.min(W*.16, H*.23), C = W/2 + PL.px*-10, CY = H*.34 + PL.py*-8;
   const resp = .5 + .5*Math.sin(t*2*Math.PI/7);                       // respira cada 7 segundos
   const luz = Math.min(1.25, .12 + .88*PL.ver + impulso*.5);            // cuánta luz tiene: la meta
   const calido = mixC([214,228,240], [255,166,96], Math.min(1, .15 + PL.ver*1.1 + impulso*.3));
   const cNuc = PL.ver >= 1 ? mixC(calido, [255,196,110], .35) : calido;
-
-  // la luz cálida de la esfera sobre las montañas (más cuanto más cerca de la meta)
-  cx.save(); cx.globalCompositeOperation = "lighter"; cx.globalAlpha = (.06 + .3*Math.min(1, luz))*(.85 + .15*resp);
-  cx.drawImage(N.calida, 0, 0, W, H); cx.restore();
+  // 2. el campo de noche, en pixel art
+  if (!PL.px8 || PL.px8.W !== W || PL.px8.H !== H) PL.px8 = armarPixel(W, H);
+  dibujarPixel(PL.px8, t, dt, luz, cNuc, W, H);
+  let g;
   // halo de la esfera en el aire de la noche
   g = cx.createRadialGradient(C, CY, R*.6, C, CY, R*2.6);
   g.addColorStop(0, `rgba(${cNuc},${.16*luz})`); g.addColorStop(1, `rgba(${cNuc},0)`);
