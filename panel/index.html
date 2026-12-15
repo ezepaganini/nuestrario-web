@@ -612,6 +612,7 @@ function estampa(x, y, w, col, rot, alpha){
 }
 
 function dibujar(t, dt, now){
+  if (!PL.temaT || now - PL.temaT > 1000){ PL.temaT = now; const m = getComputedStyle(document.body).backgroundColor.match(/\d+/g) || [255,255,255]; PL.tema = (+m[0] + +m[1] + +m[2]) < 300 ? "oscuro" : "claro"; }
   const W = cv.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
   if (!W) return;
   if (cv.width !== Math.round(W*dpr)){ cv.width = cv.height = Math.round(W*dpr); }
@@ -695,49 +696,47 @@ function dibujar(t, dt, now){
   };
   orbita(false); anillo(false); luna(false);
 
-  // esfera esmerilada
-  cx.save(); cx.beginPath(); cx.arc(C, C, R, 0, Math.PI*2); cx.clip();
-  g = cx.createRadialGradient(C - R*.18, C - R*.22, R*.05, C, C, R*1.02);
-  g.addColorStop(0, "rgba(255,255,255,.97)"); g.addColorStop(.72, "rgba(243,245,246,.95)"); g.addColorStop(1, "rgba(220,227,229,.95)");
-  cx.fillStyle = g; cx.fillRect(C-R, C-R, R*2, R*2);
+  // cuerpo apenas insinuado: la forma la dan las partículas
+  g = cx.createRadialGradient(C, C, R*.2, C, C, R*1.05);
+  g.addColorStop(0, "rgba(255,255,255,.10)"); g.addColorStop(.85, "rgba(255,255,255,.16)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C, R*1.05, 0, Math.PI*2); cx.fill();
   // brillo interior: crece con la meta
   const respira = 1 + .035*Math.sin(t*1.4), gR = R*(.22 + .9*PL.ver)*respira;
   g = cx.createRadialGradient(C, C + R*.04, 0, C, C + R*.04, gR);
-  g.addColorStop(0, `rgba(${nucleo},${.55 + .35*PL.ver})`); g.addColorStop(.45, `rgba(${nucleo},${.22 + .25*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
-  cx.fillStyle = g; cx.fillRect(C-R, C-R, R*2, R*2);
-  // grano
-  if (!PL.grano){
-    const n = document.createElement("canvas"); n.width = n.height = 256; const nx = n.getContext("2d"), im = nx.createImageData(256, 256);
-    for (let k = 0; k < im.data.length; k += 4){ const v = Math.random() < .5 ? 255 : 120; im.data[k] = im.data[k+1] = im.data[k+2] = v; im.data[k+3] = Math.random()*70; }
-    nx.putImageData(im, 0, 0); PL.grano = n;
-  }
-  cx.globalAlpha = .55; cx.drawImage(PL.grano, C-R, C-R, R*2, R*2); cx.globalAlpha = 1;
-  cx.restore();
-  // partículas que giran sobre la superficie (y un poco por fuera, para el borde difuso)
+  g.addColorStop(0, `rgba(${nucleo},${.38 + .3*PL.ver})`); g.addColorStop(.5, `rgba(${nucleo},${.12 + .16*PL.ver})`); g.addColorStop(1, `rgba(${nucleo},0)`);
+  cx.fillStyle = g; cx.beginPath(); cx.arc(C, C + R*.04, gR, 0, Math.PI*2); cx.fill();
+  // nube de partículas: superficie, un poco por fuera (borde difuso) y volumen adentro
   if (!PL.pts){
-    const N = 1600, ga = Math.PI*(3 - Math.sqrt(5)); PL.pts = [];
+    const N = 4200, ga = Math.PI*(3 - Math.sqrt(5)); PL.pts = [];
     for (let k = 0; k < N; k++){
-      const y = 1 - (k + .5)/N*2, rr = Math.sqrt(1 - y*y), a = k*ga, rad = k % 7 === 0 ? rnd(.35,.95) : rnd(.965,1.045);
-      PL.pts.push([Math.cos(a)*rr*rad, y*rad, Math.sin(a)*rr*rad, rnd(.6,1.5)]);
+      const y = 1 - (k + .5)/N*2, rr = Math.sqrt(1 - y*y), a = k*ga + rnd(-.02,.02);
+      const u = Math.random(), rad = u < .62 ? rnd(.97,1.03) : u < .8 ? rnd(1.03,1.14) : Math.cbrt(Math.random())*.95;
+      PL.pts.push([Math.cos(a)*rr*rad, y*rad, Math.sin(a)*rr*rad, rnd(.7,1.9), rnd(0, Math.PI*2)]);
     }
+    PL.cubos = Array.from({length:20}, () => []);
   }
-  const ry = t*.16, rx = .32, cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx);
-  for (const [x, y, z, sz] of PL.pts){
-    const x1 = x*cy1 - z*sy1, z1 = x*sy1 + z*cy1, y2 = y*cx1 - z1*sx1, z2 = y*sx1 + z1*cx1;
-    const px = C + x1*R, py = C + y2*R, f = (z2 + 1)/2, dd = Math.hypot(x1, y2);
-    const tib = dd*R < gR*.9 ? .6 : 0;
-    cx.fillStyle = tib ? `rgba(${mix([255,255,255], nucleo, tib)},${.25 + .6*f})` : `rgba(255,255,255,${.18 + .72*f})`;
-    const s2 = sz*(.6 + .7*f)*(W/560);
-    cx.fillRect(px - s2/2, py - s2/2, s2, s2);
+  const oscuro = PL.tema === "oscuro", ry = t*.14, rx = .32, cy1 = Math.cos(ry), sy1 = Math.sin(ry), cx1 = Math.cos(rx), sx1 = Math.sin(rx), esc2 = W/560;
+  for (const c of PL.cubos) c.length = 0;
+  for (const q of PL.pts){
+    const [x, y, z, sz, ph] = q, x1 = x*cy1 - z*sy1, z1 = x*sy1 + z*cy1, y2 = y*cx1 - z1*sx1, z2 = y*sx1 + z1*cx1;
+    const f = (z2 + 1.15)/2.3, cal = Math.hypot(x1, y2)*R < gR*.85 ? 10 : 0;
+    const tw = calma ? 1 : .75 + .25*Math.sin(t*2 + ph);
+    PL.cubos[cal + Math.min(9, Math.max(0, Math.floor(f*tw*10)))].push(C + x1*R, C + y2*R, sz*(.55 + .75*f)*esc2);
   }
-  // borde suave
-  cx.strokeStyle = "rgba(255,255,255,.7)"; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(C, C, R*.995, 0, Math.PI*2); cx.stroke();
+  PL.cubos.forEach((c, b) => {
+    if (!c.length) return;
+    const lvl = (b % 10 + .5)/10, warm = b >= 10;
+    cx.fillStyle = warm ? `rgba(${mix([255,255,255], nucleo, .75)},${.12 + .78*lvl})`
+      : oscuro ? `rgba(${lvl > .55 ? "255,255,255" : "176,190,193"},${.1 + .8*lvl})`
+      : `rgba(${lvl > .7 ? "255,255,255" : lvl > .4 ? "150,166,170" : "112,130,134"},${lvl > .7 ? .95 : .18 + .7*lvl})`;
+    for (let k = 0; k < c.length; k += 3){ const z = c[k+2]; cx.fillRect(c[k] - z/2, c[k+1] - z/2, z, z); }
+  });
   // número
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  cx.fillStyle = "#3C4848"; cx.shadowColor = "rgba(255,255,255,.8)"; cx.shadowBlur = 14;
+  cx.fillStyle = oscuro ? "#F2F6F6" : "#3C4848"; cx.shadowColor = oscuro ? "rgba(20,30,30,.8)" : "rgba(255,255,255,.85)"; cx.shadowBlur = 14;
   cx.font = `400 ${R*.62}px Gloock, Georgia, serif`; cx.fillText(S.listo ? PL.n : "·", C, C - R*.07);
   cx.shadowBlur = 0;
-  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = "#56676A";
+  cx.font = `${Math.max(11, R*.1)}px "Courier Prime", monospace`; cx.fillStyle = oscuro ? "#C9D4D4" : "#56676A";
   cx.fillText(PL.n === 1 ? "persona compró" : "personas compraron", C, C + R*.34);
   cx.fillText(`meta ${PL.meta}`, C, C + R*.5);
 
