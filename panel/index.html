@@ -875,16 +875,21 @@ function dibujar(t, dt, now){
 
   // 5. número y meta: quietos, finos, sobre la luz
   cx.textAlign = "center"; cx.textBaseline = "middle";
-  const fy = H*.43;
-  cx.shadowColor = oscuro ? "rgba(0,0,0,.5)" : "rgba(70,50,40,.38)"; cx.shadowBlur = 26;
-  cx.fillStyle = "rgba(255,255,255,.96)"; cx.font = `200 ${R*.5}px Raleway, sans-serif`;
-  cx.fillText(S.listo ? PL.n : "·", W/2, fy - R*.02);
-  cx.shadowBlur = 12;
-  cx.font = `300 ${Math.max(12, R*.075)}px Raleway, sans-serif`; cx.fillStyle = "rgba(255,255,255,.85)";
-  if ("letterSpacing" in cx) cx.letterSpacing = `${Math.round(R*.02)}px`;
+  const fy = H*.34;
+  // velo oscuro y suave detrás del número: separa el texto de la luz del núcleo sin apagarla
+  let gv = cx.createRadialGradient(W/2, fy + R*.06, 0, W/2, fy + R*.06, R*.62);
+  gv.addColorStop(0, "rgba(6,12,18,.5)"); gv.addColorStop(.55, "rgba(6,12,18,.28)"); gv.addColorStop(1, "rgba(6,12,18,0)");
+  cx.save(); cx.translate(W/2, fy + R*.06); cx.scale(1.25, .85); cx.translate(-W/2, -(fy + R*.06)); cx.fillStyle = gv; cx.beginPath(); cx.arc(W/2, fy + R*.06, R*.62, 0, Math.PI*2); cx.fill(); cx.restore();
+  // número: más grueso, blanco pleno, con sombra que lo despega
+  cx.font = `300 ${R*.52}px Raleway, sans-serif`;
+  cx.shadowColor = "rgba(0,0,0,.75)"; cx.shadowBlur = 18; cx.shadowOffsetY = 2;
+  cx.fillStyle = "#FFFFFF"; cx.fillText(S.listo ? PL.n : "·", W/2, fy - R*.04);
+  cx.shadowBlur = 8; cx.shadowOffsetY = 1;
+  cx.font = `500 ${Math.max(13, R*.08)}px Raleway, sans-serif`; cx.fillStyle = "rgba(255,255,255,.95)";
+  if ("letterSpacing" in cx) cx.letterSpacing = `${Math.round(R*.025)}px`;
   cx.fillText(`DE ${PL.meta}`, W/2, fy + R*.3);
   if ("letterSpacing" in cx) cx.letterSpacing = "0px";
-  cx.shadowBlur = 0;
+  cx.shadowBlur = 0; cx.shadowOffsetY = 0;
 
   // 6. una sola línea, muy tranquila, debajo del piso
   if (PL.frases.length){
