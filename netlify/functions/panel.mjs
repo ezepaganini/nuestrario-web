@@ -13,7 +13,7 @@ const SEED = {
   cfg: {
     precios: { Kit: 34800, "Álbum": 13500 },
     comisiones: [
-      { medio: "Mercado Pago", pct: 0.043 }, { medio: "MP 3 cuotas sin interés", pct: 0.083 },
+      { medio: "Mercado Pago", pct: 0.043 }, { medio: "MP 3 cuotas sin interés", pct: 0.1699 },
       { medio: "Transferencia", pct: 0 }, { medio: "Efectivo", pct: 0 },
     ],
     socios: [{ nombre: "Ezequiel", pct: 0.5 }, { nombre: "Mateo", pct: 0.5 }],
@@ -69,6 +69,9 @@ async function estado(s) {
     for (const k of Object.keys(SEED)) await s.setJSON(k, SEED[k]);
     cfg = SEED.cfg;
   }
+  // Corrección: las 3 cuotas sin interés cuestan comisión (3,55%) + financiación (10,49%), más IVA
+  const c3 = (cfg.comisiones || []).find((x) => x.medio === "MP 3 cuotas sin interés" && x.pct === 0.083);
+  if (c3) { c3.pct = 0.1699; await s.setJSON("cfg", cfg); }
   const out = { cfg, publico: await leer(s, "publico") };
   for (const c of COLS) {
     const m = (await leer(s, c)) || {};

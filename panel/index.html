@@ -66,7 +66,7 @@ button,input,select{font:inherit;color:inherit}
 <div class="wrap" id="app" hidden>
 <header class="top">
   <a href="#inicio"><img src="/isotipo-h.webp" alt=""><b>nuestrario<small>panel</small></b></a>
-  <button class="mini" id="salir" type="button">Salir</button>
+  <span style="display:flex;gap:6px;align-items:center"><a class="mini" href="#ajustes" style="display:inline-block">Ajustes</a><button class="mini" id="salir" type="button">Salir</button></span>
 </header>
 
 <style>
@@ -333,6 +333,45 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="card" style="margin-top:20px"><h2>Lista</h2><p class="sub">Activos primero, por próximo pago</p><div id="fLista"></div></div>
 </section>
 
+<section class="view" id="v-precios" hidden>
+  <style>
+  .com td.civa{font:14px "Courier Prime",monospace;color:var(--soft);white-space:nowrap;text-align:right;padding-right:10px}
+  .com th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:left;padding:0 4px 4px}
+  .cprod h2{margin-bottom:12px}
+  .citems .in{min-height:42px}
+  .ctot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0 0;margin-top:8px;border-top:1px solid var(--line)}
+  .ctot b{font:400 24px Gloock,Georgia,serif}
+  .chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:10px;cursor:pointer}
+  .chk input{width:20px;height:20px;accent-color:var(--ink)}
+  .chk small{display:block;color:var(--soft);font:12px "Courier Prime",monospace}
+  .margen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px;font-size:17px}
+  .margen .in{width:90px;text-align:center;font:400 22px Gloock,Georgia,serif}
+  .sug{background:var(--cel2);border-radius:14px;padding:16px 18px;margin-top:12px}
+  .sug .k{font:12px "Courier Prime",monospace;color:var(--soft)}
+  .sug .v{font:400 clamp(30px,4vw,40px)/1.1 Gloock,Georgia,serif;margin:4px 0}
+  .sug p{margin:0;font-size:14px}
+  .res{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+  .res th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+  .res th:first-child,.res td:first-child{text-align:left}
+  .res td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  .res .neg{color:var(--bad)}.res .okk{color:var(--ok)}
+  .actual{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px}
+  .actual .in{width:140px}
+  @media(max-width:560px){.com td:nth-child(2),.citems td:nth-child(2){width:96px!important}.com td.civa{padding-right:2px}.com .in,.citems .in{padding:10px 9px}.tabla td.x{width:34px}.res{font-size:14px}}
+  </style>
+  <div class="vh"><h1>Precios</h1></div>
+  <form id="fPr" autocomplete="off">
+  <div class="card">
+    <h2>Lo que nos cobra cada medio de pago</h2>
+    <p class="sub">Cargá el porcentaje como lo muestra Mercado Pago (sin IVA): el IVA se suma solo. En cuotas sin interés, sumá la comisión y el costo de las cuotas.</p>
+    <table class="tabla com"><thead><tr><th>Medio</th><th>Sin IVA (%)</th><th style="text-align:right">Con IVA</th><th></th></tr></thead><tbody id="prCom"></tbody></table>
+    <button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button>
+  </div>
+  <div class="grid" id="prProds"></div>
+  <div class="acc" style="margin-top:20px"><span class="msg" id="prMsg"></span><button type="button" class="btn sec" id="prReset">Descartar</button><button class="btn" id="prSave">Guardar</button></div>
+  </form>
+</section>
+
 <section class="view" id="v-ajustes" hidden>
   <style>
   .tabla{width:100%;border-collapse:collapse}
@@ -341,16 +380,12 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .tabla .in{min-height:44px}
   </style>
   <div class="vh"><h1>Ajustes</h1></div>
+  <p class="nota" style="margin:-10px 0 18px">Los precios y las comisiones están en <a href="#precios">Precios</a>.</p>
   <form id="fAj" autocomplete="off">
   <div class="grid">
-    <div class="card"><h2>Precios</h2><p class="sub">Los que usamos al cargar ventas. Los de la tienda se cambian en Netlify.</p>
-      <div class="alta" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f"><span>Kit ($)</span><input class="in" type="number" name="pKit" min="0" step="1"></label><label class="f"><span>Álbum ($)</span><input class="in" type="number" name="pAlb" min="0" step="1"></label></div></div>
     <div class="card"><h2>Socios</h2><p class="sub">Cómo repartimos la ganancia (tiene que sumar 100%)</p>
       <table class="tabla"><tbody id="ajSoc"></tbody></table>
       <div class="acc" style="justify-content:space-between;margin-top:8px"><button type="button" class="pill" id="addSoc">+ Socio</button><span class="msg mono" id="socSum"></span></div></div>
-  </div>
-  <div class="grid">
-    <div class="card"><h2>Comisiones</h2><p class="sub">Lo que nos cobra cada medio de pago, con IVA</p><table class="tabla"><tbody id="ajCom"></tbody></table><button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button></div>
     <div class="card"><h2>Tipos de gasto</h2><p class="sub">Y si cada uno es fijo o variable</p><table class="tabla"><tbody id="ajTip"></tbody></table><button type="button" class="pill" id="addTip" style="margin-top:8px">+ Tipo</button></div>
   </div>
   <div class="acc" style="margin-top:20px"><span class="msg" id="ajMsg"></span><button type="button" class="btn sec" id="ajReset">Descartar</button><button class="btn" id="ajSave">Guardar ajustes</button></div>
@@ -386,7 +421,7 @@ const TILES = [
   {v:"gastos", t:"Gastos", c:"light-dark(#F7EBDD,#4E4334)", svg:'<svg viewBox="0 0 64 64"><path d="M14 10h36v46l-6-4-6 4-6-4-6 4-6-4-6 4Z"/><path d="M22 22h20M22 30h20M22 38h12"/></svg>'},
   {v:"fijos", t:"Costos fijos", c:"light-dark(#ECE7F5,#433E52)", svg:'<svg viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="40" rx="4"/><path d="M10 26h44M22 9v10M42 9v10"/><circle cx="32" cy="40" r="6"/><path d="M32 37v3l2 2"/></svg>'},
   {v:"numeros", t:"Números", c:"light-dark(#FBF1D3,#52492C)", svg:'<svg viewBox="0 0 64 64"><path d="M10 54h46"/><rect x="14" y="34" width="8" height="16" rx="1"/><rect x="28" y="24" width="8" height="26" rx="1"/><rect x="42" y="14" width="8" height="36" rx="1"/><path d="M12 26 24 16l10 6 18-14"/></svg>'},
-  {v:"ajustes", t:"Ajustes", c:"light-dark(#EDF0F0,#3F4A4A)", svg:'<svg viewBox="0 0 64 64"><path d="M12 18h22M44 18h8M12 32h8M30 32h22M12 46h26M48 46h4"/><circle cx="39" cy="18" r="5"/><circle cx="25" cy="32" r="5"/><circle cx="43" cy="46" r="5"/></svg>'}
+  {v:"precios", t:"Precios", c:"light-dark(#FDEEE8,#523B34)", svg:'<svg viewBox="0 0 64 64"><path d="M34 8h20v20L28 54 10 36Z"/><circle cx="45" cy="17" r="3.5"/><path d="M26 30l8 8M22 36l4 4"/></svg>'}
 ];
 
 const ahora = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Cordoba"}));
@@ -404,7 +439,7 @@ const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pc
 const cfg = () => { const c = S.cfg || {}; return {
   precios:{...DEF.precios, ...(c.precios||{})},
   comisiones: c.comisiones?.length ? c.comisiones : DEF.comisiones, socios: c.socios?.length ? c.socios : DEF.socios,
-  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40 }; };
+  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40, costos: c.costos || {} }; };
 const comDe = m => +(cfg().comisiones.find(x => x.medio === m)?.pct || 0);
 const claseDe = t => cfg().tipos.find(x => x.nombre === t)?.clase || "Variable";
 
@@ -447,7 +482,7 @@ async function iniciar(){
 }
 
 /* ---------- navegación ---------- */
-const VISTAS = ["inicio", "menu", ...TILES.map(t => t.v)];
+const VISTAS = ["inicio", "menu", "ajustes", ...TILES.map(t => t.v)];
 function ruta(){
   const v = location.hash.slice(1); vista = VISTAS.includes(v) ? v : "inicio";
   $$("section.view").forEach(s => s.hidden = s.id !== "v-" + vista);
@@ -479,7 +514,7 @@ function pintar(){
   if (vista === "menu") pintarInicio();
   if (vista === "inicio") pintarPlaneta();
   if (!S.listo) return;
-  ({inventario:pintarInv, numeros:pintarNum, ventas:pintarVentas, gastos:pintarGastos, fijos:pintarFijos, ajustes:() => { if (!ajSucio) pintarAjustes(); }})[vista]?.();
+  ({inventario:pintarInv, numeros:pintarNum, ventas:pintarVentas, gastos:pintarGastos, precios:() => { if (!prSucio) pintarPrecios(); else prCalc(); }, fijos:pintarFijos, ajustes:() => { if (!ajSucio) pintarAjustes(); }})[vista]?.();
 }
 
 /* ---------- inicio ---------- */
@@ -496,7 +531,7 @@ function pintarInicio(){
     gastos: S.listo ? `${pesos(R.gv+R.gf)} este mes` : "…",
     fijos: S.listo ? (prox ? `Próximo: ${prox.concepto} ${fmtF(prox.proximo).slice(0,5)}` : `${pesos(totFijos())} por mes`) : "…",
     numeros: S.listo ? `Ganancia ${pesos(R.gan)}` : "…",
-    ajustes: "Precios, socios y comisiones"
+    precios: precioTile()
   };
   $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}"><div class="perf"><div class="ar" style="--t:${t.c}">${t.svg}${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}</div><h2>${t.t}</h2><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
@@ -1075,6 +1110,105 @@ function pintarFijos(){
   });
 }
 
+/* ---------- precios ---------- */
+const IVA = 1.21;
+const COSTOS_BASE = ["Producto (proveedor)", "Envío a Argentina y aduana", "Packaging", "Envío al cliente (Correo Argentino)"];
+const fp = $("#fPr"); let prSucio = false;
+const r2 = n => Math.round(n*100)/100;
+const pctTxt = n => (Math.round(n*1000)/10).toLocaleString("es-AR") + "%";
+const arriba100 = n => Math.ceil(n/100)*100;
+const fijoPorVenta = () => { const t = totFijos(), m = cfg().meta; return t && m ? t/m : 0; };
+function costoDe(c){ return (c?.items || []).reduce((a,x) => a + (+x.monto||0), 0) + (c?.fijos ? fijoPorVenta() : 0); }
+function precioTile(){
+  const c = cfg(), k = c.costos?.["Kit"], p = +c.precios["Kit"] || 0, costo = costoDe(k);
+  if (!S.listo) return "…";
+  if (!(k?.items || []).some(x => +x.monto)) return "Cargá los costos para calcular";
+  const q = p*(1 - comDe("Mercado Pago")) - costo;
+  return `Kit ${pesos(p)} · nos queda ${p ? pctTxt(q/p) : "—"}`;
+}
+function filaCom(c = {}){
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input class="in" data-m maxlength="40" placeholder="Medio de pago"></td><td style="width:120px"><input class="in" data-s type="number" min="0" max="80" step="0.01" placeholder="0" inputmode="decimal"></td><td class="civa" data-c></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
+  tr.querySelector("[data-m]").value = c.medio || "";
+  tr.querySelector("[data-s]").value = c.pct != null ? r2(c.pct/IVA*100) : "";
+  tr.querySelector("button").onclick = () => { tr.remove(); prSucio = true; prCalc(); };
+  $("#prCom").append(tr);
+}
+function filaCosto(tb, x = {}){
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input class="in" data-k maxlength="50" placeholder="Concepto"></td><td style="width:130px"><input class="in" data-v type="number" min="0" step="0.01" placeholder="$" inputmode="decimal"></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
+  tr.querySelector("[data-k]").value = x.concepto || ""; tr.querySelector("[data-v]").value = x.monto || "";
+  tr.querySelector("button").onclick = () => { tr.remove(); prSucio = true; prCalc(); };
+  tb.append(tr);
+}
+function pintarPrecios(){
+  const c = cfg();
+  $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
+  $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
+    <h2>${nom}</h2><p class="sub">Lo que nos cuesta cada uno</p>
+    <table class="tabla citems"><tbody></tbody></table>
+    <button type="button" class="pill" data-addc style="margin-top:6px">+ Costo</button>
+    <label class="chk"><input type="checkbox" data-fijos><span>Sumar una parte de los costos fijos<small data-fijostxt></small></span></label>
+    <div class="ctot"><span>Costo por unidad</span><b data-costo>—</b></div>
+    <div class="margen"><span>Queremos que nos quede el</span><input class="in" type="number" data-margen min="0" max="90" step="1" inputmode="numeric"><span>del precio</span></div>
+    <div class="sug" data-sug></div>
+    <table class="res"><thead><tr><th>Si pagan con</th><th>Precio necesario</th><th>Con el precio actual nos queda</th></tr></thead><tbody data-res></tbody></table>
+    <div class="actual"><span>Precio actual</span><input class="in" type="number" data-precio min="0" step="100" inputmode="numeric"><button type="button" class="pill" data-usar>Usar el sugerido</button></div>
+    <p class="nota" style="margin-top:8px">Es el que usamos al cargar ventas. El de la tienda se cambia en Netlify (PRECIO_${k.toUpperCase()}).</p>
+  </div>`).join("");
+  $$(".cprod").forEach(card => {
+    const nom = card.dataset.nom, cc = c.costos?.[nom] || {}, tb = card.querySelector(".citems tbody");
+    const items = cc.items?.length ? cc.items : COSTOS_BASE.map(concepto => ({concepto, monto:""}));
+    items.forEach(x => filaCosto(tb, x));
+    card.querySelector("[data-addc]").onclick = () => { filaCosto(tb); prSucio = true; };
+    card.querySelector("[data-fijos]").checked = cc.fijos ?? true;
+    card.querySelector("[data-margen]").value = cc.margen != null ? Math.round(cc.margen*100) : 30;
+    card.querySelector("[data-precio]").value = c.precios[nom] || "";
+    card.querySelector("[data-usar]").onclick = () => { const v = +card.dataset.sug || 0; if (v){ card.querySelector("[data-precio]").value = v; prSucio = true; prCalc(); } };
+  });
+  prCalc();
+}
+function leerCom(){ return [...$("#prCom").querySelectorAll("tr")].map(tr => ({medio: tr.querySelector("[data-m]").value.trim(), pct: Math.round((+tr.querySelector("[data-s]").value||0)*IVA*100)/10000})).filter(x => x.medio); }
+function leerProd(card){
+  return { items: [...card.querySelectorAll(".citems tbody tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0})).filter(x => x.concepto || x.monto),
+    fijos: card.querySelector("[data-fijos]").checked, margen: Math.min(.9, Math.max(0, (+card.querySelector("[data-margen]").value||0)/100)) };
+}
+function prCalc(){
+  const com = leerCom();
+  [...$("#prCom").querySelectorAll("tr")].forEach(tr => { const v = +tr.querySelector("[data-s]").value || 0; tr.querySelector("[data-c]").textContent = pctTxt(v*IVA/100); });
+  const fpv = fijoPorVenta();
+  $$(".cprod").forEach(card => {
+    const d = leerProd(card), base = d.items.reduce((a,x) => a + x.monto, 0), costo = base + (d.fijos ? fpv : 0);
+    const P = +card.querySelector("[data-precio]").value || 0, m = d.margen;
+    card.querySelector("[data-fijostxt]").textContent = fpv ? `${pesos(fpv)} por unidad: ${pesos(totFijos())} de costos fijos por mes ÷ meta de ${cfg().meta}` : "Todavía no hay costos fijos activos con monto";
+    card.querySelector("[data-costo]").textContent = base ? pesos(costo) : "—";
+    const sug = card.querySelector("[data-sug]"), res = card.querySelector("[data-res]");
+    card.querySelector(".res thead").hidden = !base;
+    if (!base){ sug.innerHTML = '<p>Cargá lo que nos cuesta cada unidad y calculamos el precio.</p>'; res.innerHTML = ""; card.dataset.sug = ""; return; }
+    const filas = com.map(c => { const div = 1 - c.pct - m, nec = div > 0 ? arriba100(costo/div) : null, q = P ? P*(1-c.pct) - costo : null; return {...c, nec, q}; });
+    const peor = filas.reduce((a,b) => b.pct > a.pct ? b : a, filas[0] || {pct:0, nec:null, medio:""});
+    const mejorMP = filas.filter(f => f.pct > 0).reduce((a,b) => b.pct < a.pct ? b : a, filas.find(f => f.pct > 0) || null);
+    card.dataset.sug = peor?.nec || "";
+    sug.innerHTML = peor?.nec ? `<div class="k">Precio sugerido</div><div class="v">${pesos(peor.nec)}</div><p>Así nos queda el ${Math.round(m*100)}% aunque paguen con ${esc(peor.medio)}.${mejorMP && mejorMP !== peor && mejorMP.nec ? ` Si todos pagaran con ${esc(mejorMP.medio)}, alcanzaría con ${pesos(mejorMP.nec)}.` : ""}</p>`
+      : `<p>Con ese margen y esas comisiones no hay precio posible: bajá el margen.</p>`;
+    res.innerHTML = filas.map(f => `<tr><td>${esc(f.medio)} <small class="fe">${pctTxt(f.pct)}</small></td><td>${f.nec ? pesos(f.nec) : "—"}</td><td class="${f.q == null ? "" : f.q < 0 ? "neg" : f.q/P >= m ? "okk" : ""}">${f.q == null ? "Poné el precio" : `${pesos(f.q)} <small class="fe">${pctTxt(f.q/P)}</small>`}</td></tr>`).join("");
+  });
+}
+fp.addEventListener("input", () => { prSucio = true; prCalc(); });
+fp.addEventListener("change", () => { prSucio = true; prCalc(); });
+$("#addCom").onclick = () => { filaCom(); prSucio = true; };
+$("#prReset").onclick = () => { prSucio = false; pintarPrecios(); set("#prMsg", ""); };
+fp.addEventListener("submit", async e => {
+  e.preventDefault(); const m = $("#prMsg"), comisiones = leerCom();
+  if (!comisiones.length){ m.textContent = "Dejá al menos un medio de pago."; m.className = "msg err"; return; }
+  const costos = {}, precios = {};
+  $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); precios[card.dataset.nom] = +card.querySelector("[data-precio]").value || 0; });
+  $("#prSave").disabled = true;
+  const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios}});
+  $("#prSave").disabled = false;
+  if (ok){ prSucio = false; m.textContent = "Guardado."; m.className = "msg ok"; toast("Precios guardados"); }
+});
+
 /* ---------- ajustes ---------- */
 const fa = $("#fAj"); let ajSucio = false;
 fa.addEventListener("input", () => { ajSucio = true; socSum(); });
@@ -1087,29 +1221,26 @@ function filaAj(tb, celdas){
 const inp = (v, attrs) => { const i = document.createElement("input"); i.className = "in"; Object.assign(i, attrs); i.value = v ?? ""; return i; };
 const selC = v => { const s = document.createElement("select"); s.className = "in"; s.innerHTML = "<option>Variable</option><option>Fijo</option>"; s.value = v === "Fijo" ? "Fijo" : "Variable"; return s; };
 const addSoc = (s={}) => filaAj($("#ajSoc"), [inp(s.nombre,{placeholder:"Nombre",maxLength:30}), inp(s.pct!=null?Math.round(s.pct*1000)/10:"",{type:"number",min:0,max:100,step:0.1,placeholder:"%"})]);
-const addCom = (c={}) => filaAj($("#ajCom"), [inp(c.medio,{placeholder:"Medio de pago",maxLength:40}), inp(c.pct!=null?Math.round(c.pct*10000)/100:"",{type:"number",min:0,max:100,step:0.01,placeholder:"%"})]);
 const addTip = (t={}) => filaAj($("#ajTip"), [inp(t.nombre,{placeholder:"Tipo",maxLength:30}), selC(t.clase)]);
 $("#addSoc").onclick = () => { addSoc(); ajSucio = true; socSum(); };
-$("#addCom").onclick = () => { addCom(); ajSucio = true; };
 $("#addTip").onclick = () => { addTip(); ajSucio = true; };
 $("#ajReset").onclick = () => { ajSucio = false; pintarAjustes(); set("#ajMsg", ""); };
 function socSum(){ const t = [...$("#ajSoc").querySelectorAll("tr")].reduce((a,tr)=>a+(+tr.querySelectorAll("input")[1].value||0),0);
   const e = $("#socSum"); e.textContent = `Suman ${(Math.round(t*10)/10).toLocaleString("es-AR")}%`; e.className = "msg mono " + (Math.abs(t-100) < .01 ? "ok" : "err"); }
 function pintarAjustes(){
-  const c = cfg(); fa.pKit.value = c.precios["Kit"] || ""; fa.pAlb.value = c.precios["Álbum"] || "";
-  $("#ajSoc").replaceChildren(); c.socios.forEach(addSoc); $("#ajCom").replaceChildren(); c.comisiones.forEach(addCom); $("#ajTip").replaceChildren(); c.tipos.forEach(addTip); socSum();
+  const c = cfg();
+  $("#ajSoc").replaceChildren(); c.socios.forEach(addSoc); $("#ajTip").replaceChildren(); c.tipos.forEach(addTip); socSum();
 }
 fa.addEventListener("submit", async e => {
   e.preventDefault();
   const filas = id => [...$(id).querySelectorAll("tr")].map(tr => [...tr.querySelectorAll("input,select")].map(i => i.value.trim()));
   const socios = filas("#ajSoc").filter(r => r[0]).map(r => ({nombre:r[0], pct:(+r[1]||0)/100}));
-  const comisiones = filas("#ajCom").filter(r => r[0]).map(r => ({medio:r[0], pct:(+r[1]||0)/100}));
   const tipos = filas("#ajTip").filter(r => r[0]).map(r => ({nombre:r[0], clase:r[1]==="Fijo"?"Fijo":"Variable"}));
   const m = $("#ajMsg");
   if (socios.length && Math.abs(socios.reduce((a,s)=>a+s.pct,0)-1) > 0.0001){ m.textContent = "Los socios tienen que sumar 100%."; m.className = "msg err"; return; }
-  if (!comisiones.length || !tipos.length){ m.textContent = "Dejá al menos un medio de pago y un tipo de gasto."; m.className = "msg err"; return; }
+  if (!tipos.length){ m.textContent = "Dejá al menos un tipo de gasto."; m.className = "msg err"; return; }
   $("#ajSave").disabled = true;
-  const ok = await escribir({op:"ajustes", data:{ precios:{"Kit":+fa.pKit.value||0, "Álbum":+fa.pAlb.value||0}, socios, comisiones, tipos }});
+  const ok = await escribir({op:"ajustes", data:{ socios, tipos }});
   $("#ajSave").disabled = false;
   if (ok){ ajSucio = false; m.textContent = "Guardado."; m.className = "msg ok"; toast("Ajustes guardados"); }
 });
