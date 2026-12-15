@@ -114,6 +114,9 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .tdatos dt{color:var(--soft);font-size:12px}.tdatos dd{margin:0;word-break:break-all;color:var(--ink)}
 .copiar{appearance:none;border:0;background:var(--paper2);color:var(--ink);font:12px "Courier Prime",monospace;padding:6px 10px;border-radius:8px;cursor:pointer}
 .price small.cuotas{color:var(--ink);font-size:14px;margin-top:6px}
+.price small.stk{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;background:var(--paper2);color:var(--ink);font-size:13px}
+.price small.stk.poco{background:#F3E3B5;color:#4A3F1E}
+.agot{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:12px;background:var(--paper2);color:var(--soft);font:700 14px "Courier Prime",monospace;letter-spacing:.08em}
 .inf p{margin:0;font-weight:300;font-size:18px;line-height:1.65;max-width:46ch}
 .qty{display:inline-flex;align-items:center;border-radius:999px;box-shadow:inset 3px 3px 8px var(--lo),inset -3px -3px 8px var(--hi)}
 .qty button{appearance:none;border:0;background:none;width:44px;height:44px;font:18px Raleway,sans-serif;color:var(--ink);cursor:pointer}
@@ -138,7 +141,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="inf rise">
 <h2>Kit Nuestrario</h2>
 <p class="sub mono">Herramientas para crear tus estampas</p>
-<div class="price mono"><span data-precio="kit">Precio a definir</span><small class="cuotas" data-cuotas="kit" hidden></small><small>Envío gratis a todo el país</small></div>
+<div class="price mono"><span data-precio="kit">Precio a definir</span><small class="cuotas" data-cuotas="kit" hidden></small><small class="stk" data-stock="kit" hidden></small><small>Envío gratis a todo el país</small></div>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
 <div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#kit" data-act="add" data-prod="kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
@@ -155,7 +158,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="inf rise">
 <h2>Nuestrario Personal</h2>
 <p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
-<div class="price mono"><span data-precio="album">Precio a definir</span><small class="cuotas" data-cuotas="album" hidden></small><small>Envío gratis a todo el país</small></div>
+<div class="price mono"><span data-precio="album">Precio a definir</span><small class="cuotas" data-cuotas="album" hidden></small><small class="stk" data-stock="album" hidden></small><small>Envío gratis a todo el país</small></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><a class="btn dark est" href="#album" data-act="add" data-prod="album"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Agregar<br>al carrito</span></a></div>
 <details open><summary>Qué trae</summary><ul><li>11 páginas de 25 casilleros: 275 estampas</li><li>Una página clave frente a cada página</li><li>6 consignas y 5 páginas libres</li><li>Formato A5</li></ul></details>
@@ -708,10 +711,12 @@ document.querySelectorAll('[data-gal]').forEach(g=>{
   g.querySelector('.main').addEventListener('keydown',e=>{if(fotos.length<2)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 });
 const elegida={};
+const STOCK={kit:null,album:null};
+const tope=id=>STOCK[id]===null?9:Math.min(9,STOCK[id]);
 document.querySelectorAll('[data-q]').forEach(box=>{
   const id=box.dataset.q,o=box.querySelector('output');elegida[id]=1;
   box.querySelector('.m').addEventListener('click',()=>{elegida[id]=Math.max(1,elegida[id]-1);o.textContent=elegida[id]});
-  box.querySelector('.p').addEventListener('click',()=>{elegida[id]=Math.min(9,elegida[id]+1);o.textContent=elegida[id]});
+  box.querySelector('.p').addEventListener('click',()=>{elegida[id]=Math.max(1,Math.min(tope(id),elegida[id]+1));o.textContent=elegida[id]});
 });
 
 /* ---------- carrito y pago ---------- */
@@ -726,7 +731,20 @@ const fmt=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maxi
 const lineas=()=>Object.entries(state.items).filter(([id,n])=>PROD[id]&&n>0);
 const unidades=()=>lineas().reduce((a,[,n])=>a+n,0);
 const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(l.reduce((a,[id,n])=>a+PRECIOS[id]*n,0))};
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.textContent='3 cuotas sin interés de '+fmt(Math.ceil(v/3));s.hidden=false}});renderCart()}}).catch(()=>{});
+function aplicarStock(st){
+  for(const id in STOCK){const n=st[id];STOCK[id]=(n===null||n===undefined)?null:Math.max(0,+n||0);}
+  document.querySelectorAll('[data-stock]').forEach(el=>{const id=el.dataset.stock,n=STOCK[id];
+    if(n===null){el.hidden=true;return}
+    el.hidden=false;el.classList.toggle('poco',n>0&&n<=st.umbral);
+    el.textContent=n===0?'Agotado por ahora':n<=st.umbral?(n===1?'¡Queda la última unidad!':'¡Últimas '+n+' unidades!'):'+'+n+' unidades disponibles';
+    const row=document.querySelector('[data-q="'+id+'"]').closest('.buyrow');
+    if(n===0&&!row.querySelector('.agot')){row.querySelector('.qty').style.display='none';row.querySelector('.est').style.display='none';row.insertAdjacentHTML('beforeend','<span class="agot">Agotado</span>')}
+    const box=row.querySelector('.qty');elegida[id]=Math.min(elegida[id]||1,Math.max(1,tope(id)));box.querySelector('output').textContent=elegida[id];
+    if(state.items[id]){if(n===0)delete state.items[id];else state.items[id]=Math.min(state.items[id],tope(id))}
+  });
+  save();badge();
+}
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.textContent='3 cuotas sin interés de '+fmt(Math.ceil(v/3));s.hidden=false}});if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
@@ -787,7 +805,7 @@ function renderCart(){
     '<div class="sum mono"><div><span>Subtotal</span><span>'+total()+'</span></div><div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div></div>';
   body.querySelectorAll('.item').forEach(it=>{const id=it.dataset.id;
     it.querySelector('.cm').onclick=()=>{state.items[id]=Math.max(1,state.items[id]-1);save();renderCart()};
-    it.querySelector('.cp').onclick=()=>{state.items[id]=Math.min(9,state.items[id]+1);save();renderCart()};
+    it.querySelector('.cp').onclick=()=>{state.items[id]=Math.min(tope(id),state.items[id]+1);save();renderCart()};
     it.querySelector('.rm').onclick=()=>{delete state.items[id];save();renderCart()};
   });
   badge();
@@ -824,6 +842,7 @@ function done(kind,id){
     pendiente:['Pago pendiente','Tu pago quedó en proceso. Apenas se acredite, te avisamos.'],
     error:['El pago no se completó','No se realizó ningún cobro. Podés volver a intentarlo cuando quieras.'],
     transf:['¡Pedido recibido!','Para confirmarlo, transferí el total a estos datos y mandanos el comprobante. Apenas lo recibimos, preparamos tu envío.'],
+    sinstock:['Justo se agotó','Mientras comprabas se terminó el stock de algo de tu carrito. Ya lo ajustamos: revisalo y seguí cuando quieras.'],
     pendiente_cobro:['Pedido registrado','El cobro online todavía no está activo. Te escribimos para coordinar el pago.'],
     sinconexion:['No pudimos enviar tu pedido','Esta versión todavía no tiene conectados los pedidos ni el cobro. Escribinos por WhatsApp y lo resolvemos.']
   }[kind];
@@ -837,6 +856,7 @@ async function pay(){
   const id='N'+Date.now().toString(36).toUpperCase();
   const d=state.datos||{},metodo=pm();
   view('wait');
+  try{const r=await fetch('/api/checkout');const j=r.ok?await r.json():null;if(j&&j.stock){const antes=JSON.stringify(state.items);aplicarStock(j.stock);if(JSON.stringify(state.items)!==antes){renderCart();return done('sinstock','')}}}catch(e){}
   let guardado=false;
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'pedido',pedido:id,...d,kit:state.items.kit||0,album:state.items.album||0,total:total(),metodo,mapa:d.lat?'https://www.openstreetmap.org/?mlat='+d.lat+'&mlon='+d.lon+'#map=18/'+d.lat+'/'+d.lon:''}).toString()});guardado=r.ok}catch(e){}
   if(metodo==='mp'){
@@ -847,8 +867,8 @@ async function pay(){
 }
 const checks={datos:()=>{const ok=fm.reportValidity();if(ok){state.datos=Object.fromEntries(new FormData(fm));save()}return ok}};
 const actions={
-  add:b=>{const id=b.dataset.prod;state.items[id]=Math.min(9,(state.items[id]||0)+(elegida[id]||1));save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
-  buy:()=>{if(!unidades()){state.items.kit=1;save()}openD('cart')},
+  add:b=>{const id=b.dataset.prod;if(STOCK[id]===0)return;state.items[id]=Math.min(tope(id),(state.items[id]||0)+(elegida[id]||1));save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
+  buy:()=>{if(!unidades()){const id=STOCK.kit!==0?'kit':STOCK.album!==0?'album':null;if(id){state.items[id]=1;save()}}openD('cart')},
   'to-datos':()=>view('datos'),
   'to-pago':()=>view('pago'),
   pay:()=>pay(),

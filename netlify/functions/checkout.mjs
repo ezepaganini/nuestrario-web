@@ -5,6 +5,9 @@
 //   PRECIO_ALBUM     → precio del álbum en pesos, solo el número (ej: 18000)
 // GET  /api/checkout  → devuelve los precios para mostrarlos en la página
 // POST /api/checkout  → crea la order de pago y devuelve el link de Mercado Pago
+// El stock que se muestra es el que publican desde el panel privado (/panel → Actualizar página).
+
+import { getStore } from "@netlify/blobs";
 
 const PRODUCTOS = {
   kit: { title: "Kit Nuestrario", env: "PRECIO_KIT" },
@@ -15,9 +18,22 @@ const precioDe = (id) => {
   return v > 0 ? v : null;
 };
 
+// null = sin límite publicado (la tienda funciona como siempre)
+async function stockPublico() {
+  try {
+    const p = await getStore({ name: "panel", consistency: "strong" }).get("publico", { type: "json" });
+    if (!p) return null;
+    const n = (v) => (v === null || v === undefined ? null : Math.max(0, +v || 0));
+    return { kit: n(p.kit), album: n(p.album), umbral: +p.umbral || 0 };
+  } catch (e) {
+    console.error("stock", e);
+    return null;
+  }
+}
+
 export default async (req) => {
   if (req.method === "GET") {
-    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album") } });
+    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album") }, stock: await stockPublico() });
   }
   if (req.method !== "POST") {
     return new Response("Método no permitido", { status: 405 });
@@ -30,11 +46,13 @@ export default async (req) => {
   try { body = await req.json(); } catch { return Response.json({ error: "datos" }, { status: 400 }); }
 
   // Cantidades y precios se calculan acá: nunca se confía en lo que manda el navegador.
+  const stock = await stockPublico();
   const items = [];
   let total = 0;
   for (const id of Object.keys(PRODUCTOS)) {
     const cantidad = Math.min(9, Math.max(0, parseInt((body.items || {})[id], 10) || 0));
     if (!cantidad) continue;
+    if (stock && stock[id] !== null && cantidad > stock[id]) return Response.json({ error: "sin-stock", producto: id }, { status: 409 });
     const precio = precioDe(id);
     if (!precio) return Response.json({ error: "sin-precio" }, { status: 503 });
     const unit = Math.round(precio * 100) / 100;

@@ -1,0 +1,141 @@
+// Panel privado de Nuestrario: números, costos fijos y stock.
+// Los datos se guardan en Netlify Blobs (store "panel"), dentro del mismo sitio.
+// Variable de entorno necesaria en Netlify (secreta):
+//   PANEL_CLAVE → la contraseña para entrar al panel (larga, que no uses en otro lado)
+// La tienda solo ve lo que se publica con "Actualizar página" (clave "publico").
+
+import { getStore } from "@netlify/blobs";
+
+const COLS = ["ventas", "gastos", "fijos", "movs"];
+const DIAS_SESION = 30;
+
+const SEED = {
+  cfg: {
+    precios: { Kit: 34800, "Álbum": 13500 },
+    comisiones: [
+      { medio: "Mercado Pago", pct: 0.043 }, { medio: "MP 3 cuotas sin interés", pct: 0.083 },
+      { medio: "Transferencia", pct: 0 }, { medio: "Efectivo", pct: 0 },
+    ],
+    socios: [{ nombre: "Ezequiel", pct: 0.5 }, { nombre: "Mateo", pct: 0.5 }],
+    tipos: [
+      ["Producción", "Variable"], ["Packaging", "Variable"], ["Envíos", "Variable"], ["Publicidad", "Variable"], ["Otros", "Variable"],
+      ["Monotributo", "Fijo"], ["Netlify", "Fijo"], ["Dominio", "Fijo"], ["Herramientas", "Fijo"],
+    ].map(([nombre, clase]) => ({ nombre, clase })),
+    umbral: 10,
+  },
+  ventas: {},
+  movs: {},
+  gastos: {
+    "netlify-2026-12": { fecha: "2026-12-14", concepto: "Plan Personal de Netlify", tipo: "Netlify", clase: "Fijo", monto: 16163.09,
+      notas: "Se cobra todos los meses (US$9 más impuestos)", creado: "2026-12-14T12:58:00.000Z" },
+  },
+  fijos: {
+    netlify: { concepto: "Netlify", para: "Página web (plan Personal)", frecuencia: "Mensual", monto: 16163.09, proximo: "2027-01-14", estado: "Activo", tipo: "Netlify" },
+    dominio: { concepto: "Dominio nuestrario.com.ar", para: "Dirección de la página (DonWeb)", frecuencia: "Anual", monto: 0, proximo: "2027-12-14", estado: "Activo", tipo: "Dominio" },
+    claude: { concepto: "Claude", para: "Asistente", frecuencia: "Mensual", monto: 0, proximo: "", estado: "Activo", tipo: "Herramientas" },
+    monotributo: { concepto: "Monotributo", para: "Categoría A, solo impuesto integrado", frecuencia: "Mensual", monto: 5585.77, proximo: "", estado: "Pendiente", tipo: "Monotributo" },
+    resend: { concepto: "Resend", para: "Mails automáticos a quienes compran", frecuencia: "Mensual", monto: 0, proximo: "", estado: "Pendiente", tipo: "Herramientas" },
+  },
+};
+
+const json = (d, status = 200) => Response.json(d, { status, headers: { "Cache-Control": "no-store" } });
+const enc = new TextEncoder();
+const b64 = (buf) => Buffer.from(buf).toString("base64url");
+
+async function firma(texto) {
+  const key = await crypto.subtle.importKey("raw", enc.encode("nuestrario-panel:" + process.env.PANEL_CLAVE), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(await crypto.subtle.sign("HMAC", key, enc.encode(texto)));
+}
+function igual(a, b) {
+  const x = enc.encode(String(a)), y = enc.encode(String(b));
+  let d = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] || 0) ^ (y[i] || 0);
+  return d === 0;
+}
+async function sesionValida(req) {
+  const t = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
+  const [vence, f] = t.split(".");
+  if (!vence || !f || !(+vence > Date.now())) return false;
+  return igual(f, await firma(vence));
+}
+
+const store = () => getStore({ name: "panel", consistency: "strong" });
+const leer = async (s, k) => (await s.get(k, { type: "json" })) ?? null;
+
+async function estado(s) {
+  let cfg = await leer(s, "cfg");
+  if (!cfg) { // primera vez: se cargan los datos que ya tenían en la app
+    for (const k of Object.keys(SEED)) await s.setJSON(k, SEED[k]);
+    cfg = SEED.cfg;
+  }
+  const out = { cfg, publico: await leer(s, "publico") };
+  for (const c of COLS) {
+    const m = (await leer(s, c)) || {};
+    out[c] = Object.entries(m).map(([id, d]) => ({ id, ...d }));
+  }
+  return out;
+}
+
+const limpio = (d) => {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return null;
+  const txt = JSON.stringify(d);
+  return txt.length > 4000 ? null : JSON.parse(txt);
+};
+const idNuevo = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const cant = (v) => (v === null || v === "" || v === undefined ? null : Math.max(0, Math.min(99999, Math.round(+v) || 0)));
+
+export default async (req) => {
+  if (!process.env.PANEL_CLAVE) return json({ error: "sin-clave" }, 503);
+  const s = store();
+
+  if (req.method === "POST") {
+    let b;
+    try { b = await req.json(); } catch { return json({ error: "datos" }, 400); }
+
+    if (b.op === "entrar") {
+      if (!igual(String(b.clave || ""), process.env.PANEL_CLAVE)) {
+        await new Promise((r) => setTimeout(r, 900));
+        return json({ error: "clave" }, 401);
+      }
+      const vence = String(Date.now() + DIAS_SESION * 864e5);
+      return json({ token: vence + "." + (await firma(vence)) });
+    }
+
+    if (!(await sesionValida(req))) return json({ error: "sesion" }, 401);
+
+    if (b.op === "guardar" || b.op === "borrar") {
+      if (!COLS.includes(b.col)) return json({ error: "datos" }, 400);
+      const m = (await leer(s, b.col)) || {};
+      const id = String(b.id || idNuevo()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+      if (b.op === "borrar") delete m[id];
+      else {
+        const d = limpio(b.data);
+        if (!d) return json({ error: "datos" }, 400);
+        m[id] = b.merge && m[id] ? { ...m[id], ...d } : d;
+      }
+      await s.setJSON(b.col, m);
+    } else if (b.op === "ajustes") {
+      const d = limpio(b.data);
+      if (!d) return json({ error: "datos" }, 400);
+      const prev = (await leer(s, "cfg")) || SEED.cfg;
+      await s.setJSON("cfg", { ...prev, ...d });
+    } else if (b.op === "publicar") {
+      const w = b.web || {};
+      const umbral = Math.max(0, Math.min(999, Math.round(+b.umbral) || 0));
+      await s.setJSON("publico", { kit: cant(w.kit), album: cant(w.album), umbral, fecha: new Date().toISOString() });
+      const prev = (await leer(s, "cfg")) || SEED.cfg;
+      await s.setJSON("cfg", { ...prev, umbral });
+    } else if (b.op !== "leer") {
+      return json({ error: "datos" }, 400);
+    }
+    return json(await estado(s));
+  }
+
+  if (req.method === "GET") {
+    if (!(await sesionValida(req))) return json({ error: "sesion" }, 401);
+    return json(await estado(s));
+  }
+  return json({ error: "metodo" }, 405);
+};
+
+export const config = { path: "/api/panel" };

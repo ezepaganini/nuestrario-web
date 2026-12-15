@@ -3,3 +3,9 @@
 
 [functions]
   directory = "netlify/functions"
+
+[[headers]]
+  for = "/panel/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-cache"
