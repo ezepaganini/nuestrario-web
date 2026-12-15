@@ -568,7 +568,6 @@ function pintarPlaneta(){
   else if (falta) F.push(falta === 1 ? "Falta una." : `Faltan ${falta}.`);
   else F.push("Meta cumplida.");
   if (ritmo && falta) F.push(`A este ritmo, ${ritmo} a fin de mes.`);
-  F.push("Pequeñas cosas, todos los días.");
   PL.frases = F;
   set("#vvMes", `${MESES[cur%12]} ${Math.floor(cur/12)}`);
   set("#metaTxt", c.meta);
@@ -612,9 +611,9 @@ addEventListener("visibilitychange", () => { if (!document.hidden && vista === "
 const LUZ = [
   [0,  [24,29,36],[36,42,50],[46,52,61],[30,35,42]],
   [5.5,[30,35,44],[48,52,62],[62,64,72],[38,42,50]],
-  [7.5,[176,184,196],[214,218,225],[232,233,236],[208,211,217]],
-  [12, [188,197,208],[220,225,231],[234,236,240],[212,216,222]],
-  [17.5,[192,193,200],[226,222,222],[238,233,229],[216,212,210]],
+  [7.5,[156,165,178],[200,205,213],[226,228,232],[192,196,203]],
+  [12, [164,175,189],[206,212,220],[230,233,237],[194,199,207]],
+  [17.5,[170,170,178],[212,207,206],[234,228,223],[198,193,190]],
   [19.5,[120,118,132],[170,160,160],[196,182,172],[140,134,136]],
   [21, [36,41,50],[52,58,68],[64,70,80],[40,45,53]],
   [24, [24,29,36],[36,42,50],[46,52,61],[30,35,42]]];
@@ -662,12 +661,12 @@ function dibujar(t, dt, now){
 
   // cuerpo esmerilado, casi transparente
   g = cx.createRadialGradient(C - R*.2, CY - R*.25, R*.1, C, CY, R);
-  g.addColorStop(0, oscuro ? "rgba(255,255,255,.05)" : "rgba(214,220,228,.30)"); g.addColorStop(.72, oscuro ? "rgba(200,210,222,.08)" : "rgba(158,168,184,.38)"); g.addColorStop(.96, oscuro ? "rgba(220,228,236,.12)" : "rgba(226,231,237,.5)"); g.addColorStop(1, "rgba(230,235,240,0)");
+  g.addColorStop(0, oscuro ? "rgba(255,255,255,.05)" : "rgba(196,204,214,.38)"); g.addColorStop(.72, oscuro ? "rgba(200,210,222,.08)" : "rgba(132,143,160,.5)"); g.addColorStop(.96, oscuro ? "rgba(220,228,236,.12)" : "rgba(226,231,237,.5)"); g.addColorStop(1, "rgba(230,235,240,0)");
   cx.fillStyle = g; cx.beginPath(); cx.arc(C, CY, R, 0, Math.PI*2); cx.fill();
   // núcleo de luz
   const gR = R*(.35 + .6*Math.min(1, luz))*(.96 + .06*resp), nx = C - R*.04, ny = CY - R*.06;
   g = cx.createRadialGradient(nx, ny, 0, nx, ny, gR);
-  g.addColorStop(0, `rgba(${mixC(cNuc, [255,240,215], .45)},${Math.min(1, .35 + .6*luz)})`); g.addColorStop(.35, `rgba(${cNuc},${.32*luz + .1})`); g.addColorStop(1, `rgba(${cNuc},0)`);
+  g.addColorStop(0, `rgba(${mixC(cNuc, [255,240,215], .4)},${Math.min(1, .45 + .6*luz)})`); g.addColorStop(.35, `rgba(${cNuc},${.45*luz + .12})`); g.addColorStop(1, `rgba(${cNuc},0)`);
   cx.fillStyle = g; cx.beginPath(); cx.arc(nx, ny, gR, 0, Math.PI*2); cx.fill();
 
   // 3. hebras de partículas: cada una sigue una corriente que se tuerce, como seda
@@ -713,8 +712,8 @@ function dibujar(t, dt, now){
     if (!c.length) return;
     const lvl = (b % 8 + .5)/8, tib = b >= 8;
     const col = tib ? mixC([255,250,240], cNuc, .5) : mixC(oscuro ? [222,230,238] : [255,255,255], cNuc, .14*luz);
-    cx.fillStyle = `rgba(${col},${(tib ? .35 + .6*lvl : .25 + .7*lvl)*(tib ? Math.min(1, .55 + luz*.6) : 1)})`;
-    const sz = (.7 + .9*lvl)*(R/220);
+    cx.fillStyle = `rgba(${col},${Math.min(1, (tib ? .5 + .55*lvl : .42 + .62*lvl)*(tib ? Math.min(1, .6 + luz*.6) : 1))})`;
+    const sz = (.85 + 1.05*lvl)*(R/220);
     for (let k = 0; k < c.length; k += 2) cx.fillRect(c[k] - sz/2, c[k+1] - sz/2, sz, sz);
   });
   // granitos adentro: el volumen
@@ -725,7 +724,7 @@ function dibujar(t, dt, now){
   }
   // halos de luz independientes: cada uno con su órbita y su respiración
   cx.save(); cx.globalCompositeOperation = oscuro ? "lighter" : "screen";
-  const HAL = [[9.1,.32,.24,.11,0,.5,cNuc,.30,1],[5.3,.52,.38,-.17,2,.3,[255,236,210],.24,1],[12.7,.22,.5,.07,4,.62,[214,228,244],.2,0],[7.7,.74,.7,.23,1,.17,[255,250,240],.34,0],[15.3,.6,.15,-.05,3,.4,mixC(cNuc,[255,210,170],.5),.18,1]];
+  const HAL = [[9.1,.32,.24,.11,0,.5,cNuc,.4,1],[5.3,.52,.38,-.17,2,.3,[255,236,210],.32,1],[12.7,.22,.5,.07,4,.62,[214,228,244],.26,0],[7.7,.74,.7,.23,1,.17,[255,250,240],.45,0],[15.3,.6,.15,-.05,3,.4,mixC(cNuc,[255,210,170],.5),.24,1]];
   for (const [per, ox, oy, sp, ph, rr, col, al, sigue] of HAL){
     const hx = C + R*ox*Math.cos(t*sp + ph), hy = CY + R*oy*Math.sin(t*sp*1.31 + ph*1.7), resp2 = .5 + .5*Math.sin(t*2*Math.PI/per + ph);
     const k = al*(.35 + .65*resp2)*(sigue ? .3 + .7*Math.min(1, luz) : 1), rad = R*rr*(.85 + .3*resp2);
@@ -759,7 +758,7 @@ function dibujar(t, dt, now){
   // 5. número y meta: quietos, finos, sobre la luz
   cx.textAlign = "center"; cx.textBaseline = "middle";
   const fy = H*.43;
-  cx.shadowColor = oscuro ? "rgba(0,0,0,.45)" : "rgba(120,70,30,.28)"; cx.shadowBlur = 24;
+  cx.shadowColor = oscuro ? "rgba(0,0,0,.5)" : "rgba(70,50,40,.38)"; cx.shadowBlur = 26;
   cx.fillStyle = "rgba(255,255,255,.96)"; cx.font = `200 ${R*.5}px Raleway, sans-serif`;
   cx.fillText(S.listo ? PL.n : "·", W/2, fy - R*.02);
   cx.shadowBlur = 12;
