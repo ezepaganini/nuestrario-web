@@ -721,7 +721,7 @@ function dibujar(t, dt, now){
   for (const c of PL.cubos) c.length = 0;
   for (const q of PL.pts){
     const cl = Math.cos(q.lat);
-    q.lon += dt*vel*(q.cap ? .22 + .5/q.r : .45 + .85*cl + (q.r < .95 ? .25 : 0));
+    q.lon += dt*vel*(q.cap ? .35 + .8/q.r : .8 + 1.5*cl + (q.r < .95 ? .4 : 0));
     const ola = q.cap ? Math.sin(q.lon*2 + t*.7)*.05 : Math.sin(q.lon*3 - t*1.2)*.035*cl;
     const la = q.lat + ola, cla = Math.cos(la);
     let x = cla*Math.cos(q.lon)*q.r, y = Math.sin(la)*q.r, z = cla*Math.sin(q.lon)*q.r;
