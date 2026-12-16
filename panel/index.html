@@ -551,7 +551,7 @@ const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rnd = (a, b) => a + Math.random()*(b-a);
 const ease = k => 1 - (1-k)**3;
 const mixC = (a, b, k) => a.map((v,i) => Math.round(v + (b[i]-v)*k));
-const PL = { p:0, ver:0, n:0, meta:40, nivel:0, fx:[], cola:[], raf:0, last:0, frases:[], prevN:null, px:0, py:0, tpx:0, tpy:0, flash:0 };
+const PL = { humo:[], dtUlt:.016, p:0, ver:0, n:0, meta:40, nivel:0, fx:[], cola:[], raf:0, last:0, frases:[], prevN:null, px:0, py:0, tpx:0, tpy:0, flash:0 };
 const cv = $("#vivo"), cx = cv.getContext("2d");
 let msgT;
 function avisoPl(t){ const m = $("#plMsg"); m.textContent = t; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 3600); }
@@ -600,7 +600,7 @@ function lanzar(i){ PL.fx.push({tipo:"hito", t0:performance.now(), dur:4200, i})
 
 function loop(now){
   if (vista !== "inicio" || document.hidden){ PL.raf = 0; return; }
-  const dt = Math.min(.05, (now - (PL.last || now)) / 1000); PL.last = now;
+  const dt = Math.min(.05, (now - (PL.last || now)) / 1000); PL.last = now; PL.dtUlt = dt;
   if (PL.cola.length && !PL.fx.some(f => f.tipo === "hito") && S.listo) lanzar(PL.cola.shift());
   dibujar(now/1000, dt, now);
   PL.raf = calma ? 0 : requestAnimationFrame(loop);
@@ -702,24 +702,90 @@ function armarPixel(W, H){
       if (v > .75 && rr() < .9){ nc.fillStyle = v > 1.35 ? "#20393E" : v > 1.05 ? "#182E35" : "#12232B"; nc.fillRect(x, y, 1, 1); } } }
   const rs = semilla(91), estrellas = Array.from({length: Math.round(lw*lh/260)}, () => ({x: Math.floor(rs()*lw), y: Math.floor(rs()*hz*.85), f: rs()*6, v: .5 + rs()*1.5, b: rs()}));
   const rl = semilla(13), luciernagas = Array.from({length: 14}, () => ({x: rl()*lw, y: hz + 6 + rl()*(lh - hz - 10), f: rl()*6, vx: rl() - .5, vy: rl() - .5}));
+  // palmeras altas a los costados del camino (más altas cuanto más cerca)
+  const palmeras = [[.1,-1],[.18,1],[.3,-1],[.44,1],[.6,-1],[.76,1]].map(([k, lado], i) => { const c = camino[Math.min(camino.length - 1, Math.floor(k*camino.length))];
+    return {x: Math.round(c[0] + lado*(c[2]/2 + 4 + k*lw*.1)), y: c[1], h: Math.round(8 + Math.pow(k, 1.2)*lh*.4), ph: i*1.7, inc: lado*.1, lado}; });
+  // pasto alto y flores por delante de todo (tapan un poco los autos y los integran al campo)
+  const rp = semilla(404), pasto = [];
+  for (let x = 0; x < lw; x += rp() < .5 ? 1 : 2){ const borde = Math.min(x, lw - x)/lw, alto = 3 + rp()*(borde < .3 ? 12 : 6);
+    pasto.push({x, h: alto, col: ["#0B1A12","#10241A","#163022","#0E1F17"][Math.floor(rp()*4)], ph: rp()*6, inc: rp() - .5}); }
+  const floresF = Array.from({length: Math.round(lw*.05)}, () => ({x: Math.floor(rp()*lw), h: 4 + Math.floor(rp()*9), col: ["#E8A33A","#F2C14E","#C97A22"][Math.floor(rp()*3)], ph: rp()*6}));
+  const [fg, fq] = lienzo(lw, lh);
   const [cuadro, q] = lienzo(lw, lh);
-  return {lw, lh, hz, base, nub, cuadro, q, ventanas, ventRancho, faroles, flores, estrellas, luciernagas, mo, rancho:{x: rx + 13, y: ry - 16}, W, H};
+  return {lw, lh, hz, base, nub, cuadro, q, palmeras, pasto, floresF, fg, fq, ventanas, ventRancho, faroles, flores, estrellas, luciernagas, mo, rancho:{x: rx + 13, y: ry - 16}, W, H};
 }
 
-// los chicos con sus autos: recortes en pixel art, anclados a las esquinas de abajo
-const CHICOS = [["izq", "chico-izq.webp", [[140,640,46],[238,640,46]]], ["der", "chico-der.webp", [[470,578,60],[600,578,60]]]].map(([lado, src, luces]) => { const im = new Image(); im.decoding = "async"; im.src = src; return {lado, im, luces}; });
+// los chicos con sus autos: recortes en pixel art, anclados a las esquinas de abajo.
+// Cada tanto un auto "arranca": se apagan las luces traseras, parpadean y vuelven con un destello.
+const CHICOS = [
+  {lado: "izq", src: "chico-izq.webp", off: 4, sub: "255,70,50", formas: [["c",138,640,42],["c",240,640,42]], escapes: [[150,800],[235,800]]},
+  {lado: "der", src: "chico-der.webp", off: 17, sub: "255,70,50", formas: [["r",398,558,258,42]], escapes: [[517,746],[572,746]]}].map(c => { const im = new Image(); im.decoding = "async"; im.src = c.src; return {...c, im}; });
+function nivelLuz(t, off){                       // 1 = encendidas normal, 0 = apagadas, >1 = destello
+  const u = ((t + off) % 28 + 28) % 28;
+  if (u < .35) return 1 - u/.35;
+  if (u < 1.6){ const b = u - .35; return (b > .25 && b < .4) || (b > .6 && b < .72) ? .9 : 0; }
+  if (u < 2.1) return 1.9*(u - 1.6)/.5;
+  if (u < 3.2) return 1.9 - .9*(u - 2.1)/1.1;
+  return .92 + .08*Math.sin(t*1.6 + off);
+}
 function dibujarChicos(W, H, t){
   for (const c of CHICOS){
     if (!c.im.complete || !c.im.naturalWidth) continue;
-    const iw = c.im.naturalWidth, ih = c.im.naturalHeight, k = Math.min(H*.58/ih, W*.47/iw), w = iw*k, h = ih*k, x = c.lado === "izq" ? 0 : W - w, y = H - h;
+    const iw = c.im.naturalWidth, ih = c.im.naturalHeight, k = Math.min(H*.58/ih, W*.47/iw), w = iw*k, h = ih*k;
+    // motor en marcha: vibra más cuanto más cerca de la meta (en píxeles enteros, para que no se borronee)
+    const amp = calma ? 0 : PL.ver*2.4, dx = Math.round(Math.sin(t*23 + c.off)*amp*.35), dy = Math.round(Math.sin(t*47 + c.off*3)*amp*.6 + Math.sin(t*31.7)*amp*.4);
+    const x = (c.lado === "izq" ? 0 : W - w) + dx, y = H - h + dy;
+    const L = nivelLuz(t, c.off);
+    // humo de los escapes: aparece con las primeras ventas y se hace más denso con la meta
+    c.acum = (c.acum || 0) + (calma ? 0 : PL.ver*14*(PL.dtUlt || .016));
+    while (c.acum >= 1){ c.acum -= 1; const [ex, ey] = c.escapes[Math.floor(Math.random()*c.escapes.length)];
+      PL.humo.push({x: x + ex*k, y: y + ey*k, vx: (c.lado === "izq" ? -1 : 1)*(10 + Math.random()*16) + (Math.random() - .5)*8, vy: -(10 + Math.random()*14), v: 0, max: 2.2 + Math.random()*1.8, s: 2 + Math.floor(Math.random()*2)}); }
+    // sombra de contacto en el pasto
+    let g = cx.createRadialGradient(x + w*.45, H - h*.02, 0, x + w*.45, H - h*.02, w*.55);
+    g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    cx.save(); cx.translate(x + w*.45, H); cx.scale(1, .22); cx.translate(-(x + w*.45), -H); cx.fillStyle = g; cx.fillRect(x - w*.2, H - w*.6, w*1.4, w*1.2); cx.restore();
     cx.imageSmoothingEnabled = false; cx.drawImage(c.im, x, y, w, h); cx.imageSmoothingEnabled = true;
-    // el brillo de las luces traseras sobre la noche y el pasto
+    // luces apagadas: se tapan con un rojo oscuro
+    if (L < .98){ cx.fillStyle = `rgba(28,6,6,${Math.min(.92, (1 - L)*.95)})`;
+      for (const f of c.formas){ cx.beginPath(); if (f[0] === "c") cx.arc(x + f[1]*k, y + f[2]*k, f[3]*k, 0, Math.PI*2); else cx.rect(x + f[1]*k, y + f[2]*k, f[3]*k, f[4]*k); cx.fill(); } }
     cx.save(); cx.globalCompositeOperation = "lighter";
-    for (const [lx, ly, lr] of c.luces){ const px = x + lx*k, py = y + ly*k, r = lr*k*(2.4 + .1*Math.sin(t*2 + lx)), g = cx.createRadialGradient(px, py, 0, px, py, r);
-      g.addColorStop(0, "rgba(255,70,40,.32)"); g.addColorStop(.4, "rgba(255,60,30,.12)"); g.addColorStop(1, "rgba(255,60,30,0)"); cx.fillStyle = g; cx.fillRect(px - r, py - r, r*2, r*2); }
-    const gx = x + w/2, g2 = cx.createRadialGradient(gx, H, 0, gx, H, w*.6); g2.addColorStop(0, "rgba(255,50,30,.12)"); g2.addColorStop(1, "rgba(255,50,30,0)");
-    cx.fillStyle = g2; cx.fillRect(gx - w*.6, H - w*.6, w*1.2, w*.6);
+    for (const f of c.formas){
+      const px = x + (f[0] === "c" ? f[1] : f[1] + f[3]/2)*k, py = y + (f[0] === "c" ? f[2] : f[2] + f[4]/2)*k, r = (f[0] === "c" ? f[3]*2.6 : f[3]*.75)*k;
+      g = cx.createRadialGradient(px, py, 0, px, py, r); g.addColorStop(0, `rgba(255,70,40,${.3*L})`); g.addColorStop(.45, `rgba(255,60,30,${.11*L})`); g.addColorStop(1, "rgba(255,60,30,0)");
+      cx.fillStyle = g; cx.fillRect(px - r, py - r, r*2, r*2);
+      if (L > 1.05){ cx.fillStyle = `rgba(255,190,160,${(L - 1)*.35})`; cx.beginPath(); if (f[0] === "c") cx.arc(px, py, f[3]*k*1.05, 0, Math.PI*2); else cx.rect(x + f[1]*k, y + f[2]*k, f[3]*k, f[4]*k); cx.fill(); }
+    }
+    // resplandor por debajo del auto, que respira y se aviva cuando arranca
+    const sx = x + w*(c.lado === "izq" ? .32 : .62), sr = w*.55, sa = (.1 + .06*Math.sin(t*.9 + c.off))*Math.min(1.4, Math.max(.2, L));
+    g = cx.createRadialGradient(sx, H, 0, sx, H, sr); g.addColorStop(0, `rgba(${c.sub},${sa})`); g.addColorStop(1, `rgba(${c.sub},0)`);
+    cx.fillStyle = g; cx.fillRect(sx - sr, H - sr, sr*2, sr);
     cx.restore();
+  }
+}
+// lo que va por delante de los autos: pasto alto y flores que se mecen, y una bruma baja que pasa
+function dibujarFrente(P, W, H, t){
+  const {fq, lw, lh} = P, U = W/lw, dt = PL.dtUlt || .016;
+  fq.clearRect(0, 0, lw, lh);
+  // humo pixelado: sube, se abre y se deshace en puntos sueltos
+  PL.humo = PL.humo.filter(h => (h.v += dt) < h.max);
+  for (const h of PL.humo){
+    h.x += h.vx*dt; h.y += h.vy*dt; h.vx *= .985; h.vy -= 2*dt;
+    const k = h.v/h.max, tam = h.s + Math.floor(k*5), cxp = Math.round(h.x/U), cyp = Math.round(h.y/U), cerca = k < .25;
+    for (let yy = 0; yy < tam; yy++) for (let xx = 0; xx < tam; xx++){
+      if (((xx*7 + yy*13 + Math.floor(h.v*9)) % 10)/10 < k*1.05) continue;        // se va deshaciendo, en tramado
+      fq.fillStyle = cerca ? "#A07C78" : (k < .5 ? "#A3AEB7" : "#727F89"); fq.fillRect(cxp + xx - (tam >> 1), cyp + yy - (tam >> 1), 1, 1); }
+  }
+  for (const p of P.pasto){ const sw = Math.sin(t*1.1 + p.ph + p.x*.04)*1.2 + p.inc;
+    fq.fillStyle = p.col; for (let i = 0; i < p.h; i++){ const k = i/p.h; fq.fillRect(Math.round(p.x + sw*k*k), lh - 1 - i, 1, 1); } }
+  for (const f of P.floresF){ const sw = Math.round(Math.sin(t*1.1 + f.ph + f.x*.04)*1.2);
+    fq.fillStyle = "#1E3A25"; fq.fillRect(f.x, lh - f.h, 1, f.h);
+    fq.fillStyle = f.col; fq.fillRect(f.x + sw - 1, lh - f.h, 3, 1); fq.fillRect(f.x + sw, lh - f.h - 1, 1, 3); fq.fillStyle = "#6B3D12"; fq.fillRect(f.x + sw, lh - f.h, 1, 1); }
+  cx.imageSmoothingEnabled = false; cx.drawImage(P.fg, 0, 0, W, H); cx.imageSmoothingEnabled = true;
+  // bruma baja que se desliza por delante de las ruedas
+  for (let i = 0; i < 3; i++){
+    const bx = ((t*(10 + i*6) + i*W*.4) % (W*1.6)) - W*.3, by = H - H*(.04 + i*.025), r = W*(.28 + i*.06), g = cx.createRadialGradient(bx, by, 0, bx, by, r);
+    g.addColorStop(0, `rgba(150,170,190,${.09 - i*.02})`); g.addColorStop(1, "rgba(150,170,190,0)");
+    cx.save(); cx.translate(bx, by); cx.scale(1, .18); cx.translate(-bx, -by); cx.fillStyle = g; cx.fillRect(bx - r, by - r, r*2, r*2); cx.restore();
   }
 }
 
@@ -730,6 +796,30 @@ function dibujarPixel(P, t, dt, luz, cNuc, W, H){
   const off = Math.floor((t*1.2) % lw);
   q.globalAlpha = .9; q.drawImage(P.nub, -off, 0); q.drawImage(P.nub, lw*2 - off, 0); q.globalAlpha = 1;
   for (const e of P.estrellas){ const a = Math.sin(t*e.v + e.f); if (a > .35 || e.b > .9){ q.fillStyle = e.b > .92 && a > .7 ? "#F4F2E8" : "#9FB0B8"; q.fillRect(e.x, e.y, 1, 1); } }
+  // palmeras: tronco que se afina, con anillos, y una copa llena de hojas que cuelgan y se mecen
+  for (const pm of P.palmeras){
+    const viento = Math.sin(t*.7 + pm.ph)*.7 + Math.sin(t*1.9 + pm.ph)*.25, base = Math.max(1, Math.round(pm.h/22));
+    let tx = pm.x, ty = pm.y;
+    for (let i = 0; i <= pm.h; i++){ const k = i/pm.h, g = Math.max(1, Math.round(base*(1 - k*.45)));
+      tx = pm.x + Math.sin(k*1.6)*pm.h*pm.inc + k*k*viento*1.4; ty = pm.y - i;
+      q.fillStyle = i % 3 === 0 ? "#1A2027" : "#0A0E12"; q.fillRect(Math.round(tx - g/2), Math.round(ty), g, 1);
+      if (g > 1 && i % 3 !== 0){ q.fillStyle = "#161C22"; q.fillRect(Math.round(tx - g/2) + (pm.lado > 0 ? 0 : g - 1), Math.round(ty), 1, 1); } }
+    const L = Math.max(5, pm.h*.36), ancho = Math.max(1, pm.h/26);
+    const hojas = [-2.75, -2.35, -1.95, -1.57, -1.2, -.8, -.4, -3.05, -.1];
+    hojas.forEach((a, f) => {
+      const lado = Math.cos(a), largo = L*(f > 6 ? .8 : 1);
+      for (let j = 0; j <= largo; j++){
+        const k = j/largo, cae = k*k*largo*(.7 + .25*Math.abs(lado));
+        const x = tx + Math.cos(a)*j*1.2 + viento*k*2.4, y = ty + Math.sin(a)*j*.5 + cae + Math.sin(t*2.3 + f + pm.ph)*k*.9;
+        const gro = Math.max(1, Math.round(ancho*Math.sin(Math.PI*Math.min(1, k*1.1 + .08))*1.6));
+        q.fillStyle = "#070A0D"; q.fillRect(Math.round(x), Math.round(y), 1, gro);
+        if (k > .25 && j % 2 === 0){ q.fillRect(Math.round(x - lado*.5), Math.round(y) + gro, 1, 1); }      // hojitas sueltas abajo
+        if (lado > 0 && k < .6 && j % 2 === 1){ q.fillStyle = "#22313B"; q.fillRect(Math.round(x), Math.round(y) - 1, 1, 1); }   // borde con luz de luna
+      }
+    });
+    q.fillStyle = "#0A0E12"; q.fillRect(Math.round(tx) - ancho, Math.round(ty) - 1, ancho*2 + 1, 2);
+    q.fillStyle = "#17110C"; q.fillRect(Math.round(tx) - 1, Math.round(ty) + 1, 3, 2);         // cocos
+  }
   // ventanas del pueblo que se prenden y se apagan
   for (const v of P.ventanas){ if (v.fija || Math.sin(t*v.v + v.f) > -.6){ q.fillStyle = "#FFC062"; q.fillRect(v.x, v.y, 1, 1); } }
   q.fillStyle = "#FFB54E"; q.fillRect(P.ventRancho.x, P.ventRancho.y, P.ventRancho.w, P.ventRancho.h);
@@ -789,6 +879,7 @@ function dibujar(t, dt, now){
   if (!PL.px8 || PL.px8.W !== W || PL.px8.H !== H) PL.px8 = armarPixel(W, H);
   dibujarPixel(PL.px8, t, dt, luz, cNuc, W, H);
   dibujarChicos(W, H, t);
+  dibujarFrente(PL.px8, W, H, t);
   let g;
   // halo de la esfera en el aire de la noche
   g = cx.createRadialGradient(C, CY, R*.6, C, CY, R*2.6);
