@@ -196,10 +196,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .probar:hover{color:var(--ink);text-decoration-color:currentColor}
 .probar:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 @media(max-width:760px){.main{aspect-ratio:5/4}.sheet.prod{padding-top:22px}.inf h2{font-size:34px}.inf .sub{margin-bottom:10px}.price .pv{font-size:30px}}
-.probar::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:prbrillo 5s ease-in-out infinite;pointer-events:none}
-@keyframes prbrillo{0%,62%{left:-60%}100%{left:130%}}
-@keyframes prfondo{to{background-position:100% 0}}
-@media (prefers-reduced-motion:reduce){.probar,.probar::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.probar,}
 html.lock{overflow:hidden}
 .crear .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .crear .ch h2{margin:0}
