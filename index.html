@@ -1270,10 +1270,10 @@ renderCart();
 .arr-fix.oculto{opacity:0;transform:translateY(12px);pointer-events:none}
 </style>
 <script>
-/* el botón de arrepentimiento flotante se ve en la portada y al llegar al pie; en el medio no tapa nada (siempre queda en el pie) */
-(() => { const b = document.querySelector(".arr-fix"), vis = new Set(); if (!b || !("IntersectionObserver" in window)) return;
-  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)); b.classList.toggle("oculto", vis.size === 0); }, {threshold: .15});
-  [document.getElementById("inicio"), document.querySelector(".base")].forEach(e => e && io.observe(e)); })();
+/* el botón de arrepentimiento flotante se ve arriba de todo (portada) y al llegar al pie; en el medio no tapa nada (siempre queda en el pie) */
+(() => { const b = document.querySelector(".arr-fix"), pie = document.querySelector(".base"); if (!b) return;
+  const ver = () => { const arriba = scrollY < innerHeight * .5, alPie = pie && pie.getBoundingClientRect().top < innerHeight; b.classList.toggle("oculto", !(arriba || alPie)); };
+  addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver(); setTimeout(ver, 600); })();
 </script>
 </body>
 </html>
