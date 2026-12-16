@@ -10,11 +10,11 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/panel/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Gloock&family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Raleway:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Raleway:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,300&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0A1218;--paper:rgba(14,24,31,.66);--paper2:rgba(255,255,255,.05);--ink:#E9EDEA;--soft:#8FA2A8;--line:rgba(255,255,255,.09);--hi:rgba(255,255,255,.06);--lo:rgba(0,0,0,.5);--cel:#8FBCD0;--cel2:rgba(127,176,200,.15);--ok:#7CCFAD;--bad:#F0968A;--miel:rgba(242,190,100,.18);--miel2:#F2C46E;--on-ink:#0E171C;--vidrio:blur(18px) saturate(1.2);--borde:inset 0 0 0 1px rgba(255,255,255,.07);--c2:#E3B47A;--c3:#B9A7D6;--c4:#9CC9A8;--c5:#E59A8E;--c6:#D6C27A;--c7:#7FA8C9;--c8:#C9A3B8;--c9:#A9B8B8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Newsreader,Georgia,serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Raleway,sans-serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 .mono{font-family:"Courier Prime","Courier New",monospace;letter-spacing:.04em}
 .wrap{max-width:1100px;margin:0 auto;padding:22px clamp(16px,4vw,32px) 70px}
@@ -73,12 +73,14 @@ body:not(.en-inicio)::before{content:"";position:fixed;inset:0;z-index:0;pointer
 <style>
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:clamp(18px,4vw,34px)}
 .top a{text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px}
-.top img{height:30px;width:auto}
+.top img{display:none}
 .top b{font:500 15px Raleway,sans-serif;letter-spacing:.3em}
 .top b small{font-weight:200;letter-spacing:.3em;margin-left:6px}
 @media(max-width:480px){.top b small{display:none}.top b{letter-spacing:.2em}.top .mini{padding:10px 4px}}
 .mini{appearance:none;border:0;cursor:pointer;background:none;font:13px "Courier Prime",monospace;color:var(--soft);padding:10px 6px;min-height:44px}
 .mini:hover{color:var(--ink)}
+.igual{margin-left:auto;padding:8px 14px;min-height:38px;font-size:12px}
+.top .mini{display:inline-flex!important;align-items:center;min-height:44px;padding:0 8px;line-height:1;text-decoration:none;font-size:13px}
 .vol{appearance:none;border:0;cursor:pointer;background:var(--paper);box-shadow:0 1px 2px var(--lo);border-radius:99px;font:13px "Courier Prime",monospace;padding:10px 16px;min-height:44px;color:var(--ink)}
 </style>
 <div class="wrap" id="app" hidden>
@@ -116,6 +118,7 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
 .hito.ok{cursor:pointer}.hito.ok::before{opacity:.95;background:var(--ink)}
 .hito.ok:hover::before{transform:scaleY(2)}
 .hito:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
+@media(max-width:700px){.vv-aba{gap:8px}.vv-b{padding:9px 13px;min-height:40px;font-size:12px}.meta{font-size:12px}.hitos{width:min(220px,62vw)}}
 .pl-msg{position:fixed;z-index:4;left:50%;top:14%;transform:translate(-50%,-6px);opacity:0;transition:opacity 1.2s,transform 1.2s;pointer-events:none;color:var(--ink);font:300 15px Raleway,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .pl-msg.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -134,23 +137,24 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
 </section>
 
 <style>
-.hola{margin:0 0 6px;font:400 clamp(34px,6vw,54px)/1.05 Gloock,Georgia,serif}
+.hola{margin:0 0 6px;font:300 clamp(34px,6vw,54px)/1.05 Raleway,sans-serif}
 .hoy{margin:0 0 clamp(22px,4vw,36px);color:var(--soft);font-size:18px;font-weight:300}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.6vw,26px)}
 .tile{appearance:none;border:0;cursor:pointer;text-align:left;color:var(--ink);background:none;padding:0;filter:drop-shadow(0 10px 14px var(--lo));transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
 .tile:hover{transform:translateY(-4px) rotate(-.6deg)}
-.tile .ar{transition:box-shadow .4s,background .4s}
-.tile:hover .ar{box-shadow:inset 0 0 40px rgba(var(--g),.22),0 0 30px -6px rgba(var(--g),.35)}
-.tile svg{filter:drop-shadow(0 0 6px rgba(var(--g),.35))}
 .tile:hover svg{stroke:rgb(var(--g))}
 .tile:active{transform:scale(.97)}
-.tile .perf{background:var(--paper);aspect-ratio:4/4.3;padding:clamp(16px,2.4vw,24px);display:flex;flex-direction:column}
-.tile .ar{flex:1;border-radius:4px;display:grid;place-items:center;background:var(--t,var(--cel2));margin-bottom:14px;position:relative}
-.tile svg{width:clamp(44px,7vw,64px);height:auto;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.tile h2{margin:0;font:400 clamp(19px,2.4vw,24px)/1.1 Gloock,Georgia,serif}
-.tile p{margin:4px 0 0;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile .dot{position:absolute;top:10px;right:10px;font:700 11px "Courier Prime",monospace;background:var(--miel);color:var(--miel2);padding:4px 9px;border-radius:99px}
-@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .perf{aspect-ratio:auto;min-height:190px}.tile p{white-space:normal}}
+.tile .perf{background:radial-gradient(120% 90% at 100% 0%,rgba(var(--g),.13),transparent 60%),var(--paper);padding:clamp(18px,2.2vw,24px);display:flex;flex-direction:column;gap:12px;min-height:178px;position:relative}
+.tile .tc{display:flex;align-items:center;gap:12px}
+.tile .ic{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--t)}
+.tile svg{width:24px;height:auto;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.tile h2{margin:0;font:500 17px/1.2 Raleway,sans-serif;letter-spacing:.02em}
+.tile .big{margin-top:auto;font:200 clamp(30px,3.3vw,42px)/1 Raleway,sans-serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .big small{font-size:.42em;font-weight:400;letter-spacing:.04em;color:var(--soft);margin-left:4px}
+.tile p{margin:0;font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .dot{position:absolute;top:16px;right:16px;font:700 11px "Courier Prime",monospace;background:var(--miel);color:var(--miel2);padding:4px 9px;border-radius:99px}
+.tile:hover .ic{box-shadow:0 0 22px -4px rgba(var(--g),.55)}
+@media(max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile .perf{min-height:150px;padding:16px}.tile .tc{flex-direction:column;align-items:flex-start;gap:10px}.tile .big{font-size:26px}.tile p{white-space:normal}}
 @media(prefers-color-scheme:dark){.top img,.login img{filter:invert(1) brightness(1.3)}}
 </style>
 <section class="view" id="v-menu" hidden>
@@ -161,13 +165,13 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
 
 <style>
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.vh h1{margin:0;font:400 clamp(30px,5vw,44px)/1.05 Gloock,Georgia,serif;flex:1 1 auto}
+.vh h1{margin:0;font:300 clamp(30px,5vw,44px)/1.05 Raleway,sans-serif;flex:1 1 auto}
 .mes{display:flex;align-items:center;background:var(--paper);border-radius:99px;box-shadow:0 1px 2px var(--lo);padding:3px}
 .mes button{appearance:none;border:0;background:none;cursor:pointer;width:40px;height:40px;border-radius:50%;font-size:18px}
 .mes button:hover{background:var(--paper2)}
 .mes strong{min-width:140px;text-align:center;font-weight:400;font-size:14px}
 .card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,26px);box-shadow:0 1px 2px var(--lo),0 16px 30px -22px var(--lo);margin-bottom:20px}
-.card h2{margin:0 0 4px;font:400 23px Gloock,Georgia,serif}
+.card h2{margin:0 0 4px;font:300 23px Raleway,sans-serif}
 .card .sub{font-size:14px;color:var(--soft);margin:0 0 16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .grid>.card{margin-bottom:0}
@@ -195,10 +199,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 .ops .si{background:var(--bad);color:#fff}.ops .si:hover{background:var(--bad);color:#fff}
 .tag{font:11px "Courier Prime",monospace;padding:2px 8px;border-radius:99px;background:var(--cel2);white-space:nowrap}
 .tag.p{background:var(--miel);color:var(--miel2)}.tag.x{background:var(--paper2);color:var(--soft)}
-.big{font:400 clamp(44px,8vw,72px)/1 Gloock,Georgia,serif;margin:0}
+.big{font:300 clamp(44px,8vw,72px)/1 Raleway,sans-serif;margin:0}
 .big.neg{color:var(--bad)}
 .tot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}
-.tot .v{font:400 24px Gloock,Georgia,serif}
+.tot .v{font:300 24px Raleway,sans-serif}
 .nota{font-size:14px;color:var(--soft);margin:14px 0 0}
 .cubrir{margin-top:14px;background:var(--paper2);border-radius:12px;padding:12px 14px;font-size:15px}
 .edit{font:12px "Courier Prime",monospace;background:var(--cel2);padding:3px 10px;border-radius:99px}
@@ -211,13 +215,13 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   @media(max-width:780px){.prods{grid-template-columns:minmax(0,1fr)}}
   .prod{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,26px);box-shadow:0 1px 2px var(--lo),0 16px 30px -22px var(--lo)}
-  .prod h2{margin:0 0 16px;font:400 26px Gloock,Georgia,serif}
+  .prod h2{margin:0 0 16px;font:300 26px Raleway,sans-serif}
   .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .caja{border-radius:14px;padding:14px 16px;background:var(--paper2)}
   .caja.web{background:var(--cel2)}
   .caja .k{font:12px "Courier Prime",monospace;color:var(--soft)}
   .caja .big{font-size:clamp(40px,6vw,56px);margin-top:6px}
-  .caja input{margin-top:6px;font:400 clamp(30px,5vw,42px)/1 Gloock,Georgia,serif;min-height:60px;text-align:left;background:var(--paper)}
+  .caja input{margin-top:6px;font:300 clamp(30px,5vw,42px)/1 Raleway,sans-serif;min-height:60px;text-align:left;background:var(--paper)}
   .muestra{margin:14px 0 0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .chip{font:13px "Courier Prime",monospace;padding:5px 12px;border-radius:99px;background:var(--paper2)}
   .chip.poco{background:var(--miel);color:var(--miel2)}
@@ -252,7 +256,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .leg .p{color:var(--soft);font:13px "Courier Prime",monospace;min-width:42px;text-align:right}
   .socios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .socio{background:var(--cel2);padding:22px 16px;text-align:center}
-  .socio .n{font:400 21px Gloock,Georgia,serif}.socio .p{font:12px "Courier Prime",monospace;color:var(--soft)}.socio .v{font-size:26px;margin-top:10px}
+  .socio .n{font:300 21px Raleway,sans-serif}.socio .p{font:12px "Courier Prime",monospace;color:var(--soft)}.socio .v{font-size:26px;margin-top:10px}
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin:20px 0}
   .kpis div{background:var(--paper);padding:14px 18px}.kpis .k{font:12px "Courier Prime",monospace;color:var(--soft)}.kpis .v{font-size:24px}
   @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -281,7 +285,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .ped:last-child{border-bottom:0}
   .ped .l1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
   .ped .l1 b{font-weight:400;font-size:18px}
-  .ped .tt{font:400 20px Gloock,Georgia,serif}
+  .ped .tt{font:300 20px Raleway,sans-serif}
   .ped .acc{justify-content:flex-start}
   .ped select{width:auto;min-width:200px}
   </style>
@@ -366,15 +370,15 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .cprod h2{margin-bottom:12px}
   .citems .in{min-height:42px}
   .ctot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0 0;margin-top:8px;border-top:1px solid var(--line)}
-  .ctot b{font:400 24px Gloock,Georgia,serif}
+  .ctot b{font:300 24px Raleway,sans-serif}
   .chk{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:10px;cursor:pointer}
   .chk input{width:20px;height:20px;accent-color:var(--ink)}
   .chk small{display:block;color:var(--soft);font:12px "Courier Prime",monospace}
   .margen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 6px;font-size:17px}
-  .margen .in{width:90px;text-align:center;font:400 22px Gloock,Georgia,serif}
+  .margen .in{width:90px;text-align:center;font:300 22px Raleway,sans-serif}
   .sug{background:var(--cel2);border-radius:14px;padding:16px 18px;margin-top:12px}
   .sug .k{font:12px "Courier Prime",monospace;color:var(--soft)}
-  .sug .v{font:400 clamp(30px,4vw,40px)/1.1 Gloock,Georgia,serif;margin:4px 0}
+  .sug .v{font:300 clamp(30px,4vw,40px)/1.1 Raleway,sans-serif;margin:4px 0}
   .sug p{margin:0;font-size:14px}
   .res{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
   .res th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
@@ -421,7 +425,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 <section class="view" id="v-ayuda" hidden>
   <style>
   .ay-g{margin:0 0 26px}
-  .ay-g h2{margin:0;font:400 22px/1.2 Gloock,Georgia,serif}
+  .ay-g h2{margin:0;font:300 22px/1.2 Raleway,sans-serif}
   .ay-g>p{margin:2px 0 12px;color:var(--soft);font-size:14px}
   .ay-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .ay-i{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);box-shadow:var(--borde);border-radius:16px;padding:16px 18px;transition:box-shadow .3s,transform .2s}
@@ -535,7 +539,8 @@ const VISTAS = ["inicio", "menu", "ajustes", "ayuda", ...TILES.map(t => t.v)];
 function ruta(){
   const v = location.hash.slice(1); vista = VISTAS.includes(v) ? v : "inicio";
   $$("section.view").forEach(s => s.hidden = s.id !== "v-" + vista);
-  document.body.classList.toggle("en-inicio", vista === "inicio"); if (vista === "inicio") despertar?.(); else document.body.classList.remove("quieto");
+  document.body.classList.toggle("en-inicio", vista === "inicio");
+  if (vista === "inicio" && typeof PL !== "undefined" && !PL.raf && S.listo && !calma){ PL.last = 0; PL.raf = requestAnimationFrame(loop); } if (vista === "inicio") despertar?.(); else document.body.classList.remove("quieto");
   scrollTo(0,0); pintar();
 }
 addEventListener("hashchange", ruta);
@@ -575,15 +580,23 @@ function pintarInicio(){
   const cur = ahora().getFullYear()*12 + ahora().getMonth(), R = resumen(cur), P = S.publico || {};
   const prox = fijosAct().filter(f=>f.proximo && +f.monto).sort((a,b)=>a.proximo<b.proximo?-1:1)[0];
   const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && S.movs.some(m => m.producto === nom) && P[k] > Math.max(0, stockReal(nom)));
+  const kitN = S.listo ? stockReal("Kit") : 0, albN = S.listo ? stockReal("Álbum") : 0, prK = +cfg().precios?.["Kit"] || 0;
+  const grande = S.listo ? {
+    inventario: `${kitN}<small>kits</small> ${albN}<small>álbumes</small>`,
+    ventas: `${R.v.length}<small>${R.v.length===1?"venta":"ventas"}</small>`,
+    gastos: pesos(R.gv+R.gf),
+    fijos: `${pesos(totFijos())}<small>/mes</small>`,
+    numeros: pesos(R.gan),
+    precios: prK ? pesos(prK) : "—"} : {};
   const dato = {
-    inventario: S.listo ? PRODS.map(([,nom]) => `${nom} ${stockReal(nom)}`).join(" · ") : "…",
-    ventas: S.listo ? `${R.v.length} ${R.v.length===1?"venta":"ventas"} · ${pesos(R.ing)}` : "…",
-    gastos: S.listo ? `${pesos(R.gv+R.gf)} este mes` : "…",
-    fijos: S.listo ? (prox ? `Próximo: ${prox.concepto} ${fmtF(prox.proximo).slice(0,5)}` : `${pesos(totFijos())} por mes`) : "…",
-    numeros: S.listo ? `Ganancia ${pesos(R.gan)}` : "…",
+    inventario: "En stock real",
+    ventas: S.listo ? `Entraron ${pesos(R.ing)} este mes` : "…",
+    gastos: "Gastado este mes",
+    fijos: S.listo ? (prox ? `Próximo: ${prox.concepto} ${fmtF(prox.proximo).slice(0,5)}` : "Costos fijos activos") : "…",
+    numeros: "Ganancia del mes",
     precios: precioTile()
   };
-  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}"><div class="perf"><div class="ar" style="--t:${t.c};--g:${t.g}">${t.svg}${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}</div><h2>${t.t}</h2><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
+  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}" style="--t:${t.c};--g:${t.g}"><div class="perf"><div class="tc"><span class="ic">${t.svg}</span><h2>${t.t}</h2></div>${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}<div class="big">${grande[t.v] ?? "…"}</div><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
 }
 
@@ -648,9 +661,13 @@ function loop(now){
   if (document.hidden){ PL.raf = 0; return; }
   // fuera del inicio la escena queda de fondo, desenfocada: alcanza con ~15 cuadros por segundo
   if (vista !== "inicio" && now - (PL.last || 0) < 66){ PL.raf = requestAnimationFrame(loop); return; }
+  // modo liviano: si el equipo no da, fuera del inicio la escena queda quieta (se ve el último cuadro)
+  if (vista !== "inicio" && PL.liviano){ PL.raf = 0; return; }
   const dt = Math.min(.05, (now - (PL.last || now)) / 1000); PL.last = now; PL.dtUlt = dt;
   if (PL.cola.length && !PL.fx.some(f => f.tipo === "hito") && S.listo) lanzar(PL.cola.shift());
-  dibujar(now/1000, dt, now);
+  const t0 = performance.now(); dibujar(now/1000, dt, now);
+  PL.costo = (PL.costo ?? 16)*.92 + (performance.now() - t0)*.08;
+  if (PL.costo > 30) PL.liviano = true;
   PL.raf = calma ? 0 : requestAnimationFrame(loop);
 }
 addEventListener("visibilitychange", () => { if (!document.hidden && S.listo && !PL.raf){ PL.last = 0; PL.raf = requestAnimationFrame(loop); } });
@@ -1131,7 +1148,7 @@ function pintarInv(){
         <div class="caja"><div class="k">Tenemos</div><p class="big" data-real>0</p></div>
         <label class="caja web"><div class="k">En la página</div><input class="in" type="number" min="0" max="99999" inputmode="numeric" placeholder="—" data-web></label>
       </div>
-      <p class="muestra"><span class="fe">En la página dice:</span><span class="chip" data-chip></span><button type="button" class="mini" data-igual>Poner lo que tenemos</button></p>
+      <p class="muestra"><span class="fe">En la página dice:</span><span class="chip" data-chip></span><button type="button" class="vol igual" data-igual>Igualar a lo que tenemos</button></p>
       <p class="alerta" data-alerta hidden></p>
       <div class="mov"><button type="button" class="vol" data-mov="Ingreso">+ Llegó mercadería</button><button type="button" class="vol" data-mov="Conteo">Contamos de nuevo</button></div>
       <form class="movf" data-movf hidden><input class="in" type="number" min="0" step="1" inputmode="numeric" required><button class="btn">Guardar</button><button type="button" class="mini" data-cerrar>Cancelar</button></form>
