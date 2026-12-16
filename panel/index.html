@@ -76,6 +76,7 @@ body:not(.en-inicio)::before{content:"";position:fixed;inset:0;z-index:0;pointer
 .top img{height:30px;width:auto}
 .top b{font:500 15px Raleway,sans-serif;letter-spacing:.3em}
 .top b small{font-weight:200;letter-spacing:.3em;margin-left:6px}
+@media(max-width:480px){.top b small{display:none}.top b{letter-spacing:.2em}.top .mini{padding:10px 4px}}
 .mini{appearance:none;border:0;cursor:pointer;background:none;font:13px "Courier Prime",monospace;color:var(--soft);padding:10px 6px;min-height:44px}
 .mini:hover{color:var(--ink)}
 .vol{appearance:none;border:0;cursor:pointer;background:var(--paper);box-shadow:0 1px 2px var(--lo);border-radius:99px;font:13px "Courier Prime",monospace;padding:10px 16px;min-height:44px;color:var(--ink)}
@@ -83,7 +84,7 @@ body:not(.en-inicio)::before{content:"";position:fixed;inset:0;z-index:0;pointer
 <div class="wrap" id="app" hidden>
 <header class="top">
   <a href="#inicio"><img src="/isotipo-h.webp" alt=""><b>nuestrario<small>panel</small></b></a>
-  <span style="display:flex;gap:6px;align-items:center"><a class="mini" href="#ajustes" style="display:inline-block">Ajustes</a><button class="mini" id="salir" type="button">Salir</button></span>
+  <span style="display:flex;gap:6px;align-items:center"><a class="mini" href="#ayuda" style="display:inline-block">Ayuda</a><a class="mini" href="#ajustes" style="display:inline-block">Ajustes</a><button class="mini" id="salir" type="button">Salir</button></span>
 </header>
 
 <style>
@@ -416,6 +417,29 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="acc" style="margin-top:20px"><span class="msg" id="ajMsg"></span><button type="button" class="btn sec" id="ajReset">Descartar</button><button class="btn" id="ajSave">Guardar ajustes</button></div>
   </form>
 </section>
+
+<section class="view" id="v-ayuda" hidden>
+  <style>
+  .ay-g{margin:0 0 26px}
+  .ay-g h2{margin:0;font:400 22px/1.2 Gloock,Georgia,serif}
+  .ay-g>p{margin:2px 0 12px;color:var(--soft);font-size:14px}
+  .ay-l{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ay-i{display:grid;gap:4px;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);box-shadow:var(--borde);border-radius:16px;padding:16px 18px;transition:box-shadow .3s,transform .2s}
+  .ay-i:hover{transform:translateY(-2px);box-shadow:var(--borde),0 0 0 1px rgba(242,196,110,.35),0 14px 30px -18px rgba(242,196,110,.35)}
+  .ay-i:focus-visible{outline:3px solid var(--cel);outline-offset:3px}
+  .ay-q{font-size:18px;line-height:1.3}
+  .ay-a{font:700 13px "Courier Prime",monospace;letter-spacing:.04em;color:var(--miel2)}
+  .ay-a b{font-weight:400}
+  .ay-d{font-size:14px;color:var(--soft);line-height:1.45}
+  @media(max-width:700px){.ay-l{grid-template-columns:1fr}}
+  </style>
+  <div class="vh"><h1>¿Qué necesitás hacer?</h1></div>
+  <div class="ay-g"><h2>Del día a día</h2><p>Todo esto se hace acá, en el panel</p><div class="ay-l"><a class="ay-i" href="#ventas"><span class="ay-q">Llegó un pedido por la web</span><span class="ay-a">Ventas <b>→</b></span><span class="ay-d">Arriba aparecen los pedidos nuevos. Cuando se cobra, tocá “Cobrado, pasar a ventas”.</span></a><a class="ay-i" href="#ventas"><span class="ay-q">Vendimos en mano o por otro lado</span><span class="ay-a">Ventas <b>→</b></span><span class="ay-d">Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</span></a><a class="ay-i" href="#inventario"><span class="ay-q">Llegó mercadería o contamos el stock</span><span class="ay-a">Inventario <b>→</b></span><span class="ay-d">“+ Llegó mercadería” o “Contamos de nuevo”.</span></a><a class="ay-i" href="#inventario"><span class="ay-q">Cambiar lo que dice la página de stock</span><span class="ay-a">Inventario <b>→</b></span><span class="ay-d">Poné el número “En la página” y tocá “Actualizar página”. Sin eso, la web no cambia.</span></a><a class="ay-i" href="#gastos"><span class="ay-q">Pagamos algo</span><span class="ay-a">Gastos <b>→</b></span><span class="ay-d">Cada gasto suma al mes. Los que se repiten van en Costos fijos.</span></a><a class="ay-i" href="#numeros"><span class="ay-q">Saber si estamos ganando</span><span class="ay-a">Números <b>→</b></span><span class="ay-d">Lo que entró, lo que salió y cuánto le toca a cada uno.</span></a><a class="ay-i" href="#precios"><span class="ay-q">Calcular un precio nuevo</span><span class="ay-a">Precios <b>→</b></span><span class="ay-d">Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</span></a></div></div>
+  <div class="ay-g"><h2>La plata</h2><p>Mercado Pago</p><div class="ay-l"><a class="ay-i" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener"><span class="ay-q">Ver cobros y cuándo se liberan</span><span class="ay-a">Mercado Pago · Actividad <b>↗</b></span><span class="ay-d">Cada venta con tarjeta se acredita a los 18 días.</span></a><a class="ay-i" href="https://www.mercadopago.com.ar/developers/panel" target="_blank" rel="noopener"><span class="ay-q">Credenciales de la tienda</span><span class="ay-a">Mercado Pago Developers <b>↗</b></span><span class="ay-d">Solo si hay que cambiar el token. Nunca lo pegues en un chat: va en Netlify.</span></a></div></div>
+  <div class="ay-g"><h2>La página</h2><p>Dónde vive la web</p><div class="ay-l"><a class="ay-i" href="https://nuestrario.com.ar" target="_blank" rel="noopener"><span class="ay-q">Ver la tienda como un cliente</span><span class="ay-a">nuestrario.com.ar <b>↗</b></span><span class="ay-d">Lo que ve cualquiera que entra.</span></a><a class="ay-i" href="https://app.netlify.com" target="_blank" rel="noopener"><span class="ay-q">Ver si se publicó un cambio o cuántos créditos quedan</span><span class="ay-a">Netlify <b>↗</b></span><span class="ay-d">En el proyecto “nuestrario”: Deploys para los cambios; Billing/Usage para los créditos. Cada publicación gasta 15.</span></a><a class="ay-i" href="https://app.netlify.com" target="_blank" rel="noopener"><span class="ay-q">Cambiar la clave del panel o el token de Mercado Pago</span><span class="ay-a">Netlify · Environment variables <b>↗</b></span><span class="ay-d">PANEL_CLAVE y MP_ACCESS_TOKEN. Después de cambiarlas hay que volver a publicar.</span></a><a class="ay-i" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener"><span class="ay-q">Cambiar textos, fotos o el diseño</span><span class="ay-a">Pedírselo a Claude <b>↗</b></span><span class="ay-d">El código está en GitHub, rama dev. Se prueba primero en una vista previa y se publica cuando decimos “publicá”.</span></a></div></div>
+  <div class="ay-g"><h2>Dominio y mail</h2><p>Donweb</p><div class="ay-l"><a class="ay-i" href="https://donweb.com" target="_blank" rel="noopener"><span class="ay-q">Renovar el dominio o tocar el DNS</span><span class="ay-a">Donweb · Mis dominios <b>↗</b></span><span class="ay-d">nuestrario.com.ar vence el 14/12/2027. Los registros A (75.2.60.5) y www no se tocan.</span></a></div></div>
+  <p class="nota" style="color:var(--soft);font-size:14px">Claves y tokens: nunca en notas, capturas ni chats. Solo en Netlify.</p>
+</section>
 </div>
 
 <style>
@@ -507,7 +531,7 @@ async function iniciar(){
 }
 
 /* ---------- navegación ---------- */
-const VISTAS = ["inicio", "menu", "ajustes", ...TILES.map(t => t.v)];
+const VISTAS = ["inicio", "menu", "ajustes", "ayuda", ...TILES.map(t => t.v)];
 function ruta(){
   const v = location.hash.slice(1); vista = VISTAS.includes(v) ? v : "inicio";
   $$("section.view").forEach(s => s.hidden = s.id !== "v-" + vista);
