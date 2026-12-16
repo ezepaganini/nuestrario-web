@@ -76,8 +76,9 @@ export default async (req) => {
   if (!lineas.length) return new Response("sin productos");
   const transf = d.metodo === "transf";
 
+  // los mismos datos que muestra la página al elegir transferencia
   const T = {
-    alias: process.env.TRANSF_ALIAS || "", cbu: process.env.TRANSF_CBU || "", titular: process.env.TRANSF_TITULAR || "",
+    alias: process.env.TRANSF_ALIAS || "nuestrario.arg", cbu: process.env.TRANSF_CBU || "0000003100096075796487", titular: process.env.TRANSF_TITULAR || "Ezequiel Paganini",
   };
   const hayDatos = T.alias || T.cbu;
 
@@ -87,30 +88,47 @@ export default async (req) => {
         : "Te vamos a escribir con los datos para transferir. Apenas se acredite, preparamos tu envío.")
     : "Si ya pagaste con Mercado Pago, el comprobante te llega aparte. Te vamos a escribir para coordinar el envío.";
 
+  const F = "font-family:Raleway,'Helvetica Neue',Helvetica,Arial,sans-serif";
   const filas = lineas.map(([t, q, s]) =>
-    `<tr><td style="padding:6px 0;color:#4F5F5F">${esc(t)} × ${q}</td><td style="padding:6px 0;text-align:right;color:#4F5F5F">${pesos(s)}</td></tr>`).join("");
+    `<tr><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;${F};font-size:15px;color:#24403D">${esc(t)}<span style="color:#7C8F8C"> × ${q}</span></td><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;text-align:right;${F};font-size:15px;color:#24403D;white-space:nowrap">${pesos(s)}</td></tr>`).join("");
   const bloqueTransf = transf && hayDatos
-    ? `<div style="margin:22px 0;padding:16px 18px;border-radius:10px;background:#EEF2F2;font-family:'Courier New',monospace;font-size:14px;color:#3C4848;line-height:1.7">
-        ${T.alias ? `Alias: <b>${esc(T.alias)}</b><br>` : ""}${T.cbu ? `CBU: <b>${esc(T.cbu)}</b><br>` : ""}${T.titular ? `Titular: ${esc(T.titular)}<br>` : ""}Total: <b>${pesos(total)}</b></div>`
+    ? `<table role="presentation" width="100%" style="margin:26px 0 0;border-collapse:separate;background:#F1F5F4;border-radius:12px"><tr><td style="padding:18px 20px;font-family:'Courier New',monospace;font-size:14px;line-height:1.9;color:#24403D">
+        ${T.alias ? `Alias: <b>${esc(T.alias)}</b><br>` : ""}${T.cbu ? `CVU: <b>${esc(T.cbu)}</b><br>` : ""}${T.titular ? `Titular: ${esc(T.titular)}<br>` : ""}Total: <b>${pesos(total)}</b></td></tr></table>`
     : "";
 
-  const html = `<!doctype html><html><body style="margin:0;background:#EEF2F2;padding:28px 12px">
-<div style="max-width:520px;margin:0 auto;background:#FFFFFF;border-radius:16px;padding:34px 30px;font-family:Georgia,'Times New Roman',serif">
-  <p style="margin:0 0 26px;font-family:Arial,sans-serif;letter-spacing:5px;font-size:15px;color:#4F5F5F">nuestrario</p>
-  <h1 style="margin:0 0 14px;font-weight:normal;font-size:28px;color:#3C4848">¡Gracias${nombre ? ", " + esc(nombre) : ""}!</h1>
-  <p style="margin:0 0 22px;font-size:16px;line-height:1.6;color:#4F5F5F">Recibimos tu pedido${pedido ? " <b>" + esc(pedido) + "</b>" : ""}. ${esc(pasos)}</p>
-  <table style="width:100%;border-collapse:collapse;font-size:15px;border-top:1px solid #DDE4E4;border-bottom:1px solid #DDE4E4">${filas}
-    <tr><td style="padding:10px 0 6px;color:#3C4848"><b>Total</b></td><td style="padding:10px 0 6px;text-align:right;color:#3C4848"><b>${pesos(total)}</b></td></tr></table>
-  ${bloqueTransf}
-  <p style="margin:24px 0 0;font-size:14px;line-height:1.6;color:#7A8888">Cualquier duda, respondé este mail.<br><i>Pequeñas cosas de la vida.</i></p>
-</div></body></html>`;
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600&display=swap" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:#E9EFEE">
+<table role="presentation" width="100%" style="background:#E9EFEE;border-collapse:collapse"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" style="max-width:540px;border-collapse:separate;border-radius:18px;overflow:hidden;background:#FFFFFF">
+  <tr><td align="center" style="background:#172826;padding:34px 24px 30px">
+    <div style="${F};font-weight:300;font-size:26px;letter-spacing:9px;color:#FFFFFF;padding-left:9px">nuestrario</div>
+    <div style="${F};font-weight:300;font-size:11px;letter-spacing:4px;color:#A3B6B3;margin-top:8px;padding-left:4px">pequeñas cosas de la vida</div>
+  </td></tr>
+  <tr><td style="padding:36px 32px 10px">
+    <h1 style="margin:0 0 12px;${F};font-weight:300;font-size:30px;line-height:1.2;color:#172826">¡Gracias${nombre ? ", " + esc(nombre) : ""}!</h1>
+    <p style="margin:0 0 26px;${F};font-size:16px;line-height:1.65;color:#4A5F5C">Recibimos tu pedido${pedido ? " <b style=\"color:#172826\">" + esc(pedido) + "</b>" : ""}. ${esc(pasos)}</p>
+    <table role="presentation" width="100%" style="border-collapse:collapse;border-top:1px solid #E3E9E8">${filas}
+      <tr><td style="padding:12px 0 0;${F};font-size:14px;color:#7C8F8C">Envío por Correo Argentino</td><td style="padding:12px 0 0;text-align:right;${F};font-size:14px;color:#1F8A57;font-weight:600">Gratis</td></tr>
+      <tr><td style="padding:14px 0 4px;${F};font-size:17px;font-weight:600;color:#172826">Total</td><td style="padding:14px 0 4px;text-align:right;${F};font-size:20px;font-weight:600;color:#172826;white-space:nowrap">${pesos(total)}</td></tr></table>
+    ${bloqueTransf}
+    <p style="margin:28px 0 0;${F};font-size:14px;line-height:1.6;color:#4A5F5C">Cuando despachemos tu pedido, te mandamos el número de seguimiento. Cualquier duda, respondé este mail.</p>
+  </td></tr>
+  <tr><td style="padding:26px 32px 32px">
+    <div style="border-top:1px solid #E3E9E8;padding-top:20px;${F};font-size:13px;line-height:1.7;color:#7C8F8C">
+      <a href="https://nuestrario.com.ar" style="color:#172826;text-decoration:none;letter-spacing:3px">nuestrario.com.ar</a><br>
+      <a href="mailto:hola@nuestrario.com.ar" style="color:#7C8F8C;text-decoration:none">hola@nuestrario.com.ar</a>
+    </div>
+  </td></tr>
+</table></td></tr></table></body></html>`;
 
   const text = [
     `¡Gracias${nombre ? ", " + nombre : ""}!`, "",
     `Recibimos tu pedido${pedido ? " " + pedido : ""}. ${pasos}`, "",
-    ...lineas.map(([t, q, s]) => `${t} × ${q}: ${pesos(s)}`), `Total: ${pesos(total)}`, "",
-    ...(transf && hayDatos ? [T.alias && `Alias: ${T.alias}`, T.cbu && `CBU: ${T.cbu}`, T.titular && `Titular: ${T.titular}`, ""].filter((x) => x !== "") : []),
-    "Cualquier duda, respondé este mail.", "Nuestrario · Pequeñas cosas de la vida",
+    ...lineas.map(([t, q, s]) => `${t} × ${q}: ${pesos(s)}`), "Envío: gratis", `Total: ${pesos(total)}`, "",
+    ...(transf && hayDatos ? [T.alias && `Alias: ${T.alias}`, T.cbu && `CVU: ${T.cbu}`, T.titular && `Titular: ${T.titular}`, ""].filter((x) => x !== "") : []),
+    "Cuando despachemos tu pedido, te mandamos el número de seguimiento.", "Cualquier duda, respondé este mail.", "",
+    "Nuestrario · pequeñas cosas de la vida", "nuestrario.com.ar · hola@nuestrario.com.ar",
   ].join("\n");
 
   const r = await fetch("https://api.resend.com/emails", {
