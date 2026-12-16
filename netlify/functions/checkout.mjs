@@ -3,6 +3,7 @@
 //   MP_ACCESS_TOKEN  → Access Token de producción de tu cuenta de Mercado Pago (nunca va en el código)
 //   PRECIO_KIT       → precio del kit en pesos, solo el número (ej: 25000)
 //   PRECIO_ALBUM     → precio del álbum en pesos, solo el número (ej: 18000)
+//   PRECIO_COMBO     → precio del combo kit + álbum (opcional; sin esta variable no hay combo)
 // GET  /api/checkout  → devuelve los precios para mostrarlos en la página
 // POST /api/checkout  → crea la order de pago y devuelve el link de Mercado Pago
 // El stock que se muestra es el que publican desde el panel privado (/panel → Actualizar página).
@@ -16,6 +17,12 @@ const PRODUCTOS = {
 const precioDe = (id) => {
   const v = Number(process.env[PRODUCTOS[id].env] || 0);
   return v > 0 ? v : null;
+};
+
+// Combo: cada par kit + álbum se cobra al precio del combo (si existe y es más barato que separado)
+const precioCombo = () => {
+  const c = Number(process.env.PRECIO_COMBO || 0), k = precioDe("kit"), a = precioDe("album");
+  return c > 0 && k && a && c < k + a ? c : null;
 };
 
 // null = sin límite publicado (la tienda funciona como siempre)
@@ -33,7 +40,7 @@ async function stockPublico() {
 
 export default async (req) => {
   if (req.method === "GET") {
-    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album") }, stock: await stockPublico() });
+    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album"), combo: precioCombo() }, stock: await stockPublico() });
   }
   if (req.method !== "POST") {
     return new Response("Método no permitido", { status: 405 });
@@ -47,15 +54,21 @@ export default async (req) => {
 
   // Cantidades y precios se calculan acá: nunca se confía en lo que manda el navegador.
   const stock = await stockPublico();
+  const cant = {};
+  for (const id of Object.keys(PRODUCTOS)) {
+    cant[id] = Math.min(9, Math.max(0, parseInt((body.items || {})[id], 10) || 0));
+    if (!cant[id]) continue;
+    if (stock && stock[id] !== null && cant[id] > stock[id]) return Response.json({ error: "sin-stock", producto: id }, { status: 409 });
+    if (!precioDe(id)) return Response.json({ error: "sin-precio" }, { status: 503 });
+  }
   const items = [];
   let total = 0;
+  const combo = precioCombo(), pares = combo ? Math.min(cant.kit, cant.album) : 0;
+  if (pares){ total += combo * pares; items.push({ title: "Combo Kit + Nuestrario Personal", quantity: pares, unit_price: combo.toFixed(2), external_code: "combo" }); }
   for (const id of Object.keys(PRODUCTOS)) {
-    const cantidad = Math.min(9, Math.max(0, parseInt((body.items || {})[id], 10) || 0));
-    if (!cantidad) continue;
-    if (stock && stock[id] !== null && cantidad > stock[id]) return Response.json({ error: "sin-stock", producto: id }, { status: 409 });
-    const precio = precioDe(id);
-    if (!precio) return Response.json({ error: "sin-precio" }, { status: 503 });
-    const unit = Math.round(precio * 100) / 100;
+    const cantidad = cant[id] - pares;
+    if (cantidad <= 0) continue;
+    const unit = Math.round(precioDe(id) * 100) / 100;
     total += unit * cantidad;
     items.push({ title: PRODUCTOS[id].title, quantity: cantidad, unit_price: unit.toFixed(2), external_code: id });
   }

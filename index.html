@@ -412,6 +412,16 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .item .u{font-size:13px;color:var(--soft)}
 .item .rm{appearance:none;border:0;background:none;padding:6px 0;color:var(--soft);cursor:pointer;font:13px "Courier Prime",monospace;text-decoration:underline;text-underline-offset:3px}
 .item .qty button{width:38px;height:38px}
+.upsell{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:20px;padding:14px;border-radius:16px;background:color-mix(in srgb,#2FAE6E 10%,var(--paper));box-shadow:inset 0 0 0 1px color-mix(in srgb,#2FAE6E 35%,transparent);animation:upin .6s cubic-bezier(.2,.8,.2,1)}
+.upsell img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.upsell b{display:block;font-weight:600;font-size:15px}
+.upsell span{font-size:14px;color:var(--soft)}
+.upsell em{font-style:normal;font-weight:700;color:#2FAE6E}
+.upsell s{margin-left:4px;font-size:12.5px;opacity:.75}
+.upsell button{appearance:none;border:0;cursor:pointer;padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);box-shadow:0 6px 14px -8px rgba(31,138,87,.8);transition:transform .2s}
+.upsell button:hover{transform:translateY(-1px)}
+@keyframes upin{from{opacity:0;transform:translateY(8px)}}
+.sum .cdesc{color:#2FAE6E;border-radius:6px}
 .sum{margin-top:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
 .sum div{display:flex;justify-content:space-between;gap:12px}
 .sum .tt{margin-top:6px;padding-top:12px;border-top:1px dashed var(--lo);font-size:17px;font-weight:700}
@@ -771,11 +781,14 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 const state=Object.assign({items:{},datos:{}},load());
 if(state.q){state.items.kit=(state.items.kit||0)+state.q;delete state.q}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-const PRECIOS={kit:null,album:null};
+const PRECIOS={kit:null,album:null,combo:null};
 const fmt=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(v);
 const lineas=()=>Object.entries(state.items).filter(([id,n])=>PROD[id]&&n>0);
 const unidades=()=>lineas().reduce((a,[,n])=>a+n,0);
-const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(l.reduce((a,[id,n])=>a+PRECIOS[id]*n,0))};
+/* combo kit + álbum: cada par sale al precio del combo */
+const combo=()=>{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(!(c&&k&&a&&c<k+a))return {pares:0,desc:0};const pares=Math.min(state.items.kit||0,state.items.album||0);return {pares,desc:pares*(k+a-c)}};
+const bruto=()=>lineas().reduce((a,[id,n])=>a+PRECIOS[id]*n,0);
+const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(bruto()-combo().desc)};
 function aplicarStock(st){
   for(const id in STOCK){const n=st[id];STOCK[id]=(n===null||n===undefined)?null:Math.max(0,+n||0);}
   document.querySelectorAll('[data-stock]').forEach(el=>{const id=el.dataset.stock,n=STOCK[id];
@@ -842,12 +855,22 @@ $('#ubicar').addEventListener('click',ubicar);
 fm.addEventListener('change',e=>{if(['direccion','ciudad','provincia'].includes(e.target.name)){fm.lat.value='';fm.lon.value='';clearTimeout(mapT);mapT=setTimeout(()=>{const d=Object.fromEntries(new FormData(fm));if(d.direccion&&d.ciudad&&d.provincia)ubicar()},500)}});
 const cnt=$('#cnt');
 function badge(){const u=unidades();cnt.textContent=u;cnt.classList.toggle('on',u>0);$('#cartBtn').setAttribute('aria-label','Abrir carrito, '+u+(u===1?' producto':' productos'))}
+/* si hay solo una de las dos cosas, ofrecemos completar el combo por la diferencia */
+function upsell(){
+  const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(!(c&&k&&a&&c<k+a))return '';
+  const tk=state.items.kit||0,ta=state.items.album||0;if((tk>0)===(ta>0))return '';
+  const falta=tk?'album':'kit',n=tk||ta;if(tope(falta)<n)return '';
+  const precio=c-(falta==='kit'?a:k),antes=PRECIOS[falta];
+  return '<div class="upsell" data-id="'+falta+'"><img src="'+PROD[falta].foto+'" alt=""><div><b>Completá el combo</b><span>Sumá '+(falta==='kit'?'el Kit':'tu Nuestrario')+' por <em>'+fmt(precio)+'</em> <s>'+fmt(antes)+'</s></span></div><button type="button" class="mono">Agregar</button></div>';
+}
 function renderCart(){
   const body=$('#cartBody'),foot=$('#cartFoot'),l=lineas();
   if(!l.length){body.innerHTML='<div class="empty"><p>Tu carrito está vacío.</p></div>';foot.hidden=true;badge();return}
   foot.hidden=false;
   body.innerHTML=l.map(([id,n])=>'<div class="item" data-id="'+id+'"><img src="'+PROD[id].foto+'" alt=""><div><h3>'+PROD[id].nombre+'</h3><div class="u mono">'+(PRECIOS[id]?fmt(PRECIOS[id])+' c/u':'Precio a definir')+'</div><button class="rm" type="button">Quitar</button></div><div class="qty"><button type="button" class="cm" aria-label="Restar">−</button><output class="mono">'+n+'</output><button type="button" class="cp" aria-label="Sumar">+</button></div></div>').join('')+
-    '<div class="sum mono"><div><span>Subtotal</span><span>'+total()+'</span></div><div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div></div>';
+    upsell()+
+    '<div class="sum mono"><div><span>Subtotal</span><span>'+(l.some(([id])=>!PRECIOS[id])?'A definir':fmt(bruto()))+'</span></div>'+(combo().desc?'<div class="cdesc"><span>Combo Kit + Nuestrario'+(combo().pares>1?' ×'+combo().pares:'')+'</span><span>−'+fmt(combo().desc)+'</span></div>':'')+'<div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div></div>';
+  const up=body.querySelector('.upsell');if(up)up.querySelector('button').onclick=()=>{const id=up.dataset.id;state.items[id]=Math.min(tope(id),(state.items[id]||0)+(state.items[id==='kit'?'album':'kit']||1));save();renderCart();const n=body.querySelector('.cdesc');if(n)n.animate([{background:'rgba(47,174,110,.25)'},{background:'transparent'}],{duration:1200})};
   body.querySelectorAll('.item').forEach(it=>{const id=it.dataset.id;
     it.querySelector('.cm').onclick=()=>{state.items[id]=Math.max(1,state.items[id]-1);save();renderCart()};
     it.querySelector('.cp').onclick=()=>{state.items[id]=Math.min(tope(id),state.items[id]+1);save();renderCart()};
@@ -878,7 +901,7 @@ drawer.querySelectorAll('input[name=pm]').forEach(r=>r.addEventListener('change'
 const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function renderResumen(){
   const d=state.datos||{};
-  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')'+(d.lat?'<br><span class="mono" style="font-size:13px">Ubicación marcada en el mapa ✓</span>':'')+'<span class="envnota">Lo enviamos por Correo Argentino. Cuando lo despachemos, te mandamos el número de seguimiento.</span><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+'<br>Total: '+esc(total())+' · envío gratis';
+  $('#resumen').innerHTML='<b>Envío a</b>'+esc(d.nombre)+'<br>'+esc(d.direccion)+(d.piso?', '+esc(d.piso):'')+'<br>'+esc(d.ciudad)+', '+esc(d.provincia)+' ('+esc(d.cp)+')'+(d.lat?'<br><span class="mono" style="font-size:13px">Ubicación marcada en el mapa ✓</span>':'')+'<span class="envnota">Lo enviamos por Correo Argentino. Cuando lo despachemos, te mandamos el número de seguimiento.</span><br><b>Tu pedido</b>'+lineas().map(([id,n])=>esc(n)+' × '+esc(PROD[id].nombre)).join('<br>')+(combo().desc?'<br>Combo: −'+esc(fmt(combo().desc)):'')+'<br>Total: '+esc(total())+' · envío gratis';
 }
 const TRANSF={alias:'nuestrario.arg',cvu:'0000003100096075796487',titular:'Ezequiel Paganini'};
 function done(kind,id){

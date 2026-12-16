@@ -1282,7 +1282,7 @@ function pintarPedidos(){
   $("#pedCard").hidden = !L.length; set("#pedN", L.length === 1 ? "1 sin cargar" : `${L.length} sin cargar`);
   const medios = cfg().comisiones.map(c => c.medio);
   ul.innerHTML = L.map(p => {
-    const prods = PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom} × ${p.items[k]}`).join(" · ");
+    const prods = PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom} × ${p.items[k]}`).join(" · ") + (+p.descuento ? " · combo" : "");
     const def = p.metodo === "transf" ? (medios.find(m => /transf/i.test(m)) || medios[0]) : (medios.find(m => m === "Mercado Pago") || medios[0]);
     return `<li class="ped" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
@@ -1295,9 +1295,11 @@ function pintarPedidos(){
     const p = S.pedidos.find(x => x.id === li.dataset.id), ok = li.querySelector("[data-ok]"), no = li.querySelector("[data-no]");
     ok.onclick = async () => {
       ok.disabled = true; const medio = li.querySelector("select").value, pc = comDe(medio);
+      // si fue combo, el descuento se reparte entre kit y álbum según su precio
+      const lista = PRODS.reduce((a,[k,nom]) => a + (+p.items?.[k]||0)*(+p.precios?.[k] || cfg().precios[nom] || 0), 0), desc = +p.descuento || 0;
       for (const [k,nom] of PRODS){
         const cant = +p.items?.[k] || 0; if (!cant) continue;
-        const precio = +p.precios?.[k] || cfg().precios[nom] || 0, total = cant*precio, com = Math.round(total*pc*100)/100;
+        const pl = +p.precios?.[k] || cfg().precios[nom] || 0, total = Math.round((cant*pl - (lista ? desc*cant*pl/lista : 0))*100)/100, precio = Math.round(total/cant*100)/100, com = Math.round(total*pc*100)/100;
         if (!await guardar("ventas", { fecha: p.fecha || hoyISO(), producto: nom, cantidad: cant, precio, medio, comisionPct: pc, total, comision: com,
           neto: Math.round((total-com)*100)/100, pedido: p.id, notas: p.nombre || "", creado: new Date().toISOString() }, `${p.id}-${k}`)){ ok.disabled = false; return; }
       }

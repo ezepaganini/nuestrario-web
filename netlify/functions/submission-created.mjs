@@ -5,13 +5,20 @@
 //   MAIL_FROM        → remitente, ej: Nuestrario <pedidos@nuestrario.com.ar>  (dominio verificado en Resend)
 //   MAIL_REPLY_TO    → adonde llegan las respuestas del comprador, ej: hola@nuestrario.com.ar
 //   TRANSF_ALIAS / TRANSF_CBU / TRANSF_TITULAR → datos para transferir (opcionales)
-//   PRECIO_KIT / PRECIO_ALBUM → los mismos del cobro: el total se recalcula acá, no se toma del formulario
+//   PRECIO_KIT / PRECIO_ALBUM / PRECIO_COMBO → los mismos del cobro: el total se recalcula acá, no se toma del formulario
 
 import { getStore } from "@netlify/blobs";
 
 const PRODUCTOS = { kit: ["Kit Nuestrario", "PRECIO_KIT"], album: ["Nuestrario Personal Vol. 1", "PRECIO_ALBUM"] };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+// Combo kit + álbum: cada par sale al precio del combo
+function comboDe(items, precios){
+  const c = Number(process.env.PRECIO_COMBO || 0);
+  if (!(c > 0 && precios.kit > 0 && precios.album > 0 && c < precios.kit + precios.album)) return { pares: 0, descuento: 0, precio: 0 };
+  const pares = Math.min(items.kit || 0, items.album || 0);
+  return { pares, descuento: pares * (precios.kit + precios.album - c), precio: c };
+}
 const emailOk = (e) => /^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,24}$/i.test(e);
 
 // Guarda el pedido en el panel privado (/panel → Ventas → Pedidos de la web) para confirmarlo con un toque.
@@ -32,7 +39,8 @@ async function guardarPedido(d) {
     nombre: t(d.nombre, 80), email: t(d.email, 254), telefono: t(d.telefono, 40),
     direccion: [t(d.direccion), t(d.piso, 30), t(d.ciudad, 60), t(d.provincia, 60), t(d.cp, 12)].filter(Boolean).join(", "),
     notas: t(d.notas, 300), metodo: d.metodo === "transf" ? "transf" : "mp", items, precios,
-    total: items.kit * precios.kit + items.album * precios.album,
+    descuento: comboDe(items, precios).descuento,
+    total: items.kit * precios.kit + items.album * precios.album - comboDe(items, precios).descuento,
   };
   await store.setJSON("pedidos", m);
 }
@@ -57,10 +65,13 @@ export default async (req) => {
   const pedido = String(d.pedido || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
   const lineas = [];
   let total = 0;
-  for (const [id, [titulo, env]] of Object.entries(PRODUCTOS)) {
-    const q = Math.min(9, Math.max(0, parseInt(d[id], 10) || 0));
-    const p = Number(process.env[env] || 0);
-    if (q && p > 0) { lineas.push([titulo, q, p * q]); total += p * q; }
+  const cant = {}, prec = {};
+  for (const [id, [, env]] of Object.entries(PRODUCTOS)) { cant[id] = Math.min(9, Math.max(0, parseInt(d[id], 10) || 0)); prec[id] = Number(process.env[env] || 0); }
+  const cb = comboDe(cant, prec);
+  if (cb.pares) { lineas.push(["Combo Kit + Nuestrario Personal", cb.pares, cb.precio * cb.pares]); total += cb.precio * cb.pares; }
+  for (const [id, [titulo]] of Object.entries(PRODUCTOS)) {
+    const q = cant[id] - cb.pares, p = prec[id];
+    if (q > 0 && p > 0) { lineas.push([titulo, q, p * q]); total += p * q; }
   }
   if (!lineas.length) return new Response("sin productos");
   const transf = d.metodo === "transf";
