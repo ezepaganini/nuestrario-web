@@ -1287,9 +1287,10 @@ function pintarPedidos(){
     return `<li class="ped" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
       <div class="fe">${esc(prods)} · ${p.metodo === "transf" ? "eligió transferencia" : "eligió Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
+      ${p.metodo === "transf" ? `<div class="fe" style="color:var(--miel2)">Esperando la transferencia: cuando veas la plata, tocá “Cobrado”.</div>` : `<div class="fe" style="color:var(--cel)">Esperando el pago de Mercado Pago: si se paga, se confirma solo. Si no se paga, descartalo.</div>`}
       ${p.direccion || p.telefono ? `<div class="fe">${esc(p.direccion)}${p.telefono ? " · " + esc(p.telefono) : ""}</div>` : ""}
       <div class="acc"><select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
-        <button type="button" class="btn" data-ok>Cobrado, pasar a ventas</button><button type="button" class="mini" data-no>Descartar</button></div>
+        <button type="button" class="${p.metodo === "transf" ? "btn" : "vol"}" data-ok>${p.metodo === "transf" ? "Cobrado, pasar a ventas" : "Ya está cobrado"}</button><button type="button" class="mini" data-no>Descartar</button></div>
     </li>`; }).join("");
   ul.querySelectorAll(".ped").forEach(li => {
     const p = S.pedidos.find(x => x.id === li.dataset.id), ok = li.querySelector("[data-ok]"), no = li.querySelector("[data-no]");
