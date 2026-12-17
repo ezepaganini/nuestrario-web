@@ -79,22 +79,26 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .lock h1{margin:24px 0 0;font:400 clamp(38px,7vw,86px)/1 Raleway,sans-serif;letter-spacing:.28em;padding-left:.28em}
 .lock p{margin:14px 0 0;font:200 clamp(13px,1.7vw,21px) Raleway,sans-serif;letter-spacing:.42em;padding-left:.42em}
 .hero .go{margin-top:clamp(36px,5vw,56px);animation:aparece 1.2s 1.95s cubic-bezier(.2,.7,.2,1) both}
-/* portada con video */
+/* portada: logo animado, video y frase */
+.hv-logo{margin:0;display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 170px);max-height:720px;padding:20px 0}
+.hv-logo img{width:min(440px,74vw);height:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hv-logo img{filter:brightness(0) invert(.92)}}:root[data-theme=dark] .hv-logo img{filter:brightness(0) invert(.92)}
 .hero.hv{justify-content:flex-start;min-height:0;padding:clamp(18px,3vw,34px) 0 clamp(48px,6vw,80px)}
 .hv-v{position:relative;width:min(1280px,calc(100% - 40px),calc((100svh - 300px) * 16 / 9));min-width:min(560px,calc(100% - 24px));aspect-ratio:16/9;border-radius:clamp(16px,2vw,26px);background:#172826;box-shadow:14px 14px 34px var(--lo),-10px -10px 26px var(--hi);animation:aparece 1s .1s cubic-bezier(.2,.7,.2,1) both}
 .hv-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 .hv-pie{max-width:760px;padding:0 22px;margin-top:clamp(30px,4vw,48px)}
-.hv-pie h1{margin:0;font:300 clamp(28px,3.6vw,48px)/1.15 Raleway,sans-serif;letter-spacing:-.005em;color:var(--ink);animation:aparece 1s .5s cubic-bezier(.2,.7,.2,1) both}
+.hv-pie h2{margin:0;font:300 clamp(28px,3.6vw,48px)/1.15 Raleway,sans-serif;letter-spacing:-.005em;color:var(--ink);animation:aparece 1s .5s cubic-bezier(.2,.7,.2,1) both}
 .hv-pie p{margin:14px 0 0;font-size:clamp(16px,1.5vw,19px);color:var(--soft);animation:aparece 1s .7s cubic-bezier(.2,.7,.2,1) both}
 .hv-pie .go{margin-top:28px;animation-delay:.9s}
 @media(max-width:760px){.hv-v{width:calc(100% - 24px)}.hv-pie{margin-top:22px}}
 </style>
 <section class="sheet hero hv" id="inicio">
+<h1 class="hv-logo"><img src="logo/nuestrario-animado.svg" alt="Nuestrario, pequeñas cosas de la vida" width="1120" height="636" fetchpriority="high"></h1>
 <div class="hv-v">
 <video id="hvid" muted playsinline loop preload="metadata" poster="v/poster.jpg" aria-label="Un sobre de azúcar se corta con la troqueladora, se le pone cinta y se pega en el álbum Nuestrario, que se va llenando de estampas"></video>
 </div>
 <div class="hv-pie">
-<h1>Convertí las pequeñas cosas de la vida en estampas</h1>
+<h2>Convertí las pequeñas cosas de la vida en estampas</h2>
 <p>Un kit para cortarlas y un álbum para coleccionarlas.</p>
 <div class="go"><a class="btn dark" href="#kit">Conocé el kit</a></div>
 </div>
@@ -351,9 +355,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
 .lk{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .lk svg,#bfx .sb:not(.est) svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.firma{display:block;width:min(300px,62%);height:auto;margin:clamp(72px,9vw,120px) auto 0}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .firma{filter:brightness(0) invert(.9)}}:root[data-theme=dark] .firma{filter:brightness(0) invert(.9)}
-.base{margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--soft)}
+.base{margin-top:clamp(64px,8vw,104px);padding-top:22px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--soft)}
 .base a{color:inherit;text-decoration:none}
 .base a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .b1{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
@@ -400,7 +402,6 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <div class="cok" id="cok" hidden><b>¡Gracias!</b><p>Recibimos tu consulta. Te respondemos a tu mail lo antes posible.</p></div>
 </div>
 </div>
-<img class="firma" src="logo/nuestrario-animado.svg" alt="Nuestrario, pequeñas cosas de la vida" width="1120" height="636" loading="lazy">
 <div class="base mono">
 <div class="b1"><span>Nuestrario · Pequeñas cosas de la vida</span><nav class="legal" aria-label="Información legal"><a href="#" data-dlg="envios">Envíos</a><a href="#" data-dlg="cambios">Cambios</a><a href="#" data-dlg="privacidad">Privacidad</a><a href="#" data-dlg="terminos">Términos</a></nav></div>
 <div class="b2"><a href="#" data-dlg="arrepentimiento">Botón de arrepentimiento</a><span aria-hidden="true">·</span><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a><span aria-hidden="true">·</span><span><mark class="tbd">Titular</mark> · CUIT <mark class="tbd">XX-XXXXXXXX-X</mark> · <mark class="tbd">QR Data Fiscal</mark></span></div>
