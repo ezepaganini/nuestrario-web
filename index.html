@@ -35,6 +35,8 @@ a{color:inherit}html{scroll-padding-top:80px}
 img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script defer src="nu/nuestrario.js"></script>
+<script defer src="nu/marcas.js"></script>
 </head>
 <body>
 
@@ -171,7 +173,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <p class="sub mono">Herramientas para crear tus estampas</p>
 <div class="price"><div class="pv" data-precio="kit">Precio a definir</div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#kit" data-act="add" data-prod="kit" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
-<button type="button" class="probar" id="probarBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M14 5h5v5"/></svg>Probá cómo corta una estampa</button>
+<button type="button" class="probar" id="probarBtn" data-nu-open aria-haspopup="dialog">Descubrí las estampas</button>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
 
 <details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li></ul></details>
@@ -211,7 +213,6 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .probar:hover{color:var(--ink);text-decoration-color:currentColor}
 .probar:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
 @media(max-width:760px){.main{aspect-ratio:5/4}.sheet.prod{padding-top:22px}.inf h2{font-size:34px}.inf .sub{margin-bottom:10px}.price .pv{font-size:30px}}
-@media (prefers-reduced-motion:reduce){.probar,}
 html.lock{overflow:hidden}
 .crear .ch{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .crear .ch h2{margin:0}
@@ -271,26 +272,6 @@ html.lock{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.pk img{animation:none}}
 </style>
-<section class="sheet crear" id="crear" aria-hidden="true">
-<div class="cbar"><div class="wrap"><button class="lnk mono" type="button" id="cvolver">← Volver</button><span class="brand-s">nuestrario</span></div></div>
-<div class="wrap">
-<div class="ch rise">
-<div><h2>Creá tu estampa</h2><p class="sub mono">Probá la troqueladora antes de tenerla</p></div>
-<ol class="pasos mono" id="pasos"><li class="on"><b>1</b>Elegí</li><li><b>2</b>Ubicá</li><li><b>3</b>Cortá</li><li><b>4</b>Pegá</li></ol>
-</div>
-<div class="cstage rise" id="cstage">
-<div class="shelf" id="shelf"></div>
-<div class="work" id="work" hidden><div class="pkg" id="cpkg"><img id="cimg" alt="" draggable="false"></div><img class="ctq" id="ctq" src="f/troqueladora-frente.webp" alt="" draggable="false"><span class="cdrag mono">Arrastrá la troqueladora</span></div>
-<div class="hojita" id="hojita" hidden><div class="pagina"><div class="pt mono"><span>Mi nuestrario</span><span>pág. 1</span></div><div class="slots" id="slots"></div></div></div>
-</div>
-<div class="cact" id="cact">
-<button class="lnk mono" type="button" id="cotro" hidden>← Otro paquete</button>
-<a class="btn dark" href="#crear" data-act="crear-cortar" id="ccortar" hidden>Cortar</a>
-<a class="btn" href="#crear" data-act="crear-otra" id="cotra" hidden>Cortar otra</a>
-<a class="btn dark" href="#kit" data-act="crear-kit" id="ckit" hidden>Quiero el kit</a>
-</div>
-</div>
-</section>
 
 <style>
 .band{min-height:max(520px,82svh);display:flex;align-items:center;justify-content:center;overflow:hidden;padding-block:80px}
@@ -1067,55 +1048,16 @@ const SND=(()=>{
   return k=>{try{if(!init())return;if(ctx.state==='suspended')ctx.resume();P[k](ctx.currentTime+.01)}catch(e){}};
 })();
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.qty button,.th,.pv,.nx,[data-cerrar],[data-dlg],.cartb'))SND('tick')});
-function cortarAlCarrito(b){
-  if(b.dataset.cut)return;b.dataset.cut='1';
-  const r=b.getBoundingClientRect(),k=r.width/TQ.vw,tw=TQ.w*k;
-  const tx=r.left-TQ.vx*k,ty=r.top-TQ.vy*k,fuera=innerHeight+40-(TQ.vy*k)+r.height;
-  /* 1. la troqueladora sube desde abajo, frena, se acomoda sobre la hoja, aprieta y vuelve a bajar */
-  const tq=document.createElement('img');tq.className='troq';tq.src=TQ.src;tq.alt='';tq.style.width=tw+'px';
-  tq.style.transformOrigin=(TQ.vx+TQ.vw/2)/TQ.w*100+'% '+(TQ.vy+TQ.vh/2)/TQ.h*100+'%';
-  document.body.appendChild(tq);
-  const T=(y,s)=>'translate('+tx+'px,'+y+'px) scale('+s+')';
-  tq.animate([
-    {transform:T(fuera,1.04),filter:'drop-shadow(0 30px 30px rgba(30,45,45,.30))',easing:'cubic-bezier(.16,1,.3,1)'},
-    {transform:T(ty+34,1.03),filter:'drop-shadow(0 26px 26px rgba(30,45,45,.28))',offset:.36,easing:'cubic-bezier(.45,0,.25,1)'},
-    {transform:T(ty,1),filter:'drop-shadow(0 12px 14px rgba(30,45,45,.30))',offset:.5,easing:'cubic-bezier(.5,0,.8,.4)'},
-    {transform:T(ty,.972),filter:'drop-shadow(0 5px 7px rgba(30,45,45,.36))',offset:.56,easing:'cubic-bezier(.2,.7,.3,1)'},
-    {transform:T(ty,1),filter:'drop-shadow(0 12px 14px rgba(30,45,45,.30))',offset:.64,easing:'ease-in-out'},
-    {transform:T(ty+10,1.01),filter:'drop-shadow(0 16px 18px rgba(30,45,45,.28))',offset:.72,easing:'cubic-bezier(.55,0,.75,.3)'},
-    {transform:T(fuera,1.04),filter:'drop-shadow(0 30px 30px rgba(30,45,45,.30))'}
-  ],{duration:2600,easing:'linear',fill:'forwards'}).onfinish=()=>tq.remove();
-  /* 2. en el apretón: el botón queda cortado, en su lugar un hueco con forma de estampa */
-  let hole,w;
-  setTimeout(()=>SND('punch'),1440);
-  setTimeout(()=>{
-    hole=document.createElement('div');hole.className='hueco';
-    hole.style.cssText='left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;height:'+r.height+'px';
-    document.body.appendChild(hole);
-    w=b.cloneNode(true);w.removeAttribute('href');w.removeAttribute('data-act');
-    w.style.cssText='position:fixed;left:0;top:0;margin:0;z-index:211;pointer-events:none;transform:translate('+r.left+'px,'+r.top+'px)';
-    document.body.appendChild(w);b.style.visibility='hidden';
-  },1470);
-  /* 3. cuando la troqueladora se va, la estampa se levanta, viene hacia vos y viaja al carrito */
-  setTimeout(()=>{
-    const c=$('#cartBtn').getBoundingClientRect(),ex=c.left+c.width/2-r.width/2,ey=c.top+c.height/2-r.height/2;
-    const z=Math.min(2.8,innerHeight*.42/r.height),zx=innerWidth/2-r.width/2,zy=innerHeight/2-r.height/2;
-    w.style.zIndex=216;SND('lift');setTimeout(()=>SND('whoosh'),640);const P=(x,y,s,rot)=>'translate('+x+'px,'+y+'px) scale('+s+') rotate('+rot+'deg)';
-    w.animate([
-      {transform:P(r.left,r.top,1,0),filter:'drop-shadow(0 1px 2px rgba(30,45,45,.25))',easing:'cubic-bezier(.3,0,.2,1)'},
-      {transform:P(r.left,r.top-14,1.12,-4),filter:'drop-shadow(0 10px 12px rgba(30,45,45,.28))',offset:.13,easing:'cubic-bezier(.4,0,.2,1)'},
-      {transform:P(zx,zy,z,3),filter:'drop-shadow(0 30px 34px rgba(30,45,45,.30))',offset:.44,easing:'ease-in-out'},
-      {transform:P(zx,zy-6,z*1.02,1),filter:'drop-shadow(0 32px 36px rgba(30,45,45,.30))',offset:.53,easing:'cubic-bezier(.5,0,.25,1)'},
-      {transform:P(ex,ey,.2,-18),filter:'drop-shadow(0 2px 3px rgba(30,45,45,.2))',opacity:.9}
-    ],{duration:1450,easing:'linear',fill:'forwards'}).onfinish=()=>{
-      w.remove();actions.add(b);SND('land');
-      $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
-      setTimeout(()=>{
-        hole.remove();b.style.visibility='';delete b.dataset.cut;
-        b.animate([{transform:'translateY(-14px) scale(1.08) rotate(-4deg)',opacity:0},{transform:'scale(.98)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:700,easing:'cubic-bezier(.3,.7,.3,1)'});
-      },500);
-    };
-  },1800);
+async function cortarAlCarrito(b){
+  if(b.dataset.cut || STOCK[b.dataset.prod]===0)return;
+  b.dataset.cut='1';
+  try {
+    await window.NuestrarioUI?.fly(b,document.querySelector('#cartBtn'),
+      b.dataset.prod==='album'?'album':'estampa');
+  } finally {
+    delete b.dataset.cut;
+    actions.add(b);
+  }
 }
 function cut(b){
   if(b.dataset.cut)return;
@@ -1156,131 +1098,6 @@ if(!calm){
 }
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=((i%4)*90)+'ms';io.observe(el)});
-/* ---------- creá tu estampa ---------- */
-{
-const PK=[['skittles','Skittles'],['oreo','Oreo'],['asaditos','Asaditos'],['diversion','Diversión'],['trix','Trix'],['choco','Choco Krispis'],['terrabusi','Terrabusi'],['gio','Gio']];
-const stage=$('#cstage'),shelf=$('#shelf'),work=$('#work'),hoj=$('#hojita'),cpkg=$('#cpkg'),cimg=$('#cimg'),ctq=$('#ctq'),slots=$('#slots');
-const B={otro:$('#cotro'),cortar:$('#ccortar'),otra:$('#cotra'),kit:$('#ckit')};
-const NS=4;slots.innerHTML='<div class="slot perf"></div>'.repeat(NS);
-let pegadas=0,busy=false,win=null,pb=null;
-shelf.innerHTML=PK.map(([id,n],i)=>'<button class="pk" type="button" data-id="'+id+'" style="--d:-'+(i*.55).toFixed(2)+'s"><img src="f/crea/'+id+'.webp" alt="'+n+'" loading="lazy" draggable="false"><span class="mono">'+n+'</span></button>').join('');
-const paso=n=>{
-  document.querySelectorAll('#pasos li').forEach((li,i)=>li.classList.toggle('on',i===n-1));
-  shelf.hidden=n!==1;work.hidden=!(n===2||n===3);hoj.hidden=n!==4;
-  B.otro.hidden=n!==2;B.cortar.hidden=n!==2;B.otra.hidden=n!==4;B.kit.hidden=n!==4;
-  slots.querySelectorAll('.slot').forEach((s,i)=>s.classList.toggle('next',i===pegadas%NS));
-};
-/* ubicar el paquete y la troqueladora dentro del escenario */
-const layout=()=>{
-  const W=stage.clientWidth,H=stage.clientHeight,ar=cimg.naturalWidth/cimg.naturalHeight||1;
-  const mw=W<560?.88:.62;let h=H*.8,w=h*ar;if(w>W*mw){w=W*mw;h=w/ar}
-  pb={x:(W-w)/2,y:(H-h)/2-H*.02,w,h};
-  Object.assign(cpkg.style,{left:pb.x+'px',top:pb.y+'px',width:w+'px',height:h+'px'});
-  const ww=Math.max(58,Math.min(124,Math.min(w,h*.84)*(W<560?.24:.3))),k=ww/TQ.vw;
-  win={w:ww,h:TQ.vh*k,k,x:win?win.fx*w:w/2,y:win?win.fy*h:h*.42};
-  ctq.style.width=TQ.w*k+'px';ctq.style.transformOrigin=(TQ.vx+TQ.vw/2)/TQ.w*100+'% '+(TQ.vy+TQ.vh/2)/TQ.h*100+'%';
-  mover(win.x,win.y);
-};
-const tqPos=()=>'translate('+(pb.x+win.x-win.w/2-TQ.vx*win.k)+'px,'+(pb.y+win.y-win.h/2-TQ.vy*win.k)+'px)';
-const mover=(x,y)=>{
-  win.x=Math.max(win.w/2,Math.min(pb.w-win.w/2,x));win.y=Math.max(win.h/2,Math.min(pb.h-win.h/2,y));
-  win.fx=win.x/pb.w;win.fy=win.y/pb.h;ctq.style.transform=tqPos();
-};
-/* 1 → 2: elegir paquete */
-shelf.addEventListener('click',e=>{
-  const p=e.target.closest('.pk');if(!p||busy)return;
-  const src=p.querySelector('img'),r0=src.getBoundingClientRect();
-  win=null;work.classList.remove('movido');cpkg.querySelectorAll('.cagujero').forEach(h=>h.remove());
-  cimg.src=src.src;cimg.alt=src.alt;SND('tick');
-  const go=()=>{
-    ctq.getAnimations().forEach(a=>a.cancel());cpkg.getAnimations().forEach(a=>a.cancel());
-    paso(2);layout();
-    if(calm)return;
-    const r1=cpkg.getBoundingClientRect();
-    cpkg.animate([{transform:'translate('+(r0.left-r1.left)+'px,'+(r0.top-r1.top)+'px) scale('+r0.width/r1.width+')',transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:620,easing:'cubic-bezier(.2,.8,.2,1)'});
-    ctq.animate([{transform:'translate('+(pb.x+win.x-win.w/2-TQ.vx*win.k)+'px,'+(stage.clientHeight+20)+'px)'},{transform:tqPos()}],{duration:900,delay:250,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});
-  };
-  cimg.complete&&cimg.naturalWidth?go():cimg.onload=()=>{cimg.onload=null;go()};
-});
-B.otro.addEventListener('click',()=>{if(!busy){SND('tick');paso(1)}});
-addEventListener('resize',()=>{if(!work.hidden)layout()});
-/* 2: arrastrar la troqueladora */
-let off=null;
-work.addEventListener('dragstart',e=>e.preventDefault());
-work.addEventListener('pointerdown',e=>{
-  if(busy)return;e.preventDefault();const r=work.getBoundingClientRect(),x=e.clientX-r.left-pb.x,y=e.clientY-r.top-pb.y;
-  const dentro=Math.abs(x-win.x)<win.w*1.6&&y>win.y-win.h*1.2&&y<win.y+win.h*4;
-  off=dentro?{x:win.x-x,y:win.y-y}:{x:0,y:0};if(!dentro)mover(x,y);
-  work.setPointerCapture(e.pointerId);work.classList.add('drag','movido');
-});
-work.addEventListener('pointermove',e=>{if(!off)return;const r=work.getBoundingClientRect();mover(e.clientX-r.left-pb.x+off.x,e.clientY-r.top-pb.y+off.y)});
-const suelta=()=>{off=null;work.classList.remove('drag')};
-work.addEventListener('pointerup',suelta);work.addEventListener('pointercancel',suelta);
-/* 3: cortar */
-actions['crear-cortar']=()=>{
-  if(busy||work.hidden)return;busy=true;paso(3);B.otro.hidden=B.cortar.hidden=true;
-  const sc=cimg.naturalWidth/pb.w,dpr=Math.min(3,(devicePixelRatio||1)*2);
-  const cv=document.createElement('canvas');cv.width=Math.round(win.w*dpr);cv.height=Math.round(win.h*dpr);
-  cv.getContext('2d').drawImage(cimg,(win.x-win.w/2)*sc,(win.y-win.h/2)*sc,win.w*sc,win.h*sc,0,0,cv.width,cv.height);
-  const url=cv.toDataURL('image/png');
-  const wr=()=>{const r=cpkg.getBoundingClientRect();return{l:r.left+win.x-win.w/2,t:r.top+win.y-win.h/2}};
-  const D=calm?0:1;
-  ctq.animate([{transform:tqPos()+' scale(1)'},{transform:tqPos()+' scale(.968)',offset:.45},{transform:tqPos()+' scale(1)'}],{duration:520*D||1,easing:'cubic-bezier(.5,0,.3,1)'});
-  setTimeout(()=>SND('punch'),200*D);
-  setTimeout(()=>{
-    const h=document.createElement('div');h.className='cagujero perf';
-    Object.assign(h.style,{left:win.x-win.w/2+'px',top:win.y-win.h/2+'px',width:win.w+'px',height:win.h+'px'});cpkg.appendChild(h);
-    const p=wr(),st=document.createElement('div');st.className='cst perf';
-    Object.assign(st.style,{width:win.w+'px',height:win.h+'px',backgroundImage:'url('+url+')',transform:'translate('+p.l+'px,'+p.t+'px)'});
-    document.body.appendChild(st);
-    ctq.animate([{transform:tqPos()},{transform:'translate('+(pb.x+win.x-win.w/2-TQ.vx*win.k)+'px,'+(stage.clientHeight+20)+'px)'}],{duration:700*D||1,easing:'cubic-bezier(.55,0,.75,.3)',fill:'forwards'});
-    const sr=stage.getBoundingClientRect(),z=Math.min(2.2,sr.height*.34/win.h);
-    const cx=sr.left+sr.width/2-win.w/2,cy=sr.top+sr.height/2-win.h/2;
-    const T=(x,y,s,r)=>'translate('+x+'px,'+y+'px) scale('+s+') rotate('+r+'deg)';
-    setTimeout(()=>SND('lift'),380*D);
-    const a1=st.animate([
-      {transform:T(p.l,p.t,1,0),filter:'drop-shadow(0 1px 2px rgba(30,45,45,.25))'},
-      {transform:T(p.l,p.t,1,0),filter:'drop-shadow(0 1px 2px rgba(30,45,45,.25))',offset:.3,easing:'cubic-bezier(.3,0,.2,1)'},
-      {transform:T(p.l,p.t-16,1.12,-4),filter:'drop-shadow(0 10px 12px rgba(30,45,45,.28))',offset:.48,easing:'cubic-bezier(.45,0,.2,1)'},
-      {transform:T(cx,cy,z,3),filter:'drop-shadow(0 26px 30px rgba(30,45,45,.30))'}
-    ],{duration:1250*D||1,fill:'forwards'});
-    a1.onfinish=()=>{
-      /* 4: la hojita */
-      paso(4);
-      const slot=slots.children[pegadas%NS];
-      if(pegadas%NS===0&&pegadas)slots.querySelectorAll('.slot>i').forEach(i=>i.remove());
-      const go=()=>{
-        const r=slot.getBoundingClientRect(),s=r.width/win.w,rot=(Math.random()*4-2).toFixed(1);
-        SND('whoosh');
-        st.animate([{transform:T(cx,cy,z,3),filter:'drop-shadow(0 26px 30px rgba(30,45,45,.30))'},
-          {transform:T(cx,cy-10,z*1.02,1),offset:.18,easing:'cubic-bezier(.5,0,.25,1)'},
-          {transform:T(r.left+(r.width-win.w)/2,r.top+(r.height-win.h)/2,s*1.06,rot-6),filter:'drop-shadow(0 6px 8px rgba(30,45,45,.25))',offset:.85},
-          {transform:T(r.left+(r.width-win.w)/2,r.top+(r.height-win.h)/2,s,rot),filter:'drop-shadow(0 1px 1.2px rgba(30,40,40,.35))'}],
-          {duration:1100*D||1,easing:'linear',fill:'forwards'}).onfinish=()=>{
-          const i=document.createElement('i');i.className='perf';i.style.backgroundImage='url('+url+')';i.style.setProperty('--t',rot+'deg');
-          slot.appendChild(i);st.remove();SND('land');pegadas++;
-          slot.animate([{transform:'scale(.94)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
-          slots.querySelectorAll('.slot').forEach((s,k)=>s.classList.toggle('next',k===pegadas%NS));busy=false;
-        };
-      };
-      calm?go():setTimeout(go,420);
-    };
-  },260*D);
-};
-actions['crear-otra']=()=>{if(!busy)paso(1)};
-const sec=$('#crear');let abierto=false;
-const abrir=()=>{if(abierto)return;abierto=true;sec.classList.add('full');sec.setAttribute('aria-hidden','false');document.documentElement.classList.add('lock');sec.scrollTop=0;paso(1);try{history.pushState({crear:1},'')}catch(e){}$('#cvolver').focus({preventScroll:true});
-  if(!calm)sec.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})};
-const cerrar=(desdeHist)=>{if(!abierto)return;abierto=false;sec.classList.remove('full');sec.setAttribute('aria-hidden','true');document.documentElement.classList.remove('lock');
-  document.querySelectorAll('.cst').forEach(e=>e.remove());busy=false;if(!desdeHist&&history.state&&history.state.crear)history.back()};
-actions.probar=abrir;
-$('#probarBtn').addEventListener('click',()=>{SND('tick');abrir()});
-$('#cvolver').addEventListener('click',()=>{SND('tick');cerrar(false)});
-addEventListener('popstate',()=>cerrar(true));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&abierto)cerrar(false)});
-actions['crear-kit']=()=>{cerrar(false);setTimeout(()=>$('#kit').scrollIntoView({behavior:calm?'auto':'smooth'}),60)};
-paso(1);
-}
 renderCart();
 }
 </script>
