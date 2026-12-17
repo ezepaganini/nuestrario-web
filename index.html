@@ -296,7 +296,12 @@ html.lock{overflow:hidden}
 .band{min-height:max(520px,82svh);display:flex;align-items:center;justify-content:center;overflow:hidden;padding-block:80px}
 .bgl{position:absolute;inset:-30px;filter:blur(5px) saturate(.9);opacity:.55;will-change:transform}
 .lfx{position:absolute;inset:0;pointer-events:none}
-.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 46% at 50% 50%,var(--paper) 25%,color-mix(in srgb,var(--paper) 55%,transparent) 62%,transparent 100%)}
+.veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(46% 42% at 50% 50%,rgba(249,250,249,.8) 20%,rgba(249,250,249,0) 75%)}
+/* franja de relieves: papel blanco en los dos modos, como una página del álbum */
+.band{background:#F4F6F5}
+.band .rel{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.band .bq p{color:#4F5F5F}
+@media(max-width:760px){.band .rel{object-position:14% 50%}}
 .lam{display:grid;grid-template-columns:repeat(var(--cols,10),minmax(0,1fr));gap:clamp(8px,1.2vw,16px);padding:12px}
 .cell{aspect-ratio:4/5;border-radius:3px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:8px;letter-spacing:1px;color:var(--soft);background:linear-gradient(145deg,var(--paper2),var(--paper));box-shadow:inset 3px 3px 7px var(--lo),inset -3px -3px 7px var(--hi)}
 .cell span{opacity:.55}
@@ -311,7 +316,8 @@ html.lock{overflow:hidden}
 .bq p{margin:0 auto;font-style:italic;font-weight:300;font-size:clamp(32px,4.6vw,60px);line-height:1.15;letter-spacing:-.01em;max-width:17ch;text-wrap:balance}
 </style>
 <section class="sheet band" id="historias">
-<div class="bgl" id="bgl" aria-hidden="true"><div class="lam" id="lam"></div><div class="lfx" id="lfx"></div></div>
+<video class="rel" id="rel" muted playsinline loop preload="none" poster="v/relieves.jpg" aria-hidden="true"></video>
+<div class="bgl" id="bgl" aria-hidden="true" style="display:none"><div class="lam" id="lam"></div><div class="lfx" id="lfx"></div></div>
 <div class="veil" aria-hidden="true"></div>
 <div class="wrap bq rise"><p>Estamos hechos de historias, y también de lo que recordamos de ellas.</p></div>
 </section>
@@ -642,6 +648,14 @@ const $=s=>document.querySelector(s);
     const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
     if(!calma&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)}
     else if(!calma)v.play().catch(()=>{});
+  }
+}
+/* ---------- franja de relieves: video liviano, solo cuando se ve ---------- */
+{
+  const r=$('#rel');
+  if(r&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+    r.src='v/relieves-'+(innerWidth<760?'1000':'1600')+'.mp4';
+    new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)r.play().catch(()=>{});else r.pause()}),{threshold:.1}).observe(r);
   }
 }
 /* ---------- isotipo que se dibuja solo ---------- */
