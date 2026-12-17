@@ -12,7 +12,7 @@ process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "34800"; 
 const panel = (await import(root + "/netlify/functions/panel.mjs")).default;
 const sub = (await import(root + "/netlify/functions/submission-created.mjs")).default;
 const checkout = (await import(root + "/netlify/functions/checkout.mjs")).default;
-const types = {".html":"text/html",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".js":"text/javascript"};
+const types = {".html":"text/html",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".js":"text/javascript",".svg":"image/svg+xml",".mp4":"video/mp4",".css":"text/css",".json":"application/json"};
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
   const fn = u.pathname === "/api/panel" ? panel : u.pathname === "/api/checkout" ? checkout : u.pathname === "/__sub" ? sub : null;  // /__sub = simula el aviso de formularios de Netlify

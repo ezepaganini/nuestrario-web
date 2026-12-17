@@ -341,12 +341,19 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 .info h2{margin:0 0 24px;font:300 clamp(30px,3.2vw,42px)/1.02 Raleway,sans-serif}
 .info p{margin:0;font-weight:300;font-size:18px;line-height:1.65}
 .about{margin-bottom:clamp(72px,9vw,120px)}
+.ab-g .txt{grid-template-columns:minmax(0,1fr);max-width:600px}
+.ab-g{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ab-iso{width:100%;height:auto;display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ab-iso{filter:brightness(0) invert(.9)}}:root[data-theme=dark] .ab-iso{filter:brightness(0) invert(.9)}
+@media(max-width:860px){.ab-g{grid-template-columns:minmax(0,1fr)}.ab-iso{width:min(320px,78%);margin:0 auto}}
 .txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(32px,5vw,72px)}
 .txt .k{grid-column:1/-1;padding-top:20px;border-top:1px solid var(--lo);font-style:italic}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
 .lk{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .lk svg,#bfx .sb:not(.est) svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.base{margin-top:clamp(64px,8vw,104px);padding-top:22px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--soft)}
+.firma{display:block;width:min(300px,62%);height:auto;margin:clamp(72px,9vw,120px) auto 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .firma{filter:brightness(0) invert(.9)}}:root[data-theme=dark] .firma{filter:brightness(0) invert(.9)}
+.base{margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:1px solid var(--lo);display:flex;flex-direction:column;gap:14px;font-size:13px;color:var(--soft)}
 .base a{color:inherit;text-decoration:none}
 .base a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .b1{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
@@ -366,9 +373,12 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <section class="sheet info">
 <div class="wrap">
 <div class="about rise" id="nosotros"><h2>Nosotros</h2>
+<div class="ab-g">
+<img class="ab-iso" src="logo/isotipo-animado.svg" alt="El isotipo de Nuestrario, un garabato que se arma en distintas estampas y vuelve a ser garabato" width="680" height="405" loading="lazy">
 <div class="txt">
 <p>Las fotos guardan cómo se veía un momento. Nuestrario propone otra forma de recordar: quedarte con pequeños fragmentos de tu día a día. El envoltorio de lo que comiste en un viaje, la entrada de ese recital, la etiqueta del café que elegís siempre.</p>
 <p>Cada estampa le da un nuevo sentido a algo que iba a la basura, y juntas cuentan una historia: lo que usás, lo que consumís y lo que elegís. El día que alguien abra tu nuestrario, va a encontrar una parte de tu vida y de la época en que la viviste.</p>
+</div>
 </div>
 </div>
 <div class="cols">
@@ -390,6 +400,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <div class="cok" id="cok" hidden><b>¡Gracias!</b><p>Recibimos tu consulta. Te respondemos a tu mail lo antes posible.</p></div>
 </div>
 </div>
+<img class="firma" src="logo/nuestrario-animado.svg" alt="Nuestrario, pequeñas cosas de la vida" width="1120" height="636" loading="lazy">
 <div class="base mono">
 <div class="b1"><span>Nuestrario · Pequeñas cosas de la vida</span><nav class="legal" aria-label="Información legal"><a href="#" data-dlg="envios">Envíos</a><a href="#" data-dlg="cambios">Cambios</a><a href="#" data-dlg="privacidad">Privacidad</a><a href="#" data-dlg="terminos">Términos</a></nav></div>
 <div class="b2"><a href="#" data-dlg="arrepentimiento">Botón de arrepentimiento</a><span aria-hidden="true">·</span><a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los Consumidores. Para reclamos ingrese aquí</a><span aria-hidden="true">·</span><span><mark class="tbd">Titular</mark> · CUIT <mark class="tbd">XX-XXXXXXXX-X</mark> · <mark class="tbd">QR Data Fiscal</mark></span></div>
