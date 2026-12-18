@@ -355,6 +355,17 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .socios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .socio{background:var(--cel2);padding:22px 16px;text-align:center}
   .socio .n{font:300 21px Raleway,sans-serif}.socio .p{font:12px "Courier Prime",monospace;color:var(--soft)}.socio .v{font-size:26px;margin-top:10px}
+  .plata .big{color:#7CCFAD}.plata .big.neg{color:var(--bad)}
+  .cj-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+  .cj-k div{background:var(--paper2);border-radius:12px;padding:10px 12px}
+  .cj-k .k{font:12px "Courier Prime",monospace;color:var(--soft)}.cj-k .v{font-size:18px;margin-top:2px}
+  .cj-k .mas{color:#7CCFAD}.cj-k .menos{color:#F0A08C}
+  @media(max-width:700px){.cj-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .cj-f{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:14px;padding:14px;border-radius:14px;background:var(--paper2)}
+  .cj-f label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .cj-f .in{min-height:46px}
+  .cj-f .tot{flex-basis:100%;font-size:14px;color:var(--soft)}
+  .cj-f .tot b{color:var(--ink);font-weight:600}
   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin:20px 0}
   .kpis div{background:var(--paper);padding:14px 18px}.kpis .k{font:12px "Courier Prime",monospace;color:var(--soft)}.kpis .v{font-size:24px}
   @media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -364,12 +375,16 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .cleg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:6px}.cleg b{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
   </style>
   <div class="vh"><h1>Números</h1><div class="mes mono" data-mes><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><strong data-mestxt>—</strong><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div></div>
+  <div class="card plata"><div class="cab"><h2>Plata de la marca</h2><span class="fe">Desde el comienzo</span></div>
+    <p class="big" id="cjSaldo">—</p>
+    <div class="cj-k" id="cjK"></div>
+    <div class="acc" style="justify-content:flex-start;margin-top:16px"><button type="button" class="btn" data-cj="Aporte">+ Metimos plata</button><button type="button" class="vol" data-cj="Retiro">Sacar para nosotros</button><button type="button" class="mini" data-cj="Ajuste">Corregir</button></div>
+    <form class="cj-f" id="cjF" hidden autocomplete="off"></form>
+    <ul class="filas" id="cjLista" style="margin-top:10px"></ul>
+  </div>
   <div class="card"><div class="fe" id="ganLbl">Ganancia del mes</div><p class="big" id="gan">—</p><p class="nota" id="ganSub" style="margin-top:8px"></p></div>
   <div class="kpis"><div><div class="k">Entró</div><div class="v" id="kIng">—</div></div><div><div class="k">Costos</div><div class="v" id="kCos">—</div></div><div><div class="k">Kits vendidos</div><div class="v" id="sKits">—</div></div><div><div class="k">Álbumes vendidos</div><div class="v" id="sAlb">—</div></div></div>
-  <div class="grid">
-    <div class="card"><h2>A dónde va cada $100</h2><div class="bar100" id="bar"></div><ul class="leg" id="leg"></ul></div>
-    <div class="card"><h2>Reparto</h2><div class="socios" id="socios"></div><p class="nota" id="socNota"></p></div>
-  </div>
+  <div class="card"><h2>A dónde va cada $100</h2><div class="bar100" id="bar"></div><ul class="leg" id="leg"></ul></div>
   <div class="card" style="margin-top:20px"><h2>Mes por mes</h2>
     <div class="cleg"><span><b style="background:var(--cel)"></b>Entró</span><span><b style="background:var(--c2)"></b>Costos</span><span><b style="background:var(--ok);border-radius:50%"></b>Ganancia</span></div>
     <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 1000 300" role="img" aria-label="Ingresos, costos y ganancia por mes"></svg></div></div>
@@ -683,7 +698,7 @@ const fmtF = f => f ? String(f).split("-").reverse().join("/") : "";
 const ordFecha = (a,b) => ((a.fecha||"")+(a.creado||"")) < ((b.fecha||"")+(b.creado||"")) ? 1 : -1;
 const mesDe = f => { const [y,m] = f.split("-").map(Number); return y*12 + m - 1; };
 
-const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], cfg:{}, publico:null, listo:false };
+const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], caja:[], cfg:{}, publico:null, listo:false };
 let vista = "inicio";
 const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pct:0.043},{medio:"Transferencia",pct:0}], socios:[{nombre:"Socio 1",pct:1}], tipos:[{nombre:"Otros",clase:"Variable"}], umbral:10 };
 const cfg = () => { const c = S.cfg || {}; return {
@@ -706,7 +721,7 @@ async function api(body){
   if (!r.ok) throw Object.assign(new Error(j.error || "error"), {code: j.error, status: r.status});
   return j;
 }
-const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
+const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], caja:j.caja||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
 function cargar(j){ Object.assign(S, datos(j)); pintarCampana(); pintar(); }
 async function escribir(body){
   try{ cargar(await api(body)); return true; }
@@ -808,7 +823,7 @@ function pintarInicio(){
     ventas: S.listo ? `Entraron ${pesos(R.ing)} este mes` : "…",
     gastos: "Gastado este mes",
     fijos: S.listo ? (prox ? `Próximo: ${prox.concepto} ${fmtF(prox.proximo).slice(0,5)}` : "Costos fijos activos") : "…",
-    numeros: "Ganancia del mes",
+    numeros: S.listo ? `En la marca: ${pesos(caja().saldo)}` : "Ganancia del mes",
     precios: precioTile(),
     opiniones: S.listo && opPub().length ? `Promedio ${promTxt()} de 5` : "Solo opina quien compró",
     consultas: S.listo && S.consultas.length ? `Última: ${fmtF(String(S.consultas.sort(porCreado)[0].creado).slice(0,10))}` : "Del formulario de contacto"
@@ -1531,9 +1546,7 @@ function pintarNum(){
     bar.innerHTML = filas.map(f => `<span style="background:${f[2]};flex-basis:${f[1]/base*100}%" title="${esc(f[0])}"></span>`).join("");
     leg.innerHTML = filas.map((f,i) => `<li${i===filas.length-1?' style="font-weight:600"':""}><b style="background:${f[2]}"></b><span>${esc(f[0])}</span><span>${pesos(f[1])}</span><span class="p">${pct(f[1]/R.ing)}</span></li>`).join("");
   }
-  $("#socios").innerHTML = cfg().socios.map(s => `<div class="socio perf"><div class="n">${esc(s.nombre)}</div><div class="p">${pct(s.pct)}</div><div class="v">${pesos(Math.max(R.gan,0)*(+s.pct||0))}</div></div>`).join("");
-  set("#socNota", R.gan < 0 ? `Este mes los costos superan lo que entró por ${pesos(-R.gan)}.` : "");
-  chart();
+  chart(); pintarCaja();
 }
 function chart(){
   const svg = $("#chart"), W = 1000, H = 300, L = 70, B = 34, T = 14, n = 12;
@@ -1554,6 +1567,47 @@ function chart(){
   pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${p[2]<0?"var(--bad)":"var(--ok)"}" stroke="var(--paper)" stroke-width="2"><title>Ganancia ${esc(pesos(p[2]))}</title></circle>`);
   svg.innerHTML = s;
 }
+
+/* ---------- plata de la marca: lo que entra por ventas y aportes, menos gastos y retiros ---------- */
+const netoV = v => +v.neto || ((+v.total||0) - (+v.comision||0));
+function caja(){
+  const ven = S.ventas.reduce((a,v)=>a+netoV(v),0), gas = S.gastos.reduce((a,g)=>a+(+g.monto||0),0);
+  const M = S.caja || [], suma = t => M.filter(m=>m.tipo===t).reduce((a,m)=>a+(+m.monto||0),0);
+  const apo = suma("Aporte"), ret = suma("Retiro"), aju = suma("Ajuste");
+  return {ven, gas, apo, ret, aju, saldo: ven + apo + aju - gas - ret};
+}
+let cjTipo = "";
+function pintarCaja(){
+  const C = caja();
+  set("#cjSaldo", pesos(C.saldo)); $("#cjSaldo").classList.toggle("neg", C.saldo < 0);
+  $("#cjK").innerHTML = [["Ventas (neto)", C.ven, "mas"], ["Metimos", C.apo + Math.max(0, C.aju), "mas"], ["Gastos", C.gas, "menos"], ["Sacamos", C.ret - Math.min(0, C.aju), "menos"]]
+    .map(([k,v,c]) => `<div><div class="k">${k}</div><div class="v ${c}">${c === "menos" && v ? "−" : ""}${pesos(v)}</div></div>`).join("");
+  const L = [...(S.caja||[])].sort(ordFecha).slice(0, 8), ul = $("#cjLista");
+  ul.innerHTML = "";
+  L.forEach(m => fila(ul, `<span class="fe">${esc(fmtF(m.fecha))}</span><div><div>${esc(({Aporte:"Metimos plata",Retiro:"Sacamos para nosotros",Ajuste:"Corrección"})[m.tipo] || m.tipo)}</div><div class="d">${esc(m.notas||"")}</div></div><div class="m mono">${m.tipo === "Retiro" ? "−" : +m.monto > 0 ? "+" : ""}${pesos(m.monto)}</div>`, null,
+    () => borrar("caja", m.id).then(ok => ok && toast("Movimiento borrado"))));
+}
+$$("[data-cj]").forEach(b => b.onclick = () => {
+  cjTipo = b.dataset.cj; const f = $("#cjF"), soc = cfg().socios, C = caja();
+  f.innerHTML = cjTipo === "Aporte"
+    ? `<label>Cuánto ($)<input class="in" name="monto" type="number" min="1" step="1" inputmode="numeric" required style="width:150px"></label><label style="flex:1 1 200px">De dónde<input class="in" name="notas" maxlength="120" placeholder="Ej: aporte inicial"></label>`
+    : cjTipo === "Retiro"
+    ? `<label>Cada uno ($)<input class="in" name="monto" type="number" min="1" step="1" inputmode="numeric" required style="width:150px"></label><label style="flex:1 1 200px">Nota<input class="in" name="notas" maxlength="120"></label><p class="tot" data-tot>${soc.map(x=>esc(x.nombre)).join(" y ")} sacan lo mismo.</p>`
+    : `<label>Hay en total ($)<input class="in" name="monto" type="number" step="1" inputmode="numeric" required style="width:170px" value="${Math.round(C.saldo)}"></label><label style="flex:1 1 200px">Nota<input class="in" name="notas" maxlength="120" placeholder="Ej: saldo de Mercado Pago"></label>`;
+  f.insertAdjacentHTML("beforeend", `<button class="btn">${cjTipo === "Retiro" ? "Sacar" : "Guardar"}</button><button type="button" class="mini" data-x>Cancelar</button>`);
+  f.hidden = false; const i = f.monto; i.focus(); i.select();
+  f.querySelector("[data-x]").onclick = () => { f.hidden = true; };
+  if (cjTipo === "Retiro") i.oninput = () => { const v = Math.round(+i.value||0); f.querySelector("[data-tot]").innerHTML = v ? `${soc.map(x=>`${esc(x.nombre)} <b>${pesos(v)}</b>`).join(" · ")} · total <b>${pesos(v*soc.length)}</b> · quedan <b>${pesos(caja().saldo - v*soc.length)}</b>` : `${soc.map(x=>esc(x.nombre)).join(" y ")} sacan lo mismo.`; };
+});
+$("#cjF").addEventListener("submit", async e => {
+  e.preventDefault(); const f = e.target, v = Math.round(+f.monto.value || 0), soc = cfg().socios, notas = f.notas.value.trim();
+  let d;
+  if (cjTipo === "Aporte") d = {tipo:"Aporte", monto:v, notas};
+  else if (cjTipo === "Retiro") d = {tipo:"Retiro", monto:v*soc.length, notas:[soc.map(x=>`${x.nombre} ${pesos(v)}`).join(" · "), notas].filter(Boolean).join(" · ")};
+  else { const dif = v - Math.round(caja().saldo); if (!dif){ f.hidden = true; return; } d = {tipo:"Ajuste", monto:dif, notas:[`Había ${pesos(v)}`, notas].filter(Boolean).join(" · ")}; }
+  if (!d.monto) return;
+  if (await guardar("caja", {...d, fecha:hoyISO(), creado:new Date().toISOString()})){ f.hidden = true; toast(d.tipo === "Aporte" ? `Sumamos ${pesos(v)}` : d.tipo === "Retiro" ? `Sacaron ${pesos(v)} cada uno` : `Saldo corregido: ${pesos(v)}`); }
+});
 
 /* ---------- opiniones ---------- */
 const porCreado = (a,b) => (a.creado||"") < (b.creado||"") ? 1 : -1;

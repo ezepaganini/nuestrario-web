@@ -7,7 +7,7 @@
 import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido } from "../lib/opinion.mjs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja"];
 const DIAS_SESION = 30;
 
 const SEED = {

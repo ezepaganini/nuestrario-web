@@ -24,12 +24,13 @@ estado={"cfg":{"precios":{"Kit":34800,"Álbum":13500},"comisiones":[{"medio":"Me
    "NU5C3":{"pedido":"NU5C3","estrellas":5,"texto":"","nombre":"Sofi","lugar":"CABA","productos":["Nuestrario"],"estado":"publicada","creado":"2026-12-14T12:00:00Z","email":"sofi@ejemplo.com"},
    "NU6D4":{"pedido":"NU6D4","estrellas":5,"texto":"Lo regalé para un cumpleaños y fue un éxito. El packaging es hermoso.","nombre":"Valentina","lugar":"La Plata","productos":["Kit de scrapbooking","Nuestrario"],"estado":"nueva","creado":"2026-12-18T09:20:00Z","email":"vale@ejemplo.com"},
    "NU6E5":{"pedido":"NU6E5","estrellas":3,"texto":"Muy lindo, pero tardó más de lo que esperaba en llegar.","nombre":"Diego","lugar":"Salta","productos":["Kit de scrapbooking"],"estado":"nueva","creado":"2026-12-18T08:05:00Z","email":"diego@ejemplo.com"}},
+ "caja":{"k1":{"fecha":"2026-12-01","tipo":"Aporte","monto":1500000,"notas":"Aporte inicial","creado":"2026-12-01T10:00:00Z"}},
  "consultas":{"c1":{"tipo":"consulta","nombre":"Ana","email":"ana@ejemplo.com","texto":"¿Hacen envíos a Tierra del Fuego? ¿Cuánto tarda?","creado":"2026-12-18T07:50:00Z"},
    "c2":{"tipo":"consulta","nombre":"Lucía","email":"lucia@ejemplo.com","texto":"¿La troqueladora corta cartón grueso?","creado":"2026-12-15T22:10:00Z"}},
  "publico":{"kit":50,"album":30,"umbral":10,"fecha":"2026-12-15T12:00:00Z"}}
 mock='''<script>/* VISTA PREVIA en Claude: datos de ejemplo, nada se guarda en el panel real */
 {const E=%s;const lista=c=>Object.entries(E[c]||{}).map(([id,d])=>({id,...d}));
-const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas")});
+const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas"),caja:lista("caja")});
 try{localStorage.setItem("nuestrario-panel","vista-previa");if(!localStorage.getItem("nuestrario-visto"))localStorage.setItem("nuestrario-visto","2026-12-16T00:00:00.000Z")}catch(e){}
 const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).startsWith("/api/panel"))return f0(u,o);
  const b=o&&o.body?JSON.parse(o.body):null;
