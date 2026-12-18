@@ -1383,7 +1383,7 @@ function itemOp(o){
   return `<li data-id="${esc(o.id)}">
     <div class="l1"><span>${estTxt(o.estrellas)} <b>${esc(o.nombre)}</b>${o.lugar ? `<span class="fe">, ${esc(o.lugar)}</span>` : ""}</span><span class="fe">${esc(cuando(o.creado))}</span></div>
     ${o.texto ? `<p class="tx">${esc(o.texto)}</p>` : `<p class="tx" style="color:var(--soft)">Sin comentario, solo estrellas.</p>`}
-    <div class="fe">${esc((o.productos||[]).join(" + "))} · pedido ${esc(o.pedido||o.id)}${o.email ? ` · <a class="mail" href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}</div>
+    <div class="fe"><span class="tag" style="margin-right:6px">${esc(!o.productos?.length ? "" : o.productos.length > 1 ? "Combo Kit + Nuestrario" : /kit/i.test(o.productos[0]) ? "Solo Kit" : "Solo Nuestrario")}</span>pedido ${esc(o.pedido||o.id)}${o.email ? ` · <a class="mail" href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}</div>
     ${o.estado !== "oculta" ? `<textarea class="in" maxlength="600" placeholder="Tu respuesta (opcional). Se ve abajo del comentario, firmada como Nuestrario" aria-label="Respuesta">${esc(o.respuesta||"")}</textarea>` : ""}
     <div class="acc">${bot}</div></li>`;
 }
