@@ -4,7 +4,7 @@ import json, os, sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); OUT=sys.argv[1] if len(sys.argv)>1 else 'preview-panel'
 os.makedirs(OUT,exist_ok=True)
 s=open(os.path.join(R,'panel/index.html')).read()
-s=s.replace('href="/favicon.png"','href="favicon.png"').replace('href="/apple-touch-icon.png"','href="apple-touch-icon.png"').replace('src="/isotipo-h.webp"','src="isotipo-h.webp"').replace('"/f/t/','"f/t/').replace('"/isotipo-h.webp"','"isotipo-h.webp"')
+s=s.replace('href="/favicon.png"','href="favicon.png"').replace('href="/apple-touch-icon.png"','href="apple-touch-icon.png"').replace('src="/isotipo-h.webp"','src="isotipo-h.webp"').replace('"/f/t/','"f/t/').replace('"/panel/m/','"m/').replace('"/isotipo-h.webp"','"isotipo-h.webp"')
 s=s.replace('<link rel="manifest" href="/panel/manifest.webmanifest">\n','')
 dias=[1,2,2,3,5,6,6,7,8,9,9,10,10,11,12,12,13,13,14,14,15,15]
 ventas={}

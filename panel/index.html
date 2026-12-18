@@ -258,28 +258,58 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .piezas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
   @media(max-width:980px){.piezas{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media(max-width:560px){.piezas{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  .pza{background:var(--paper);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--borde),0 18px 36px -26px rgba(0,0,0,.8);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);position:relative}
-  .pza .ft{aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);display:grid;place-items:center}
-  .pza .ft img{width:100%;height:100%;object-fit:cover}
-  .pza .ft svg{width:44%;height:auto;fill:none;stroke:#F2C46E;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-  .pza h3{margin:2px 0 0;font:500 14.5px/1.25 Raleway,sans-serif}
-  .pza .num{font:200 40px/1 Raleway,sans-serif;font-variant-numeric:tabular-nums}
+  .pza{appearance:none;border:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit;background:var(--paper);border-radius:18px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--borde),0 18px 36px -26px rgba(0,0,0,.8);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);position:relative;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s}
+  .pza .ft{aspect-ratio:1;display:grid;place-items:center;position:relative}
+  .pza .ft::after{content:"";position:absolute;left:18%;right:18%;bottom:6%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
+  .pza .ft img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) brightness(.78) contrast(.95);transition:filter .45s,transform .45s cubic-bezier(.3,1.4,.5,1)}
+  .pza:hover,.pza:focus-visible{transform:translateY(-6px);box-shadow:var(--borde),0 0 0 1.5px var(--k),0 22px 50px -18px color-mix(in srgb,var(--k) 55%,transparent)}
+  .pza:hover .ft img,.pza:focus-visible .ft img{filter:none;transform:scale(1.07)}
+  @media(hover:none){.pza .ft img{filter:none}}
+  .pza:focus-visible{outline:none}
+  .pza h3{margin:0;font:500 14.5px/1.25 Raleway,sans-serif}
+  .pza .num{font:200 38px/1 Raleway,sans-serif;font-variant-numeric:tabular-nums;margin-top:2px}
   .pza .num.neg{color:var(--bad)}
   .pza .u{font:12px "Courier Prime",monospace;color:var(--soft)}
-  .pza .lim{position:absolute;top:22px;left:22px;font:700 10.5px "Courier Prime",monospace;background:#F2C46E;color:#2A1E05;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
-  .pza .bts{display:flex;gap:6px;margin-top:auto}
-  .pza .bts button{flex:1;min-height:38px;padding:6px 8px;font-size:12px}
-  .pza form{display:flex;gap:6px;flex-wrap:wrap}
-  .pza form .in{flex:1 1 70px;min-height:40px;width:70px}
-  .pza form .btn{min-height:40px;padding:8px 12px}
+  .pza .lim{position:absolute;top:12px;left:12px;font:700 10.5px "Courier Prime",monospace;background:#F2C46E;color:#2A1E05;padding:3px 8px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+  /* al tocar una pieza, pasa al frente */
+  .escena{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:radial-gradient(70% 60% at 50% 45%,rgba(20,34,40,.75),rgba(4,8,11,.94));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:esc-in .3s ease}
+  @keyframes esc-in{from{opacity:0}}
+  .esc-in{width:min(920px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center;position:relative}
+  .esc-mod{position:relative;aspect-ratio:1;display:grid;place-items:center}
+  .esc-mod::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--k) 30%,transparent),transparent);filter:blur(10px)}
+  .esc-mod::after{content:"";position:absolute;left:20%;right:20%;bottom:7%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent)}
+  .esc-mod img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
+  .esc-info{display:flex;flex-direction:column;gap:12px}
+  .esc-info .k{font:12px "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--k)}
+  .esc-info h2{margin:0;font:300 clamp(30px,4.5vw,44px)/1.05 Raleway,sans-serif}
+  .esc-info .big{font:200 clamp(64px,10vw,104px)/1 Raleway,sans-serif;margin:4px 0 0}
+  .esc-info .big.neg{color:var(--bad)}
+  .esc-info .u{font:13px "Courier Prime",monospace;color:var(--soft)}
+  .esc-info .lim{align-self:flex-start;font:700 11px "Courier Prime",monospace;background:#F2C46E;color:#2A1E05;padding:4px 10px;border-radius:99px}
+  .esc-info .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .esc-info form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .esc-info form .in{width:120px;font:300 28px Raleway,sans-serif;min-height:56px}
+  .esc-info ul{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;color:var(--soft);display:grid;gap:4px}
+  .esc-info ul b{font-weight:500;color:var(--ink)}
+  .esc-x{position:absolute;top:-6px;right:0;z-index:2}
+  .esc-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;appearance:none;border:0;cursor:pointer;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--ink);font-size:22px;box-shadow:var(--borde)}
+  .esc-nav:hover{background:rgba(255,255,255,.16)}
+  .esc-nav.izq{left:-58px}.esc-nav.der{right:-58px}
+  .esc-pts{grid-column:1/-1;display:flex;justify-content:center;gap:8px}
+  .esc-pts button{appearance:none;border:0;cursor:pointer;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.05);padding:4px;opacity:.5}
+  .esc-pts button[aria-current=true]{opacity:1;box-shadow:0 0 0 1.5px var(--k)}
+  .esc-pts img{width:100%;height:100%;object-fit:contain;filter:grayscale(1)}
+  .esc-pts button[aria-current=true] img{filter:none}
+  @media(max-width:1060px){.esc-nav.izq{left:0;top:30%}.esc-nav.der{right:0;top:30%}}
+  @media(max-width:700px){.esc-in{grid-template-columns:1fr;gap:6px}.esc-mod{width:min(300px,78vw);margin:0 auto}.esc-info{align-items:center;text-align:center}.esc-info .bts,.esc-info form{justify-content:center}.esc-nav{top:22%}.escena{place-items:start center;overflow:auto}}
   .ventas2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
   @media(max-width:780px){.ventas2{grid-template-columns:minmax(0,1fr)}}
   .vprod{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,24px);box-shadow:var(--borde),0 24px 50px -30px rgba(0,0,0,.8);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio)}
   .vprod .t{display:flex;align-items:center;gap:14px;margin-bottom:16px}
   .vprod .t h2{margin:0;font:300 26px Raleway,sans-serif}
   .vprod .mini3{display:flex}
-  .vprod .mini3 img{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 3px #0E181F}
-  .vprod .mini3 img+img{margin-left:-12px}
+  .vprod .mini3 img{width:52px;height:52px;object-fit:contain}
+  .vprod .mini3 img+img{margin-left:-14px}
   .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .caja{border-radius:14px;padding:14px 16px;background:var(--paper2)}
   .caja.web{background:var(--cel2)}
@@ -303,6 +333,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Inventario</h1></div>
   <p class="sec-t">Piezas</p>
   <div class="piezas" id="piezas"></div>
+  <div class="escena" id="escena" hidden role="dialog" aria-modal="true" aria-label="Pieza"></div>
   <p class="sec-t">En la página</p>
   <div class="ventas2" id="prods"></div>
   <div class="pub">
@@ -730,11 +761,11 @@ const plural = nom => nom === "Kit" ? "kits" : "álbumes";
 const quedan = nom => { const n = stockReal(nom); if (n < 0) return -n === 1 ? `1 ${nom === "Kit" ? "kit" : "álbum"} vendido antes de cargar la mercadería` : `${-n} ${plural(nom)} vendidos antes de cargar la mercadería`; return n === 1 ? `nos queda 1 ${nom === "Kit" ? "kit" : "álbum"}` : `nos quedan ${n} ${plural(nom)}`; };
 /* stock por pieza: el kit se arma con troqueladora + cinta + pinza; cada pedido usa una caja */
 const PIEZAS = [
-  {id:"Troqueladora", n:"Troqueladoras", img:"/f/t/troqueladora.webp", kit:true},
-  {id:"Cinta", n:"Cintas doble faz", img:"/f/t/cinta.webp", kit:true},
-  {id:"Pinza", n:"Pinzas", img:"/f/t/pinzas.webp", kit:true},
-  {id:"Álbum", n:"Nuestrarios", img:"/f/t/album.webp"},
-  {id:"Caja", n:"Cajas de packaging"}
+  {id:"Troqueladora", n:"Troqueladoras", img:"/panel/m/troqueladora.webp", c:"#8FD3E8", kit:true},
+  {id:"Cinta", n:"Cintas doble faz", img:"/panel/m/cinta.webp", c:"#5FB8C4", kit:true},
+  {id:"Pinza", n:"Pinzas", img:"/panel/m/pinza.webp", c:"#9ED8EA", kit:true},
+  {id:"Álbum", n:"Nuestrarios", img:"/panel/m/album.webp", c:"#C9D8E4"},
+  {id:"Caja", n:"Cajas de packaging", img:"/panel/m/caja.webp", c:"#E2B48C"}
 ];
 const vendidos = nom => S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
 const pedidosVend = () => new Set(S.ventas.map(v => v.pedido || v.id)).size;
@@ -1331,19 +1362,14 @@ function pintarInv(){
   const P = S.publico || {}, c = cfg();
   const kitN = stockReal("Kit"), limita = PIEZAS.filter(x => x.kit && stockPieza(x.id) === kitN && PIEZAS.filter(y=>y.kit).some(y => stockPieza(y.id) !== kitN));
   // piezas (se rearman siempre salvo que estés cargando un número)
-  if (!$("#piezas form:not([hidden]) input:focus")){
-    $("#piezas").innerHTML = PIEZAS.map(x => { const n = stockPieza(x.id), u = usadas(x.id);
-      return `<article class="pza" data-id="${esc(x.id)}">
-        <div class="ft">${x.img ? `<img src="${esc(x.img)}" alt="">` : CAJA_SVG}</div>
-        ${limita.some(l => l.id === x.id) ? '<span class="lim">Limita el kit</span>' : ""}
-        <h3>${esc(x.n)}</h3>
-        <div class="num${n < 0 ? " neg" : ""}">${n}</div>
-        <div class="u">${x.id === "Caja" ? "Usadas" : "Vendidas"}: ${u}</div>
-        <div class="bts"><button type="button" class="vol" data-mov="Ingreso">+ Llegó</button><button type="button" class="vol" data-mov="Conteo">Contar</button></div>
-        <form hidden><input class="in" type="number" min="0" step="1" inputmode="numeric" required><button class="btn">OK</button></form>
-      </article>`; }).join("");
-    $$("#piezas .pza").forEach(armarPieza);
-  }
+  $("#piezas").innerHTML = PIEZAS.map((x, i) => { const n = stockPieza(x.id), u = usadas(x.id);
+    return `<button type="button" class="pza" data-i="${i}" style="--k:${x.c}">
+      <span class="ft"><img src="${esc(x.img)}" alt=""></span>
+      ${limita.some(l => l.id === x.id) ? '<span class="lim">Limita el kit</span>' : ""}
+      <h3>${esc(x.n)}</h3><span class="num${n < 0 ? " neg" : ""}">${n}</span>
+      <span class="u">${x.id === "Caja" ? "Usadas" : "Vendidas"}: ${u}</span></button>`; }).join("");
+  $$("#piezas .pza").forEach(b => b.onclick = () => abrirPieza(+b.dataset.i, b.querySelector("img")));
+  if (!$("#escena").hidden) pintarEscena();
   if (!invSucio){
     const IMGS = {kit: PIEZAS.filter(x=>x.kit).map(x => `<img src="${esc(x.img)}" alt="">`).join(""), album: `<img src="${esc(PIEZAS[3].img)}" alt="">`};
     $("#prods").innerHTML = PRODS.map(([k,nom]) => `<article class="vprod prod" data-k="${k}" data-nom="${nom}">
@@ -1381,22 +1407,64 @@ function pintarInv(){
     else { const li = document.createElement("li"); li.innerHTML = html + "<span></span>"; ul.append(li); }
   });
 }
-function armarPieza(p){
-  const id = p.dataset.id, f = p.querySelector("form"), inp = f.querySelector("input"); let tipo = "";
-  p.querySelectorAll("[data-mov]").forEach(b => b.onclick = () => {
-    tipo = b.dataset.mov; f.hidden = false; p.querySelector(".bts").hidden = true;
-    inp.value = tipo === "Conteo" ? Math.max(0, stockPieza(id)) : ""; inp.placeholder = tipo === "Conteo" ? "Hay" : "Llegaron"; inp.focus(); inp.select();
-  });
-  inp.addEventListener("keydown", e => { if (e.key === "Escape"){ f.hidden = true; p.querySelector(".bts").hidden = false; } });
-  f.addEventListener("submit", async e => {
-    e.preventDefault(); const n = Math.round(+inp.value || 0);
-    const cantidad = tipo === "Conteo" ? n - stockPieza(id) : n;
-    if (!cantidad){ f.hidden = true; p.querySelector(".bts").hidden = false; return; }
-    inp.blur();
-    const ok = await guardar("movs", {fecha:hoyISO(), producto:id, tipo, cantidad, notas: tipo === "Conteo" ? `Contamos ${n}` : "", creado:new Date().toISOString()});
-    if (ok) toast(tipo === "Conteo" ? `${nomPieza(id)}: ${n}` : `${nomPieza(id)}: +${n}`);
-  });
+let escI = 0, escTipo = "";
+function abrirPieza(i, desde){
+  escI = i; escTipo = ""; const e = $("#escena"); e.hidden = false; pintarEscena();
+  document.body.style.overflow = "hidden";
+  // la pieza viaja desde su tarjeta al frente
+  const img = e.querySelector(".esc-mod img");
+  if (desde && img && !calma){ const a = desde.getBoundingClientRect(), b = img.getBoundingClientRect();
+    if (b.width) img.animate([{transform:`translate(${a.left + a.width/2 - b.left - b.width/2}px,${a.top + a.height/2 - b.top - b.height/2}px) scale(${a.width/b.width})`, filter:"grayscale(1)"}, {transform:"none", filter:"none"}], {duration:520, easing:"cubic-bezier(.2,.9,.2,1)"}); }
+  e.querySelector(".esc-x")?.focus();
 }
+function cerrarPieza(){ const e = $("#escena"); if (e.hidden) return; e.hidden = true; document.body.style.overflow = ""; $(`#piezas .pza[data-i="${escI}"]`)?.focus(); }
+function pintarEscena(){
+  const x = PIEZAS[escI], n = stockPieza(x.id), kitN = stockReal("Kit");
+  const lim = x.kit && n === kitN && PIEZAS.filter(y=>y.kit).some(y => stockPieza(y.id) !== kitN);
+  const movs = S.movs.filter(m => m.producto === x.id || (m.producto === "Kit" && x.kit)).sort(ordFecha).slice(0, 4);
+  const e = $("#escena"); e.style.setProperty("--k", x.c);
+  e.innerHTML = `<div class="esc-in">
+    <button type="button" class="vol esc-x">Cerrar ✕</button>
+    <button type="button" class="esc-nav izq" aria-label="Anterior">‹</button><button type="button" class="esc-nav der" aria-label="Siguiente">›</button>
+    <div class="esc-mod"><img src="${esc(x.img)}" alt="${esc(x.n)}"></div>
+    <div class="esc-info">
+      <span class="k">${x.kit ? "Pieza del kit" : x.id === "Caja" ? "Packaging" : "Producto"}</span>
+      <h2>${esc(x.n)}</h2>
+      ${lim ? '<span class="lim">Limita el kit</span>' : ""}
+      <p class="big${n < 0 ? " neg" : ""}">${n}</p>
+      <span class="u">${x.id === "Caja" ? "Usadas" : "Vendidas"}: ${usadas(x.id)}${x.kit ? ` · Kits posibles: ${kitN}` : ""}</span>
+      ${escTipo ? `<form><input class="in" type="number" min="0" step="1" inputmode="numeric" required placeholder="${escTipo === "Conteo" ? "Hay" : "Llegaron"}" value="${escTipo === "Conteo" ? Math.max(0, n) : ""}"><button class="btn">${escTipo === "Conteo" ? "Guardar recuento" : "Sumar"}</button><button type="button" class="mini" data-cancel>Cancelar</button></form>`
+        : `<div class="bts"><button type="button" class="btn" data-t="Ingreso">+ Llegó</button><button type="button" class="vol" data-t="Conteo">Contar</button></div>`}
+      ${movs.length ? `<ul>${movs.map(m => `<li>${esc(fmtF(m.fecha))} · <b>${+m.cantidad > 0 ? "+" : ""}${esc(m.cantidad)}</b> ${esc(({Ingreso:"llegó",Conteo:"recuento"})[m.tipo] || m.tipo)}</li>`).join("")}</ul>` : ""}
+    </div>
+    <div class="esc-pts">${PIEZAS.map((y, i) => `<button type="button" data-i="${i}" aria-label="${esc(y.n)}" aria-current="${i === escI}" style="--k:${y.c}"><img src="${esc(y.img)}" alt=""></button>`).join("")}</div>
+  </div>`;
+  e.querySelector(".esc-x").onclick = cerrarPieza;
+  e.querySelector(".izq").onclick = () => { escI = (escI + PIEZAS.length - 1) % PIEZAS.length; escTipo = ""; pintarEscena(); };
+  e.querySelector(".der").onclick = () => { escI = (escI + 1) % PIEZAS.length; escTipo = ""; pintarEscena(); };
+  e.querySelectorAll(".esc-pts button").forEach(b => b.onclick = () => { escI = +b.dataset.i; escTipo = ""; pintarEscena(); });
+  e.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { escTipo = b.dataset.t; pintarEscena(); const i = e.querySelector("form input"); i.focus(); i.select(); });
+  const f = e.querySelector("form");
+  if (f){
+    f.querySelector("[data-cancel]").onclick = () => { escTipo = ""; pintarEscena(); };
+    f.addEventListener("submit", async ev => {
+      ev.preventDefault(); const v = Math.round(+f.querySelector("input").value || 0), tipo = escTipo;
+      const cantidad = tipo === "Conteo" ? v - stockPieza(x.id) : v;
+      escTipo = "";
+      if (!cantidad){ pintarEscena(); return; }
+      const ok = await guardar("movs", {fecha:hoyISO(), producto:x.id, tipo, cantidad, notas: tipo === "Conteo" ? `Contamos ${v}` : "", creado:new Date().toISOString()});
+      if (ok) toast(tipo === "Conteo" ? `${x.n}: ${v}` : `${x.n}: +${v}`); else pintarEscena();
+    });
+  }
+}
+$("#escena").addEventListener("click", ev => { if (ev.target.id === "escena") cerrarPieza(); });
+document.addEventListener("keydown", ev => {
+  if ($("#escena").hidden) return;
+  if (ev.key === "Escape"){ if (escTipo){ escTipo = ""; pintarEscena(); } else cerrarPieza(); }
+  if (!escTipo && ev.key === "ArrowRight") $("#escena .der").click();
+  if (!escTipo && ev.key === "ArrowLeft") $("#escena .izq").click();
+});
+addEventListener("hashchange", () => { if (!$("#escena").hidden){ $("#escena").hidden = true; document.body.style.overflow = ""; } });
 $("#umbral").addEventListener("input", () => { invSucio = true; invPrev(); });
 function webVal(k){ const v = $(`.prod[data-k="${k}"] [data-web]`).value; return v === "" ? null : Math.max(0, Math.round(+v)); }
 function invPrev(){
