@@ -11,7 +11,7 @@
 import { getStore } from "@netlify/blobs";
 
 const PRODUCTOS = {
-  kit: { title: "Kit Nuestrario", env: "PRECIO_KIT" },
+  kit: { title: "Kit de scrapbooking", env: "PRECIO_KIT" },
   album: { title: "Nuestrario Personal Vol. 1", env: "PRECIO_ALBUM" },
 };
 const precioDe = (id) => {
@@ -64,7 +64,7 @@ export default async (req) => {
   const items = [];
   let total = 0;
   const combo = precioCombo(), pares = combo ? Math.min(cant.kit, cant.album) : 0;
-  if (pares){ total += combo * pares; items.push({ title: "Combo Kit + Nuestrario Personal", quantity: pares, unit_price: combo.toFixed(2), external_code: "combo" }); }
+  if (pares){ total += combo * pares; items.push({ title: "Combo Kit de scrapbooking + Nuestrario", quantity: pares, unit_price: combo.toFixed(2), external_code: "combo" }); }
   for (const id of Object.keys(PRODUCTOS)) {
     const cantidad = cant[id] - pares;
     if (cantidad <= 0) continue;

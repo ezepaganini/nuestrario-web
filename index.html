@@ -65,7 +65,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo-h.webp" alt="" width="44" height="20"><span>nuestrario</span></a>
-<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#album">El álbum</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#album">El Nuestrario</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
 <button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
 <a class="btn verde" href="#kit" data-act="buy">Comprar</a></nav>
 </div></header>
@@ -167,7 +167,10 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .pv{font-weight:500}
 .cuo b{font-weight:600}
 .cuo small{display:block;font-size:13px;color:var(--soft);margin-top:3px;font-weight:400}
-.ben li.cmb .gr b{font-weight:700}
+.ben li.cmb .cpz{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:3px}
+.ben li.cmb .cpz s{color:var(--soft);font-size:14px}
+.ben li.cmb .cpz b{font-size:19px;font-weight:600;color:var(--ink)}
+.ben li.cmb .cpz em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:2px 7px;border-radius:5px;letter-spacing:.02em}
 .cmbl{all:unset;cursor:pointer;color:var(--verde);color:var(--verde);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .cmbl:focus-visible{outline:2px solid var(--verde);outline-offset:2px;border-radius:2px}
 @media(max-width:760px){
@@ -196,9 +199,9 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="th"></div>
 </div>
 <div class="inf rise">
-<h2>Kit Nuestrario</h2>
+<h2>Kit de scrapbooking</h2>
 <p class="sub mono">Herramientas para crear tus estampas</p>
-<div class="price"><div class="pv" data-precio="kit">Precio a definir</div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li class="cmb" data-combo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/></svg><span><span class="gr">Kit + álbum por <b data-cprecio></b></span><small>Ahorrás <span data-cahorro></span> llevando los dos · <button type="button" class="cmbl" data-act="combo">Agregar los dos</button></small></span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
+<div class="price"><div class="pv" data-precio="kit">Precio a definir</div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li class="cmb" data-combo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/></svg><span><span class="gr">Combo Kit + Nuestrario</span><span class="cpz"><s data-cantes></s><b data-cprecio></b><em data-coff></em></span><small><button type="button" class="cmbl" data-act="combo">Agregar los dos</button></small></span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#kit" data-act="add" data-prod="kit" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 <button type="button" class="probar" id="probarBtn" data-nu-open aria-haspopup="dialog">Descubrí las estampas</button>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
@@ -215,9 +218,9 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <div class="th"></div>
 </div>
 <div class="inf rise">
-<h2>Nuestrario Personal</h2>
-<p class="sub mono">Vol. 1 · El álbum para tus estampas</p>
-<div class="price"><div class="pv" data-precio="album">Precio a definir</div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li class="cmb" data-combo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/></svg><span><span class="gr">Kit + álbum por <b data-cprecio></b></span><small>Ahorrás <span data-cahorro></span> llevando los dos · <button type="button" class="cmbl" data-act="combo">Agregar los dos</button></small></span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
+<h2>Nuestrario</h2>
+<p class="sub mono">Personal · Vol. 1 · Para guardar tus estampas</p>
+<div class="price"><div class="pv" data-precio="album">Precio a definir</div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li class="cmb" data-combo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/></svg><span><span class="gr">Combo Kit + Nuestrario</span><span class="cpz"><s data-cantes></s><b data-cprecio></b><em data-coff></em></span><small><button type="button" class="cmbl" data-act="combo">Agregar los dos</button></small></span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#album" data-act="add" data-prod="album" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
 
@@ -840,7 +843,7 @@ document.querySelectorAll('[data-q]').forEach(box=>{
 });
 
 /* ---------- carrito y pago ---------- */
-const PROD={kit:{nombre:'Kit Nuestrario',foto:'f/troqueladora.webp'},album:{nombre:'Nuestrario Vol. 1',foto:'f/album.webp'}};
+const PROD={kit:{nombre:'Kit de scrapbooking',foto:'f/troqueladora.webp'},album:{nombre:'Nuestrario Vol. 1',foto:'f/album.webp'}};
 const KEY='nuestrario-carrito';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const state=Object.assign({items:{},datos:{}},load());
@@ -867,7 +870,7 @@ function aplicarStock(st){
   });
   save();badge();
 }
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<b>Mismo precio en 3 cuotas</b> de '+fmt(Math.ceil(v/3))+'<small>sin interés con tarjeta de crédito</small>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cahorro]').textContent=fmt(k+a-c);li.hidden=false})}fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<b>Mismo precio en 3 cuotas</b> de '+fmt(Math.ceil(v/3))+'<small>sin interés con tarjeta de crédito</small>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cantes]').textContent=fmt(k+a);li.querySelector('[data-coff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';li.hidden=false})}fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
@@ -1168,7 +1171,7 @@ renderCart();
 <script>
 function fbarUpd(){const b=document.getElementById('fbar');if(!b||!window.__fbar)return;window.__fbar()}
 (()=>{const bar=document.getElementById('fbar');if(!bar)return;let cur=null,raf=0;
-const nombres={kit:'Kit Nuestrario',album:'Nuestrario Personal Vol. 1'};
+const nombres={kit:'Kit de scrapbooking',album:'Nuestrario · Vol. 1'};
 const calc=()=>{raf=0;let id=null;if(innerWidth<=760){for(const pid of ['kit','album']){const sec=document.getElementById(pid),row=sec&&sec.querySelector('.buyrow');if(!row)continue;const r=row.getBoundingClientRect(),q=sec.getBoundingClientRect();if(q.top<innerHeight*.5&&q.bottom>150)id=r.bottom<0?pid:null}}
  const pr=window.__precios&&window.__precios[id];if(id&&(!pr||window.__stock[id]===0))id=null;
  if(document.querySelector('dialog[open],.drawer.on'))id=null;

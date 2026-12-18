@@ -1,5 +1,5 @@
 // Mail de confirmación del pedido (lo usan el formulario de pedidos y el aviso de pago de Mercado Pago)
-export const PRODUCTOS = { kit: ["Kit Nuestrario", "PRECIO_KIT"], album: ["Nuestrario Personal Vol. 1", "PRECIO_ALBUM"] };
+export const PRODUCTOS = { kit: ["Kit de scrapbooking", "PRECIO_KIT"], album: ["Nuestrario Personal Vol. 1", "PRECIO_ALBUM"] };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
 // Combo kit + álbum: cada par sale al precio del combo
@@ -28,7 +28,7 @@ export async function mailPedido(d, { pagado = false } = {}) {
   const cant = {}, prec = {};
   for (const [id, [, env]] of Object.entries(PRODUCTOS)) { cant[id] = Math.min(9, Math.max(0, parseInt(d[id], 10) || 0)); prec[id] = Number(process.env[env] || 0); }
   const cb = comboDe(cant, prec);
-  if (cb.pares) { lineas.push(["Combo Kit + Nuestrario Personal", cb.pares, cb.precio * cb.pares]); total += cb.precio * cb.pares; }
+  if (cb.pares) { lineas.push(["Combo Kit de scrapbooking + Nuestrario", cb.pares, cb.precio * cb.pares]); total += cb.precio * cb.pares; }
   for (const [id, [titulo]] of Object.entries(PRODUCTOS)) {
     const q = cant[id] - cb.pares, p = prec[id];
     if (q > 0 && p > 0) { lineas.push([titulo, q, p * q]); total += p * q; }
