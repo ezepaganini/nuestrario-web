@@ -203,7 +203,7 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
   <h1 class="hola" id="hola">Hola</h1>
   <p class="hoy" id="hoyTxt"></p>
   <div class="tiles" id="tiles"></div>
-  <a class="mapa-l" href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Cómo funciona Nuestrario</b><small>El mapa de la marca: compras, mails, opiniones, stock y publicación</small></span><i>→</i></a>
+  <a class="mapa-l" href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Cómo está armada la marca: tienda, panel, mails, la página por dentro y redes</small></span><i>→</i></a>
 </section>
 
 <style>
@@ -486,47 +486,61 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 </section>
 <section class="view" id="v-mapa" hidden>
   <style>
-  #v-mapa .mp-cab{display:flex;align-items:center;gap:16px;margin:0 0 8px}
-  #v-mapa .mp-cab img{width:110px;height:auto;filter:invert(1) brightness(1.4);opacity:.9}
-  #v-mapa .mp-lead{color:var(--soft);margin:0 0 22px;max-width:70ch}
-  #v-mapa .ley{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 26px;font:12.5px "Courier Prime",monospace;color:var(--soft)}
+  #v-mapa .mp-lead{color:var(--soft);margin:-8px 0 18px;max-width:70ch}
+  #v-mapa .ley{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;font:12.5px "Courier Prime",monospace;color:var(--soft)}
   #v-mapa .ley span{display:inline-flex;align-items:center;gap:7px}
   #v-mapa .ley i{width:12px;height:12px;border-radius:4px;background:var(--k)}
-  #v-mapa .gen{overflow-x:auto;margin:0 -4px 8px;padding:4px}
-  #v-mapa .gen svg{display:block;width:100%;min-width:760px;height:auto}
-  #v-mapa .gen a{cursor:pointer}
-  #v-mapa .gen a:hover rect.nd{stroke-width:2.2}
-  #v-mapa .gen text{font-family:Raleway,sans-serif;fill:var(--ink)}
-  #v-mapa .fl{margin-top:20px}
-  #v-mapa .fl h2{display:flex;align-items:center;gap:10px}
-  #v-mapa .fl h2 b{font:700 12px "Courier Prime",monospace;background:var(--paper2);border-radius:8px;padding:3px 8px;color:var(--soft)}
-  #v-mapa .tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 34px;padding:6px 0 4px;counter-reset:paso}
-  #v-mapa .pz{counter-increment:paso;display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,.28);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 var(--k);text-decoration:none;color:var(--ink);position:relative}
-  #v-mapa a.pz:hover{background:rgba(255,255,255,.05)}
-  #v-mapa a.pz::after{content:"↗";position:absolute;top:10px;right:12px;font-size:13px;color:var(--soft)}
-  #v-mapa .pz::before{content:counter(paso);position:absolute;top:-9px;left:10px;font:700 10.5px/18px "Courier Prime",monospace;min-width:18px;height:18px;padding:0 5px;border-radius:99px;text-align:center;background:var(--k);color:#0A1218}
-  #v-mapa .fl2{position:absolute;display:none;left:-29px;top:50%;width:24px;height:24px;transform:translateY(-50%);color:var(--soft)}
-  #v-mapa .fl2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  @media(min-width:981px){#v-mapa .pz:not(:nth-child(4n+1)) .fl2{display:block}}
-  @media(min-width:601px) and (max-width:980px){#v-mapa .pz:nth-child(2n) .fl2{display:block}}
-  @media(max-width:600px){#v-mapa .pz:not(:first-child) .fl2{display:block;left:50%;top:-27px;transform:translateX(-50%) rotate(90deg)}}
-  #v-mapa .pz .h{display:flex;align-items:center;gap:10px}
-  #v-mapa .pz .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,transparent);overflow:hidden}
-  #v-mapa .pz .ic svg{width:19px;height:19px;fill:none;stroke:var(--k);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  #v-mapa .pz .ic img{width:100%;height:100%;object-fit:cover}
-  #v-mapa .pz b{font:500 15px/1.25 Raleway,sans-serif;padding-right:12px}
-  #v-mapa .pz small{display:block;font:11.5px "Courier Prime",monospace;color:var(--soft);margin-top:2px}
-  #v-mapa .pz .io{display:grid;gap:5px;font-size:13px;line-height:1.4;color:#C9D4D6;margin-top:auto}
-  #v-mapa .pz .io span{display:grid;grid-template-columns:52px 1fr;gap:6px}
-  #v-mapa .pz .io em{font:normal 700 10.5px "Courier Prime",monospace;letter-spacing:.06em;color:var(--soft);padding-top:2px}
-  @media(max-width:980px){#v-mapa .tira{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:600px){#v-mapa .tira{grid-template-columns:1fr;gap:30px}}
+  #v-mapa .acc2{display:flex;gap:8px;margin:0 0 14px}
+  #v-mapa .arbol{overflow-x:auto;padding:6px 2px 10px}
+  #v-mapa .arbol ul{list-style:none;margin:0;padding:0}
+  #v-mapa .nd{display:flex;align-items:center;gap:10px;min-width:0;background:rgba(0,0,0,.3);border-radius:12px;padding:9px 12px;box-shadow:inset 0 0 0 1px var(--line),inset 3px 0 0 var(--k);color:var(--ink);text-decoration:none;font:inherit;text-align:left;width:100%}
+  #v-mapa a.nd:hover,#v-mapa button.nd:hover{background:rgba(255,255,255,.06)}
+  #v-mapa button.nd{appearance:none;border:0;cursor:pointer}
+  #v-mapa .nd .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,transparent);overflow:hidden}
+  #v-mapa .nd .ic svg{width:17px;height:17px;fill:none;stroke:var(--k);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #v-mapa .nd .ic img{width:100%;height:100%;object-fit:cover}
+  #v-mapa .nd b{display:block;font:500 14.5px/1.25 Raleway,sans-serif}
+  #v-mapa .nd small{display:block;font-size:12.5px;line-height:1.35;color:var(--soft);margin-top:1px}
+  #v-mapa .nd .ex{margin-left:auto;padding-left:6px;color:var(--soft);font-size:12px;flex:none}
+  #v-mapa .nd .tg{margin-left:auto;flex:none;font:12px "Courier Prime",monospace;color:var(--soft)}
+  #v-mapa .raiz>.nd{background:rgba(124,207,173,.08);padding:14px 16px}
+  #v-mapa .raiz>.nd .ic{width:54px;height:54px;background:none}
+  #v-mapa .raiz>.nd .ic img{filter:invert(1) brightness(1.4);object-fit:contain}
+  #v-mapa .raiz>.nd b{font:400 20px Raleway,sans-serif;letter-spacing:.2em}
+  #v-mapa .arbol li.cerrado>ul{display:none!important}
+  /* compu: árbol de izquierda a derecha */
+  @media(min-width:861px){
+    #v-mapa .arbol>ul{display:flex}
+    #v-mapa .arbol li{display:flex;align-items:center;position:relative}
+    #v-mapa .arbol li>.nd{width:auto;flex:0 0 auto;max-width:250px}
+    #v-mapa .raiz>.nd{flex-direction:column;text-align:center;max-width:170px}
+    #v-mapa .raiz>.nd .ex{display:none}
+    #v-mapa .arbol li>ul{position:relative;margin-left:26px;display:flex;flex-direction:column}
+    #v-mapa .arbol li>ul::before{content:"";position:absolute;left:-26px;top:50%;width:26px;border-top:1.5px solid rgba(143,162,168,.45)}
+    #v-mapa .arbol li>ul>li{padding:5px 0 5px 26px}
+    #v-mapa .arbol li>ul>li::before{content:"";position:absolute;left:0;top:50%;width:26px;border-top:1.5px solid rgba(143,162,168,.45)}
+    #v-mapa .arbol li>ul>li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid rgba(143,162,168,.45)}
+    #v-mapa .arbol li>ul>li:first-child::after{top:50%}
+    #v-mapa .arbol li>ul>li:last-child::after{bottom:50%}
+    #v-mapa .arbol li>ul>li:only-child::after{display:none}
+    #v-mapa .n1>.nd{min-width:200px}
+    #v-mapa .n2>.nd{min-width:190px}
+  }
+  /* celu: árbol hacia abajo, con sangría */
+  @media(max-width:860px){
+    #v-mapa .arbol li>ul{margin-left:16px}
+    #v-mapa .arbol li>ul>li{position:relative;padding:5px 0 5px 20px}
+    #v-mapa .arbol li>ul>li::before{content:"";position:absolute;left:0;top:27px;width:16px;border-top:1.5px solid rgba(143,162,168,.45)}
+    #v-mapa .arbol li>ul>li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1.5px solid rgba(143,162,168,.45)}
+    #v-mapa .arbol li>ul>li:last-child::after{bottom:auto;height:27px}
+    #v-mapa .arbol li>ul{padding-top:4px}
+  }
   </style>
-  <div class="vh"><div class="mp-cab"><img src="/isotipo-h.webp" alt=""><h1>Cómo funciona Nuestrario</h1></div></div>
-  <p class="mp-lead">El mapa de la marca: qué hace cada parte, qué recibe y qué devuelve. Tocá cualquier cuadro con ↗ para abrir esa página o cuenta.</p>
+  <div class="vh"><h1>Árbol de Nuestrario</h1></div>
+  <p class="mp-lead">Cómo está armada la marca, de lo general a lo particular. Tocá una rama (+) para ver qué tiene adentro, y los cuadros con ↗ para ir a esa página o cuenta.</p>
   <div class="ley" id="mpLey"></div>
-  <div class="card"><div class="cab"><h2>Mapa general</h2></div><p class="sub">Todo gira alrededor de la tienda: entra gente, sale una compra, y el panel ordena el resto</p><div class="gen" id="mpGen"></div></div>
-  <div id="mpFlujos"></div>
+  <div class="acc2"><button type="button" class="vol" id="mpAbrir">Abrir todo</button><button type="button" class="vol" id="mpCerrar">Cerrar todo</button></div>
+  <div class="card arbol" id="mpArbol"></div>
 </section>
 <section class="view" id="v-ayuda" hidden>
   <style>
@@ -565,7 +579,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <label class="ay-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ayBus" type="search" placeholder="Buscá: transferencia, stock, precio, mail…" aria-label="Buscar en la ayuda" autocomplete="off"></label>
     <div class="ay-chips" role="group" aria-label="Temas"><button type="button" data-f="todo" aria-pressed="true">Todo</button><button type="button" data-f="ventas" aria-pressed="false">Ventas y pedidos</button><button type="button" data-f="stock" aria-pressed="false">Stock</button><button type="button" data-f="plata" aria-pressed="false">Plata y precios</button><button type="button" data-f="mails" aria-pressed="false">Mails</button><button type="button" data-f="web" aria-pressed="false">La página</button><button type="button" data-f="cuentas" aria-pressed="false">Cuentas y claves</button></div>
   </div>
-  <a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Ver el mapa de cómo funciona todo</b><small>Cada parte, qué recibe y qué devuelve</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de confirmada una compra, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Opiniones →</a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Cada gasto suma al mes. Lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Gastos <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Lo que entró, lo que salió y cuánto le toca a cada uno, mes a mes.</li></ol><a class="ay-go" href="#numeros">Ir a Números <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del álbum o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
+  <a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Ver el árbol de la marca</b><small>Cada parte y dónde se maneja</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de confirmada una compra, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Opiniones →</a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Cada gasto suma al mes. Lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Gastos <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Lo que entró, lo que salió y cuánto le toca a cada uno, mes a mes.</li></ol><a class="ay-go" href="#numeros">Ir a Números <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del álbum o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
   <p class="ay-vacio" id="ayVacio" hidden>No encontramos nada con esa palabra. Probá con otra o elegí “Todo”.</p>
   <div class="ay-cu"><h2>Tus cuentas</h2><p>Dónde vive cada cosa y con qué se entra. Las claves nunca van en chats, notas ni capturas.</p>
     <table><tr><th>Panel</th><td>nuestrario.com.ar/panel</td><td>Clave del panel</td></tr><tr><th>Netlify</th><td>La página y los créditos</td><td>nuestrario@gmail.com con contraseña</td></tr><tr><th>Gmail</th><td>Todos los mails de clientes</td><td>nuestrario@gmail.com</td></tr><tr><th>Mercado Pago</th><td>Cobros</td><td>Tu cuenta de Mercado Pago</td></tr><tr><th>Resend</th><td>Mails automáticos</td><td>nuestrario@gmail.com</td></tr><tr><th>ImprovMX</th><td>Reenvío de mails</td><td>ezepaganini1@gmail.com</td></tr><tr><th>Donweb</th><td>Dominio</td><td>Tu cuenta de Donweb</td></tr><tr><th>GitHub</th><td>Código de la página</td><td>ezepaganini</td></tr></table></div>
@@ -1529,119 +1543,80 @@ setInterval(async () => {
     if (escribiendo || !["menu","inicio"].includes(vista)){ Object.assign(S, datos(j)); pintarCampana(); } else cargar(j); }catch(e){}
 }, 60000);
 
-/* ---------- mapa de la marca (flujogramas) ---------- */
+/* ---------- árbol de la marca ---------- */
 (() => {
-  const K = {cliente:["#8FBCD0","Cliente"], pagina:["#7CCFAD","Página y tienda"], externo:["#F2C46E","Servicio externo"], panel:["#B9A7D6","Panel"], mail:["#FF8A70","Mail"]};
+  const K = {marca:["#E9EDEA","Marca"], pagina:["#7CCFAD","Tienda"], panel:["#B9A7D6","Panel"], mail:["#FF8A70","Mails"], externo:["#F2C46E","Servicios"], cliente:["#8FBCD0","Redes"]};
+  const S = p => `<svg viewBox="0 0 24 24">${p}</svg>`;
   const I = {
-    cliente:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
-    pagina:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
-    carrito:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
-    pago:'<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg>',
-    banco:'<svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>',
-    rayo:'<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
-    panel:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
-    mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    form:'<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>',
-    estrella:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg>',
-    reloj:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-    campana:'<svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
-    caja:'<svg viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>',
-    codigo:'<svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>',
-    nube:'<svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z"/></svg>',
-    globo:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg>',
-    ojo:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-    chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>'
+    tienda:S('<path d="M4 9h16l-1 11H5z"/><path d="M3 9l2-5h14l2 5M9 13h6"/>'), caja:S('<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'),
+    carrito:S('<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'), pago:S('<rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/>'),
+    banco:S('<path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'), estrella:S('<path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/>'),
+    chat:S('<path d="M4 5h16v11H10l-5 4v-4H4z"/>'), panel:S('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
+    ventas:S('<path d="M4 19h16M7 15l4-4 3 3 5-6"/>'), gasto:S('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'), precio:S('<path d="M13 3h8v8L11 21l-8-8z"/><circle cx="17" cy="7" r="1.5"/>'),
+    campana:S('<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>'), mail:S('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
+    rayo:S('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'), nube:S('<path d="M7 18h10a4 4 0 0 0 .5-8 6 6 0 0 0-11.4 1.5A3.3 3.3 0 0 0 7 18z"/>'), codigo:S('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),
+    globo:S('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/>'), ojo:S('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+    red:S('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 11 7.4-3.8M8.3 13l7.4 3.8"/>'), foto:S('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M17 7.5h.01"/>'),
+    tel:S('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/>'), video:S('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>')
   };
   const U = {tienda:"https://nuestrario.com.ar", ig:"https://www.instagram.com/nuestrario", mp:"https://www.mercadopago.com.ar/activities", netlify:"https://app.netlify.com",
     gh:"https://github.com/ezepaganini/nuestrario-web", resend:"https://resend.com/emails", gmail:"https://mail.google.com", improvmx:"https://app.improvmx.com", donweb:"https://donweb.com"};
-  const F = [
-    {n:"1", t:"Compra con Mercado Pago", s:"El camino más común: se confirma solo, sin que toques nada", p:[
-      {k:"cliente", i:"cliente", n:"Cliente", d:"Instagram, Google o un link", e:"Una publicación o búsqueda", o:"Entra a la tienda", h:U.ig},
-      {k:"pagina", img:"/f/t/troqueladora.webp", n:"Tienda", d:"nuestrario.com.ar", e:"Una visita", o:"Productos en el carrito", h:U.tienda},
-      {k:"pagina", i:"carrito", n:"Carrito y datos", d:"Combo, envío y dirección", e:"Productos y cantidades", o:"Pedido con código NU…"},
-      {k:"externo", i:"pago", n:"Mercado Pago", d:"Tarjeta, débito o cuotas", e:"El pedido y el total", o:"Pago acreditado", h:U.mp},
-      {k:"externo", i:"rayo", n:"Aviso automático", d:"/api/mp-webhook", e:"“Se pagó la orden”", o:"Pedido confirmado"},
-      {k:"panel", i:"panel", n:"Panel · Ventas", d:"Venta cargada sola, con comisión", e:"El pedido pagado", o:"Venta, stock y campanita", h:"#ventas"},
-      {k:"mail", i:"mail", n:"Mail “Confirmamos tu compra”", d:"Sale por Resend", e:"Pedido confirmado", o:"Mail al cliente", h:U.resend},
-      {k:"cliente", i:"caja", n:"Despacho", d:"Correo Argentino, 3 a 7 días", e:"El paquete", o:"Número de seguimiento al cliente"}]},
-    {n:"2", t:"Compra por transferencia", s:"Necesita que confirmes que llegó la plata", p:[
-      {k:"pagina", i:"carrito", n:"Carrito y datos", d:"Elige “Transferencia”", e:"Productos y dirección", o:"Pedido con código NU…", h:U.tienda},
-      {k:"externo", i:"form", n:"Formulario de Netlify", d:"Recibe el pedido", e:"Los datos del pedido", o:"Pedido guardado", h:U.netlify},
-      {k:"mail", i:"mail", n:"Mail con alias y CVU", d:"Sale por Resend", e:"El pedido", o:"Datos para transferir", h:U.resend},
-      {k:"cliente", i:"banco", n:"Cliente transfiere", d:"Alias nuestrario.arg", e:"Alias y CVU", o:"Responde el mail con el comprobante"},
-      {k:"mail", i:"mail", n:"hola@ en Gmail", d:"Llega el comprobante", e:"La respuesta del cliente", o:"Lo ves en Gmail", h:U.gmail},
-      {k:"panel", i:"panel", n:"Panel · Ventas", d:"Tocás “Cobrado”", e:"Pedido esperando el pago", o:"Venta cargada y stock actualizado", h:"#ventas"}]},
-    {n:"3", t:"Consultas", s:"Lo que escriben en “Consultanos” y los arrepentimientos", p:[
-      {k:"cliente", i:"cliente", n:"Visitante", d:"Formulario de Contacto", e:"Una duda", o:"Mensaje enviado", h:U.tienda+"/#contacto"},
-      {k:"externo", i:"form", n:"Formulario de Netlify", d:"Recibe el mensaje", e:"Nombre, mail y consulta", o:"Aviso", h:U.netlify},
-      {k:"panel", i:"campana", n:"Panel · Consultas", d:"Suena la campanita", e:"La consulta", o:"Queda guardada", h:"#consultas"},
-      {k:"mail", i:"mail", n:"hola@ → Gmail", d:"Reenvía ImprovMX", e:"La consulta", o:"Mail en nuestrario@gmail.com", h:U.improvmx},
-      {k:"mail", i:"chat", n:"Respondés como hola@", d:"Gmail envía por Resend", e:"Tu respuesta", o:"Mail al cliente", h:U.gmail}]},
-    {n:"4", t:"Opiniones", s:"Solo opina quien compró, con un link único por pedido", p:[
-      {k:"panel", i:"panel", n:"Compra confirmada", d:"Por Mercado Pago o “Cobrado”", e:"Pedido pagado", o:"Empieza a contar", h:"#ventas"},
-      {k:"externo", i:"reloj", n:"12 días después", d:"Revisión diaria al mediodía", e:"Pedidos confirmados", o:"Link firmado para opinar"},
-      {k:"mail", i:"mail", n:"Mail “¿Qué te pareció?”", d:"Sale por Resend", e:"El link", o:"Mail al cliente", h:U.resend},
-      {k:"pagina", i:"estrella", n:"Página para opinar", d:"nuestrario.com.ar/opinar", e:"Estrellas, comentario y nombre", o:"Opinión para revisar"},
-      {k:"panel", i:"campana", n:"Panel · Opiniones", d:"Campanita y mail a hola@", e:"La opinión", o:"Publicada, con tu respuesta", h:"#opiniones"},
-      {k:"pagina", img:"/f/t/album.webp", n:"Tienda · Opiniones", d:"Se ve desde 3 publicadas", e:"Opiniones publicadas", o:"Estrellas y comentarios", h:U.tienda+"/#opiniones"}]},
-    {n:"5", t:"Stock y precios", s:"Lo que la tienda muestra sale del panel y de Netlify", p:[
-      {k:"panel", i:"caja", n:"Panel · Inventario", d:"“+ Llegó mercadería”", e:"Lo que llega", o:"Stock real", h:"#inventario"},
-      {k:"panel", i:"ojo", n:"“Actualizar página”", d:"Elegís cuánto mostrar", e:"Stock real", o:"Stock visible en la tienda", h:"#inventario"},
-      {k:"externo", i:"nube", n:"Precios en Netlify", d:"PRECIO_KIT, PRECIO_ALBUM, PRECIO_COMBO", e:"Los precios que elijan", o:"Precio que se cobra", h:U.netlify},
-      {k:"pagina", img:"/f/t/troqueladora.webp", n:"Tienda", d:"Precio, cuotas, stock y combo", e:"Stock y precios", o:"Lo que ve el cliente", h:U.tienda}]},
-    {n:"6", t:"Cómo se cambia la página", s:"Cada publicación gasta 15 de los 1000 créditos del mes", p:[
-      {k:"cliente", i:"chat", n:"Le pedís un cambio a Claude", d:"En este chat", e:"Tu idea", o:"Cambio en el código"},
-      {k:"externo", i:"codigo", n:"GitHub · rama dev", d:"Prueba, gratis", e:"El cambio", o:"Versión de prueba", h:U.gh},
-      {k:"pagina", i:"ojo", n:"Vista previa en Claude", d:"La revisás vos", e:"Versión de prueba", o:"“Publicá”"},
-      {k:"externo", i:"codigo", n:"GitHub · rama main", d:"Lo que está en la web", e:"“Publicá”", o:"Nueva versión", h:U.gh},
-      {k:"externo", i:"nube", n:"Netlify publica", d:"15 créditos", e:"Nueva versión", o:"Página actualizada", h:U.netlify},
-      {k:"externo", i:"globo", n:"Dominio en DonWeb", d:"nuestrario.com.ar, vence 14/12/2027", e:"La dirección", o:"Apunta a Netlify", h:U.donweb}]}
-  ];
+  const T = {k:"marca", img:"/isotipo-h.webp", n:"nuestrario", d:"pequeñas cosas de la vida", h:U.tienda, c:[
+    {k:"pagina", i:"tienda", n:"Tienda", d:"nuestrario.com.ar", h:U.tienda, c:[
+      {k:"pagina", i:"caja", n:"Productos", c:[
+        {k:"pagina", img:"/f/t/troqueladora.webp", n:"Kit de scrapbooking", d:"Troqueladora, cinta y pinza", t:"$ 34.800", h:U.tienda+"/#kit"},
+        {k:"pagina", img:"/f/t/album.webp", n:"Nuestrario", d:"Personal · Vol. 1", t:"$ 13.500", h:U.tienda+"/#album"},
+        {k:"pagina", i:"caja", n:"Combo Kit + Nuestrario", d:"6% OFF", t:"$ 45.000"}]},
+      {k:"pagina", i:"carrito", n:"Compra", c:[
+        {k:"pagina", i:"carrito", n:"Carrito y datos de envío", d:"Envío gratis por Correo Argentino"},
+        {k:"externo", i:"pago", n:"Mercado Pago", d:"Se confirma solo", h:U.mp},
+        {k:"externo", i:"banco", n:"Transferencia", d:"Alias nuestrario.arg · confirmás vos"}]},
+      {k:"pagina", i:"estrella", n:"Opiniones", d:"Se ven desde 3 publicadas", h:U.tienda+"/#opiniones", c:[
+        {k:"pagina", i:"estrella", n:"Página para opinar", d:"Link único por mail, a los 12 días"}]},
+      {k:"pagina", i:"ojo", n:"Descubrí las estampas", d:"Las cinco estampas de ejemplo"},
+      {k:"pagina", i:"chat", n:"Contacto", d:"Formulario “Consultanos”", h:U.tienda+"/#contacto"}]},
+    {k:"panel", i:"panel", n:"Panel", d:"nuestrario.com.ar/panel", h:"#menu", c:[
+      {k:"panel", i:"ventas", n:"Ventas y pedidos", d:"Compras de la web y a mano", h:"#ventas"},
+      {k:"panel", i:"caja", n:"Inventario", d:"Stock real y lo que muestra la página", h:"#inventario"},
+      {k:"panel", i:"gasto", n:"Gastos y costos fijos", h:"#gastos"},
+      {k:"panel", i:"precio", n:"Números y precios", d:"Ganancia y precio sugerido", h:"#numeros"},
+      {k:"panel", i:"estrella", n:"Opiniones", d:"Publicar y responder", h:"#opiniones"},
+      {k:"panel", i:"chat", n:"Consultas", d:"Lo que llega por el formulario", h:"#consultas"},
+      {k:"panel", i:"campana", n:"Campanita", d:"Compras, opiniones y consultas nuevas"}]},
+    {k:"mail", i:"mail", n:"Mails", c:[
+      {k:"mail", i:"mail", n:"hola@nuestrario.com.ar", d:"Llega a nuestrario@gmail.com", h:U.gmail, c:[
+        {k:"externo", i:"rayo", n:"ImprovMX", d:"Reenvía lo que llega a hola@", h:U.improvmx}]},
+      {k:"mail", i:"rayo", n:"Mails automáticos", d:"Salen por Resend", h:U.resend, c:[
+        {k:"mail", i:"mail", n:"Confirmamos tu compra", d:"Cuando se acredita el pago"},
+        {k:"mail", i:"mail", n:"Datos para transferir", d:"Al elegir transferencia"},
+        {k:"mail", i:"mail", n:"¿Qué te pareció?", d:"12 días después de la compra"},
+        {k:"mail", i:"campana", n:"Avisos a hola@", d:"Consultas y opiniones nuevas"}]}]},
+    {k:"externo", i:"nube", n:"La página por dentro", d:"Dónde vive y cómo se cambia", c:[
+      {k:"externo", i:"nube", n:"Netlify", d:"La aloja · precios · 15 créditos por publicación", h:U.netlify},
+      {k:"externo", i:"codigo", n:"GitHub", d:"dev: prueba · main: la web", h:U.gh},
+      {k:"externo", i:"globo", n:"DonWeb", d:"Dominio, vence el 14/12/2027", h:U.donweb},
+      {k:"externo", i:"ojo", n:"Claude", d:"Cambios y vistas previas"}]},
+    {k:"cliente", i:"red", n:"Redes", d:"Por donde llega la gente", c:[
+      {k:"cliente", i:"foto", n:"Instagram", d:"@nuestrario", h:U.ig},
+      {k:"cliente", i:"video", n:"TikTok", d:"Pendiente"},
+      {k:"cliente", i:"tel", n:"WhatsApp", d:"Pendiente"}]}
+  ]};
   const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-  const FLE = '<span class="fl2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>';
-  const pieza = x => { const tag = x.h ? "a" : "div", ext = x.h && !x.h.startsWith("#");
-    return `<${tag} class="pz" role="listitem" style="--k:${K[x.k][0]}"${x.h ? ` href="${e(x.h)}"${ext ? ' target="_blank" rel="noopener"' : ""}` : ""}>${FLE}
-      <span class="h"><span class="ic">${x.img ? `<img src="${e(x.img)}" alt="" loading="lazy">` : I[x.i]}</span><span><b>${e(x.n)}</b><small>${e(x.d)}</small></span></span>
-      <span class="io"><span><em>ENTRA</em>${e(x.e)}</span><span><em>SALE</em>${e(x.o)}</span></span></${tag}>`; };
-  const ley = document.getElementById("mpLey"); if (!ley) return;
-  ley.innerHTML = Object.values(K).map(([c,n]) => `<span><i style="--k:${c}"></i>${n}</span>`).join("");
-  document.getElementById("mpFlujos").innerHTML = F.map(f => `<div class="card fl"><div class="cab"><h2><b>${f.n}</b>${e(f.t)}</h2></div><p class="sub">${e(f.s)}</p>
-    <div class="tira" role="list">${f.p.map(pieza).join("")}</div></div>`).join("");
-  // mapa general: la tienda al centro
-  const N = [
-    {id:"cli", x:110, y:300, k:"cliente", n:"Clientes", d:"Instagram · Google", h:U.ig},
-    {id:"tie", x:430, y:300, k:"pagina", n:"Tienda", d:"nuestrario.com.ar", h:U.tienda, img:"/f/t/troqueladora.webp"},
-    {id:"mp", x:430, y:110, k:"externo", n:"Mercado Pago", d:"cobra", h:U.mp},
-    {id:"pan", x:760, y:300, k:"panel", n:"Panel", d:"ventas · stock · opiniones", h:"#menu"},
-    {id:"mai", x:760, y:110, k:"mail", n:"Mails", d:"Resend · hola@ · Gmail", h:U.gmail},
-    {id:"net", x:430, y:500, k:"externo", n:"Netlify", d:"aloja la página", h:U.netlify},
-    {id:"git", x:760, y:500, k:"externo", n:"GitHub + Claude", d:"cambios y vista previa", h:U.gh},
-    {id:"dom", x:110, y:500, k:"externo", n:"DonWeb", d:"dominio", h:U.donweb}
-  ];
-  const A = [["cli","tie","visita y compra"],["tie","mp","paga"],["mp","pan","aviso de pago"],["tie","pan","pedidos y consultas"],["pan","mai","confirmación y avisos"],["pan","tie","stock y opiniones"],["git","net","publica"],["net","tie","sirve la página"],["dom","tie","dirección"]];
-  const P = Object.fromEntries(N.map(n => [n.id, n])), W = 200, H = 74;
-  const borde = (a, b) => { const dx = b.x - a.x, dy = b.y - a.y, t = Math.min(Math.abs(dx) ? (W/2+8)/Math.abs(dx) : 9, Math.abs(dy) ? (H/2+8)/Math.abs(dy) : 9); return [a.x + dx*t, a.y + dy*t]; };
-  let svg = `<svg viewBox="0 0 870 575" role="img" aria-label="Mapa general de Nuestrario"><defs><marker id="pt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#8FA2A8" stroke-width="1.6"/></marker></defs>`;
-  for (const [a, b, l] of A){
-    const pa = P[a], pb = P[b], par = A.some(([x,y]) => x === b && y === a), off = par ? (a < b ? -12 : 12) : 0;
-    const ox = pa.y === pb.y ? 0 : off, oy = pa.y === pb.y ? off : 0;
-    const [x1, y1] = borde(pa, pb), [x2, y2] = borde(pb, pa);
-    const mx = (x1+x2)/2 + ox, my = (y1+y2)/2 + oy;
-    svg += `<path d="M${x1+ox} ${y1+oy} L${x2+ox} ${y2+oy}" stroke="#8FA2A8" stroke-opacity=".55" stroke-width="1.4" fill="none" marker-end="url(#pt)"/>`;
-    svg += `<text x="${mx}" y="${my - 6}" text-anchor="middle" font-size="11.5" style="fill:#8FA2A8;paint-order:stroke;stroke:#0E181F;stroke-width:4px">${e(l)}</text>`;
-  }
-  // mails al cliente: por arriba, sin cruzar el resto
-  svg += `<path d="M${P.mai.x - W/2 + 30} ${P.mai.y - H/2 - 4} C ${P.mai.x - 120} 8, ${P.cli.x + 40} 8, ${P.cli.x} ${P.cli.y - H/2 - 10}" stroke="#FF8A70" stroke-opacity=".6" stroke-width="1.4" fill="none" stroke-dasharray="5 5" marker-end="url(#pt)"/>`;
-  svg += `<text x="${P.mp.x}" y="22" text-anchor="middle" font-size="11.5" style="fill:#FF8A70;paint-order:stroke;stroke:#0E181F;stroke-width:4px">mails al cliente: confirmación, transferencia y opiniones</text>`;
-  for (const n of N){
-    const c = K[n.k][0], x = n.x - W/2, y = n.y - H/2, ext = !n.h.startsWith("#");
-    svg += `<a href="${e(n.h)}"${ext ? ' target="_blank" rel="noopener"' : ""}><rect class="nd" x="${x}" y="${y}" width="${W}" height="${H}" rx="14" fill="#0E181F" stroke="${c}" stroke-opacity=".8" stroke-width="1.3"/>
-      <rect x="${x+14}" y="${y+19}" width="36" height="36" rx="10" fill="${c}" fill-opacity=".16"/>`;
-    svg += n.img ? `<image href="${e(n.img)}" x="${x+14}" y="${y+19}" width="36" height="36" clip-path="inset(0 round 10px)" preserveAspectRatio="xMidYMid slice"/>`
-      : `<g transform="translate(${x+21} ${y+26}) scale(.92)" style="fill:none;stroke:${c};stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round">${I[{cliente:"cliente",pagina:"pagina",externo:n.id==="mp"?"pago":n.id==="dom"?"globo":n.id==="git"?"codigo":"nube",panel:"panel",mail:"mail"}[n.k]].replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`;
-    svg += `<text x="${x+62}" y="${y+33}" font-size="16" font-weight="500">${e(n.n)}</text><text x="${x+62}" y="${y+52}" font-size="11.5" style="fill:#8FA2A8">${e(n.d)}</text></a>`;
-  }
-  document.getElementById("mpGen").innerHTML = svg + "</svg>";
+  const caja = (x, rama) => {
+    const ext = x.h && !x.h.startsWith("#"), tag = rama ? "button" : x.h ? "a" : "div";
+    const attrs = rama ? ` type="button" aria-expanded="true"` : x.h ? ` href="${e(x.h)}"${ext ? ' target="_blank" rel="noopener"' : ""}` : "";
+    return `<${tag} class="nd" style="--k:${K[x.k][0]}"${attrs}><span class="ic">${x.img ? `<img src="${e(x.img)}" alt="" loading="lazy">` : I[x.i]}</span><span><b>${e(x.n)}</b>${x.d ? `<small>${e(x.d)}</small>` : ""}</span>${x.t ? `<span class="tg">${e(x.t)}</span>` : ""}${rama ? `<span class="ex" aria-hidden="true">−</span>` : x.h ? `<span class="ex">↗</span>` : ""}</${tag}>`;
+  };
+  // las ramas se abren y cierran; su link queda en el primer hijo o en la hoja
+  const li = (x, n) => x.c ? `<li class="n${n}${n === 0 ? " raiz" : ""}">${n === 0 ? caja({...x}, false) : caja(x, true)}<ul>${x.c.map(c => li(c, n + 1)).join("")}</ul></li>` : `<li class="n${n}">${caja(x, false)}</li>`;
+  const box = document.getElementById("mpArbol"); if (!box) return;
+  document.getElementById("mpLey").innerHTML = Object.values(K).slice(1).map(([c,n]) => `<span><i style="--k:${c}"></i>${n}</span>`).join("");
+  box.innerHTML = `<ul>${li(T, 0)}</ul>`;
+  const toggle = (l, abrir) => { l.classList.toggle("cerrado", !abrir); const b = l.querySelector(":scope>button.nd"); if (b){ b.setAttribute("aria-expanded", abrir); b.querySelector(".ex").textContent = abrir ? "−" : "+"; } };
+  box.querySelectorAll("li.n1:has(>ul)").forEach(l => toggle(l, false)); // arranca cerrado: se ven las 5 ramas
+  box.addEventListener("click", ev => { const b = ev.target.closest("button.nd"); if (!b) return; const l = b.parentElement; toggle(l, l.classList.contains("cerrado")); });
+  document.getElementById("mpAbrir").onclick = () => box.querySelectorAll("li:has(>ul)").forEach(l => !l.classList.contains("raiz") && toggle(l, true));
+  document.getElementById("mpCerrar").onclick = () => box.querySelectorAll("li:has(>ul)").forEach(l => !l.classList.contains("raiz") && toggle(l, false));
 })();
 
 /* ---------- pedidos de la web ---------- */
