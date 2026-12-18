@@ -195,7 +195,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <section class="sheet prod" id="kit">
 <div class="wrap pd">
 <div class="gal rise" data-gal="kit">
-<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
+<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
 <div class="th"></div>
 </div>
 <div class="inf rise">
@@ -214,7 +214,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <section class="sheet prod" id="album">
 <div class="wrap pd">
 <div class="gal rise" data-gal="album">
-<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" src="f/album.webp" alt="Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
+<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/album.webp" alt="Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
 <div class="th"></div>
 </div>
 <div class="inf rise">
@@ -655,10 +655,12 @@ const $=s=>document.querySelector(s);
   const v=$('#hvid');
   if(v){
     const chico=innerWidth<760||(navigator.connection&&navigator.connection.saveData);
-    v.src='v/nuestrario-'+(chico?'480':'720')+'.mp4';
     const calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if(!calma&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)}
-    else if(!calma)v.play().catch(()=>{});
+    /* el video baja después de que cargó todo lo demás: el logo y los textos aparecen primero */
+    const arranca=()=>{v.src='v/nuestrario-'+(chico?'480':'720')+'.mp4';
+      if(!calma&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)}
+      else if(!calma)v.play().catch(()=>{})};
+    if(document.readyState==='complete')arranca();else addEventListener('load',arranca,{once:true});
   }
 }
 /* ---------- franja de relieves: video liviano, solo cuando se ve ---------- */
@@ -827,7 +829,7 @@ const FOTOS={
 document.querySelectorAll('[data-gal]').forEach(g=>{
   const fotos=FOTOS[g.dataset.gal],mi=g.querySelector('.mi'),th=g.querySelector('.th');let cur=0;
   g.dataset.n=fotos.length;
-  th.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0]+'" alt="" loading="lazy"></button>').join('');
+  th.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0].replace('f/','f/t/')+'" alt="" loading="lazy" decoding="async"></button>').join('');
   const show=i=>{cur=(i+fotos.length)%fotos.length;mi.style.opacity=0;setTimeout(()=>{mi.src=fotos[cur][0];mi.alt=fotos[cur][1];mi.style.opacity=1},calm?0:220);[...th.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
   th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...th.children].indexOf(b))});
   g.querySelector('.pv').addEventListener('click',()=>show(cur-1));g.querySelector('.nx').addEventListener('click',()=>show(cur+1));
@@ -1051,8 +1053,6 @@ const doAction=b=>{
   else if(h&&h!=='#'){if(b.target==='_blank')window.open(h,'_blank','noopener');else location.href=h}
 };
 /* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
-const TQ={src:'f/troqueladora-frente.webp',w:580,h:1130,vx:193,vy:194,vw:193,vh:225};
-const troqImg=new Image();troqImg.src=TQ.src;
 /* ---------- soniditos (Web Audio, sin archivos) ---------- */
 const SND=(()=>{
   let ctx,out,nb;
