@@ -255,32 +255,56 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 
 <section class="view" id="v-inventario" hidden>
   <style>
-  .prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  @media(max-width:780px){.prods{grid-template-columns:minmax(0,1fr)}}
-  .prod{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,26px);box-shadow:0 1px 2px var(--lo),0 16px 30px -22px var(--lo)}
-  .prod h2{margin:0 0 16px;font:300 26px Raleway,sans-serif}
+  .piezas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  @media(max-width:980px){.piezas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:560px){.piezas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pza{background:var(--paper);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--borde),0 18px 36px -26px rgba(0,0,0,.8);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);position:relative}
+  .pza .ft{aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.06);display:grid;place-items:center}
+  .pza .ft img{width:100%;height:100%;object-fit:cover}
+  .pza .ft svg{width:44%;height:auto;fill:none;stroke:#F2C46E;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .pza h3{margin:2px 0 0;font:500 14.5px/1.25 Raleway,sans-serif}
+  .pza .num{font:200 40px/1 Raleway,sans-serif;font-variant-numeric:tabular-nums}
+  .pza .num.neg{color:var(--bad)}
+  .pza .u{font:12px "Courier Prime",monospace;color:var(--soft)}
+  .pza .lim{position:absolute;top:22px;left:22px;font:700 10.5px "Courier Prime",monospace;background:#F2C46E;color:#2A1E05;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:3px 8px;border-radius:99px}
+  .pza .bts{display:flex;gap:6px;margin-top:auto}
+  .pza .bts button{flex:1;min-height:38px;padding:6px 8px;font-size:12px}
+  .pza form{display:flex;gap:6px;flex-wrap:wrap}
+  .pza form .in{flex:1 1 70px;min-height:40px;width:70px}
+  .pza form .btn{min-height:40px;padding:8px 12px}
+  .ventas2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+  @media(max-width:780px){.ventas2{grid-template-columns:minmax(0,1fr)}}
+  .vprod{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,24px);box-shadow:var(--borde),0 24px 50px -30px rgba(0,0,0,.8);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio)}
+  .vprod .t{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .vprod .t h2{margin:0;font:300 26px Raleway,sans-serif}
+  .vprod .mini3{display:flex}
+  .vprod .mini3 img{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 3px #0E181F}
+  .vprod .mini3 img+img{margin-left:-12px}
   .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .caja{border-radius:14px;padding:14px 16px;background:var(--paper2)}
   .caja.web{background:var(--cel2)}
   .caja .k{font:12px "Courier Prime",monospace;color:var(--soft)}
   .caja .big{font-size:clamp(40px,6vw,56px);margin-top:6px}
+  .caja small{display:block;font:12px "Courier Prime",monospace;color:var(--soft);margin-top:6px}
   .caja input{margin-top:6px;font:300 clamp(30px,5vw,42px)/1 Raleway,sans-serif;min-height:60px;text-align:left;background:var(--paper)}
   .muestra{margin:14px 0 0;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .chip{font:13px "Courier Prime",monospace;padding:5px 12px;border-radius:99px;background:var(--paper2)}
   .chip.poco{background:var(--miel);color:var(--miel2)}
   .alerta{margin:12px 0 0;font-size:14px;color:var(--bad)}
-  .mov{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  .movf{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-  .movf .in{width:110px}
   .pub{position:sticky;bottom:12px;margin-top:20px;background:rgba(9,16,21,.86);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);color:var(--ink);border-radius:18px;padding:16px clamp(16px,3vw,24px);display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;box-shadow:0 18px 40px -18px rgba(30,45,45,.55)}
   .pub p{margin:0;flex:1 1 260px;font-size:15px}
   .pub small{display:block;font:12px "Courier Prime",monospace;opacity:.75;margin-top:2px}
   .pub label{display:flex;align-items:center;gap:8px;font:13px "Courier Prime",monospace}
   .pub .in{width:70px;min-height:42px;background:rgba(255,255,255,.12);color:inherit;box-shadow:none;text-align:center}
   .pub .btn{background:var(--ink);color:var(--on-ink)}
+  @media(max-width:700px){.pub{position:static}}
+  .sec-t{margin:26px 0 12px;font:500 13px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
   </style>
   <div class="vh"><h1>Inventario</h1></div>
-  <div class="prods" id="prods"></div>
+  <p class="sec-t">Piezas</p>
+  <div class="piezas" id="piezas"></div>
+  <p class="sec-t">En la página</p>
+  <div class="ventas2" id="prods"></div>
   <div class="pub">
     <p id="pubTxt">—</p>
     <label>Aviso de “últimas unidades” con <input class="in" id="umbral" type="number" min="0" max="999" inputmode="numeric"></label>
@@ -704,7 +728,22 @@ const fijosAct = () => S.fijos.filter(f => f.estado === "Activo");
 const totFijos = () => fijosAct().reduce((a,f)=>a+porMes(f),0);
 const plural = nom => nom === "Kit" ? "kits" : "álbumes";
 const quedan = nom => { const n = stockReal(nom); if (n < 0) return -n === 1 ? `1 ${nom === "Kit" ? "kit" : "álbum"} vendido antes de cargar la mercadería` : `${-n} ${plural(nom)} vendidos antes de cargar la mercadería`; return n === 1 ? `nos queda 1 ${nom === "Kit" ? "kit" : "álbum"}` : `nos quedan ${n} ${plural(nom)}`; };
-const stockReal = nom => S.movs.filter(m=>m.producto===nom).reduce((a,m)=>a+(+m.cantidad||0),0) - S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
+/* stock por pieza: el kit se arma con troqueladora + cinta + pinza; cada pedido usa una caja */
+const PIEZAS = [
+  {id:"Troqueladora", n:"Troqueladoras", img:"/f/t/troqueladora.webp", kit:true},
+  {id:"Cinta", n:"Cintas doble faz", img:"/f/t/cinta.webp", kit:true},
+  {id:"Pinza", n:"Pinzas", img:"/f/t/pinzas.webp", kit:true},
+  {id:"Álbum", n:"Nuestrarios", img:"/f/t/album.webp"},
+  {id:"Caja", n:"Cajas de packaging"}
+];
+const vendidos = nom => S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
+const pedidosVend = () => new Set(S.ventas.map(v => v.pedido || v.id)).size;
+const usadas = id => id === "Caja" ? pedidosVend() : id === "Álbum" ? vendidos("Álbum") : PIEZAS.find(x=>x.id===id)?.kit ? vendidos("Kit") : 0;
+// lo que entró de cada pieza (los movimientos viejos de "Kit" cuentan como un juego completo)
+const entro = id => S.movs.filter(m => m.producto === id || (m.producto === "Kit" && PIEZAS.find(x=>x.id===id)?.kit)).reduce((a,m)=>a+(+m.cantidad||0),0);
+const stockPieza = id => entro(id) - usadas(id);
+const stockReal = nom => nom === "Kit" ? Math.min(...PIEZAS.filter(x=>x.kit).map(x=>stockPieza(x.id))) : stockPieza(nom);
+const hayMovs = nom => S.movs.some(m => nom === "Kit" ? (m.producto === "Kit" || PIEZAS.some(x=>x.kit && x.id===m.producto)) : m.producto === nom);
 const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
 
 function pintar(){
@@ -722,10 +761,10 @@ function pintarInicio(){
   $("#hoyTxt").textContent = `Hoy es ${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}.`;
   const cur = ahora().getFullYear()*12 + ahora().getMonth(), R = resumen(cur), P = S.publico || {};
   const prox = fijosAct().filter(f=>f.proximo && +f.monto).sort((a,b)=>a.proximo<b.proximo?-1:1)[0];
-  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && S.movs.some(m => m.producto === nom) && P[k] > Math.max(0, stockReal(nom)));
+  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && hayMovs(nom) && P[k] > Math.max(0, stockReal(nom)));
   const kitN = S.listo ? stockReal("Kit") : 0, albN = S.listo ? stockReal("Álbum") : 0, prK = +cfg().precios?.["Kit"] || 0;
   const grande = S.listo ? {
-    inventario: `${kitN}<small>kits</small> ${albN}<small>álbumes</small>`,
+    inventario: `${kitN}<small>kits</small> ${albN}<small>nuestrarios</small>`,
     ventas: `${R.v.length}<small>${R.v.length===1?"venta":"ventas"}</small>`,
     gastos: pesos(R.gv+R.gf),
     fijos: `${pesos(totFijos())}<small>/mes</small>`,
@@ -1286,50 +1325,76 @@ function dibujar(t, dt, now){
 
 /* ---------- inventario ---------- */
 let invSucio = false;
+const CAJA_SVG = '<svg viewBox="0 0 64 64"><path d="M8 22 32 10l24 12v22L32 56 8 44Z"/><path d="M8 22l24 12 24-12M32 34v22"/><path d="M20 16l24 12v8"/></svg>';
+const nomPieza = id => PIEZAS.find(x=>x.id===id)?.n || (id === "Kit" ? "Kit completo" : id);
 function pintarInv(){
   const P = S.publico || {}, c = cfg();
+  const kitN = stockReal("Kit"), limita = PIEZAS.filter(x => x.kit && stockPieza(x.id) === kitN && PIEZAS.filter(y=>y.kit).some(y => stockPieza(y.id) !== kitN));
+  // piezas (se rearman siempre salvo que estés cargando un número)
+  if (!$("#piezas form:not([hidden]) input:focus")){
+    $("#piezas").innerHTML = PIEZAS.map(x => { const n = stockPieza(x.id), u = usadas(x.id);
+      return `<article class="pza" data-id="${esc(x.id)}">
+        <div class="ft">${x.img ? `<img src="${esc(x.img)}" alt="">` : CAJA_SVG}</div>
+        ${limita.some(l => l.id === x.id) ? '<span class="lim">Limita el kit</span>' : ""}
+        <h3>${esc(x.n)}</h3>
+        <div class="num${n < 0 ? " neg" : ""}">${n}</div>
+        <div class="u">${x.id === "Caja" ? "Usadas" : "Vendidas"}: ${u}</div>
+        <div class="bts"><button type="button" class="vol" data-mov="Ingreso">+ Llegó</button><button type="button" class="vol" data-mov="Conteo">Contar</button></div>
+        <form hidden><input class="in" type="number" min="0" step="1" inputmode="numeric" required><button class="btn">OK</button></form>
+      </article>`; }).join("");
+    $$("#piezas .pza").forEach(armarPieza);
+  }
   if (!invSucio){
-    $("#prods").innerHTML = PRODS.map(([k,nom]) => `<article class="prod" data-k="${k}" data-nom="${nom}">
-      <h2>${nom}</h2>
+    const IMGS = {kit: PIEZAS.filter(x=>x.kit).map(x => `<img src="${esc(x.img)}" alt="">`).join(""), album: `<img src="${esc(PIEZAS[3].img)}" alt="">`};
+    $("#prods").innerHTML = PRODS.map(([k,nom]) => `<article class="vprod prod" data-k="${k}" data-nom="${nom}">
+      <div class="t"><span class="mini3">${IMGS[k]}</span><h2>${k === "kit" ? "Kit de scrapbooking" : "Nuestrario"}</h2></div>
       <div class="dos">
-        <div class="caja"><div class="k">Tenemos</div><p class="big" data-real>0</p></div>
+        <div class="caja"><div class="k">${k === "kit" ? "Se pueden armar" : "Tenemos"}</div><p class="big" data-real>0</p><small data-det></small></div>
         <label class="caja web"><div class="k">En la página</div><input class="in" type="number" min="0" max="99999" inputmode="numeric" placeholder="—" data-web></label>
       </div>
-      <p class="muestra"><span class="fe">En la página dice:</span><span class="chip" data-chip></span><button type="button" class="vol igual" data-igual>Igualar a lo que tenemos</button></p>
+      <p class="muestra"><span class="chip" data-chip></span><button type="button" class="vol igual" data-igual>Igualar</button></p>
       <p class="alerta" data-alerta hidden></p>
-      <div class="mov"><button type="button" class="vol" data-mov="Ingreso">+ Llegó mercadería</button><button type="button" class="vol" data-mov="Conteo">Contamos de nuevo</button></div>
-      <form class="movf" data-movf hidden><input class="in" type="number" min="0" step="1" inputmode="numeric" required><button class="btn">Guardar</button><button type="button" class="mini" data-cerrar>Cancelar</button></form>
     </article>`).join("");
-    PRODS.forEach(([k]) => { const i = $(`.prod[data-k="${k}"] [data-web]`); i.value = P[k] ?? ""; });
+    PRODS.forEach(([k]) => { $(`.prod[data-k="${k}"] [data-web]`).value = P[k] ?? ""; });
     $("#umbral").value = c.umbral;
-    $$(".prod").forEach(armarProd);
+    $$(".prod").forEach(p => {
+      const nom = p.dataset.nom;
+      p.querySelector("[data-web]").addEventListener("input", () => { invSucio = true; invPrev(); });
+      p.querySelector("[data-igual]").onclick = () => { p.querySelector("[data-web]").value = Math.max(0, stockReal(nom)); invSucio = true; invPrev(); };
+    });
   }
-  $$(".prod").forEach(p => { p.querySelector("[data-real]").textContent = stockReal(p.dataset.nom); });
+  $$(".prod").forEach(p => {
+    p.querySelector("[data-real]").textContent = stockReal(p.dataset.nom);
+    const det = p.querySelector("[data-det]");
+    if (p.dataset.k === "kit") det.textContent = limita.length ? `Limita: ${limita.map(x => x.n.toLowerCase()).join(" y ")}` : "";
+    const cj = stockPieza("Caja");
+    if (hayMovs("Caja") && cj < Math.max(0, stockReal(p.dataset.nom))) det.textContent += (det.textContent ? " · " : "") + `Cajas: ${cj}`;
+  });
   invPrev();
-  const L = [...S.movs.map(m => ({...m, k:"m"})), ...S.ventas.map(v => ({...v, k:"v", tipo:"Venta", cantidad:-(+v.cantidad||0)}))].sort(ordFecha).slice(0, 20);
+  const L = [...S.movs.map(m => ({...m, k:"m"})), ...S.ventas.map(v => ({...v, k:"v", tipo:"Venta", cantidad:-(+v.cantidad||0)}))].sort(ordFecha).slice(0, 25);
   const ul = $("#movLista");
-  ul.innerHTML = L.length ? "" : '<li class="vacio">Todavía no hay movimientos.</li>';
+  ul.innerHTML = L.length ? "" : '<li class="vacio">Sin movimientos.</li>';
   L.forEach(x => {
-    const html = `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(x.producto)} · ${esc(({Ingreso:"llegó mercadería",Conteo:"recuento",Venta:"venta"})[x.tipo] || x.tipo)}</div><div class="d">${esc(x.notas || (x.k==="v" ? x.medio : ""))}</div></div><div class="m mono">${x.cantidad>0?"+":""}${esc(x.cantidad)}</div>`;
+    const prod = x.k === "v" ? (x.producto === "Álbum" ? "Nuestrario" : "Kit") : nomPieza(x.producto);
+    const html = `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(prod)} · ${esc(({Ingreso:"llegó",Conteo:"recuento",Venta:"venta"})[x.tipo] || x.tipo)}</div><div class="d">${esc(x.notas || (x.k==="v" ? x.medio : ""))}</div></div><div class="m mono">${x.cantidad>0?"+":""}${esc(x.cantidad)}</div>`;
     if (x.k === "m") fila(ul, html, null, () => borrar("movs", x.id).then(ok => ok && toast("Movimiento borrado")));
     else { const li = document.createElement("li"); li.innerHTML = html + "<span></span>"; ul.append(li); }
   });
 }
-function armarProd(p){
-  const nom = p.dataset.nom, f = p.querySelector("[data-movf]"), inp = f.querySelector("input"); let tipo = "";
-  p.querySelector("[data-web]").addEventListener("input", () => { invSucio = true; invPrev(); });
-  p.querySelector("[data-igual]").onclick = () => { p.querySelector("[data-web]").value = Math.max(0, stockReal(nom)); invSucio = true; invPrev(); };
+function armarPieza(p){
+  const id = p.dataset.id, f = p.querySelector("form"), inp = f.querySelector("input"); let tipo = "";
   p.querySelectorAll("[data-mov]").forEach(b => b.onclick = () => {
-    tipo = b.dataset.mov; f.hidden = false; inp.value = tipo === "Conteo" ? Math.max(0, stockReal(nom)) : "";
-    inp.placeholder = tipo === "Conteo" ? "¿Cuántos hay?" : "¿Cuántos llegaron?"; inp.focus();
+    tipo = b.dataset.mov; f.hidden = false; p.querySelector(".bts").hidden = true;
+    inp.value = tipo === "Conteo" ? Math.max(0, stockPieza(id)) : ""; inp.placeholder = tipo === "Conteo" ? "Hay" : "Llegaron"; inp.focus(); inp.select();
   });
-  f.querySelector("[data-cerrar]").onclick = () => { f.hidden = true; };
+  inp.addEventListener("keydown", e => { if (e.key === "Escape"){ f.hidden = true; p.querySelector(".bts").hidden = false; } });
   f.addEventListener("submit", async e => {
     e.preventDefault(); const n = Math.round(+inp.value || 0);
-    const cantidad = tipo === "Conteo" ? n - stockReal(nom) : n;
-    if (!cantidad){ f.hidden = true; return; }
-    const ok = await guardar("movs", {fecha:hoyISO(), producto:nom, tipo, cantidad, notas: tipo === "Conteo" ? `Contamos ${n}` : "", creado:new Date().toISOString()});
-    if (ok){ f.hidden = true; toast(tipo === "Conteo" ? `${nom}: ahora tenemos ${n}` : `${nom}: sumamos ${n}`); }
+    const cantidad = tipo === "Conteo" ? n - stockPieza(id) : n;
+    if (!cantidad){ f.hidden = true; p.querySelector(".bts").hidden = false; return; }
+    inp.blur();
+    const ok = await guardar("movs", {fecha:hoyISO(), producto:id, tipo, cantidad, notas: tipo === "Conteo" ? `Contamos ${n}` : "", creado:new Date().toISOString()});
+    if (ok) toast(tipo === "Conteo" ? `${nomPieza(id)}: ${n}` : `${nomPieza(id)}: +${n}`);
   });
 }
 $("#umbral").addEventListener("input", () => { invSucio = true; invPrev(); });
@@ -1346,7 +1411,7 @@ function invPrev(){
   const cambio = PRODS.some(([k]) => webVal(k) !== (P[k] ?? null)) || u !== (P.umbral ?? cfg().umbral);
   $("#publicar").disabled = !cambio;
   $("#pubTxt").innerHTML = (cambio ? "Hay cambios que todavía no se ven en la página." : "La página está al día.") +
-    `<small>Ahora dice: ${PRODS.map(([k,nom]) => `${nom}: ${esc(textoWeb(P[k], P.umbral ?? cfg().umbral))}`).join(" · ")}${P.fecha ? " · actualizada " + esc(new Date(P.fecha).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})) : ""}</small>`;
+    `<small>Ahora dice: ${PRODS.map(([k,nom]) => `${nom === "Álbum" ? "Nuestrario" : nom}: ${esc(textoWeb(P[k], P.umbral ?? cfg().umbral))}`).join(" · ")}${P.fecha ? " · actualizada " + esc(new Date(P.fecha).toLocaleString("es-AR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})) : ""}</small>`;
 }
 $("#publicar").onclick = async () => {
   const b = $("#publicar"); b.disabled = true; b.textContent = "Actualizando…";
