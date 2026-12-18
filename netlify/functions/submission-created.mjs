@@ -39,13 +39,23 @@ async function aviso(payload){
   const d = payload.data || {};
   if (d.bot) return new Response("bot");
   const key = process.env.RESEND_API_KEY, para = process.env.MAIL_REPLY_TO;
-  if (!key || !process.env.MAIL_FROM || !para) return new Response("mail apagado");
   const email = String(d.email || "").trim().slice(0, 254);
   const t = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, n);
   const arr = payload.form_name === "arrepentimiento";
   const campos = arr
     ? [["Código", t(d.codigo, 30)], ["Nombre", t(d.nombre, 80)], ["Mail", email], ["Teléfono", t(d.telefono, 40)], ["Pedido", t(d.pedido, 30)], ["Fecha de compra", t(d.fecha, 12)], ["Motivo", t(d.motivo, 2000)]]
     : [["Nombre", t(d.nombre, 80)], ["Mail", email], ["Consulta", t(d.mensaje, 2000)]];
+  // queda también en el panel (campanita), por si el mail se pierde
+  try {
+    const st = getStore({ name: "panel", consistency: "strong" });
+    const m = (await st.get("consultas", { type: "json" })) || {};
+    const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    m[id] = { tipo: arr ? "arrepentimiento" : "consulta", nombre: t(d.nombre, 80), email, texto: t(arr ? d.motivo : d.mensaje, 1500), codigo: arr ? t(d.codigo, 30) : "", creado: new Date().toISOString() };
+    const ids = Object.keys(m).sort((a, b) => (m[a].creado < m[b].creado ? 1 : -1));
+    for (const k of ids.slice(150)) delete m[k];
+    await st.setJSON("consultas", m);
+  } catch (e) { console.error("consulta al panel", e); }
+  if (!key || !process.env.MAIL_FROM || !para) return new Response("mail apagado");
   const text = campos.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#172826">${campos.filter(([, v]) => v).map(([k, v]) =>
     `<p style="margin:0 0 10px"><b>${esc(k)}</b><br>${esc(v).replace(/\n/g, "<br>")}</p>`).join("")}</div>`;

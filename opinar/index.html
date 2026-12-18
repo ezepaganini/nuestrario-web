@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu opinión · Nuestrario</title>
+<meta name="theme-color" content="#172826">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Raleway:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#EEF2F2,#172826);--paper:light-dark(#FFFFFF,#1D302E);--ink:light-dark(#4F5F5F,#F1F4F2);--fuerte:light-dark(#172826,#FFFFFF);--soft:light-dark(#6F7E7E,#A3B6B3);--line:light-dark(#E3E9E8,rgba(255,255,255,.1));--verde:light-dark(#1F8A57,#7CD3A8);--campo:light-dark(#F4F7F6,#142422);--estrella:#E2A93B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Raleway,sans-serif;min-height:100svh;display:flex;flex-direction:column}
+header{background:#172826;padding:26px 20px 22px;text-align:center}
+header a{color:#fff;text-decoration:none;font:300 22px Raleway,sans-serif;letter-spacing:.42em;padding-left:.42em}
+main{flex:1;display:grid;place-items:start center;padding:clamp(24px,6vw,56px) 16px 60px}
+.hoja{width:min(560px,100%);background:var(--paper);border-radius:20px;padding:clamp(24px,5vw,40px);box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 50px -30px rgba(23,40,38,.35)}
+h1{margin:0 0 8px;font:300 clamp(28px,6vw,36px)/1.15 Raleway,sans-serif;color:var(--fuerte)}
+.sub{margin:0 0 26px;color:var(--soft)}
+.est{display:flex;gap:6px;margin:0 0 6px;border:0;padding:0}
+.est legend{font:500 15px Raleway,sans-serif;color:var(--fuerte);margin-bottom:10px;padding:0}
+.est label{cursor:pointer;display:block;line-height:0}
+.est input{position:absolute;opacity:0;width:1px;height:1px}
+.est svg{width:44px;height:44px;fill:transparent;stroke:var(--estrella);stroke-width:1.4;stroke-linejoin:round;transition:fill .15s,transform .15s}
+.est label.on svg{fill:var(--estrella)}
+.est label:hover svg{transform:scale(1.08)}
+.est input:focus-visible+svg{outline:2px solid var(--verde);outline-offset:3px;border-radius:6px}
+.cual{min-height:24px;margin:0 0 22px;font-size:14px;color:var(--soft)}
+label.f{display:grid;gap:7px;margin:0 0 18px;font:500 15px Raleway,sans-serif;color:var(--fuerte)}
+label.f small{font-weight:400;color:var(--soft);font-size:13px}
+.in{width:100%;font:16px Raleway,sans-serif;color:var(--fuerte);background:var(--campo);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
+.in:focus{border-color:var(--verde);box-shadow:0 0 0 3px light-dark(rgba(31,138,87,.15),rgba(124,211,168,.2))}
+textarea.in{min-height:130px;resize:vertical;line-height:1.55}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:520px){.dos{grid-template-columns:1fr}}
+.cuenta{text-align:right;font-size:12px;color:var(--soft);margin-top:-12px;margin-bottom:14px}
+.btn{appearance:none;border:0;cursor:pointer;width:100%;font:600 16px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);border-radius:12px;padding:15px 20px;margin-top:6px}
+.btn:hover{filter:brightness(1.06)}.btn:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.btn[disabled]{opacity:.5;cursor:default}
+.nota{font-size:13px;color:var(--soft);margin:14px 0 0;text-align:center}
+.msg{min-height:22px;margin:12px 0 0;font-size:14px;color:#C0533A;text-align:center}
+.fin{text-align:center}
+.fin .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:light-dark(#E6F4EC,rgba(124,211,168,.14))}
+.fin .ok svg{width:30px;height:30px;fill:none;stroke:var(--verde);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fin a{display:inline-block;margin-top:18px;color:var(--verde);font-weight:600}
+.bot{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><a href="/">nuestrario</a></header>
+<main>
+<div class="hoja" id="cargando"><p class="sub" style="margin:0">Un momento…</p></div>
+
+<form class="hoja" id="form" hidden novalidate>
+  <h1 id="tit">¿Qué te pareció?</h1>
+  <p class="sub" id="compro"></p>
+  <fieldset class="est" id="est">
+    <legend>Tu calificación</legend>
+  </fieldset>
+  <p class="cual" id="cual" aria-live="polite"></p>
+  <label class="f">Contanos tu experiencia <small>Opcional: qué estampas hiciste, cómo fue armar tu Nuestrario, qué mejorarías</small>
+    <textarea class="in" name="texto" maxlength="800" id="texto"></textarea></label>
+  <div class="cuenta" id="cuenta">0 / 800</div>
+  <div class="dos">
+    <label class="f">Tu nombre <small>Así aparece en la página</small><input class="in" name="nombre" maxlength="40" required autocomplete="given-name"></label>
+    <label class="f">Ciudad <small>Opcional</small><input class="in" name="lugar" maxlength="40" autocomplete="address-level2"></label>
+  </div>
+  <input class="bot" name="bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" id="enviar">Enviar mi opinión</button>
+  <p class="msg" id="msg" role="alert"></p>
+  <p class="nota">Tu opinión se publica en nuestrario.com.ar con tu nombre y ciudad. Tu mail nunca se muestra.</p>
+</form>
+
+<div class="hoja fin" id="gracias" hidden>
+  <div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1>¡Gracias!</h1>
+  <p class="sub" style="margin:0">Recibimos tu opinión. La vamos a publicar en la página en los próximos días.</p>
+  <a href="/">Ir a nuestrario.com.ar</a>
+</div>
+
+<div class="hoja fin" id="error" hidden>
+  <h1 id="errTit">Este link no funciona</h1>
+  <p class="sub" style="margin:0" id="errTxt">Puede que esté incompleto. Abrilo de nuevo desde el mail que te mandamos, o escribinos a hola@nuestrario.com.ar.</p>
+  <a href="/">Ir a nuestrario.com.ar</a>
+</div>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), q = new URLSearchParams(location.search), p = q.get("p") || "", t = q.get("t") || "";
+  const mostrar = id => ["cargando", "form", "gracias", "error"].forEach(x => $("#" + x).hidden = x !== id);
+  const error = (tit, txt) => { if (tit) $("#errTit").textContent = tit; if (txt) $("#errTxt").textContent = txt; mostrar("error"); };
+  const PAL = ["", "No me gustó", "Podría ser mejor", "Está bien", "Me gustó mucho", "¡Me encantó!"];
+  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
+  const est = $("#est");
+  for (let i = 1; i <= 5; i++) est.insertAdjacentHTML("beforeend", `<label><input type="radio" name="estrellas" value="${i}" aria-label="${i} de 5 estrellas: ${PAL[i]}">${STAR}</label>`);
+  const labs = [...est.querySelectorAll("label")];
+  const pinta = n => { labs.forEach((l, i) => l.classList.toggle("on", i < n)); $("#cual").textContent = n ? PAL[n] : ""; };
+  const elegido = () => +(est.querySelector("input:checked")?.value || 0);
+  est.addEventListener("change", () => { pinta(elegido()); $("#msg").textContent = ""; });
+  labs.forEach((l, i) => { l.addEventListener("mouseenter", () => pinta(i + 1)); l.addEventListener("mouseleave", () => pinta(elegido())); });
+  $("#texto").addEventListener("input", e => $("#cuenta").textContent = e.target.value.length + " / 800");
+
+  if (!p || !t) return error();
+  fetch(`/api/opinion?p=${encodeURIComponent(p)}&t=${encodeURIComponent(t)}`).then(r => r.json().then(j => [r.ok, j])).then(([ok, j]) => {
+    if (!ok) return error();
+    if (j.ya) return error("Ya nos dejaste tu opinión", "¡Gracias! Cada pedido puede opinar una vez. Si querés contarnos algo más, escribinos a hola@nuestrario.com.ar.");
+    if (j.nombre) { $("#tit").textContent = `¿Qué te pareció, ${j.nombre}?`; $("#form").nombre.value = j.nombre; }
+    $("#compro").textContent = j.productos?.length ? "Compraste: " + j.productos.join(" + ") : "";
+    mostrar("form");
+  }).catch(() => error("No pudimos abrir el formulario", "Revisá tu conexión y volvé a abrir el link."));
+
+  $("#form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target, b = $("#enviar"), m = $("#msg");
+    if (!elegido()) { m.textContent = "Elegí de 1 a 5 estrellas."; est.querySelector("input").focus(); return; }
+    if (!f.nombre.value.trim()) { m.textContent = "Poné tu nombre."; f.nombre.focus(); return; }
+    m.textContent = ""; b.disabled = true; b.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/opinion", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ p, t, estrellas: elegido(), texto: f.texto.value, nombre: f.nombre.value, lugar: f.lugar.value, bot: f.bot.value }) });
+      if (r.ok) return mostrar("gracias");
+      const j = await r.json().catch(() => ({}));
+      if (j.error === "ya") return error("Ya nos dejaste tu opinión", "¡Gracias! Cada pedido puede opinar una vez.");
+      m.textContent = j.error === "datos" ? "Revisá las estrellas y tu nombre." : "No se pudo enviar. Probá de nuevo en un rato.";
+    } catch (x) { m.textContent = "No hay conexión. Probá de nuevo."; }
+    b.disabled = false; b.textContent = "Enviar mi opinión";
+  });
+})();
+</script>
+</body>
+</html>

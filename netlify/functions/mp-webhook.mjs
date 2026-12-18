@@ -68,7 +68,7 @@ export default async (req) => {
       total, comision: com, neto: Math.round((total - com) * 100) / 100, pedido: ref, notas: (p.nombre || "") + " · confirmado por Mercado Pago", creado: ahora };
   }
   await s.setJSON("ventas", ventas);
-  pedidos[ref] = { ...p, estado: "cargado", medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount };
+  pedidos[ref] = { ...p, estado: "cargado", confirmado: ahora, medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount };
   await s.setJSON("pedidos", pedidos);
 
   try { await mailPedido({ nombre: p.nombre, email: p.email, pedido: ref, kit: p.items?.kit, album: p.items?.album, metodo: "mp" }, { pagado: true }); }

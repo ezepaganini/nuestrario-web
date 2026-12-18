@@ -12,10 +12,13 @@ process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "34800"; 
 const panel = (await import(root + "/netlify/functions/panel.mjs")).default;
 const sub = (await import(root + "/netlify/functions/submission-created.mjs")).default;
 const checkout = (await import(root + "/netlify/functions/checkout.mjs")).default;
+const opinion = (await import(root + "/netlify/functions/opinion.mjs")).default;
+const { enviarPendientes } = await import(root + "/netlify/functions/opiniones-mail.mjs");
+const cron = async (req) => Response.json({ enviados: await enviarPendientes(Date.now() + (+new URL(req.url).searchParams.get("dias") || 0) * 864e5) });
 const types = {".html":"text/html",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".js":"text/javascript",".svg":"image/svg+xml",".mp4":"video/mp4",".css":"text/css",".json":"application/json"};
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
-  const fn = u.pathname === "/api/panel" ? panel : u.pathname === "/api/checkout" ? checkout : u.pathname === "/__sub" ? sub : null;  // /__sub = simula el aviso de formularios de Netlify
+  const fn = u.pathname === "/api/panel" ? panel : u.pathname === "/api/checkout" ? checkout : u.pathname === "/api/opinion" ? opinion : u.pathname === "/__sub" ? sub : u.pathname === "/__cron" ? cron : null;  // /__sub = simula el aviso de formularios de Netlify · /__cron?dias=N = corre el mail de opiniones como si pasaran N días
   if (fn) {
     const body = req.method === "POST" ? await new Promise(r => { let d = ""; req.on("data", c => d += c); req.on("end", () => r(d)); }) : undefined;
     const r = await fn(new Request("http://localhost" + req.url, { method: req.method, headers: req.headers, body }));

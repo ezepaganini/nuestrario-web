@@ -17,15 +17,25 @@ estado={"cfg":{"precios":{"Kit":34800,"Álbum":13500},"comisiones":[{"medio":"Me
  "ventas":ventas,"gastos":{"g1":{"fecha":"2026-12-14","concepto":"Plan Personal de Netlify","tipo":"Netlify","clase":"Fijo","monto":16163.09,"notas":"","creado":"2026-12-14T12:00:00Z"}},
  "fijos":{"netlify":{"concepto":"Netlify","para":"Página web","frecuencia":"Mensual","monto":16163.09,"proximo":"2027-01-14","estado":"Activo","tipo":"Netlify"}},
  "movs":{"m1":{"fecha":"2026-12-10","producto":"Kit","tipo":"Ingreso","cantidad":200,"notas":"","creado":"2026-12-10T10:00:00Z"},"m2":{"fecha":"2026-12-10","producto":"Álbum","tipo":"Ingreso","cantidad":60,"notas":"","creado":"2026-12-10T10:00:00Z"}},
- "pedidos":{},"publico":{"kit":50,"album":30,"umbral":10,"fecha":"2026-12-15T12:00:00Z"}}
+ "pedidos":{"NU8K2":{"fecha":"2026-12-17","hora":"18:40","creado":"2026-12-17T21:40:00Z","confirmado":"2026-12-17T21:41:00Z","estado":"cargado","nombre":"Carla Méndez","email":"carla@ejemplo.com","metodo":"mp","items":{"kit":1,"album":1},"total":45000},
+   "NU7P1":{"fecha":"2026-12-16","hora":"11:05","creado":"2026-12-16T14:05:00Z","confirmado":"2026-12-16T14:06:00Z","estado":"cargado","nombre":"Pablo Ríos","email":"pablo@ejemplo.com","metodo":"mp","items":{"kit":1},"total":34800,"opinionMail":"2026-12-28T15:17:00Z"}},
+ "opiniones":{"NU5A1":{"pedido":"NU5A1","estrellas":5,"texto":"Me encantó armarlo con mi hija. Ya cortamos los envoltorios de todos los alfajores del viaje.","nombre":"Laura","lugar":"Córdoba","productos":["Kit de scrapbooking","Nuestrario"],"estado":"publicada","creado":"2026-12-12T20:00:00Z","email":"laura@ejemplo.com"},
+   "NU5B2":{"pedido":"NU5B2","estrellas":4,"texto":"La troqueladora corta perfecto. La cinta podría venir con un poco más.","nombre":"Martín","lugar":"Rosario","productos":["Kit de scrapbooking"],"estado":"publicada","creado":"2026-12-13T15:00:00Z","respuesta":"¡Gracias, Martín! Tomamos nota de la cinta.","email":"martin@ejemplo.com"},
+   "NU5C3":{"pedido":"NU5C3","estrellas":5,"texto":"","nombre":"Sofi","lugar":"CABA","productos":["Nuestrario"],"estado":"publicada","creado":"2026-12-14T12:00:00Z","email":"sofi@ejemplo.com"},
+   "NU6D4":{"pedido":"NU6D4","estrellas":5,"texto":"Lo regalé para un cumpleaños y fue un éxito. El packaging es hermoso.","nombre":"Valentina","lugar":"La Plata","productos":["Kit de scrapbooking","Nuestrario"],"estado":"nueva","creado":"2026-12-18T09:20:00Z","email":"vale@ejemplo.com"},
+   "NU6E5":{"pedido":"NU6E5","estrellas":3,"texto":"Muy lindo, pero tardó más de lo que esperaba en llegar.","nombre":"Diego","lugar":"Salta","productos":["Kit de scrapbooking"],"estado":"nueva","creado":"2026-12-18T08:05:00Z","email":"diego@ejemplo.com"}},
+ "consultas":{"c1":{"tipo":"consulta","nombre":"Ana","email":"ana@ejemplo.com","texto":"¿Hacen envíos a Tierra del Fuego? ¿Cuánto tarda?","creado":"2026-12-18T07:50:00Z"},
+   "c2":{"tipo":"consulta","nombre":"Lucía","email":"lucia@ejemplo.com","texto":"¿La troqueladora corta cartón grueso?","creado":"2026-12-15T22:10:00Z"}},
+ "publico":{"kit":50,"album":30,"umbral":10,"fecha":"2026-12-15T12:00:00Z"}}
 mock='''<script>/* VISTA PREVIA en Claude: datos de ejemplo, nada se guarda en el panel real */
 {const E=%s;const lista=c=>Object.entries(E[c]||{}).map(([id,d])=>({id,...d}));
-const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos")});
-try{localStorage.setItem("nuestrario-panel","vista-previa")}catch(e){}
+const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas")});
+try{localStorage.setItem("nuestrario-panel","vista-previa");if(!localStorage.getItem("nuestrario-visto"))localStorage.setItem("nuestrario-visto","2026-12-16T00:00:00.000Z")}catch(e){}
 const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).startsWith("/api/panel"))return f0(u,o);
  const b=o&&o.body?JSON.parse(o.body):null;
  if(b&&b.op==="entrar")return new Response(JSON.stringify({token:"vista-previa"}),{headers:{"Content-Type":"application/json"}});
- if(b&&(b.op==="guardar"||b.op==="borrar")){E[b.col]=E[b.col]||{};const id=b.id||Date.now().toString(36);if(b.op==="borrar")delete E[b.col][id];else E[b.col][id]=b.data}
+ if(b&&(b.op==="guardar"||b.op==="borrar")){E[b.col]=E[b.col]||{};const id=b.id||Date.now().toString(36);if(b.op==="borrar")delete E[b.col][id];else E[b.col][id]=b.merge&&E[b.col][id]?{...E[b.col][id],...b.data}:b.data}
+ if(b&&b.op==="linkOpinion")return new Response(JSON.stringify({link:"https://nuestrario.com.ar/opinar/?p="+b.pedido+"&t=ejemplo"}),{headers:{"Content-Type":"application/json"}});
  if(b&&b.op==="ajustes")Object.assign(E.cfg,b.data);
  if(b&&b.op==="publicar")E.publico={...b.web,umbral:b.umbral,fecha:new Date().toISOString()};
  return new Response(JSON.stringify(est()),{headers:{"Content-Type":"application/json"}})};}

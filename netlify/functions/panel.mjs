@@ -5,8 +5,9 @@
 // La tienda solo ve lo que se publica con "Actualizar página" (clave "publico").
 
 import { getStore } from "@netlify/blobs";
+import { linkOpinion, idPedido } from "../lib/opinion.mjs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas"];
 const DIAS_SESION = 30;
 
 const SEED = {
@@ -129,6 +130,10 @@ export default async (req) => {
       await s.setJSON("publico", { kit: cant(w.kit), album: cant(w.album), umbral, fecha: new Date().toISOString() });
       const prev = (await leer(s, "cfg")) || SEED.cfg;
       await s.setJSON("cfg", { ...prev, umbral });
+    } else if (b.op === "linkOpinion") {
+      const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
+      if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);
+      return json({ link: await linkOpinion(id) });
     } else if (b.op !== "leer") {
       return json({ error: "datos" }, 400);
     }
