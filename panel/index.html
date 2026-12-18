@@ -203,7 +203,7 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
   <h1 class="hola" id="hola">Hola</h1>
   <p class="hoy" id="hoyTxt"></p>
   <div class="tiles" id="tiles"></div>
-  <a class="mapa-l" href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Cómo está armada la marca: tienda, panel, mails, la página por dentro y redes</small></span><i>→</i></a>
+  <a class="mapa-l" href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Tienda · panel · mails · página · redes</small></span><i>→</i></a>
 </section>
 
 <style>
@@ -286,7 +286,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <label>Aviso de “últimas unidades” con <input class="in" id="umbral" type="number" min="0" max="999" inputmode="numeric"></label>
     <button class="btn" id="publicar" type="button">Actualizar página</button>
   </div>
-  <div class="card" style="margin-top:20px"><h2>Movimientos</h2><p class="sub">Lo que llegó, lo que vendimos y los recuentos</p><ul class="filas" id="movLista"></ul></div>
+  <div class="card" style="margin-top:20px"><h2>Movimientos</h2><ul class="filas" id="movLista"></ul></div>
 </section>
 
 <section class="view" id="v-numeros" hidden>
@@ -312,10 +312,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="card"><div class="fe" id="ganLbl">Ganancia del mes</div><p class="big" id="gan">—</p><p class="nota" id="ganSub" style="margin-top:8px"></p></div>
   <div class="kpis"><div><div class="k">Entró</div><div class="v" id="kIng">—</div></div><div><div class="k">Costos</div><div class="v" id="kCos">—</div></div><div><div class="k">Kits vendidos</div><div class="v" id="sKits">—</div></div><div><div class="k">Álbumes vendidos</div><div class="v" id="sAlb">—</div></div></div>
   <div class="grid">
-    <div class="card"><h2>A dónde va cada $100</h2><p class="sub">De lo que entró este mes</p><div class="bar100" id="bar"></div><ul class="leg" id="leg"></ul></div>
-    <div class="card"><h2>Reparto</h2><p class="sub">Lo que le toca a cada uno este mes</p><div class="socios" id="socios"></div><p class="nota" id="socNota"></p></div>
+    <div class="card"><h2>A dónde va cada $100</h2><div class="bar100" id="bar"></div><ul class="leg" id="leg"></ul></div>
+    <div class="card"><h2>Reparto</h2><div class="socios" id="socios"></div><p class="nota" id="socNota"></p></div>
   </div>
-  <div class="card" style="margin-top:20px"><h2>Mes por mes</h2><p class="sub">Los últimos 12 meses</p>
+  <div class="card" style="margin-top:20px"><h2>Mes por mes</h2>
     <div class="cleg"><span><b style="background:var(--cel)"></b>Entró</span><span><b style="background:var(--c2)"></b>Costos</span><span><b style="background:var(--ok);border-radius:50%"></b>Ganancia</span></div>
     <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 1000 300" role="img" aria-label="Ingresos, costos y ganancia por mes"></svg></div></div>
 </section>
@@ -334,12 +334,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   </style>
   <div class="card" id="pedCard" hidden>
     <div class="cab"><h2>Pedidos de la web</h2><span class="fe" id="pedN"></span></div>
-    <p class="sub">Cuando confirmamos que se cobró, lo pasamos a ventas con un toque</p>
     <ul class="peds" id="pedLista"></ul>
   </div>
   <div class="card">
     <div class="cab"><h2 id="vTit">Nueva venta</h2><span class="edit" id="vEd" hidden>Editando</span></div>
-    <p class="sub">Para ventas por fuera de la web. La comisión y el stock se actualizan solos</p>
     <form class="alta" id="fVenta" autocomplete="off">
       <label class="f"><span>Fecha</span><input class="in" type="date" name="fecha" required></label>
       <label class="f c2"><span>Producto</span><select class="in" name="producto"><option>Kit</option><option>Álbum</option></select></label>
@@ -359,7 +357,6 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Gastos</h1><div class="mes mono" data-mes><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><strong data-mestxt>—</strong><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div></div>
   <div class="card">
     <div class="cab"><h2 id="gTit">Nuevo gasto</h2><span class="edit" id="gEd" hidden>Editando</span></div>
-    <p class="sub">Según el tipo, cuenta como fijo o variable</p>
     <form class="alta" id="fGasto" autocomplete="off">
       <label class="f"><span>Fecha</span><input class="in" type="date" name="fecha" required></label>
       <label class="f c3 w2"><span>Concepto</span><input class="in" name="concepto" maxlength="80" required placeholder="Ej: 200 cajas"></label>
@@ -385,7 +382,6 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="grid">
     <div class="card">
       <div class="cab"><h2 id="fTit">Nuevo costo fijo</h2><span class="edit" id="fEd" hidden>Editando</span></div>
-      <p class="sub">Lo que pagamos todos los meses o todos los años, vendamos o no</p>
       <form class="alta" id="fFijo" autocomplete="off" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <label class="f c6"><span>Concepto</span><input class="in" name="concepto" maxlength="60" required placeholder="Ej: Netlify"></label>
         <label class="f c6"><span>Para qué</span><input class="in" name="para" maxlength="80"></label>
@@ -397,13 +393,12 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
         <div class="acc c6"><button type="button" class="btn sec" id="fCancel" hidden>Cancelar</button><button class="btn" id="fSave">Guardar</button></div>
       </form>
     </div>
-    <div class="card"><h2>Total</h2><p class="sub">Solo cuentan los activos</p>
+    <div class="card"><h2>Total</h2>
       <div class="tot" style="margin:0;padding:0;border:0"><span>Por mes</span><span class="v" id="fTotM">—</span></div>
       <div class="tot"><span>Por año</span><span class="v" id="fTotA">—</span></div>
-      <div class="cubrir" id="cubrir" hidden></div>
-      <p class="nota">Al pagar uno, <b>Registrar pago</b> lo anota en Gastos y corre la fecha del próximo.</p></div>
+      <div class="cubrir" id="cubrir" hidden></div></div>
   </div>
-  <div class="card" style="margin-top:20px"><h2>Lista</h2><p class="sub">Activos primero, por próximo pago</p><div id="fLista"></div></div>
+  <div class="card" style="margin-top:20px"><h2>Lista</h2><div id="fLista"></div></div>
 </section>
 
 <section class="view" id="v-precios" hidden>
@@ -435,8 +430,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Precios</h1></div>
   <form id="fPr" autocomplete="off">
   <div class="card">
-    <h2>Lo que nos cobra cada medio de pago</h2>
-    <p class="sub">Cargá el porcentaje como lo muestra Mercado Pago (sin IVA): el IVA se suma solo. En cuotas sin interés, sumá la comisión y el costo de las cuotas.</p>
+    <h2>Comisiones <small style="font-size:.6em;color:var(--soft)">sin IVA</small></h2>
     <table class="tabla com"><thead><tr><th>Medio</th><th>Sin IVA (%)</th><th style="text-align:right">Con IVA</th><th></th></tr></thead><tbody id="prCom"></tbody></table>
     <button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button>
   </div>
@@ -453,13 +447,12 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .tabla .in{min-height:44px}
   </style>
   <div class="vh"><h1>Ajustes</h1></div>
-  <p class="nota" style="margin:-10px 0 18px">Los precios y las comisiones están en <a href="#precios">Precios</a>.</p>
   <form id="fAj" autocomplete="off">
   <div class="grid">
-    <div class="card"><h2>Socios</h2><p class="sub">Cómo repartimos la ganancia (tiene que sumar 100%)</p>
+    <div class="card"><h2>Socios</h2>
       <table class="tabla"><tbody id="ajSoc"></tbody></table>
       <div class="acc" style="justify-content:space-between;margin-top:8px"><button type="button" class="pill" id="addSoc">+ Socio</button><span class="msg mono" id="socSum"></span></div></div>
-    <div class="card"><h2>Tipos de gasto</h2><p class="sub">Y si cada uno es fijo o variable</p><table class="tabla"><tbody id="ajTip"></tbody></table><button type="button" class="pill" id="addTip" style="margin-top:8px">+ Tipo</button></div>
+    <div class="card"><h2>Tipos de gasto</h2><table class="tabla"><tbody id="ajTip"></tbody></table><button type="button" class="pill" id="addTip" style="margin-top:8px">+ Tipo</button></div>
   </div>
   <div class="acc" style="margin-top:20px"><span class="msg" id="ajMsg"></span><button type="button" class="btn sec" id="ajReset">Descartar</button><button class="btn" id="ajSave">Guardar ajustes</button></div>
   </form>
@@ -468,20 +461,17 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 
 <section class="view" id="v-opiniones" hidden>
   <div class="vh"><h1>Opiniones</h1><span class="fe" id="opRes"></span></div>
-  <p class="sub" style="margin:-10px 0 20px;color:var(--soft)" id="opNota"></p>
   <div class="card"><div class="cab"><h2>Para revisar</h2><span class="fe" id="opNN"></span></div>
-    <p class="sub">Publicá todas las opiniones reales, también las críticas: solo se ocultan insultos o spam. Si querés, respondé antes de publicar</p>
     <ul class="opl" id="opNuevas"></ul></div>
   <div class="card"><div class="cab"><h2>Publicadas</h2><span class="fe" id="opPN"></span></div><ul class="opl" id="opPub"></ul></div>
   <div class="card" id="opOcCard" hidden><div class="cab"><h2>Ocultas</h2></div><ul class="opl" id="opOc"></ul></div>
-  <div class="card"><div class="cab"><h2>Pedir una opinión a mano</h2></div>
-    <p class="sub">El mail para opinar sale solo, 12 días después de confirmada la compra. Si querés mandarle el link antes a alguien (por WhatsApp, por ejemplo), copialo acá</p>
+  <div class="card"><div class="cab"><h2>Links para opinar</h2></div>
     <ul class="opl" id="opLinks"></ul></div>
 </section>
 
 <section class="view" id="v-consultas" hidden>
   <div class="vh"><h1>Consultas</h1><span class="fe" id="coRes"></span></div>
-  <div class="card"><p class="sub">Lo que llega por el formulario de contacto y los pedidos de arrepentimiento. También llegan a hola@nuestrario.com.ar: respondé desde ahí o con el botón</p>
+  <div class="card">
     <ul class="opl" id="coLista"></ul></div>
 </section>
 <section class="view" id="v-mapa" hidden>
@@ -537,7 +527,6 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   }
   </style>
   <div class="vh"><h1>Árbol de Nuestrario</h1></div>
-  <p class="mp-lead">Cómo está armada la marca, de lo general a lo particular. Tocá una rama (+) para ver qué tiene adentro, y los cuadros con ↗ para ir a esa página o cuenta.</p>
   <div class="ley" id="mpLey"></div>
   <div class="acc2"><button type="button" class="vol" id="mpAbrir">Abrir todo</button><button type="button" class="vol" id="mpCerrar">Cerrar todo</button></div>
   <div class="card arbol" id="mpArbol"></div>
@@ -579,7 +568,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <label class="ay-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ayBus" type="search" placeholder="Buscá: transferencia, stock, precio, mail…" aria-label="Buscar en la ayuda" autocomplete="off"></label>
     <div class="ay-chips" role="group" aria-label="Temas"><button type="button" data-f="todo" aria-pressed="true">Todo</button><button type="button" data-f="ventas" aria-pressed="false">Ventas y pedidos</button><button type="button" data-f="stock" aria-pressed="false">Stock</button><button type="button" data-f="plata" aria-pressed="false">Plata y precios</button><button type="button" data-f="mails" aria-pressed="false">Mails</button><button type="button" data-f="web" aria-pressed="false">La página</button><button type="button" data-f="cuentas" aria-pressed="false">Cuentas y claves</button></div>
   </div>
-  <a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Ver el árbol de la marca</b><small>Cada parte y dónde se maneja</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de confirmada una compra, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Opiniones →</a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Cada gasto suma al mes. Lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Gastos <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Lo que entró, lo que salió y cuánto le toca a cada uno, mes a mes.</li></ol><a class="ay-go" href="#numeros">Ir a Números <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del álbum o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
+  <a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Tienda · panel · mails · página · redes</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de confirmada una compra, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Opiniones →</a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Cada gasto suma al mes. Lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Gastos <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Lo que entró, lo que salió y cuánto le toca a cada uno, mes a mes.</li></ol><a class="ay-go" href="#numeros">Ir a Números <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del álbum o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
   <p class="ay-vacio" id="ayVacio" hidden>No encontramos nada con esa palabra. Probá con otra o elegí “Todo”.</p>
   <div class="ay-cu"><h2>Tus cuentas</h2><p>Dónde vive cada cosa y con qué se entra. Las claves nunca van en chats, notas ni capturas.</p>
     <table><tr><th>Panel</th><td>nuestrario.com.ar/panel</td><td>Clave del panel</td></tr><tr><th>Netlify</th><td>La página y los créditos</td><td>nuestrario@gmail.com con contraseña</td></tr><tr><th>Gmail</th><td>Todos los mails de clientes</td><td>nuestrario@gmail.com</td></tr><tr><th>Mercado Pago</th><td>Cobros</td><td>Tu cuenta de Mercado Pago</td></tr><tr><th>Resend</th><td>Mails automáticos</td><td>nuestrario@gmail.com</td></tr><tr><th>ImprovMX</th><td>Reenvío de mails</td><td>ezepaganini1@gmail.com</td></tr><tr><th>Donweb</th><td>Dominio</td><td>Tu cuenta de Donweb</td></tr><tr><th>GitHub</th><td>Código de la página</td><td>ezepaganini</td></tr></table></div>
@@ -1394,7 +1383,7 @@ function pintarNum(){
   const R = resumen(ym);
   set("#ganLbl", `Ganancia de ${ymNom(ym)}`);
   set("#gan", pesos(R.gan)); $("#gan").classList.toggle("neg", R.gan < 0);
-  set("#ganSub", R.ing ? `De ${pesos(R.ing)} que entraron · margen ${pct(R.gan/R.ing)}` : R.cos ? "Todavía no hay ventas este mes: por ahora solo hay costos." : "Todavía no hay movimientos este mes.");
+  set("#ganSub", R.ing ? `De ${pesos(R.ing)} que entraron · margen ${pct(R.gan/R.ing)}` : "");
   set("#kIng", pesos(R.ing)); set("#kCos", pesos(R.cos));
   const cant = p => R.v.filter(x=>x.producto===p).reduce((a,x)=>a+(+x.cantidad||0),0);
   set("#sKits", cant("Kit")); set("#sAlb", cant("Álbum"));
@@ -1402,7 +1391,7 @@ function pintarNum(){
   const pt = {}; R.g.forEach(x => { const t = x.tipo || "Otros"; pt[t] = (pt[t]||0) + (+x.monto||0); });
   Object.entries(pt).sort((a,b)=>b[1]-a[1]).forEach(p => partes.push(p));
   const bar = $("#bar"), leg = $("#leg");
-  if (!R.ing){ bar.innerHTML = ""; leg.innerHTML = '<li style="grid-template-columns:1fr;color:var(--soft)">Cuando haya ventas, acá se ve en qué se va cada peso.</li>'; }
+  if (!R.ing){ bar.innerHTML = ""; leg.innerHTML = '<li style="grid-template-columns:1fr;color:var(--soft)">Sin ventas este mes.</li>'; }
   else {
     const base = Math.max(R.ing, partes.reduce((a,p)=>a+p[1],0)), filas = partes.map((p,i) => [p[0], p[1], PAL[i%PAL.length]]);
     filas.push(R.gan > 0 ? ["Nos queda", R.gan, "var(--ok)"] : ["Faltante", -R.gan, "var(--bad)"]);
@@ -1410,7 +1399,7 @@ function pintarNum(){
     leg.innerHTML = filas.map((f,i) => `<li${i===filas.length-1?' style="font-weight:600"':""}><b style="background:${f[2]}"></b><span>${esc(f[0])}</span><span>${pesos(f[1])}</span><span class="p">${pct(f[1]/R.ing)}</span></li>`).join("");
   }
   $("#socios").innerHTML = cfg().socios.map(s => `<div class="socio perf"><div class="n">${esc(s.nombre)}</div><div class="p">${pct(s.pct)}</div><div class="v">${pesos(Math.max(R.gan,0)*(+s.pct||0))}</div></div>`).join("");
-  set("#socNota", R.gan < 0 ? `Este mes los costos superan lo que entró por ${pesos(-R.gan)}.` : "Antes de repartir: ¿reinvertimos una parte en stock?");
+  set("#socNota", R.gan < 0 ? `Este mes los costos superan lo que entró por ${pesos(-R.gan)}.` : "");
   chart();
 }
 function chart(){
@@ -1446,18 +1435,17 @@ function itemOp(o){
     : `<button type="button" class="vol" data-pub>Publicar</button>`;
   return `<li data-id="${esc(o.id)}">
     <div class="l1"><span>${estTxt(o.estrellas)} <b>${esc(o.nombre)}</b>${o.lugar ? `<span class="fe">, ${esc(o.lugar)}</span>` : ""}</span><span class="fe">${esc(cuando(o.creado))}</span></div>
-    ${o.texto ? `<p class="tx">${esc(o.texto)}</p>` : `<p class="tx" style="color:var(--soft)">Sin comentario, solo estrellas.</p>`}
+    ${o.texto ? `<p class="tx">${esc(o.texto)}</p>` : `<p class="tx" style="color:var(--soft)">Sin comentario.</p>`}
     <div class="fe"><span class="tag" style="margin-right:6px">${esc(!o.productos?.length ? "" : o.productos.length > 1 ? "Combo Kit + Nuestrario" : /kit/i.test(o.productos[0]) ? "Solo Kit" : "Solo Nuestrario")}</span>pedido ${esc(o.pedido||o.id)}${o.email ? ` · <a class="mail" href="mailto:${esc(o.email)}">${esc(o.email)}</a>` : ""}</div>
-    ${o.estado !== "oculta" ? `<textarea class="in" maxlength="600" placeholder="Tu respuesta (opcional). Se ve abajo del comentario, firmada como Nuestrario" aria-label="Respuesta">${esc(o.respuesta||"")}</textarea>` : ""}
+    ${o.estado !== "oculta" ? `<textarea class="in" maxlength="600" placeholder="Respuesta" aria-label="Respuesta">${esc(o.respuesta||"")}</textarea>` : ""}
     <div class="acc">${bot}</div></li>`;
 }
 function pintarOp(){
   const N = opNuevas(), P = opPub().sort(porCreado), O = S.opiniones.filter(o => o.estado === "oculta").sort(porCreado);
   set("#opRes", P.length ? `${promTxt()} ★ · ${P.length} ${P.length===1?"publicada":"publicadas"}` : "");
-  set("#opNota", P.length >= 3 ? "Ya se ven en la página, en la sección “Lo que dicen quienes compraron”." : `En la página aparecen cuando haya 3 publicadas (hoy: ${P.length}).`);
   set("#opNN", N.length ? `${N.length} para revisar` : ""); set("#opPN", P.length ? String(P.length) : "");
-  $("#opNuevas").innerHTML = N.length ? N.map(itemOp).join("") : '<li class="vacio">No hay opiniones nuevas.</li>';
-  $("#opPub").innerHTML = P.length ? P.map(itemOp).join("") : '<li class="vacio">Todavía no publicaste ninguna.</li>';
+  $("#opNuevas").innerHTML = N.length ? N.map(itemOp).join("") : '<li class="vacio">Nada para revisar.</li>';
+  $("#opPub").innerHTML = P.length ? P.map(itemOp).join("") : '<li class="vacio">Ninguna publicada.</li>';
   $("#opOcCard").hidden = !O.length; $("#opOc").innerHTML = O.map(itemOp).join("");
   $$("#v-opiniones .opl > li[data-id]").forEach(li => {
     const o = S.opiniones.find(x => x.id === li.dataset.id); if (!o) return;
@@ -1472,7 +1460,7 @@ function pintarOp(){
   });
   const C = S.pedidos.filter(p => p.estado === "cargado" && !p.opinion).sort(porCreado).slice(0, 15);
   $("#opLinks").innerHTML = C.length ? C.map(p => `<li data-id="${esc(p.id)}"><div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="fe">${esc(fmtF(p.fecha))} · pedido ${esc(p.id)}${p.opinionMail ? " · mail enviado" : ""}</span></div>
-    <div class="acc"><button type="button" class="vol" data-link>Copiar link para opinar</button></div><div class="lnkbox" hidden><input class="in" readonly aria-label="Link para opinar"></div></li>`).join("") : '<li class="vacio">Cuando haya compras confirmadas, aparecen acá.</li>';
+    <div class="acc"><button type="button" class="vol" data-link>Copiar link</button></div><div class="lnkbox" hidden><input class="in" readonly aria-label="Link para opinar"></div></li>`).join("") : '<li class="vacio">Sin compras confirmadas.</li>';
   $$("#opLinks [data-link]").forEach(b => b.onclick = async () => {
     const li = b.closest("li"); b.disabled = true;
     try{ const {link} = await api({op:"linkOpinion", pedido: li.dataset.id}); const box = li.querySelector(".lnkbox"); box.hidden = false; box.querySelector("input").value = link;
@@ -1488,7 +1476,7 @@ function pintarCons(){
   $("#coLista").innerHTML = L.length ? L.map(c => `<li><div class="l1"><b>${esc(c.nombre || c.email || "Sin nombre")}</b><span class="fe">${esc(cuando(c.creado))}</span></div>
     ${c.tipo === "arrepentimiento" ? `<span class="tag p" style="justify-self:start">Arrepentimiento ${esc(c.codigo||"")}</span>` : ""}
     <p class="tx">${esc(c.texto || "")}</p>
-    ${c.email ? `<div class="acc"><a class="vol" style="text-decoration:none" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(c.tipo === "arrepentimiento" ? "Tu pedido de arrepentimiento" : "Tu consulta a Nuestrario")}">Responder por mail</a><span class="fe">${esc(c.email)}</span></div>` : ""}</li>`).join("") : '<li class="vacio">Todavía no llegó ninguna consulta.</li>';
+    ${c.email ? `<div class="acc"><a class="vol" style="text-decoration:none" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(c.tipo === "arrepentimiento" ? "Tu pedido de arrepentimiento" : "Tu consulta a Nuestrario")}">Responder por mail</a><span class="fe">${esc(c.email)}</span></div>` : ""}</li>`).join("") : '<li class="vacio">Sin consultas.</li>';
 }
 
 /* ---------- campanita: compras, opiniones y consultas nuevas ---------- */
@@ -1527,7 +1515,7 @@ function pintarCampana(){
 }
 function listaAvisos(){
   const A = avisos();
-  $("#avLista").innerHTML = A.length ? A.map(a => `<li class="${a.t > visto ? "nuevo" : ""}"><a href="${a.href}"><span class="ai">${ICA[a.k]}</span><span class="at">${esc(a.tit)}<small>${esc(cuando(a.t))} · ${esc(a.sub)}</small></span></a></li>`).join("") : '<li class="vacio">Acá vas a ver las compras, opiniones y consultas nuevas.</li>';
+  $("#avLista").innerHTML = A.length ? A.map(a => `<li class="${a.t > visto ? "nuevo" : ""}"><a href="${a.href}"><span class="ai">${ICA[a.k]}</span><span class="at">${esc(a.tit)}<small>${esc(cuando(a.t))} · ${esc(a.sub)}</small></span></a></li>`).join("") : '<li class="vacio">Sin avisos.</li>';
 }
 function marcarVisto(){ visto = new Date().toISOString(); try{ localStorage.setItem(VK, visto); }catch(e){} pintarCampana(); }
 function cerrarAvisos(){ if ($("#avisos").hidden) return; $("#avisos").hidden = true; $("#campana").setAttribute("aria-expanded","false"); marcarVisto(); }
@@ -1569,20 +1557,20 @@ setInterval(async () => {
         {k:"pagina", i:"caja", n:"Combo Kit + Nuestrario", d:"6% OFF", t:"$ 45.000"}]},
       {k:"pagina", i:"carrito", n:"Compra", c:[
         {k:"pagina", i:"carrito", n:"Carrito y datos de envío", d:"Envío gratis por Correo Argentino"},
-        {k:"externo", i:"pago", n:"Mercado Pago", d:"Se confirma solo", h:U.mp},
-        {k:"externo", i:"banco", n:"Transferencia", d:"Alias nuestrario.arg · confirmás vos"}]},
+        {k:"externo", i:"pago", n:"Mercado Pago", d:"Confirmación automática", h:U.mp},
+        {k:"externo", i:"banco", n:"Transferencia", d:"Alias nuestrario.arg"}]},
       {k:"pagina", i:"estrella", n:"Opiniones", d:"Se ven desde 3 publicadas", h:U.tienda+"/#opiniones", c:[
-        {k:"pagina", i:"estrella", n:"Página para opinar", d:"Link único por mail, a los 12 días"}]},
-      {k:"pagina", i:"ojo", n:"Descubrí las estampas", d:"Las cinco estampas de ejemplo"},
+        {k:"pagina", i:"estrella", n:"Página para opinar", d:"/opinar · mail a los 12 días"}]},
+      {k:"pagina", i:"ojo", n:"Descubrí las estampas", d:"5 estampas"},
       {k:"pagina", i:"chat", n:"Contacto", d:"Formulario “Consultanos”", h:U.tienda+"/#contacto"}]},
     {k:"panel", i:"panel", n:"Panel", d:"nuestrario.com.ar/panel", h:"#menu", c:[
-      {k:"panel", i:"ventas", n:"Ventas y pedidos", d:"Compras de la web y a mano", h:"#ventas"},
-      {k:"panel", i:"caja", n:"Inventario", d:"Stock real y lo que muestra la página", h:"#inventario"},
+      {k:"panel", i:"ventas", n:"Ventas y pedidos", d:"Web y a mano", h:"#ventas"},
+      {k:"panel", i:"caja", n:"Inventario", d:"Stock real y en la página", h:"#inventario"},
       {k:"panel", i:"gasto", n:"Gastos y costos fijos", h:"#gastos"},
       {k:"panel", i:"precio", n:"Números y precios", d:"Ganancia y precio sugerido", h:"#numeros"},
       {k:"panel", i:"estrella", n:"Opiniones", d:"Publicar y responder", h:"#opiniones"},
-      {k:"panel", i:"chat", n:"Consultas", d:"Lo que llega por el formulario", h:"#consultas"},
-      {k:"panel", i:"campana", n:"Campanita", d:"Compras, opiniones y consultas nuevas"}]},
+      {k:"panel", i:"chat", n:"Consultas", d:"Formulario de contacto", h:"#consultas"},
+      {k:"panel", i:"campana", n:"Campanita", d:"Avisos"}]},
     {k:"mail", i:"mail", n:"Mails", c:[
       {k:"mail", i:"mail", n:"hola@nuestrario.com.ar", d:"Llega a nuestrario@gmail.com", h:U.gmail, c:[
         {k:"externo", i:"rayo", n:"ImprovMX", d:"Reenvía lo que llega a hola@", h:U.improvmx}]},
@@ -1591,12 +1579,12 @@ setInterval(async () => {
         {k:"mail", i:"mail", n:"Datos para transferir", d:"Al elegir transferencia"},
         {k:"mail", i:"mail", n:"¿Qué te pareció?", d:"12 días después de la compra"},
         {k:"mail", i:"campana", n:"Avisos a hola@", d:"Consultas y opiniones nuevas"}]}]},
-    {k:"externo", i:"nube", n:"La página por dentro", d:"Dónde vive y cómo se cambia", c:[
+    {k:"externo", i:"nube", n:"La página por dentro", c:[
       {k:"externo", i:"nube", n:"Netlify", d:"La aloja · precios · 15 créditos por publicación", h:U.netlify},
       {k:"externo", i:"codigo", n:"GitHub", d:"dev: prueba · main: la web", h:U.gh},
       {k:"externo", i:"globo", n:"DonWeb", d:"Dominio, vence el 14/12/2027", h:U.donweb},
       {k:"externo", i:"ojo", n:"Claude", d:"Cambios y vistas previas"}]},
-    {k:"cliente", i:"red", n:"Redes", d:"Por donde llega la gente", c:[
+    {k:"cliente", i:"red", n:"Redes", c:[
       {k:"cliente", i:"foto", n:"Instagram", d:"@nuestrario", h:U.ig},
       {k:"cliente", i:"video", n:"TikTok", d:"Pendiente"},
       {k:"cliente", i:"tel", n:"WhatsApp", d:"Pendiente"}]}
@@ -1631,7 +1619,7 @@ function pintarPedidos(){
     return `<li class="ped" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
       <div class="fe">${esc(prods)} · ${p.metodo === "transf" ? "eligió transferencia" : "eligió Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
-      ${p.metodo === "transf" ? `<div class="fe" style="color:var(--miel2)">Esperando la transferencia: cuando veas la plata, tocá “Cobrado”.</div>` : `<div class="fe" style="color:var(--cel)">Esperando el pago de Mercado Pago: si se paga, se confirma solo. Si no se paga, descartalo.</div>`}
+      ${p.metodo === "transf" ? `<div class="fe" style="color:var(--miel2)">Esperando la transferencia</div>` : `<div class="fe" style="color:var(--cel)">Esperando el pago de Mercado Pago</div>`}
       ${p.direccion || p.telefono ? `<div class="fe">${esc(p.direccion)}${p.telefono ? " · " + esc(p.telefono) : ""}</div>` : ""}
       <div class="acc"><select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
         <button type="button" class="${p.metodo === "transf" ? "btn" : "vol"}" data-ok>${p.metodo === "transf" ? "Cobrado, pasar a ventas" : "Ya está cobrado"}</button><button type="button" class="mini" data-no>Descartar</button></div>
@@ -1780,7 +1768,7 @@ function costoDe(c){ return (c?.items || []).reduce((a,x) => a + (+x.monto||0), 
 function precioTile(){
   const c = cfg(), k = c.costos?.["Kit"], p = +c.precios["Kit"] || 0, costo = costoDe(k);
   if (!S.listo) return "…";
-  if (!(k?.items || []).some(x => +x.monto)) return "Cargá los costos para calcular";
+  if (!(k?.items || []).some(x => +x.monto)) return "Faltan los costos";
   const q = p*(1 - comDe("Mercado Pago")) - costo;
   return `Kit ${pesos(p)} · nos queda ${p ? pctTxt(q/p) : "—"}`;
 }
@@ -1803,7 +1791,7 @@ function pintarPrecios(){
   const c = cfg();
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
   $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
-    <h2>${nom}</h2><p class="sub">Lo que nos cuesta cada uno</p>
+    <h2>${nom}</h2>
     <table class="tabla citems"><tbody></tbody></table>
     <button type="button" class="pill" data-addc style="margin-top:6px">+ Costo</button>
     <label class="chk"><input type="checkbox" data-fijos><span>Sumar una parte de los costos fijos<small data-fijostxt></small></span></label>
@@ -1812,7 +1800,7 @@ function pintarPrecios(){
     <div class="sug" data-sug></div>
     <table class="res"><thead><tr><th>Si pagan con</th><th>Precio necesario</th><th>Con el precio actual nos queda</th></tr></thead><tbody data-res></tbody></table>
     <div class="actual"><span>Precio actual</span><input class="in" type="number" data-precio min="0" step="100" inputmode="numeric"><button type="button" class="pill" data-usar>Usar el sugerido</button></div>
-    <p class="nota" style="margin-top:8px">Es el que usamos al cargar ventas. El de la tienda se cambia en Netlify (PRECIO_${k.toUpperCase()}).</p>
+    <p class="nota" style="margin-top:8px">Tienda: PRECIO_${k.toUpperCase()} en Netlify.</p>
   </div>`).join("");
   $$(".cprod").forEach(card => {
     const nom = card.dataset.nom, cc = c.costos?.[nom] || {}, tb = card.querySelector(".citems tbody");
@@ -1842,7 +1830,7 @@ function prCalc(){
     card.querySelector("[data-costo]").textContent = base ? pesos(costo) : "—";
     const sug = card.querySelector("[data-sug]"), res = card.querySelector("[data-res]");
     card.querySelector(".res thead").hidden = !base;
-    if (!base){ sug.innerHTML = '<p>Cargá lo que nos cuesta cada unidad y calculamos el precio.</p>'; res.innerHTML = ""; card.dataset.sug = ""; return; }
+    if (!base){ sug.innerHTML = '<p>Faltan los costos.</p>'; res.innerHTML = ""; card.dataset.sug = ""; return; }
     const filas = com.map(c => { const div = 1 - c.pct - m, nec = div > 0 ? arriba100(costo/div) : null, q = P ? P*(1-c.pct) - costo : null; return {...c, nec, q}; });
     const peor = filas.reduce((a,b) => b.pct > a.pct ? b : a, filas[0] || {pct:0, nec:null, medio:""});
     const mejorMP = filas.filter(f => f.pct > 0).reduce((a,b) => b.pct < a.pct ? b : a, filas.find(f => f.pct > 0) || null);
