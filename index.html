@@ -64,11 +64,10 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .btn{text-decoration:none;font:700 14px "Courier Prime",monospace;letter-spacing:.08em;border:0;background:none;cursor:pointer}
 </style>
 
-<header class="top"><div class="wrap">
-<a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo-h.webp" alt="" width="44" height="20"><span>nuestrario</span></a>
-<nav aria-label="Principal"><a href="#tienda">Tienda</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
-<button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
-<a class="btn verde" href="#tienda">Comprar</a></nav>
+<header class="top"><div class="wrap tw">
+<nav class="izq" aria-label="Secciones"><a href="#nosotros">Nosotros</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
+<a class="brand marca" href="#tienda" aria-label="Nuestrario, inicio"><img src="logo/nuestrario-animado.svg" alt="" width="1120" height="636"></a>
+<div class="der"><button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button></div>
 </div></header>
 
 <style>
@@ -96,57 +95,62 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .hv-pie .go{margin-top:28px;animation-delay:.9s}
 @media(max-width:760px){.hv-v{width:calc(100% - 24px)}.hv-pie{margin-top:22px}}
 </style>
-<section class="sheet hero hv" id="inicio">
-<h1 class="hv-logo"><img src="logo/nuestrario-animado.svg" alt="Nuestrario, pequeñas cosas de la vida" width="1120" height="636" fetchpriority="high"></h1>
-</section>
 
 <style>
-/* tienda: las tres opciones de compra */
-.tienda{padding-block:clamp(36px,5vw,64px) clamp(70px,8vw,110px)}
-.tienda h2,.otros h2{margin:0 0 clamp(22px,3vw,34px);font:300 clamp(28px,3vw,40px)/1.05 Raleway,sans-serif}
-.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
-.pc{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;border-radius:22px;outline-offset:6px}
-.pc .ph{position:relative;aspect-ratio:1;border-radius:22px;background:linear-gradient(160deg,light-dark(#F3F6F5,#22383A),light-dark(#E6ECEB,#1A2D2C));overflow:hidden;margin-bottom:12px;box-shadow:inset 0 0 0 1px var(--lo)}
-.pc .ph img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.pc:hover .ph img,.pc:focus-visible .ph img{transform:scale(1.045) translateY(-1.5%)}
-.pc .off{position:absolute;top:14px;left:14px;font:700 12px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 9px;border-radius:7px}
-.pc .nm{font:500 18px/1.25 Raleway,sans-serif}
-.pc .ds{font-size:14px;color:var(--soft)}
-.pc .pz{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
-.pc .pz b{font:500 21px Raleway,sans-serif;font-variant-numeric:lining-nums}
-.pc .pz s{font-size:14px;color:var(--soft)}
-.pc .c3{font-size:13.5px;color:light-dark(#1F8A57,#7CD3A8);font-weight:600}
-.pc .ver{margin-top:10px;font:700 12.5px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase}
-.pc:hover .ver{text-decoration:underline;text-underline-offset:4px}
+/* barra: logo al centro, sin protagonismo */
+.top .tw{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding-block:8px}
+.top .izq{justify-self:start;display:flex;gap:clamp(14px,2.4vw,30px)}
+.top .der{justify-self:end;display:flex;align-items:center;gap:6px}
+.top .marca{display:block;letter-spacing:0}
+.top .marca img{display:block!important;height:clamp(52px,5.4vw,70px);width:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top .marca img{filter:brightness(0) invert(.92)}}:root[data-theme=dark] .top .marca img{filter:brightness(0) invert(.92)}
+.top .izq a{font:13px "Courier Prime",monospace;letter-spacing:.06em;color:var(--ink);text-decoration:none;padding:10px 0;position:relative}
+.top .izq a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:currentColor;transition:right .35s ease}
+.top .izq a:hover::after{right:0}
+@media(max-width:640px){.top .izq{visibility:hidden}.top .marca img{height:46px}}
+/* productos: aparecen apenas entrás */
+@property --h{syntax:'<length>';inherits:true;initial-value:0px}
+.tienda{padding-block:clamp(26px,4vw,52px) clamp(80px,9vw,120px)}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.pc{--h:0px;display:flex;flex-direction:column;gap:3px;color:var(--ink);text-decoration:none;outline:none}
+.pc .ph{position:relative;display:block;aspect-ratio:4/5;margin-bottom:12px;border-radius:6px;background:light-dark(#FFFFFF,#213836);box-shadow:0 1px 2px light-dark(rgba(23,40,38,.05),rgba(0,0,0,.2));
+  --s:18px;-webkit-mask:radial-gradient(var(--h),#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
+  mask:radial-gradient(var(--h),#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
+  transition:--h .45s cubic-bezier(.3,1.5,.5,1),background-color .4s}
+.pc .ph img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+.pc:hover,.pc:focus-visible{--h:6px}
+.pc:hover .ph,.pc:focus-visible .ph{background:light-dark(#FBFCFC,#263F3D)}
+.pc:hover .ph img,.pc:focus-visible .ph img{transform:scale(1.07) rotate(-1.5deg)}
+.pc .off{position:absolute;top:20px;left:20px;font:700 11.5px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 8px;border-radius:6px}
+.pc .nm{font:500 15.5px/1.3 Raleway,sans-serif}
+.pc .pz{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--soft)}
+.pc .pz b{font-weight:500;color:var(--ink);font-variant-numeric:lining-nums}
+.pc .pz s{font-size:13px}
+@media(hover:none){.pc{--h:5px}}
 @media(max-width:760px){
- .pcs{grid-template-columns:minmax(0,1fr);gap:14px}
- .pc{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto;column-gap:16px;align-items:center}
- .pc .ph{grid-row:1/span 6;margin:0;border-radius:18px}
- .pc .nm{font-size:17px}.pc .pz b{font-size:19px}.pc .ver{margin-top:4px}
+ .pcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
+ .pcs::-webkit-scrollbar{display:none}
+ .pc{flex:0 0 72%;scroll-snap-align:center}
 }
 .volver{display:inline-flex;align-items:center;gap:8px;margin:0 0 clamp(14px,2vw,22px);font:700 12.5px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-decoration:none;min-height:40px}
 .volver:hover{color:var(--ink)}
 .otros{padding-block:clamp(50px,7vw,90px) clamp(70px,8vw,110px)}
-.otros .pcs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
-@media(max-width:760px){.otros .pcs{grid-template-columns:minmax(0,1fr)}}
-/* qué se ve en el inicio y qué en cada producto */
-body[data-v=prod] #inicio,body[data-v=prod] #tienda,body[data-v=prod] #video,body[data-v=prod] #historias{display:none}
+.otros h2{margin:0 0 clamp(20px,3vw,30px);font:300 clamp(24px,2.6vw,34px)/1.1 Raleway,sans-serif}
+.otros .pcs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+body[data-v=prod] #tienda,body[data-v=prod] #video,body[data-v=prod] #historias{display:none}
 body:not([data-v=prod]) .sheet.prod,body:not([data-v=prod]) #otros{display:none}
 body[data-v=prod] .sheet.prod:not(.on){display:none}
 .sheet.prod{padding-top:clamp(28px,4vw,48px)}
-@media(max-width:760px){.sheet.prod{padding-top:68px!important}}
-.hv-logo{min-height:0;max-height:none;padding:clamp(26px,4vw,48px) 0 clamp(4px,1vw,12px)}
-.hv-logo img{width:min(320px,58vw)}
-#inicio.hero.hv{padding-bottom:clamp(56px,6vw,80px)}
-@media(max-width:760px){#inicio.hero.hv{padding-bottom:56px}.hv-logo img{width:min(230px,60vw)}}
+body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
+#vista{transform-origin:50% 30%}
 </style>
-<section class="sheet tienda" id="tienda">
+<main id="vista">
+<section class="tienda" id="tienda">
 <div class="wrap">
-<h2>Tienda</h2>
 <div class="pcs" id="pcs">
-<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" loading="lazy" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="ds">Troqueladora, cinta y pinza</span><span class="pz"><b data-precio="kit"></b></span><span class="c3" data-c3="kit"></span><span class="ver">Ver más</span></a>
-<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" loading="lazy" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="ds">El cuaderno para tus estampas</span><span class="pz"><b data-precio="album"></b></span><span class="c3" data-c3="album"></span><span class="ver">Ver más</span></a>
-<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" loading="lazy" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="ds">Todo para empezar</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="c3" data-c3="combo"></span><span class="ver">Ver más</span></a>
+<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="pz"><b data-precio="kit"></b></span></a>
+<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span></a>
+<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span></a>
 </div>
 </div>
 </section>
@@ -158,7 +162,6 @@ body[data-v=prod] .sheet.prod:not(.on){display:none}
 <div class="hv-pie">
 <h2>Convertí las pequeñas cosas de la vida en estampas</h2>
 <p>Un kit para cortarlas y un álbum para coleccionarlas.</p>
-<div class="go"><a class="btn dark" href="#tienda">Elegí el tuyo</a></div>
 </div>
 </section>
 
@@ -268,7 +271,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 }
 </style>
 <section class="sheet prod" id="kit">
-<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
+<div class="wrap"><a class="volver" href="#tienda">← Volver</a></div>
 <div class="wrap pd">
 <div class="gal rise" data-gal="kit">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
@@ -289,7 +292,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </section>
 
 <section class="sheet prod" id="album">
-<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
+<div class="wrap"><a class="volver" href="#tienda">← Volver</a></div>
 <div class="wrap pd">
 <div class="gal rise" data-gal="album">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/album.webp" alt="Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
@@ -308,7 +311,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </section>
 
 <section class="sheet prod" id="combo">
-<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
+<div class="wrap"><a class="volver" href="#tienda">← Volver</a></div>
 <div class="wrap pd">
 <div class="gal rise" data-gal="combo">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/c/combo.webp" alt="El kit completo junto al Nuestrario"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
@@ -560,6 +563,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 </div>
 </div>
 </section>
+</main>
 
 <!-- Formulario oculto para que Netlify registre cada pedido (Netlify Forms) -->
 <form name="pedido" data-netlify="true" netlify-honeypot="bot" hidden>
@@ -1191,7 +1195,7 @@ const doAction=b=>{
 };
 /* ---------- inicio con las tres opciones; cada una abre su página ---------- */
 const RUTAS={'#kit':'Kit de scrapbooking','#album':'Nuestrario Vol. 1','#combo':'Kit + Nuestrario'};
-const SOLO_INICIO='#inicio,#tienda,#video,#historias';
+const SOLO_INICIO='#tienda,#video,#historias';
 function pintarOtros(id){const box=$('#otrosPcs');if(!box)return;box.innerHTML='';document.querySelectorAll('#pcs .pc').forEach(c=>{if(c.dataset.p!==id)box.append(c.cloneNode(true))})}
 function ruta(suave){
   const h=location.hash,p=RUTAS[h],B=document.body;
@@ -1200,10 +1204,35 @@ function ruta(suave){
   let t=null;try{t=h.length>1?document.querySelector(h):null}catch(e){}
   if(!(B.dataset.v==='prod'&&t&&!t.closest(SOLO_INICIO)))B.dataset.v='home';
   document.title='Nuestrario';
-  if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:suave&&!calm?'smooth':'auto'}));
+  if(t&&t.id!=='tienda')requestAnimationFrame(()=>t.scrollIntoView({behavior:suave&&!calm?'smooth':'auto'}));else if(t)scrollTo({top:0,behavior:'instant'});
   window.__fbar&&window.__fbar();
 }
-addEventListener('hashchange',()=>ruta(true));
+/* pasar de una vista a otra: la página se acerca y se desenfoca hacia lo que tocaste, y la nueva aparece enfocándose */
+const clave=h=>RUTAS[h]?h:'inicio';
+let vistaAct=clave(location.hash),yendo=false;
+const vista=$('#vista');
+function entrar(){
+  if(calm||!vista.animate)return;
+  vista.getAnimations().forEach(a=>a.cancel());
+  vista.style.transformOrigin='50% '+(scrollY+innerHeight*.3)+'px';
+  vista.animate([{transform:'scale(.965)',filter:'blur(14px)',opacity:0},{transform:'scale(1)',filter:'blur(0)',opacity:1}],{duration:560,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
+function irA(h,desde){
+  if(yendo)return;
+  if(calm||!vista.animate||!desde){location.hash=h;return}
+  yendo=true;
+  const r=desde.getBoundingClientRect(),v=vista.getBoundingClientRect();
+  vista.style.transformOrigin=(r.left+r.width/2-v.left)+'px '+(r.top+r.height/2-v.top)+'px';
+  const a=vista.animate([{transform:'scale(1)',filter:'blur(0)',opacity:1},{transform:'scale(1.16)',filter:'blur(16px)',opacity:0}],{duration:380,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});
+  a.onfinish=()=>{yendo=false;if(location.hash===h){ruta(false);entrar()}else location.hash=h};
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a.pc,a.volver,a.marca');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const h=a.getAttribute('href');if(!h||!h.startsWith('#'))return;
+  if(clave(h)===vistaAct&&!RUTAS[h]&&a.classList.contains('marca')){e.preventDefault();scrollTo({top:0,behavior:calm?'auto':'smooth'});return}
+  e.preventDefault();irA(h,a);
+});
+addEventListener('hashchange',()=>{const k=clave(location.hash),cambia=k!==vistaAct;vistaAct=k;ruta(!cambia);if(cambia)entrar();else vista.getAnimations().forEach(a=>a.cancel())});
 ruta(false);
 /* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
 const TQ={src:'f/troqueladora-frente.webp',w:580,h:1130,vx:193,vy:194,vw:193,vh:225};
