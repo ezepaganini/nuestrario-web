@@ -145,12 +145,12 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 #vista{transform-origin:50% 30%}
 /* "Completá el combo": propone el precio de los dos sobre el precio del producto */
 .prow{display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
-.cmb2{--s:11px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px 10px 16px;background:#2FAE6E;transform-origin:10% 100%;
+.cmb2{--s:11px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px 10px 16px;background:light-dark(#CFD8D6,#3A504E);transform-origin:10% 100%;
   -webkit-mask:radial-gradient(3px,#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
   mask:radial-gradient(3px,#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s))}
 .cmb2[hidden]{display:none!important}
 .cmb2::before{content:"";position:absolute;inset:6px;z-index:-1;background:light-dark(#FFFFFF,#1D302E);border-radius:2px}
-.cmb2 .ct{font:700 10.5px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#1F8A57,#7CD3A8)}
+.cmb2 .ct{font:700 10.5px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .cmb2 .cl{font:500 14px Raleway,sans-serif;color:var(--ink)}
 .cbtn{appearance:none;border:0;cursor:pointer;font:700 13px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);border-radius:8px;padding:8px 14px;min-height:36px;animation:latido 1.4s ease-in-out infinite}
 .cbtn:focus-visible{outline:2px solid #1F8A57;outline-offset:2px}
@@ -160,26 +160,26 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 @keyframes cmb-in{0%{opacity:0;transform:translateY(-22px) rotate(-10deg) scale(1.2)}45%{opacity:1;transform:translateY(3px) rotate(2deg) scale(.97)}70%{transform:rotate(-1deg) scale(1.01)}100%{transform:none}}
 /* el tachado: titila mientras espera, se marca al completar */
 .pv.tach{position:relative;display:inline-block;transition:font-size .5s cubic-bezier(.2,.8,.2,1),color .4s}
-.pv.tach::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:3px;border-radius:2px;background:#2FAE6E;transform:scaleX(0) rotate(-6deg);transform-origin:0 50%;opacity:0;pointer-events:none}
-.prop .pv.tach::after{transform:scaleX(1) rotate(-6deg);animation:titila 1.1s ease-in-out infinite}
+.pv.tach::after{content:"";position:absolute;left:-2%;right:-2%;top:44%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+.prop .pv.tach::after{transform:scaleX(1);animation:titila 1.1s ease-in-out infinite}
 .prop .pnew,.prop .cnew{animation:titila 1.1s ease-in-out infinite}
 @keyframes titila{0%,100%{opacity:.25}50%{opacity:1}}
-.pnew{display:inline-flex;align-items:baseline;gap:6px;color:light-dark(#1F8A57,#7CD3A8)}
+.pnew{display:inline-flex;align-items:baseline;gap:6px;color:var(--ink)}
 .pnew[hidden],.cnew[hidden]{display:none}
 .pnew b{font-size:clamp(34px,3.6vw,44px);line-height:1;font-weight:500;font-variant-numeric:lining-nums}
-.pnew small{font-size:14px;font-weight:600}
-.cnew{font-weight:600;color:light-dark(#1F8A57,#7CD3A8)}
+.pnew small{font-size:14px;font-weight:500;color:var(--soft)}
+.cnew{font-weight:600;color:var(--ink)}
 .camt{position:relative;display:inline-block}
-.camt::after{content:"";position:absolute;left:-3%;right:-3%;top:55%;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
+.camt::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
 .prop .camt::after{transform:scaleX(1);animation:titila 1.1s ease-in-out infinite}
 .hecho .pv.tach{font-size:clamp(20px,2vw,24px);color:var(--soft)}
 .hecho .pv.tach::after{opacity:1;animation:tachar .45s cubic-bezier(.6,0,.3,1) both}
 .hecho .camt{color:var(--soft)}
 .hecho .camt::after{animation:tachar .45s .1s cubic-bezier(.6,0,.3,1) both}
-@keyframes tachar{from{transform:scaleX(0) rotate(-6deg);opacity:1}to{transform:scaleX(1) rotate(-6deg);opacity:1}}
+@keyframes tachar{from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:1}}
 .hecho .pnew,.hecho .cnew{animation:aparece-p .6s .3s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes aparece-p{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:none}}
-.hecho .pnew b{font-weight:600}
+.hecho .pnew b{font-weight:500}
 @media (prefers-reduced-motion:reduce){.cmb2.aparece,.cbtn,.prop .pv.tach::after,.prop .pnew,.prop .cnew,.prop .camt::after{animation:none!important}.prop .pv.tach::after,.prop .camt::after{opacity:.6}}
 
 </style>
