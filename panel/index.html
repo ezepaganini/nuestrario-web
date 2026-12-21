@@ -542,10 +542,6 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="card estr">
     <div class="cab"><h2>Precios</h2><button type="button" class="pill" id="prMinimos">Usar los mínimos</button></div>
     <table class="est"><thead><tr><th></th><th>Costo</th><th>Mínimo</th><th>Precio</th><th id="prQh">Nos queda</th></tr></thead><tbody id="prEst"></tbody></table>
-    <div class="arma">
-      <label>Sumar el Nuestrario al kit por<input class="in" type="number" id="prAgr" min="0" step="100" inputmode="numeric" placeholder="$"></label>
-      <span class="fe">El kit queda en combo − ese monto</span>
-    </div>
     <div class="claves" id="prClaves"></div>
     <details class="pormedio"><summary>Ver con cada medio de pago</summary><table class="res" id="prMed"></table></details>
   </div>
@@ -2033,7 +2029,6 @@ function pintarPrecios(){
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
   $("#prMargen").value = E.margen != null ? Math.round(E.margen*100) : Math.round((c.costos?.Kit?.margen ?? .3)*100);
   $("#prRedondeo").checked = E.redondeo ?? true;
-  $("#prAgr").value = E.agregado || "";
   $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
     <h2>Costos · ${NOM_P[nom] || nom}</h2>
     <table class="tabla citems"><tbody></tbody></table>
@@ -2116,9 +2111,7 @@ function prCalc(){
   // detalle por medio de pago
   $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
-$("#prMinimos").onclick = () => { $$("#prEst tr[data-k]").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); $("#prAgr").value = ""; prSucio = true; prCalc(); };
-$("#prAgr").addEventListener("input", () => { const a = +$("#prAgr").value || 0, combo = +$('#prEst tr[data-k="Combo"] [data-pr]').value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; });
-$("#prEst").addEventListener("input", e => { if (e.target.closest('tr[data-k="Combo"]')){ const a = +$("#prAgr").value || 0, combo = +e.target.value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; } else if (e.target.closest('tr[data-k="Kit"]')) $("#prAgr").value = ""; });
+$("#prMinimos").onclick = () => { $$("#prEst tr[data-k]").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); prSucio = true; prCalc(); };
 fp.addEventListener("input", () => { prSucio = true; prCalc(); });
 fp.addEventListener("change", () => { prSucio = true; prCalc(); });
 $("#addCom").onclick = () => { filaCom(); prSucio = true; };
@@ -2130,7 +2123,7 @@ fp.addEventListener("submit", async e => {
   $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
   costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0, pedido: false})).filter(x => x.concepto || x.monto)};
   $$("#prEst tr[data-k]").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
-  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, agregado: +$("#prAgr").value || 0};
+  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked};
   $("#prSave").disabled = true;
   const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
   $("#prSave").disabled = false;
