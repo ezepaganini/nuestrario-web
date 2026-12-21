@@ -191,6 +191,24 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .fbar .btn{flex:0 0 auto;min-width:132px}
 @media(max-width:760px){.fbar{display:flex}}
 @media (prefers-reduced-motion:reduce){.fbar{transition:none}}
+
+/* celu: nombre arriba de las fotos y todo el bloque de compra más junto */
+@media(max-width:760px){
+ .sheet.prod .pd{display:flex;flex-direction:column;gap:12px}
+ .sheet.prod .inf{display:contents}
+ .sheet.prod .inf .nu-marca{display:none!important}
+ .sheet.prod .inf h2{order:-3;margin:0;font-size:32px;line-height:1.08}
+ .sheet.prod .inf .sub{order:-2;margin:0 0 4px}
+ .sheet.prod .inf .pstar{order:-1;margin:0 0 4px}
+ .sheet.prod .inf>*:not(h2):not(.sub):not(.pstar){order:1}
+ .sheet.prod .gal{order:0;margin-bottom:6px}
+ .sheet.prod .inf .price{margin-top:4px}
+ .sheet.prod .inf>p,.sheet.prod .inf>.probar{margin-top:6px}
+ .hero.hv{padding-bottom:64px}
+ .hv-pie{margin-top:40px}
+ .hv-pie p{margin-top:16px}
+ .hv-pie .go{margin-top:30px}
+}
 </style>
 <section class="sheet prod" id="kit">
 <div class="wrap pd">
