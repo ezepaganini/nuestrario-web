@@ -506,6 +506,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .est .q b{display:block;font-weight:500}.est .q small{font:12px "Courier Prime",monospace}
   .est .ok2{color:var(--ok)}.est .mal{color:var(--bad)}
   .est tr.combo td{background:rgba(124,207,173,.06)}
+  .est tr[data-k] td{border-bottom:0;padding-bottom:4px}
+  .est tr.det td{text-align:left;padding:0 6px 10px;font:12.5px "Courier Prime",monospace;color:var(--soft);white-space:normal}
+  .est tr.det .tq{color:var(--ink)}
   .arma{display:flex;gap:10px 16px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}
   .arma label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
   .arma .in{width:160px}
@@ -538,7 +541,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   </div>
   <div class="card estr">
     <div class="cab"><h2>Precios</h2><button type="button" class="pill" id="prMinimos">Usar los mínimos</button></div>
-    <table class="est"><thead><tr><th></th><th>Costo</th><th>Mínimo</th><th>Precio</th><th>Nos queda</th></tr></thead><tbody id="prEst"></tbody></table>
+    <table class="est"><thead><tr><th></th><th>Costo</th><th>Mínimo</th><th>Precio</th><th id="prQh">Nos queda</th></tr></thead><tbody id="prEst"></tbody></table>
     <div class="arma">
       <label>Sumar el Nuestrario al kit por<input class="in" type="number" id="prAgr" min="0" step="100" inputmode="numeric" placeholder="$"></label>
       <span class="fe">El kit queda en combo − ese monto</span>
@@ -2057,7 +2060,7 @@ function pintarPrecios(){
   });
   const P = c.precios || {};
   $("#prEst").innerHTML = [["Kit","Kit de scrapbooking","solo"],["Álbum","Nuestrario Vol. 1","solo"],["Combo","Kit + Nuestrario","un envío y un packaging"]].map(([k,n,d]) =>
-    `<tr data-k="${k}" class="${k === "Combo" ? "combo" : ""}"><td><b>${n}</b><small>${d}</small></td><td data-c>—</td><td data-min>—</td><td><input class="in" type="number" min="0" step="100" inputmode="numeric" data-pr value="${+P[k] || ""}"></td><td class="q" data-q>—</td></tr>`).join("");
+    `<tr data-k="${k}" class="${k === "Combo" ? "combo" : ""}"><td><b>${n}</b><small>${d}</small></td><td data-c>—</td><td data-min>—</td><td><input class="in" type="number" min="0" step="100" inputmode="numeric" data-pr value="${+P[k] || ""}"></td><td class="q" data-q>—</td></tr><tr class="det${k === "Combo" ? " combo" : ""}" data-det="${k}"><td colspan="5"></td></tr>`).join("");
   prCalc();
 }
 function leerCom(){ return [...$("#prCom").querySelectorAll("tr")].map(tr => ({medio: tr.querySelector("[data-m]").value.trim(), pct: Math.round((+tr.querySelector("[data-s]").value||0)*IVA*100)/10000})).filter(x => x.medio); }
@@ -2093,12 +2096,14 @@ function prCalc(){
   $(".ccombo [data-ahorro]").textContent = K.unid + A.unid && sep > C.Combo.total ? `Mandar los dos juntos cuesta ${pesos(sep - C.Combo.total)} menos que venderlos por separado (${pesos(sep)}).` : "";
   const minimo = costo => { const div = 1 - medio.pct - m; if (!costo || div <= 0) return null; const n = costo/div; return red ? red900(n) : arriba100(n); };
   const pr = {};
-  $$("#prEst tr").forEach(tr => {
+  $$("#prEst tr[data-k]").forEach(tr => {
     const k = tr.dataset.k, cos = C[k]?.total || 0, mn = minimo(cos), P = +tr.querySelector("[data-pr]").value || 0; pr[k] = P;
     tr.dataset.min = mn || "";
     tr.querySelector("[data-c]").textContent = cos ? pesos(cos) : "—";
     tr.querySelector("[data-min]").textContent = mn ? pesos(mn) : (cos ? "—" : "Faltan costos");
     const q = P && cos ? P*(1 - medio.pct) - cos : null;
+    const det = $(`#prEst tr[data-det="${k}"] td`);
+    det.innerHTML = q == null ? "" : `${pesos(P)} − ${pesos(P*medio.pct)} de comisión (${esc(medio.medio)}, ${pctTxt(medio.pct)}) − ${pesos(cos)} de costo = <span class="tq">${pesos(q)}</span>, el ${pctTxt(q/P)} del precio`;
     tr.querySelector("[data-q]").innerHTML = q == null ? "—" : `<b class="${q < 0 ? "mal" : q/P >= m - .0005 ? "ok2" : ""}">${pesos(q)}</b><small class="${q/P >= m - .0005 ? "ok2" : "mal"}">${pctTxt(q/P)}</small>`;
   });
   // claves de la estrategia
@@ -2111,7 +2116,7 @@ function prCalc(){
   // detalle por medio de pago
   $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
-$("#prMinimos").onclick = () => { $$("#prEst tr").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); $("#prAgr").value = ""; prSucio = true; prCalc(); };
+$("#prMinimos").onclick = () => { $$("#prEst tr[data-k]").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); $("#prAgr").value = ""; prSucio = true; prCalc(); };
 $("#prAgr").addEventListener("input", () => { const a = +$("#prAgr").value || 0, combo = +$('#prEst tr[data-k="Combo"] [data-pr]').value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; });
 $("#prEst").addEventListener("input", e => { if (e.target.closest('tr[data-k="Combo"]')){ const a = +$("#prAgr").value || 0, combo = +e.target.value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; } else if (e.target.closest('tr[data-k="Kit"]')) $("#prAgr").value = ""; });
 fp.addEventListener("input", () => { prSucio = true; prCalc(); });
@@ -2124,7 +2129,7 @@ fp.addEventListener("submit", async e => {
   const costos = {}, precios = {};
   $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
   costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0, pedido: false})).filter(x => x.concepto || x.monto)};
-  $$("#prEst tr").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
+  $$("#prEst tr[data-k]").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
   const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, agregado: +$("#prAgr").value || 0};
   $("#prSave").disabled = true;
   const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
