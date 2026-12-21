@@ -39,6 +39,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 <script defer src="nu/marcas.js"></script>
 </head>
 <body>
+<script>document.body.dataset.v=['#kit','#album','#combo'].includes(location.hash)?'prod':'home'</script>
 <div class="fbar" id="fbar" aria-hidden="true"><div class="fi"><span class="fn"></span><span class="fp"></span><span class="fc"></span></div><a class="btn verde" href="#" data-act="fbar" tabindex="-1">Comprar</a></div>
 
 <style>
@@ -65,9 +66,9 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio" aria-label="Nuestrario, inicio"><img class="iso" src="isotipo-h.webp" alt="" width="44" height="20"><span>nuestrario</span></a>
-<nav aria-label="Principal"><a href="#kit">El kit</a><a href="#album">El Nuestrario</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+<nav aria-label="Principal"><a href="#tienda">Tienda</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
 <button class="cartb" type="button" id="cartBtn" aria-label="Abrir carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
-<a class="btn verde" href="#kit" data-act="buy">Comprar</a></nav>
+<a class="btn verde" href="#tienda">Comprar</a></nav>
 </div></header>
 
 <style>
@@ -97,13 +98,67 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 </style>
 <section class="sheet hero hv" id="inicio">
 <h1 class="hv-logo"><img src="logo/nuestrario-animado.svg" alt="Nuestrario, pequeñas cosas de la vida" width="1120" height="636" fetchpriority="high"></h1>
+</section>
+
+<style>
+/* tienda: las tres opciones de compra */
+.tienda{padding-block:clamp(36px,5vw,64px) clamp(70px,8vw,110px)}
+.tienda h2,.otros h2{margin:0 0 clamp(22px,3vw,34px);font:300 clamp(28px,3vw,40px)/1.05 Raleway,sans-serif}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.pc{display:flex;flex-direction:column;gap:6px;color:var(--ink);text-decoration:none;border-radius:22px;outline-offset:6px}
+.pc .ph{position:relative;aspect-ratio:1;border-radius:22px;background:linear-gradient(160deg,light-dark(#F3F6F5,#22383A),light-dark(#E6ECEB,#1A2D2C));overflow:hidden;margin-bottom:12px;box-shadow:inset 0 0 0 1px var(--lo)}
+.pc .ph img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.pc:hover .ph img,.pc:focus-visible .ph img{transform:scale(1.045) translateY(-1.5%)}
+.pc .off{position:absolute;top:14px;left:14px;font:700 12px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 9px;border-radius:7px}
+.pc .nm{font:500 18px/1.25 Raleway,sans-serif}
+.pc .ds{font-size:14px;color:var(--soft)}
+.pc .pz{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pc .pz b{font:500 21px Raleway,sans-serif;font-variant-numeric:lining-nums}
+.pc .pz s{font-size:14px;color:var(--soft)}
+.pc .c3{font-size:13.5px;color:light-dark(#1F8A57,#7CD3A8);font-weight:600}
+.pc .ver{margin-top:10px;font:700 12.5px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase}
+.pc:hover .ver{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+ .pcs{grid-template-columns:minmax(0,1fr);gap:14px}
+ .pc{display:grid;grid-template-columns:42% minmax(0,1fr);grid-template-rows:auto;column-gap:16px;align-items:center}
+ .pc .ph{grid-row:1/span 6;margin:0;border-radius:18px}
+ .pc .nm{font-size:17px}.pc .pz b{font-size:19px}.pc .ver{margin-top:4px}
+}
+.volver{display:inline-flex;align-items:center;gap:8px;margin:0 0 clamp(14px,2vw,22px);font:700 12.5px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-decoration:none;min-height:40px}
+.volver:hover{color:var(--ink)}
+.otros{padding-block:clamp(50px,7vw,90px) clamp(70px,8vw,110px)}
+.otros .pcs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}
+@media(max-width:760px){.otros .pcs{grid-template-columns:minmax(0,1fr)}}
+/* qué se ve en el inicio y qué en cada producto */
+body[data-v=prod] #inicio,body[data-v=prod] #tienda,body[data-v=prod] #video,body[data-v=prod] #historias{display:none}
+body:not([data-v=prod]) .sheet.prod,body:not([data-v=prod]) #otros{display:none}
+body[data-v=prod] .sheet.prod:not(.on){display:none}
+.sheet.prod{padding-top:clamp(28px,4vw,48px)}
+@media(max-width:760px){.sheet.prod{padding-top:68px!important}}
+.hv-logo{min-height:0;max-height:none;padding:clamp(26px,4vw,48px) 0 clamp(4px,1vw,12px)}
+.hv-logo img{width:min(320px,58vw)}
+#inicio.hero.hv{padding-bottom:clamp(56px,6vw,80px)}
+@media(max-width:760px){#inicio.hero.hv{padding-bottom:56px}.hv-logo img{width:min(230px,60vw)}}
+</style>
+<section class="sheet tienda" id="tienda">
+<div class="wrap">
+<h2>Tienda</h2>
+<div class="pcs" id="pcs">
+<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" loading="lazy" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="ds">Troqueladora, cinta y pinza</span><span class="pz"><b data-precio="kit"></b></span><span class="c3" data-c3="kit"></span><span class="ver">Ver más</span></a>
+<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" loading="lazy" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="ds">El cuaderno para tus estampas</span><span class="pz"><b data-precio="album"></b></span><span class="c3" data-c3="album"></span><span class="ver">Ver más</span></a>
+<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" loading="lazy" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="ds">Todo para empezar</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="c3" data-c3="combo"></span><span class="ver">Ver más</span></a>
+</div>
+</div>
+</section>
+
+<section class="sheet hero hv" id="video">
 <div class="hv-v">
 <video id="hvid" muted playsinline loop preload="metadata" poster="v/poster.jpg" aria-label="Un sobre de azúcar se corta con la troqueladora, se le pone cinta y se pega en el álbum Nuestrario, que se va llenando de estampas"></video>
 </div>
 <div class="hv-pie">
 <h2>Convertí las pequeñas cosas de la vida en estampas</h2>
 <p>Un kit para cortarlas y un álbum para coleccionarlas.</p>
-<div class="go"><a class="btn dark" href="#kit">Conocé el kit</a></div>
+<div class="go"><a class="btn dark" href="#tienda">Elegí el tuyo</a></div>
 </div>
 </section>
 
@@ -117,7 +172,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .main .nv:hover{background:#fff}.main .pv{left:14px}.main .nx{right:14px}
 .th{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .gal[data-n="1"] .nv,.gal[data-n="1"] .th{display:none}
-#album{padding-top:clamp(60px,8vw,110px)}
+
 .th button{appearance:none;border:0;padding:0;aspect-ratio:1;border-radius:12px;overflow:hidden;cursor:pointer;background:var(--paper2);box-shadow:4px 4px 10px var(--lo),-4px -4px 10px var(--hi);outline-offset:3px;opacity:.6;transition:opacity .3s,transform .3s}
 .th button img{width:100%;height:100%;object-fit:cover;display:block}
 .th button[aria-current=true],.th button:hover{opacity:1}
@@ -167,6 +222,8 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .pv{font-weight:500}
 .cuo b{font-weight:600}
 .cuo small{display:block;font-size:13px;color:var(--soft);margin-top:3px;font-weight:400}
+.pv .antes{font-size:.45em;color:var(--soft);margin-right:12px;font-weight:400;vertical-align:middle}
+.pv .offp{display:inline-block;vertical-align:middle;margin-left:12px;font:700 13px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 9px;border-radius:7px}
 .ben li.cmb .cpz{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:3px}
 .ben li.cmb .cpz s{color:var(--soft);font-size:14px}
 .ben li.cmb .cpz b{font-size:19px;font-weight:600;color:var(--ink)}
@@ -211,6 +268,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 }
 </style>
 <section class="sheet prod" id="kit">
+<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
 <div class="wrap pd">
 <div class="gal rise" data-gal="kit">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/troqueladora.webp" alt="Troqueladora de estampas blanca y celeste junto a una estampa recién cortada"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
@@ -231,14 +289,15 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 </section>
 
 <section class="sheet prod" id="album">
+<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
 <div class="wrap pd">
 <div class="gal rise" data-gal="album">
 <div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/album.webp" alt="Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
 <div class="th"></div>
 </div>
 <div class="inf rise">
-<h2>Nuestrario</h2>
-<p class="sub mono">Personal · Vol. 1 · Para guardar tus estampas</p>
+<h2>Nuestrario Vol. 1</h2>
+<p class="sub mono">Personal · Para guardar tus estampas</p>
 <a class="pstar" href="#opiniones" data-pstar hidden></a>
 <div class="price"><div class="pv" data-precio="album">Precio a definir</div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li class="cmb" data-combo hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v10H4z"/><path d="M3 7h18v3H3zM12 7v13M12 7c-2-3-6-3-6-1s4 1 6 1c2 0 6 1 6-1s-4-2-6 1"/></svg><span><span class="gr">Combo Kit + Nuestrario</span><span class="cpz"><s data-cantes></s><b data-cprecio></b><em data-coff></em></span><small><button type="button" class="cmbl" data-act="combo">Agregar los dos</button></small></span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#album" data-act="add" data-prod="album" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
@@ -246,6 +305,30 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 
 </div>
 </div>
+</section>
+
+<section class="sheet prod" id="combo">
+<div class="wrap"><a class="volver" href="#tienda">← Tienda</a></div>
+<div class="wrap pd">
+<div class="gal rise" data-gal="combo">
+<div class="main" tabindex="0" aria-label="Fotos, usá las flechas para pasar"><img class="mi" loading="lazy" decoding="async" src="f/c/combo.webp" alt="El kit completo junto al Nuestrario"><button class="nv pv" type="button" aria-label="Foto anterior">←</button><button class="nv nx" type="button" aria-label="Foto siguiente">→</button></div>
+<div class="th"></div>
+</div>
+<div class="inf rise">
+<h2>Kit + Nuestrario</h2>
+<p class="sub mono">Todo para empezar: cortar, pegar y guardar</p>
+<a class="pstar" href="#opiniones" data-pstar hidden></a>
+<div class="price"><div class="pv"><s class="antes" data-antes></s><span data-precio="combo">Precio a definir</span><span class="offp" data-off hidden></span></div><p class="cuo" data-cuotas="combo" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="combo"></span></li></ul></div>
+<div class="buyrow"><div class="qty" data-q="combo"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#combo" data-act="add" data-prod="combo" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
+<p>El kit para cortar y pegar tus estampas, y el Nuestrario Vol. 1 para guardarlas y contar de dónde salió cada una. Juntos salen menos.</p>
+
+<details open><summary>Qué incluye</summary><ul><li>Troqueladora de estampilla con ventanita</li><li>Cinta doble faz en rodillo</li><li>Pinza para ubicar cada estampa</li><li>Nuestrario Vol. 1</li></ul></details>
+</div>
+</div>
+</section>
+
+<section class="sheet otros" id="otros">
+<div class="wrap"><h2>También te puede gustar</h2><div class="pcs" id="otrosPcs"></div></div>
 </section>
 
 <style>
@@ -876,19 +959,20 @@ if(!calm)setInterval(()=>{
 /* ---------- galerías y cantidades ---------- */
 const FOTOS={
   kit:[['f/troqueladora.webp','Troqueladora de estampas blanca y celeste junto a una estampa recién cortada'],['f/troqueladora-dorso.webp','Dorso de la troqueladora con la ventanita y la traba'],['f/cinta.webp','Cinta doble faz en rodillo aplicándose sobre una estampa'],['f/pinza-uso.webp','Pinza levantando una pieza de papel en un cuaderno'],['f/pinzas.webp','Pinzas en cuatro colores']],
+  combo:[['f/c/combo.webp','El kit completo junto al Nuestrario'],['f/troqueladora.webp','Troqueladora de estampas blanca y celeste junto a una estampa recién cortada'],['f/cinta.webp','Cinta doble faz en rodillo aplicándose sobre una estampa'],['f/album.webp','Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes']],
   album:[['f/album.webp','Álbum Nuestrario sobre un escritorio de madera, tapa clara con ondas celestes']]
 };
 document.querySelectorAll('[data-gal]').forEach(g=>{
   const fotos=FOTOS[g.dataset.gal],mi=g.querySelector('.mi'),th=g.querySelector('.th');let cur=0;
   g.dataset.n=fotos.length;
-  th.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+f[0].replace('f/','f/t/')+'" alt="" loading="lazy" decoding="async"></button>').join('');
+  th.innerHTML=fotos.map((f,i)=>'<button type="button" aria-label="Ver foto '+(i+1)+'"'+(i?'':' aria-current="true"')+'><img src="'+(f[0].startsWith('f/c/')?f[0]:f[0].replace('f/','f/t/'))+'" alt="" loading="lazy" decoding="async"></button>').join('');
   const show=i=>{cur=(i+fotos.length)%fotos.length;mi.style.opacity=0;setTimeout(()=>{mi.src=fotos[cur][0];mi.alt=fotos[cur][1];mi.style.opacity=1},calm?0:220);[...th.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
   th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show([...th.children].indexOf(b))});
   g.querySelector('.pv').addEventListener('click',()=>show(cur-1));g.querySelector('.nx').addEventListener('click',()=>show(cur+1));
   g.querySelector('.main').addEventListener('keydown',e=>{if(fotos.length<2)return;if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 });
 const elegida={};
-const STOCK={kit:null,album:null};window.__stock=STOCK;
+const STOCK={kit:null,album:null,combo:null};window.__stock=STOCK;
 const tope=id=>STOCK[id]===null?9:Math.min(9,STOCK[id]);
 document.querySelectorAll('[data-q]').forEach(box=>{
   const id=box.dataset.q,o=box.querySelector('output');elegida[id]=1;
@@ -913,6 +997,7 @@ const bruto=()=>lineas().reduce((a,[id,n])=>a+PRECIOS[id]*n,0);
 const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(bruto()-combo().desc)};
 function aplicarStock(st){
   for(const id in STOCK){const n=st[id];STOCK[id]=(n===null||n===undefined)?null:Math.max(0,+n||0);}
+  STOCK.combo=STOCK.kit===null||STOCK.album===null?(STOCK.kit===null&&STOCK.album===null?null:(STOCK.kit??STOCK.album)):Math.min(STOCK.kit,STOCK.album);
   document.querySelectorAll('[data-stock]').forEach(el=>{const id=el.dataset.stock,n=STOCK[id];
     const li=el.closest('li');if(n===null){li.hidden=true;return}
     li.hidden=false;
@@ -924,7 +1009,7 @@ function aplicarStock(st){
   });
   save();badge();
 }
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<b>Mismo precio en 3 cuotas</b> de '+fmt(Math.ceil(v/3))+'<small>sin interés con tarjeta de crédito</small>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cantes]').textContent=fmt(k+a);li.querySelector('[data-coff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';li.hidden=false})}fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<b>Mismo precio en 3 cuotas</b> de '+fmt(Math.ceil(v/3))+'<small>sin interés con tarjeta de crédito</small>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cantes]').textContent=fmt(k+a);li.querySelector('[data-coff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';li.hidden=false});document.querySelectorAll('[data-antes]').forEach(e=>e.textContent=fmt(k+a));document.querySelectorAll('[data-off]').forEach(e=>{e.textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';e.hidden=false})}document.querySelectorAll('[data-c3]').forEach(e=>{const v=PRECIOS[e.dataset.c3];if(v)e.textContent='3 cuotas de '+fmt(Math.ceil(v/3))+' sin interés'});fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
@@ -1061,7 +1146,7 @@ async function pay(){
 }
 const checks={datos:()=>{const ok=fm.reportValidity();if(ok){state.datos=Object.fromEntries(new FormData(fm));save()}return ok}};
 const actions={
-  add:b=>{const id=b.dataset.prod;if(STOCK[id]===0)return;state.items[id]=Math.min(tope(id),(state.items[id]||0)+(elegida[id]||1));save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
+  add:b=>{const id=b.dataset.prod;if(STOCK[id]===0)return;if(id==='combo'){const q=elegida.combo||1;for(const k of ['kit','album'])state.items[k]=Math.min(tope(k),(state.items[k]||0)+q)}else state.items[id]=Math.min(tope(id),(state.items[id]||0)+(elegida[id]||1));save();badge();cnt.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:400});openD('cart')},
   buy:()=>{if(!unidades()){const id=STOCK.kit!==0?'kit':STOCK.album!==0?'album':null;if(id){state.items[id]=1;save()}}openD('cart')},
   combo:()=>{let n=0;for(const id of ['kit','album'])if(STOCK[id]!==0){state.items[id]=Math.min(tope(id),(state.items[id]||0)+1);n++}if(!n)return;save();badge();openD('cart')},
   'to-datos':()=>view('datos'),
@@ -1101,10 +1186,25 @@ const BFX=document.createElement('div');BFX.id='bfx';BFX.setAttribute('aria-hidd
 const doAction=b=>{
   const a=b.dataset.act;if(a&&actions[a])return actions[a](b);
   const h=b.getAttribute('href')||'';
-  if(h.startsWith('#')&&h.length>1){const t=document.querySelector(h);if(t)t.scrollIntoView({behavior:calm?'auto':'smooth'})}
+  if(h.startsWith('#')&&h.length>1){if(location.hash===h)ruta(true);else location.hash=h}
   else if(h&&h!=='#'){if(b.target==='_blank')window.open(h,'_blank','noopener');else location.href=h}
 };
-/* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
+/* ---------- inicio con las tres opciones; cada una abre su página ---------- */
+const RUTAS={'#kit':'Kit de scrapbooking','#album':'Nuestrario Vol. 1','#combo':'Kit + Nuestrario'};
+const SOLO_INICIO='#inicio,#tienda,#video,#historias';
+function pintarOtros(id){const box=$('#otrosPcs');if(!box)return;box.innerHTML='';document.querySelectorAll('#pcs .pc').forEach(c=>{if(c.dataset.p!==id)box.append(c.cloneNode(true))})}
+function ruta(suave){
+  const h=location.hash,p=RUTAS[h],B=document.body;
+  if(p){B.dataset.v='prod';document.querySelectorAll('.sheet.prod').forEach(s=>s.classList.toggle('on','#'+s.id===h));pintarOtros(h.slice(1));
+    document.title=p+' · Nuestrario';scrollTo({top:0,behavior:'instant'});window.__fbar&&window.__fbar();return}
+  let t=null;try{t=h.length>1?document.querySelector(h):null}catch(e){}
+  if(!(B.dataset.v==='prod'&&t&&!t.closest(SOLO_INICIO)))B.dataset.v='home';
+  document.title='Nuestrario';
+  if(t)requestAnimationFrame(()=>t.scrollIntoView({behavior:suave&&!calm?'smooth':'auto'}));
+  window.__fbar&&window.__fbar();
+}
+addEventListener('hashchange',()=>ruta(true));
+ruta(false);
 /* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
 const TQ={src:'f/troqueladora-frente.webp',w:580,h:1130,vx:193,vy:194,vw:193,vh:225};
 const troqImg=new Image();troqImg.src=TQ.src;
@@ -1265,8 +1365,8 @@ renderCart();
 <script>
 function fbarUpd(){const b=document.getElementById('fbar');if(!b||!window.__fbar)return;window.__fbar()}
 (()=>{const bar=document.getElementById('fbar');if(!bar)return;let cur=null,raf=0;
-const nombres={kit:'Kit de scrapbooking',album:'Nuestrario · Vol. 1'};
-const calc=()=>{raf=0;let id=null;if(innerWidth<=760){for(const pid of ['kit','album']){const sec=document.getElementById(pid),row=sec&&sec.querySelector('.buyrow');if(!row)continue;const r=row.getBoundingClientRect(),q=sec.getBoundingClientRect();if(q.top<innerHeight*.5&&q.bottom>150)id=r.bottom<0?pid:null}}
+const nombres={kit:'Kit de scrapbooking',album:'Nuestrario Vol. 1',combo:'Kit + Nuestrario'};
+const calc=()=>{raf=0;let id=null;if(innerWidth<=760){for(const pid of ['kit','album','combo']){const sec=document.getElementById(pid),row=sec&&sec.querySelector('.buyrow');if(!row)continue;const r=row.getBoundingClientRect(),q=sec.getBoundingClientRect();if(q.top<innerHeight*.5&&q.bottom>150)id=r.bottom<0?pid:null}}
  const pr=window.__precios&&window.__precios[id];if(id&&(!pr||window.__stock[id]===0))id=null;
  if(document.querySelector('dialog[open],.drawer.on'))id=null;
  if(id&&id!==cur){bar.querySelector('.fn').textContent=nombres[id];bar.querySelector('.fp').textContent=window.__fmt(pr);bar.querySelector('.fc').textContent='3 cuotas de '+window.__fmt(Math.ceil(pr/3));bar.dataset.prod=id}
