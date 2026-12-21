@@ -1105,6 +1105,9 @@ const doAction=b=>{
   else if(h&&h!=='#'){if(b.target==='_blank')window.open(h,'_blank','noopener');else location.href=h}
 };
 /* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
+/* ---------- agregar al carrito: la troqueladora baja sobre el botón estampa, lo corta y la estampa viaja al carrito ---------- */
+const TQ={src:'f/troqueladora-frente.webp',w:580,h:1130,vx:193,vy:194,vw:193,vh:225};
+const troqImg=new Image();troqImg.src=TQ.src;
 /* ---------- soniditos (Web Audio, sin archivos) ---------- */
 const SND=(()=>{
   let ctx,out,nb;
@@ -1133,16 +1136,55 @@ const SND=(()=>{
   return k=>{try{if(!init())return;if(ctx.state==='suspended')ctx.resume();P[k](ctx.currentTime+.01)}catch(e){}};
 })();
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.qty button,.th,.pv,.nx,[data-cerrar],[data-dlg],.cartb'))SND('tick')});
-async function cortarAlCarrito(b){
-  if(b.dataset.cut || STOCK[b.dataset.prod]===0)return;
-  b.dataset.cut='1';
-  try {
-    await window.NuestrarioUI?.fly(b,document.querySelector('#cartBtn'),
-      b.dataset.prod==='album'?'album':'estampa');
-  } finally {
-    delete b.dataset.cut;
-    actions.add(b);
-  }
+function cortarAlCarrito(b){
+  if(b.dataset.cut||STOCK[b.dataset.prod]===0)return;b.dataset.cut='1';
+  const r=b.getBoundingClientRect(),k=r.width/TQ.vw,tw=TQ.w*k;
+  const tx=r.left-TQ.vx*k,ty=r.top-TQ.vy*k,fuera=innerHeight+40-(TQ.vy*k)+r.height;
+  /* 1. la troqueladora sube desde abajo, frena, se acomoda sobre la hoja, aprieta y vuelve a bajar */
+  const tq=document.createElement('img');tq.className='troq';tq.src=TQ.src;tq.alt='';tq.style.width=tw+'px';
+  tq.style.transformOrigin=(TQ.vx+TQ.vw/2)/TQ.w*100+'% '+(TQ.vy+TQ.vh/2)/TQ.h*100+'%';
+  document.body.appendChild(tq);
+  const T=(y,s)=>'translate('+tx+'px,'+y+'px) scale('+s+')';
+  tq.animate([
+    {transform:T(fuera,1.04),filter:'drop-shadow(0 30px 30px rgba(30,45,45,.30))',easing:'cubic-bezier(.16,1,.3,1)'},
+    {transform:T(ty+34,1.03),filter:'drop-shadow(0 26px 26px rgba(30,45,45,.28))',offset:.36,easing:'cubic-bezier(.45,0,.25,1)'},
+    {transform:T(ty,1),filter:'drop-shadow(0 12px 14px rgba(30,45,45,.30))',offset:.5,easing:'cubic-bezier(.5,0,.8,.4)'},
+    {transform:T(ty,.972),filter:'drop-shadow(0 5px 7px rgba(30,45,45,.36))',offset:.56,easing:'cubic-bezier(.2,.7,.3,1)'},
+    {transform:T(ty,1),filter:'drop-shadow(0 12px 14px rgba(30,45,45,.30))',offset:.64,easing:'ease-in-out'},
+    {transform:T(ty+10,1.01),filter:'drop-shadow(0 16px 18px rgba(30,45,45,.28))',offset:.72,easing:'cubic-bezier(.55,0,.75,.3)'},
+    {transform:T(fuera,1.04),filter:'drop-shadow(0 30px 30px rgba(30,45,45,.30))'}
+  ],{duration:2600,easing:'linear',fill:'forwards'}).onfinish=()=>tq.remove();
+  /* 2. en el apretón: el botón queda cortado, en su lugar un hueco con forma de estampa */
+  let hole,w;
+  setTimeout(()=>SND('punch'),1440);
+  setTimeout(()=>{
+    hole=document.createElement('div');hole.className='hueco';
+    hole.style.cssText='left:'+(r.left+scrollX)+'px;top:'+(r.top+scrollY)+'px;width:'+r.width+'px;height:'+r.height+'px';
+    document.body.appendChild(hole);
+    w=b.cloneNode(true);w.removeAttribute('href');w.removeAttribute('data-act');
+    w.style.cssText='position:fixed;left:0;top:0;margin:0;z-index:211;pointer-events:none;transform:translate('+r.left+'px,'+r.top+'px)';
+    document.body.appendChild(w);b.style.visibility='hidden';
+  },1470);
+  /* 3. cuando la troqueladora se va, la estampa se levanta, viene hacia vos y viaja al carrito */
+  setTimeout(()=>{
+    const c=$('#cartBtn').getBoundingClientRect(),ex=c.left+c.width/2-r.width/2,ey=c.top+c.height/2-r.height/2;
+    const z=Math.min(2.8,innerHeight*.42/r.height),zx=innerWidth/2-r.width/2,zy=innerHeight/2-r.height/2;
+    w.style.zIndex=216;SND('lift');setTimeout(()=>SND('whoosh'),640);const P=(x,y,s,rot)=>'translate('+x+'px,'+y+'px) scale('+s+') rotate('+rot+'deg)';
+    w.animate([
+      {transform:P(r.left,r.top,1,0),filter:'drop-shadow(0 1px 2px rgba(30,45,45,.25))',easing:'cubic-bezier(.3,0,.2,1)'},
+      {transform:P(r.left,r.top-14,1.12,-4),filter:'drop-shadow(0 10px 12px rgba(30,45,45,.28))',offset:.13,easing:'cubic-bezier(.4,0,.2,1)'},
+      {transform:P(zx,zy,z,3),filter:'drop-shadow(0 30px 34px rgba(30,45,45,.30))',offset:.44,easing:'ease-in-out'},
+      {transform:P(zx,zy-6,z*1.02,1),filter:'drop-shadow(0 32px 36px rgba(30,45,45,.30))',offset:.53,easing:'cubic-bezier(.5,0,.25,1)'},
+      {transform:P(ex,ey,.2,-18),filter:'drop-shadow(0 2px 3px rgba(30,45,45,.2))',opacity:.9}
+    ],{duration:1450,easing:'linear',fill:'forwards'}).onfinish=()=>{
+      w.remove();actions.add(b);SND('land');
+      $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-8deg)'},{transform:'scale(1)'}],{duration:500,easing:'ease-out'});
+      setTimeout(()=>{
+        hole.remove();b.style.visibility='';delete b.dataset.cut;
+        b.animate([{transform:'translateY(-14px) scale(1.08) rotate(-4deg)',opacity:0},{transform:'scale(.98)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:700,easing:'cubic-bezier(.3,.7,.3,1)'});
+      },500);
+    };
+  },1800);
 }
 function cut(b){
   if(b.dataset.cut)return;
