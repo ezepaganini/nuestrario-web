@@ -12,7 +12,7 @@ const DIAS_SESION = 30;
 
 const SEED = {
   cfg: {
-    precios: { Kit: 34800, "Álbum": 13500 },
+    precios: { Kit: 34800, "Álbum": 13500, Combo: 45000 },
     comisiones: [
       { medio: "Mercado Pago", pct: 0.043 }, { medio: "MP 3 cuotas sin interés", pct: 0.1699 },
       { medio: "Transferencia", pct: 0 }, { medio: "Efectivo", pct: 0 },

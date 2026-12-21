@@ -493,18 +493,62 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .res th:first-child,.res td:first-child{text-align:left}
   .res td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
   .res .neg{color:var(--bad)}.res .okk{color:var(--ok)}
+  .obj-f{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:flex-end}
+  .obj-f label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .obj-f select.in{min-width:220px}
+  .pctin{position:relative;display:block}.pctin .in{width:110px;font:300 26px Raleway,sans-serif;padding-right:30px}.pctin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft)}
+  .est{width:100%;border-collapse:collapse;font-size:15px}
+  .est th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
+  .est td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
+  .est td:first-child,.est th:first-child{text-align:left}
+  .est td:first-child b{display:block;font-weight:500;font-size:16px}.est td:first-child small{font:12px "Courier Prime",monospace;color:var(--soft)}
+  .est .in{width:130px;text-align:right;font:300 20px Raleway,sans-serif;min-height:48px}
+  .est .q b{display:block;font-weight:500}.est .q small{font:12px "Courier Prime",monospace}
+  .est .ok2{color:var(--ok)}.est .mal{color:var(--bad)}
+  .est tr.combo td{background:rgba(124,207,173,.06)}
+  .arma{display:flex;gap:10px 16px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}
+  .arma label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .arma .in{width:160px}
+  .claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .claves p{margin:0;background:var(--paper2);border-radius:12px;padding:12px 14px}
+  .claves .k{display:block;font:12px "Courier Prime",monospace;color:var(--soft)}.claves .v{display:block;font-size:20px;margin-top:3px}.claves small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+  .est td{white-space:nowrap}.est td:first-child{white-space:normal}
+  @media(max-width:700px){.est{font-size:13.5px}.est td{padding:10px 3px}.est td:first-child b{font-size:14.5px}.est td:first-child small{display:none}.est .q small{font-size:11px}.claves{grid-template-columns:minmax(0,1fr)}.est thead th:nth-child(2),.est td:nth-child(2){display:none}.est .in{width:104px;font-size:18px}}
+  .pormedio{margin-top:16px}.pormedio summary{cursor:pointer;font:13px "Courier Prime",monospace;color:var(--soft)}
+  .citems .comp{width:86px;text-align:center}
+  .citems .comp label{display:inline-flex;align-items:center;gap:4px;font:11px "Courier Prime",monospace;color:var(--soft);cursor:pointer}
+  .citems .comp input{width:16px;height:16px;accent-color:#7CCFAD}
   .actual{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:15px}
   .actual .in{width:140px}
   @media(max-width:560px){.com td:nth-child(2),.citems td:nth-child(2){width:96px!important}.com td.civa{padding-right:2px}.com .in,.citems .in{padding:10px 9px}.tabla td.x{width:34px}.res{font-size:14px}}
   </style>
   <div class="vh"><h1>Precios</h1></div>
   <form id="fPr" autocomplete="off">
+  <div class="card obj">
+    <h2>Objetivo</h2>
+    <div class="obj-f">
+      <label>Que nos quede<span class="pctin"><input class="in" type="number" id="prMargen" min="0" max="90" step="1" inputmode="numeric"><i>%</i></span></label>
+      <label>Aunque paguen con<select class="in" id="prMedio"></select></label>
+      <label class="chk" style="margin:0"><input type="checkbox" id="prRedondeo"><span>Redondear a …900</span></label>
+    </div>
+  </div>
+  <div class="card estr">
+    <div class="cab"><h2>Precios</h2><button type="button" class="pill" id="prMinimos">Usar los mínimos</button></div>
+    <table class="est"><thead><tr><th></th><th>Costo</th><th>Mínimo</th><th>Precio</th><th>Nos queda</th></tr></thead><tbody id="prEst"></tbody></table>
+    <div class="arma">
+      <label>Sumar el Nuestrario al kit por<input class="in" type="number" id="prAgr" min="0" step="100" inputmode="numeric" placeholder="$"></label>
+      <span class="fe">El kit queda en combo − ese monto</span>
+    </div>
+    <div class="claves" id="prClaves"></div>
+    <details class="pormedio"><summary>Ver con cada medio de pago</summary><table class="res" id="prMed"></table></details>
+  </div>
   <div class="card">
     <h2>Comisiones <small style="font-size:.6em;color:var(--soft)">sin IVA</small></h2>
     <table class="tabla com"><thead><tr><th>Medio</th><th>Sin IVA (%)</th><th style="text-align:right">Con IVA</th><th></th></tr></thead><tbody id="prCom"></tbody></table>
     <button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button>
   </div>
   <div class="grid" id="prProds"></div>
+  <p class="nota" style="margin-top:12px">Precios de la tienda: PRECIO_KIT, PRECIO_ALBUM y PRECIO_COMBO en Netlify.</p>
   <div class="acc" style="margin-top:20px"><span class="msg" id="prMsg"></span><button type="button" class="btn sec" id="prReset">Descartar</button><button class="btn" id="prSave">Guardar</button></div>
   </form>
 </section>
@@ -704,7 +748,7 @@ const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pc
 const cfg = () => { const c = S.cfg || {}; return {
   precios:{...DEF.precios, ...(c.precios||{})},
   comisiones: c.comisiones?.length ? c.comisiones : DEF.comisiones, socios: c.socios?.length ? c.socios : DEF.socios,
-  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40, costos: c.costos || {} }; };
+  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40, costos: c.costos || {}, estrategia: c.estrategia || {} }; };
 const comDe = m => +(cfg().comisiones.find(x => x.medio === m)?.pct || 0);
 const claseDe = t => cfg().tipos.find(x => x.nombre === t)?.clase || "Variable";
 
@@ -1967,27 +2011,28 @@ function filaCom(c = {}){
   tr.querySelector("button").onclick = () => { tr.remove(); prSucio = true; prCalc(); };
   $("#prCom").append(tr);
 }
+const POR_PEDIDO = /packaging|caja|env[ií]o al cliente|correo/i; // lo que se paga una vez por pedido: en el combo se cuenta una sola vez
 function filaCosto(tb, x = {}){
   const tr = document.createElement("tr");
-  tr.innerHTML = `<td><input class="in" data-k maxlength="50" placeholder="Concepto"></td><td style="width:130px"><input class="in" data-v type="number" min="0" step="0.01" placeholder="$" inputmode="decimal"></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
+  tr.innerHTML = `<td><input class="in" data-k maxlength="50" placeholder="Concepto"></td><td style="width:130px"><input class="in" data-v type="number" min="0" step="0.01" placeholder="$" inputmode="decimal"></td><td class="comp"><label title="Se paga una vez por pedido: en el combo se cuenta una sola vez"><input type="checkbox" data-p>Por pedido</label></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
   tr.querySelector("[data-k]").value = x.concepto || ""; tr.querySelector("[data-v]").value = x.monto || "";
+  tr.querySelector("[data-p]").checked = x.pedido ?? POR_PEDIDO.test(x.concepto || "");
   tr.querySelector("button").onclick = () => { tr.remove(); prSucio = true; prCalc(); };
   tb.append(tr);
 }
+const NOM_P = {Kit:"Kit de scrapbooking", "Álbum":"Nuestrario Vol. 1"};
 function pintarPrecios(){
-  const c = cfg();
+  const c = cfg(), E = c.estrategia || {};
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
+  $("#prMargen").value = E.margen != null ? Math.round(E.margen*100) : Math.round((c.costos?.Kit?.margen ?? .3)*100);
+  $("#prRedondeo").checked = E.redondeo ?? true;
+  $("#prAgr").value = E.agregado || "";
   $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
-    <h2>${nom}</h2>
+    <h2>Costos · ${NOM_P[nom] || nom}</h2>
     <table class="tabla citems"><tbody></tbody></table>
     <button type="button" class="pill" data-addc style="margin-top:6px">+ Costo</button>
     <label class="chk"><input type="checkbox" data-fijos><span>Sumar una parte de los costos fijos<small data-fijostxt></small></span></label>
-    <div class="ctot"><span>Costo por unidad</span><b data-costo>—</b></div>
-    <div class="margen"><span>Queremos que nos quede el</span><input class="in" type="number" data-margen min="0" max="90" step="1" inputmode="numeric"><span>del precio</span></div>
-    <div class="sug" data-sug></div>
-    <table class="res"><thead><tr><th>Si pagan con</th><th>Precio necesario</th><th>Con el precio actual nos queda</th></tr></thead><tbody data-res></tbody></table>
-    <div class="actual"><span>Precio actual</span><input class="in" type="number" data-precio min="0" step="100" inputmode="numeric"><button type="button" class="pill" data-usar>Usar el sugerido</button></div>
-    <p class="nota" style="margin-top:8px">Tienda: PRECIO_${k.toUpperCase()} en Netlify.</p>
+    <div class="ctot"><span>Costo vendido solo</span><b data-costo>—</b></div>
   </div>`).join("");
   $$(".cprod").forEach(card => {
     const nom = card.dataset.nom, cc = c.costos?.[nom] || {}, tb = card.querySelector(".citems tbody");
@@ -1995,38 +2040,59 @@ function pintarPrecios(){
     items.forEach(x => filaCosto(tb, x));
     card.querySelector("[data-addc]").onclick = () => { filaCosto(tb); prSucio = true; };
     card.querySelector("[data-fijos]").checked = cc.fijos ?? true;
-    card.querySelector("[data-margen]").value = cc.margen != null ? Math.round(cc.margen*100) : 30;
-    card.querySelector("[data-precio]").value = c.precios[nom] || "";
-    card.querySelector("[data-usar]").onclick = () => { const v = +card.dataset.sug || 0; if (v){ card.querySelector("[data-precio]").value = v; prSucio = true; prCalc(); } };
   });
+  const P = c.precios || {};
+  $("#prEst").innerHTML = [["Kit","Kit de scrapbooking","solo"],["Álbum","Nuestrario Vol. 1","solo"],["Combo","Kit + Nuestrario","un envío y un packaging"]].map(([k,n,d]) =>
+    `<tr data-k="${k}" class="${k === "Combo" ? "combo" : ""}"><td><b>${n}</b><small>${d}</small></td><td data-c>—</td><td data-min>—</td><td><input class="in" type="number" min="0" step="100" inputmode="numeric" data-pr value="${+P[k] || ""}"></td><td class="q" data-q>—</td></tr>`).join("");
   prCalc();
 }
 function leerCom(){ return [...$("#prCom").querySelectorAll("tr")].map(tr => ({medio: tr.querySelector("[data-m]").value.trim(), pct: Math.round((+tr.querySelector("[data-s]").value||0)*IVA*100)/10000})).filter(x => x.medio); }
 function leerProd(card){
-  return { items: [...card.querySelectorAll(".citems tbody tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0})).filter(x => x.concepto || x.monto),
-    fijos: card.querySelector("[data-fijos]").checked, margen: Math.min(.9, Math.max(0, (+card.querySelector("[data-margen]").value||0)/100)) };
+  return { items: [...card.querySelectorAll(".citems tbody tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0, pedido: tr.querySelector("[data-p]").checked})).filter(x => x.concepto || x.monto),
+    fijos: card.querySelector("[data-fijos]").checked };
 }
+const red900 = n => { const m = Math.ceil(n/1000)*1000 - 100; return m >= n ? m : m + 1000; };
 function prCalc(){
   const com = leerCom();
   [...$("#prCom").querySelectorAll("tr")].forEach(tr => { const v = +tr.querySelector("[data-s]").value || 0; tr.querySelector("[data-c]").textContent = pctTxt(v*IVA/100); });
-  const fpv = fijoPorVenta();
+  // medio con el que se calcula: el elegido, o el que más cobra
+  const sel = $("#prMedio"), elegido = sel.value || cfg().estrategia?.medio;
+  sel.innerHTML = com.map(c => `<option>${esc(c.medio)}</option>`).join("");
+  const peor = com.reduce((a,b) => b.pct > a.pct ? b : a, com[0] || {medio:"", pct:0});
+  sel.value = com.some(c => c.medio === elegido) ? elegido : peor.medio;
+  const medio = com.find(c => c.medio === sel.value) || peor, m = Math.min(.9, Math.max(0, (+$("#prMargen").value || 0)/100)), red = $("#prRedondeo").checked;
+  const fpv = fijoPorVenta(), C = {};
   $$(".cprod").forEach(card => {
-    const d = leerProd(card), base = d.items.reduce((a,x) => a + x.monto, 0), costo = base + (d.fijos ? fpv : 0);
-    const P = +card.querySelector("[data-precio]").value || 0, m = d.margen;
-    card.querySelector("[data-fijostxt]").textContent = fpv ? `${pesos(fpv)} por unidad: ${pesos(totFijos())} de costos fijos por mes ÷ meta de ${cfg().meta}` : "Todavía no hay costos fijos activos con monto";
-    card.querySelector("[data-costo]").textContent = base ? pesos(costo) : "—";
-    const sug = card.querySelector("[data-sug]"), res = card.querySelector("[data-res]");
-    card.querySelector(".res thead").hidden = !base;
-    if (!base){ sug.innerHTML = '<p>Faltan los costos.</p>'; res.innerHTML = ""; card.dataset.sug = ""; return; }
-    const filas = com.map(c => { const div = 1 - c.pct - m, nec = div > 0 ? arriba100(costo/div) : null, q = P ? P*(1-c.pct) - costo : null; return {...c, nec, q}; });
-    const peor = filas.reduce((a,b) => b.pct > a.pct ? b : a, filas[0] || {pct:0, nec:null, medio:""});
-    const mejorMP = filas.filter(f => f.pct > 0).reduce((a,b) => b.pct < a.pct ? b : a, filas.find(f => f.pct > 0) || null);
-    card.dataset.sug = peor?.nec || "";
-    sug.innerHTML = peor?.nec ? `<div class="k">Precio sugerido</div><div class="v">${pesos(peor.nec)}</div><p>Así nos queda el ${Math.round(m*100)}% aunque paguen con ${esc(peor.medio)}.${mejorMP && mejorMP !== peor && mejorMP.nec ? ` Si todos pagaran con ${esc(mejorMP.medio)}, alcanzaría con ${pesos(mejorMP.nec)}.` : ""}</p>`
-      : `<p>Con ese margen y esas comisiones no hay precio posible: bajá el margen.</p>`;
-    res.innerHTML = filas.map(f => `<tr><td>${esc(f.medio)} <small class="fe">${pctTxt(f.pct)}</small></td><td>${f.nec ? pesos(f.nec) : "—"}</td><td class="${f.q == null ? "" : f.q < 0 ? "neg" : f.q/P >= m ? "okk" : ""}">${f.q == null ? "Poné el precio" : `${pesos(f.q)} <small class="fe">${pctTxt(f.q/P)}</small>`}</td></tr>`).join("");
+    const d = leerProd(card), unid = d.items.filter(x => !x.pedido).reduce((a,x)=>a+x.monto,0), ped = d.items.filter(x => x.pedido).reduce((a,x)=>a+x.monto,0);
+    C[card.dataset.nom] = {unid, ped, fijos: d.fijos, total: unid + ped + (d.fijos ? fpv : 0)};
+    card.querySelector("[data-fijostxt]").textContent = fpv ? `${pesos(fpv)} por venta: ${pesos(totFijos())} de costos fijos por mes ÷ meta de ${cfg().meta}` : "Todavía no hay costos fijos activos con monto";
+    card.querySelector("[data-costo]").textContent = unid + ped ? pesos(C[card.dataset.nom].total) : "—";
   });
+  const K = C.Kit || {unid:0,ped:0,total:0}, A = C["Álbum"] || {unid:0,ped:0,total:0};
+  C.Combo = {total: K.unid + A.unid + Math.max(K.ped, A.ped) + ((K.fijos || A.fijos) ? fpv : 0)};
+  const minimo = costo => { const div = 1 - medio.pct - m; if (!costo || div <= 0) return null; const n = costo/div; return red ? red900(n) : arriba100(n); };
+  const pr = {};
+  $$("#prEst tr").forEach(tr => {
+    const k = tr.dataset.k, cos = C[k]?.total || 0, mn = minimo(cos), P = +tr.querySelector("[data-pr]").value || 0; pr[k] = P;
+    tr.dataset.min = mn || "";
+    tr.querySelector("[data-c]").textContent = cos ? pesos(cos) : "—";
+    tr.querySelector("[data-min]").textContent = mn ? pesos(mn) : (cos ? "—" : "Faltan costos");
+    const q = P && cos ? P*(1 - medio.pct) - cos : null;
+    tr.querySelector("[data-q]").innerHTML = q == null ? "—" : `<b class="${q < 0 ? "mal" : q/P >= m - .0005 ? "ok2" : ""}">${pesos(q)}</b><small class="${q/P >= m - .0005 ? "ok2" : "mal"}">${pctTxt(q/P)}</small>`;
+  });
+  // claves de la estrategia
+  const ah = pr.Kit && pr["Álbum"] && pr.Combo ? pr.Kit + pr["Álbum"] - pr.Combo : null;
+  $("#prClaves").innerHTML = [
+    ["Sumar el Nuestrario al kit", pr.Combo && pr.Kit ? pesos(pr.Combo - pr.Kit) : "—", pr["Álbum"] ? `Solo sale ${pesos(pr["Álbum"])}` : ""],
+    ["Sumar el kit al Nuestrario", pr.Combo && pr["Álbum"] ? pesos(pr.Combo - pr["Álbum"]) : "—", pr.Kit ? `Solo sale ${pesos(pr.Kit)}` : ""],
+    ["El combo ahorra", ah != null ? pesos(ah) : "—", ah != null && ah > 0 ? `${Math.floor(ah/(pr.Kit + pr["Álbum"])*100)}% OFF frente a comprar los dos por separado` : ah != null && ah <= 0 ? "El combo no es más barato" : ""]
+  ].map(([k,v,d]) => `<p><span class="k">${k}</span><span class="v">${v}</span><small>${d}</small></p>`).join("");
+  // detalle por medio de pago
+  $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
+$("#prMinimos").onclick = () => { $$("#prEst tr").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); $("#prAgr").value = ""; prSucio = true; prCalc(); };
+$("#prAgr").addEventListener("input", () => { const a = +$("#prAgr").value || 0, combo = +$('#prEst tr[data-k="Combo"] [data-pr]').value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; });
+$("#prEst").addEventListener("input", e => { if (e.target.closest('tr[data-k="Combo"]')){ const a = +$("#prAgr").value || 0, combo = +e.target.value || 0; if (a && combo > a) $('#prEst tr[data-k="Kit"] [data-pr]').value = combo - a; } else if (e.target.closest('tr[data-k="Kit"]')) $("#prAgr").value = ""; });
 fp.addEventListener("input", () => { prSucio = true; prCalc(); });
 fp.addEventListener("change", () => { prSucio = true; prCalc(); });
 $("#addCom").onclick = () => { filaCom(); prSucio = true; };
@@ -2035,9 +2101,11 @@ fp.addEventListener("submit", async e => {
   e.preventDefault(); const m = $("#prMsg"), comisiones = leerCom();
   if (!comisiones.length){ m.textContent = "Dejá al menos un medio de pago."; m.className = "msg err"; return; }
   const costos = {}, precios = {};
-  $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); precios[card.dataset.nom] = +card.querySelector("[data-precio]").value || 0; });
+  $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
+  $$("#prEst tr").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
+  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, agregado: +$("#prAgr").value || 0};
   $("#prSave").disabled = true;
-  const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios}});
+  const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
   $("#prSave").disabled = false;
   if (ok){ prSucio = false; m.textContent = "Guardado."; m.className = "msg ok"; toast("Precios guardados"); }
 });
