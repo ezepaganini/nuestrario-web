@@ -146,21 +146,22 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 /* etiqueta "Completá el combo": aparece al rato, al lado del precio */
 .prow{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
 .upc[hidden]{display:none!important}
-.upc{--s:12px;position:relative;display:flex;flex-direction:column;gap:3px;padding:11px 16px 12px 17px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);transform-origin:12% 50%;
+.upc{--s:12px;position:relative;isolation:isolate;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:1px 14px;padding:13px 18px 14px;text-decoration:none;color:var(--ink);background:#2FAE6E;transform-origin:12% 50%;
   -webkit-mask:radial-gradient(3.2px,#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
   mask:radial-gradient(3.2px,#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
-  filter:drop-shadow(0 8px 16px rgba(31,138,87,.28));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+  filter:drop-shadow(0 8px 16px rgba(31,138,87,.18));transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.upc::before{content:"";position:absolute;inset:7px;z-index:-1;background:light-dark(#FFFFFF,#1D302E);border-radius:2px}
 .upc:hover{transform:rotate(-2deg) scale(1.03)}
-.upc .ut{display:flex;align-items:center;gap:8px;font:700 11px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase}
-.upc .um{font:500 15.5px/1.25 Raleway,sans-serif;white-space:nowrap}
-.upc .um b{font-weight:700}
-.upc .um s{font-size:12.5px;opacity:.7;margin-left:4px}
-.upc .uo{display:inline-block;font:700 11.5px Raleway,sans-serif;letter-spacing:0;text-transform:none;background:#fff;color:#1F8A57;padding:2px 6px;border-radius:5px;transform:rotate(4deg)}
+.upc .ut{grid-column:1/-1;font:700 10.5px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#1F8A57,#7CD3A8)}
+.upc .ul{grid-column:1/-1;font:500 14px Raleway,sans-serif;color:var(--soft);margin-top:1px}
+.upc .up,.upc .uc{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.upc .up s{font-size:13px;color:var(--soft)}
+.upc .up b{font:600 21px Raleway,sans-serif;color:var(--ink);font-variant-numeric:lining-nums}
+.upc .uc{font-size:12.5px;color:light-dark(#1F8A57,#7CD3A8);font-weight:600}
+.upc .uc s{color:var(--soft);font-weight:400}
 .upc.aparece{animation:upc-in 1.1s cubic-bezier(.2,.9,.25,1) both}
 @keyframes upc-in{0%{opacity:0;transform:translateY(-26px) rotate(-14deg) scale(1.25)}45%{opacity:1;transform:translateY(3px) rotate(3deg) scale(.97)}70%{transform:translateY(0) rotate(-2deg) scale(1.01)}100%{transform:none}}
-.upc.aparece .uo{animation:upc-off .6s .75s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes upc-off{from{transform:scale(0) rotate(-30deg)}to{transform:rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.upc.aparece,.upc.aparece .uo{animation:none}}
+@media (prefers-reduced-motion:reduce){.upc.aparece{animation:none}}
 
 </style>
 <main id="vista">
@@ -300,7 +301,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <h2>Kit de scrapbooking</h2>
 <p class="sub mono">Herramientas para crear tus estampas</p>
 <a class="pstar" href="#opiniones" data-pstar hidden></a>
-<div class="price"><div class="prow"><div class="pv" data-precio="kit">Precio a definir</div><a class="upc" href="#combo" data-up="kit" hidden><span class="ut">Completá el combo <span class="uo" data-uoff></span></span><span class="um">+ Nuestrario <b data-umas></b> <s data-uantes></s></span></a></div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
+<div class="price"><div class="prow"><div class="pv" data-precio="kit">Precio a definir</div><a class="upc" href="#combo" data-up="kit" hidden><span class="ut">Completá el combo</span><span class="ul">+ Nuestrario</span><span class="up"><s data-usolo></s><b data-utot></b></span><span class="uc"><s data-ucsolo></s><span data-uctot></span></span></a></div><p class="cuo" data-cuotas="kit" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="kit"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="kit"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#kit" data-act="add" data-prod="kit" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 <button type="button" class="probar" id="probarBtn" data-nu-open aria-haspopup="dialog">Descubrí las estampas</button>
 <p>Todo lo que necesitás para convertir envoltorios, etiquetas y entradas en estampas: cortarlas, pegarlas y ubicarlas donde quieras.</p>
@@ -321,7 +322,7 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 <h2>Nuestrario Vol. 1</h2>
 <p class="sub mono">Personal · Para guardar tus estampas</p>
 <a class="pstar" href="#opiniones" data-pstar hidden></a>
-<div class="price"><div class="prow"><div class="pv" data-precio="album">Precio a definir</div><a class="upc" href="#combo" data-up="album" hidden><span class="ut">Completá el combo <span class="uo" data-uoff></span></span><span class="um">+ Kit <b data-umas></b> <s data-uantes></s></span></a></div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
+<div class="price"><div class="prow"><div class="pv" data-precio="album">Precio a definir</div><a class="upc" href="#combo" data-up="album" hidden><span class="ut">Completá el combo</span><span class="ul">+ Kit</span><span class="up"><s data-usolo></s><b data-utot></b></span><span class="uc"><s data-ucsolo></s><span data-uctot></span></span></a></div><p class="cuo" data-cuotas="album" hidden></p><ul class="ben"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2z"/><path d="M13 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span><span class="gr">Envío gratis</span> a todo el país<small>Por Correo Argentino, con seguimiento · 3 a 7 días hábiles</small></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19M6 15h4"/></svg><span>Tarjeta de crédito o débito, Mercado Pago o transferencia</span></li><li hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg><span data-stock="album"></span></li></ul></div>
 <div class="buyrow"><div class="qty" data-q="album"><button type="button" class="m" aria-label="Restar">−</button><output>1</output><button type="button" class="p" aria-label="Sumar">+</button></div><span class="cmp-wrap"><a class="btn dark est comprar" href="#album" data-act="add" data-prod="album" aria-label="Comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cmp-t">Comprar</span></a></span></div>
 <p>Un álbum para llenar de a poco, con consignas que te invitan a salir a buscar: un color, un sabor, una primera vez. Frente a cada página, una clave para anotar la historia de cada estampa.</p>
 
@@ -1209,19 +1210,19 @@ const doAction=b=>{
   else if(h&&h!=='#'){if(b.target==='_blank')window.open(h,'_blank','noopener');else location.href=h}
 };
 /* ---------- inicio con las tres opciones; cada una abre su página ---------- */
-/* etiqueta del combo: aparece 3 segundos después de abrir el kit o el Nuestrario */
+/* etiqueta del combo: aparece 1 segundo después de abrir el kit o el Nuestrario */
 let upT=0;
 function etiquetaCombo(id){
   clearTimeout(upT);document.querySelectorAll('.upc').forEach(u=>{u.hidden=true;u.classList.remove('aparece')});
   const u=document.querySelector('.upc[data-up="'+id+'"]');if(!u)return;
   upT=setTimeout(()=>{
     const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(!(c&&k&&a&&c<k+a)||STOCK.kit===0||STOCK.album===0)return;
-    const otro=id==='kit'?a:k;
-    u.querySelector('[data-umas]').textContent=fmt(c-(id==='kit'?k:a));u.querySelector('[data-uantes]').textContent=fmt(otro);
-    u.querySelector('[data-uoff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';
-    u.setAttribute('aria-label','Completá el combo, '+u.querySelector('[data-uoff]').textContent+': '+u.querySelector('.um').textContent);
+    const solo=id==='kit'?k:a;
+    u.querySelector('[data-usolo]').textContent=fmt(solo);u.querySelector('[data-utot]').textContent=fmt(c)+' los dos';
+    u.querySelector('[data-ucsolo]').textContent='3 de '+fmt(Math.ceil(solo/3));u.querySelector('[data-uctot]').textContent='3 cuotas de '+fmt(Math.ceil(c/3));
+    u.setAttribute('aria-label','Completá el combo: '+u.querySelector('.ul').textContent+', los dos por '+fmt(c)+' en vez de '+fmt(solo)+' solo');
     u.hidden=false;void u.offsetWidth;u.classList.add('aparece');
-  },3000);
+  },1000);
 }
 const RUTAS={'#kit':'Kit de scrapbooking','#album':'Nuestrario Vol. 1','#combo':'Kit + Nuestrario'};
 const SOLO_INICIO='#tienda,#video,#historias';
