@@ -520,32 +520,39 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .pormedio{margin-top:16px}.pormedio summary{cursor:pointer;font:13px "Courier Prime",monospace;color:var(--soft)}
   .citems .comp{width:86px;text-align:center}
   .usdin{display:flex;gap:8px;align-items:center}
+  .ptabs{display:flex;gap:4px;margin:0 0 18px;padding:4px;border-radius:14px;background:var(--paper);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);width:max-content;max-width:100%;overflow-x:auto}
+  .ptabs button{border:0;background:transparent;color:var(--soft);font:500 14.5px Raleway,sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:42px}
+  .ptabs button.on{background:var(--paper2);color:var(--ink)}
+  .ptab{display:grid;gap:16px}.ptab[hidden]{display:none}
   .lote .cab{flex-wrap:wrap;gap:10px}
   .ltabs{display:flex;gap:6px;flex-wrap:wrap}
   .ltabs button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:8px 14px;font:13px Raleway,sans-serif;cursor:pointer;min-height:38px}
   .ltabs button.sel{background:var(--paper2);color:var(--ink);border-color:transparent}
   .ltabs button .uso{display:inline-block;width:7px;height:7px;border-radius:7px;background:#7CCFAD;margin-left:7px;vertical-align:middle}
-  .lt-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:14px}
-  @media(max-width:900px){.lt-g{grid-template-columns:minmax(0,1fr)}}
-  .lt-f{display:flex;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
-  .lt-f label{display:grid;gap:5px;font:12px "Courier Prime",monospace;color:var(--soft)}
-  .lt-f .in{width:150px}.lt-f .in.w{width:200px}.lt-f .in.s{width:90px}
-  .lt-it{width:100%;border-collapse:collapse}
-  .lt-it th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:left;padding:4px 4px}
-  .lt-it td{padding:3px 4px}.lt-it .in{width:100%;min-width:0}
-  .lt-it td.x{width:34px}
-  .lt-h{margin:16px 0 8px;font:12px "Courier Prime",monospace;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
-  .lt-r{background:var(--paper2);border-radius:14px;padding:16px 18px;display:grid;gap:12px;align-content:start}
-  .lt-r .k{font:12px "Courier Prime",monospace;color:var(--soft)}
-  .lt-r .v{font-size:22px;font-weight:300}.lt-r .v small{font-size:13px;color:var(--soft);margin-left:6px}
-  .lt-r .d{font-size:13px;color:var(--soft);margin-top:2px}
-  .lt-r hr{border:0;border-top:1px solid var(--line);margin:2px 0}
-  .lt-meta{display:block;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+  .lt-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .lt-sum>div{background:var(--paper2);border-radius:14px;padding:16px 18px}
+  .lt-sum .k{font:12px "Courier Prime",monospace;color:var(--soft)}
+  .lt-sum .v{font-size:28px;font-weight:300;margin-top:4px}
+  .lt-sum .u{font:13px "Courier Prime",monospace;color:var(--soft);margin-top:2px}
+  .lt-sum .d{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.45}
+  @media(max-width:800px){.lt-sum{grid-template-columns:minmax(0,1fr)}}
+  .lt-meta{display:block;border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.55;margin-top:12px}
   .lt-meta.ok{background:rgba(124,207,173,.12)}.lt-meta.no{background:rgba(240,144,126,.12)}
   .lt-meta b{display:inline;font-weight:600}
-  .lt-it td:nth-child(2){width:140px}
-  @media(max-width:700px){.lt-it thead{display:none}.lt-it tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 34px;gap:6px;margin-bottom:12px}.lt-it td{padding:0}.lt-it td:first-child{grid-column:1/4}.lt-it td.x{grid-column:4;grid-row:1}.lt-it td:nth-child(2){width:auto}}
-  .lt-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .lt-rec{font-size:13.5px;color:var(--soft);margin:8px 2px 0}
+  .lt-sec{margin-top:26px}
+  .lt-sec>h3{margin:0 0 12px;font:12px "Courier Prime",monospace;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+  .lt-f{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:flex-end}
+  .lt-f label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .lt-f .in{width:170px}.lt-f .in.w{width:230px}.lt-f .in.s{width:100px}
+  .lt-f .eq{display:block;font:13px "Courier Prime",monospace;color:var(--ink);min-height:18px}
+  .lt-rows{display:grid;gap:10px}
+  .lt-row{display:grid;grid-template-columns:minmax(150px,1.3fr) 140px 150px 120px minmax(170px,1fr) 34px;gap:10px;align-items:center;background:var(--paper2);border-radius:14px;padding:10px 10px 10px 12px}
+  .lt-row label{display:grid;gap:5px;font:11px "Courier Prime",monospace;color:var(--soft)}
+  .lt-row .in{width:100%;min-width:0}
+  .lt-row .ars{font-size:15px;line-height:1.35}.lt-row .ars small{display:block;font:12px "Courier Prime",monospace;color:var(--soft)}
+  @media(max-width:900px){.lt-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px}.lt-row>label:first-child{grid-column:1/3}.lt-row .x{grid-column:3;grid-row:1}.lt-row>label:nth-child(2){grid-column:1/3}.lt-row>label:nth-child(3){grid-column:1}.lt-row>label:nth-child(4){grid-column:2}.lt-row .ars{grid-column:1/-1}}
+  .lt-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
   .dellote{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--paper2);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
   .dellote small{display:block;font:12px "Courier Prime",monospace;color:var(--soft)}.usdin .in{width:130px}
   .citems .mon{display:flex;gap:6px;align-items:center}
@@ -566,7 +573,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   @media(max-width:560px){.com td:nth-child(2),.citems td:nth-child(2){width:96px!important}.com td.civa{padding-right:2px}.com .in,.citems .in{padding:10px 9px}.tabla td.x{width:34px}.res{font-size:14px}}
   </style>
   <div class="vh"><h1>Precios</h1></div>
+  <div class="ptabs" id="prTabs" role="tablist"><button type="button" data-t="precios">Precios</button><button type="button" data-t="lote">Lote</button><button type="button" data-t="costos">Costos</button><button type="button" data-t="comisiones">Comisiones</button></div>
   <form id="fPr" autocomplete="off">
+  <div class="ptab" data-t="precios">
   <div class="card obj">
     <h2>Objetivo</h2>
     <div class="obj-f">
@@ -574,14 +583,6 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <label>Aunque paguen con<select class="in" id="prMedio"></select></label>
       <label class="chk" style="margin:0"><input type="checkbox" id="prRedondeo"><span>Redondear a …900</span></label>
     </div>
-    <div class="obj-f" style="margin-top:14px">
-      <label>Dólar (USDT)<span class="usdin"><input class="in" type="number" id="prDolar" min="0" step="0.01" inputmode="decimal" placeholder="$"><button type="button" class="pill" id="prDolarHoy">Traer el de hoy</button></span><small id="prDolarF" class="fe"></small></label>
-      <label>Comisión por pagar en dólares<span class="pctin"><input class="in" type="number" id="prComUsd" min="0" max="50" step="0.5" inputmode="decimal"><i>%</i></span></label>
-    </div>
-  </div>
-  <div class="card lote" id="prLote">
-    <div class="cab"><h2>Lote</h2><div class="ltabs" id="ltTabs"></div></div>
-    <div id="ltBody"></div>
   </div>
   <div class="card estr">
     <div class="cab"><h2>Precios</h2><button type="button" class="pill" id="prMinimos">Usar los mínimos</button></div>
@@ -589,14 +590,32 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <div class="claves" id="prClaves"></div>
     <details class="pormedio"><summary>Ver con cada medio de pago</summary><table class="res" id="prMed"></table></details>
   </div>
+  </div>
+  <div class="ptab" data-t="lote">
+  <div class="card lote" id="prLote">
+    <div class="cab"><h2>Lote</h2><div class="ltabs" id="ltTabs"></div></div>
+    <div id="ltBody"></div>
+  </div>
+  </div>
+  <div class="ptab" data-t="comisiones">
   <div class="card">
     <h2>Comisiones <small style="font-size:.6em;color:var(--soft)">sin IVA</small></h2>
     <table class="tabla com"><thead><tr><th>Medio</th><th>Sin IVA (%)</th><th style="text-align:right">Con IVA</th><th></th></tr></thead><tbody id="prCom"></tbody></table>
     <button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button>
   </div>
-  <div class="grid" id="prProds"></div>
   <p class="nota" style="margin-top:12px">Precios de la tienda: PRECIO_KIT, PRECIO_ALBUM y PRECIO_COMBO en Netlify.</p>
-  <div class="acc" style="margin-top:20px"><span class="msg" id="prMsg"></span><button type="button" class="btn sec" id="prReset">Descartar</button><button class="btn" id="prSave">Guardar</button></div>
+  </div>
+  <div class="ptab" data-t="costos">
+  <div class="card">
+    <h2>Dólar para costos en USD</h2>
+    <div class="obj-f">
+      <label>Dólar (USDT)<span class="usdin"><input class="in" type="number" id="prDolar" min="0" step="0.01" inputmode="decimal" placeholder="$"><button type="button" class="pill" id="prDolarHoy">Traer el de hoy</button></span><small id="prDolarF" class="fe"></small></label>
+      <label>Comisión por pagar en dólares<span class="pctin"><input class="in" type="number" id="prComUsd" min="0" max="50" step="0.5" inputmode="decimal"><i>%</i></span></label>
+    </div>
+  </div>
+  <div class="grid" id="prProds"></div>
+  </div>
+  <div class="acc" id="prAcc" style="margin-top:20px"><span class="msg" id="prMsg"></span><button type="button" class="btn sec" id="prReset">Descartar</button><button class="btn" id="prSave">Guardar</button></div>
   </form>
 </section>
 
@@ -1010,36 +1029,37 @@ function pintarLote(){
   tabs.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { LT.sel = b.dataset.l; LT.draft = null; pintarLote(); prCalc(); });
   if (!LT.draft){ body.innerHTML = ""; return; }
   const d = LT.draft, v = x => x === "" || x == null ? "" : esc(String(x));
-  body.innerHTML = `<div class="lt-g"><div>
-    <div class="lt-f">
+  body.innerHTML = `<div id="ltRes"></div>
+    <div class="lt-sec"><h3>Datos</h3><div class="lt-f">
       <label>Nombre<input class="in w" data-f="nombre" maxlength="40" value="${v(d.nombre)}"></label>
       <label>Fecha<input class="in" type="date" data-f="fecha" value="${v(d.fecha)}"></label>
-      <label>Dólar que pagaron<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="dolar" value="${v(d.dolar)}" placeholder="$"></label>
-      <label>Comisión en dólares<input class="in s" type="number" min="0" max="50" step="0.5" inputmode="decimal" data-f="com" value="${v(d.com)}" placeholder="%"></label>
-    </div>
-    <p class="lt-h">Productos</p>
-    <table class="lt-it"><thead><tr><th>Producto</th><th>Va en</th><th>USD del lote</th><th>Unidades</th><th></th></tr></thead><tbody>
-    ${d.items.map((x,i) => `<tr data-i="${i}"><td><input class="in" data-k="n" maxlength="40" value="${v(x.n)}"></td><td><select class="in" data-k="en"><option value="kit"${x.en === "kit" ? " selected" : ""}>Kit</option><option value="nu"${x.en === "nu" ? " selected" : ""}>Nuestrario</option></select></td><td><input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-k="usd" value="${v(x.usd)}" placeholder="USD"></td><td><input class="in" type="number" min="0" step="1" inputmode="numeric" data-k="u" value="${v(x.u)}" placeholder="Unidades"></td><td class="x"><button type="button" class="mini" data-q aria-label="Quitar">×</button></td></tr>`).join("")}
-    </tbody></table>
-    <button type="button" class="pill" id="ltAdd" style="margin-top:6px">+ Producto</button>
-    <p class="lt-h">Traerlo</p>
-    <div class="lt-f">
-      <label>Flete (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="flete" value="${v(d.flete)}"></label>
-      <label class="chk" style="align-self:end;margin:0"><input type="checkbox" data-f="comFlete"${d.comFlete ? " checked" : ""}><span>Con la comisión</span></label>
-      <label>Aduana e impuestos (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="aduana" value="${v(d.aduana)}"></label>
-      <label>Otros gastos ($)<input class="in" type="number" min="0" step="1" inputmode="numeric" data-f="otros" value="${v(d.otros)}"></label>
-    </div>
-    <p class="lt-h">Meta</p>
-    <div class="lt-f"><label>Queremos ganar con este lote ($)<input class="in w" type="number" min="0" step="1000" inputmode="numeric" data-f="meta" value="${v(d.meta)}"></label></div>
-    <div class="lt-acc"><button type="button" class="btn" id="ltSave">Guardar lote</button>${d.id && LT.activo === d.id ? "" : `<button type="button" class="pill" id="ltUsar">${d.id ? "Usar en los precios" : "Guardar y usar en los precios"}</button>`}${d.id ? '<button type="button" class="pill" id="ltDel">Borrar</button>' : ""}</div>
-  </div><div class="lt-r" id="ltRes"></div></div>`;
+      <label>Dólar que pagaron ($)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="dolar" value="${v(d.dolar)}" placeholder="$"></label>
+      <label>Comisión por pagar en dólares (%)<input class="in s" type="number" min="0" max="50" step="0.5" inputmode="decimal" data-f="com" value="${v(d.com)}" placeholder="%"></label>
+    </div></div>
+    <div class="lt-sec"><h3>Productos</h3><div class="lt-rows">
+    ${d.items.map((x,i) => `<div class="lt-row" data-i="${i}">
+      <label>Producto<input class="in" data-k="n" maxlength="40" value="${v(x.n)}"></label>
+      <label>Va en<select class="in" data-k="en"><option value="kit"${x.en === "kit" ? " selected" : ""}>Kit</option><option value="nu"${x.en === "nu" ? " selected" : ""}>Nuestrario</option></select></label>
+      <label>USD del lote<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-k="usd" value="${v(x.usd)}"></label>
+      <label>Unidades<input class="in" type="number" min="0" step="1" inputmode="numeric" data-k="u" value="${v(x.u)}"></label>
+      <div class="ars" data-ars></div>
+      <button type="button" class="mini x" data-q aria-label="Quitar">×</button></div>`).join("")}
+    </div><button type="button" class="pill" id="ltAdd" style="margin-top:10px">+ Producto</button></div>
+    <div class="lt-sec"><h3>Traerlo</h3><div class="lt-f">
+      <label>Flete (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="flete" value="${v(d.flete)}"><span class="eq" data-eq="flete"></span></label>
+      <label class="chk" style="margin:0 0 22px"><input type="checkbox" data-f="comFlete"${d.comFlete ? " checked" : ""}><span>Con la comisión</span></label>
+      <label>Aduana e impuestos (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="aduana" value="${v(d.aduana)}"><span class="eq" data-eq="aduana"></span></label>
+      <label>Otros gastos ($)<input class="in" type="number" min="0" step="1" inputmode="numeric" data-f="otros" value="${v(d.otros)}"><span class="eq"></span></label>
+    </div></div>
+    <div class="lt-sec"><h3>Meta</h3><div class="lt-f"><label>Queremos ganar con este lote ($)<input class="in w" type="number" min="0" step="1000" inputmode="numeric" data-f="meta" value="${v(d.meta)}"></label></div></div>
+    <div class="lt-acc"><button type="button" class="btn" id="ltSave">Guardar lote</button>${d.id && LT.activo === d.id ? "" : `<button type="button" class="pill" id="ltUsar">${d.id ? "Usar en los precios" : "Guardar y usar en los precios"}</button>`}${d.id ? '<button type="button" class="pill" id="ltDel">Borrar</button>' : ""}</div>`;
   body.querySelectorAll("[data-f]").forEach(i => i.addEventListener(i.type === "checkbox" ? "change" : "input", () => { d[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; prCalc(); }));
-  body.querySelectorAll(".lt-it tr[data-i]").forEach(tr => {
+  body.querySelectorAll(".lt-row[data-i]").forEach(tr => {
     const x = d.items[+tr.dataset.i];
     tr.querySelectorAll("[data-k]").forEach(i => i.addEventListener(i.tagName === "SELECT" ? "change" : "input", () => { x[i.dataset.k] = i.value; prCalc(); }));
     tr.querySelector("[data-q]").onclick = () => { d.items.splice(+tr.dataset.i, 1); pintarLote(); prCalc(); };
   });
-  $("#ltAdd").onclick = () => { d.items.push({n:"", en:"kit", usd:"", u:""}); pintarLote(); $("#ltBody .lt-it tr:last-child input")?.focus(); };
+  $("#ltAdd").onclick = () => { d.items.push({n:"", en:"kit", usd:"", u:""}); pintarLote(); $("#ltBody .lt-row:last-child input")?.focus(); };
   const guardarLote = async () => {
     const data = {...d}; delete data.id;
     data.items = d.items.filter(x => x.n || +x.usd || +x.u).map(x => ({n:String(x.n||"").trim(), en:x.en === "nu" ? "nu" : "kit", usd:+x.usd || 0, u:Math.round(+x.u) || 0}));
@@ -1059,7 +1079,8 @@ function pintarLote(){
     if (saque) prSucio = true;
     await escribir({op:"ajustes", data:{estrategia:{...(cfg().estrategia || {}), lote:id}}});
     LT.activo = id;
-    toast(saque ? "Lote en uso. Saqué las filas de producto y aduana: tocá Guardar" : "Lote en uso");
+    if (saque) $("#prSave").click();   // guarda los costos sin las filas de mercadería
+    toast("Lote en uso en los precios");
     pintarLote(); prCalc();
   });
   $("#ltDel") && ($("#ltDel").onclick = async () => {
@@ -1067,12 +1088,21 @@ function pintarLote(){
     if (await borrar("lotes", d.id)){ if (LT.activo === d.id){ LT.activo = null; await escribir({op:"ajustes", data:{estrategia:{...(cfg().estrategia || {}), lote:null}}}); } LT.sel = null; LT.draft = null; pintarLote(); prCalc(); }
   });
 }
+let prTab = "precios"; try{ prTab = localStorage.getItem("nuestrario-prtab") || "precios"; }catch(e){}
+function verTab(t){
+  prTab = t; try{ localStorage.setItem("nuestrario-prtab", t); }catch(e){}
+  $$("#prTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  $$("#fPr .ptab").forEach(p => p.hidden = p.dataset.t !== t);
+  $("#prAcc").hidden = t === "lote";
+}
+$$("#prTabs button").forEach(b => b.onclick = () => verTab(b.dataset.t));
+verTab(prTab);
 $("#prLote").addEventListener("input", e => e.stopPropagation());
 $("#prLote").addEventListener("change", e => e.stopPropagation());
 function pintarLoteRes({K, pr, medio, red}){
   const box = $("#ltRes"); if (!box || !LT.draft) return;
   const L = calcLote(LT.draft), d = LT.draft;
-  if (!L.kit && !L.nu){ box.innerHTML = `<div class="d">Cargá cuánto pagaron por cada producto y cuántas unidades vinieron.</div>`; return; }
+  if (!L.kit && !L.nu){ box.innerHTML = ""; $$("#ltBody [data-ars]").forEach(el => el.innerHTML = ""); }
   const usa = LT.activo && LT.activo === d.id;
   const q = medio.pct, P = pr.Kit || 0;
   const otrosKit = K.otros || 0;   // envío al cliente, packaging, costos fijos
@@ -1090,14 +1120,20 @@ function pintarLoteRes({K, pr, medio, red}){
     } else if (total != null){
       meta = `<div class="lt-meta ${total > 0 ? "ok" : "no"}">Con el kit a ${pesos(P)}, vendiendo los ${L.kits} kits ganan <b>${pesos(total)}</b>.</div>`;
     }
-    if (recup) meta += `<div class="d">Recuperan todo lo invertido en el lote con el kit número <b>${Math.min(recup, 99999)}</b>${recup > L.kits ? " (más de los que trajeron)" : ""}. Cuenta con ${esc(medio.medio)}.</div>`;
+    if (recup) meta += `<p class="lt-rec">Recuperan todo lo invertido en el lote con el kit número <b>${Math.min(recup, 99999)}</b>${recup > L.kits ? " (más de los que trajeron)" : ""}. Cuenta con ${esc(medio.medio)}.</p>`;
   }
-  box.innerHTML = `
-    ${L.kit ? `<div><div class="k">Cada kit</div><div class="v">${L.sinDolar ? "—" : pesos(L.kit.ars)}<small>USD ${fmtUsd(L.kit.usd)}</small></div><div class="d">USD ${fmtUsd(L.kit.prodUsd)} de producto + USD ${fmtUsd(L.kit.fleteUsd)} de traerlo · alcanza para ${L.kits} kits${L.limita ? ` (limita ${esc(L.limita)})` : ""}</div></div>` : ""}
-    ${L.nu ? `<div><div class="k">Cada Nuestrario</div><div class="v">${L.sinDolar ? "—" : pesos(L.nu.ars)}<small>USD ${fmtUsd(L.nu.usd)}</small></div><div class="d">USD ${fmtUsd(L.nu.prodUsd)} de producto + USD ${fmtUsd(L.nu.fleteUsd)} de traerlo · ${L.nus} unidades</div></div>` : ""}
-    <div><div class="k">Todo el lote</div><div class="v">${L.sinDolar ? "—" : pesos(L.invArs)}<small>USD ${fmtUsd(L.invUsd)}</small></div>${L.sinDolar ? '<div class="d">Falta el dólar que pagaron.</div>' : ""}</div>
-    ${meta ? "<hr>" + meta : ""}
-    ${usa ? "" : '<div class="d">Este lote todavía no se usa en los precios.</div>'}`;
+  const r = +d.dolar || 0, c = Math.max(0, +d.com || 0)/100;
+  $$("#ltBody .lt-row[data-i]").forEach(row => {
+    const x = d.items[+row.dataset.i], tot = (+x.usd || 0)*(1 + c)*r, el = row.querySelector("[data-ars]");
+    el.innerHTML = +x.usd && r ? `${pesos(tot)}<small>${+x.u > 0 ? `${pesos(tot/ +x.u)} c/u · ` : ""}con ${pctTxt(c)} de comisión</small>` : `<small>${r ? "" : "Falta el dólar"}</small>`;
+  });
+  const eq = (k, n) => { const el = $(`#ltBody [data-eq="${k}"]`); if (el) el.textContent = n && r ? `= ${pesos(n*r)}` : ""; };
+  eq("flete", (+d.flete || 0)*(d.comFlete ? 1 + c : 1)); eq("aduana", +d.aduana || 0);
+  box.innerHTML = `<div class="lt-sum">
+    <div><div class="k">Cada kit</div><div class="v">${L.kit && !L.sinDolar ? pesos(L.kit.ars) : "—"}</div><div class="u">${L.kit ? `USD ${fmtUsd(L.kit.usd)}` : ""}</div>${L.kit ? `<div class="d">USD ${fmtUsd(L.kit.prodUsd)} de producto + USD ${fmtUsd(L.kit.fleteUsd)} de traerlo. Alcanza para <b>${L.kits}</b> kits${L.limita ? ` (limita ${esc(L.limita.toLowerCase())})` : ""}.</div>` : ""}</div>
+    <div><div class="k">Cada Nuestrario</div><div class="v">${L.nu && !L.sinDolar ? pesos(L.nu.ars) : "—"}</div><div class="u">${L.nu ? `USD ${fmtUsd(L.nu.usd)}` : ""}</div>${L.nu ? `<div class="d">USD ${fmtUsd(L.nu.prodUsd)} de producto + USD ${fmtUsd(L.nu.fleteUsd)} de traerlo. ${L.nus} unidades.</div>` : ""}</div>
+    <div><div class="k">Todo el lote</div><div class="v">${L.sinDolar ? "—" : pesos(L.invArs)}</div><div class="u">USD ${fmtUsd(L.invUsd)}</div>${L.sinDolar ? '<div class="d">Falta el dólar que pagaron.</div>' : ""}</div>
+  </div>${meta}${usa ? "" : '<p class="lt-rec">Este lote todavía no se usa en los precios.</p>'}`;
 }
 
 /* ---------- cuentas: caja fuerte ----------
