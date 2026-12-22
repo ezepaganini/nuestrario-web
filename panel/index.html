@@ -160,7 +160,7 @@ body.en-inicio[data-cielo=claro] .vv-b.fuerte{color:#fff}
 .mapa-l i{margin-left:auto;font-style:normal;color:var(--soft);font-size:20px}
 .lnkbox{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .lnkbox input{flex:1 1 260px;font:13px "Courier Prime",monospace}
-@media(min-width:900px){#tiles.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){#tiles.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pl-msg{position:fixed;z-index:4;left:50%;top:14%;transform:translate(-50%,-6px);opacity:0;transition:opacity 1.2s,transform 1.2s;pointer-events:none;color:var(--ink);font:300 15px Raleway,sans-serif;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
 .pl-msg.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -591,6 +591,52 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="card">
     <ul class="opl" id="coLista"></ul></div>
 </section>
+<section class="view" id="v-cuentas" hidden>
+  <style>
+  #v-cuentas .caja{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  #v-cuentas .caja .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--paper2);flex:none}
+  #v-cuentas .caja .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #v-cuentas .caja.abierta .ic{background:rgba(124,207,173,.14);color:#7CCFAD}
+  #v-cuentas .caja h2{margin:0;font:400 19px Raleway,sans-serif}
+  #v-cuentas .caja p{margin:2px 0 0;color:var(--soft);font-size:13.5px}
+  #v-cuentas .caja form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:auto}
+  #v-cuentas .caja form .in{width:220px}
+  #v-cuentas .caja .txt{flex:1;min-width:220px}
+  #v-cuentas .msgc{width:100%;margin:0;font-size:13px;color:#F0907E}
+  #v-cuentas .barra{display:flex;gap:10px;align-items:center;margin:18px 0 14px;flex-wrap:wrap}
+  #v-cuentas .barra .in{max-width:280px}
+  #v-cuentas .cus{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  #v-cuentas .cu{background:var(--paper);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra,0 10px 30px rgba(0,0,0,.25))}
+  #v-cuentas .cu header{display:flex;gap:12px;align-items:center}
+  #v-cuentas .av{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:500 18px Raleway,sans-serif;background:hsl(var(--h) 30% 26%);color:hsl(var(--h) 55% 82%);flex:none}
+  #v-cuentas .cu h3{margin:0;font:500 17px Raleway,sans-serif}
+  #v-cuentas .cu header small{display:block;color:var(--soft);font-size:13px}
+  #v-cuentas .cu header a{margin-left:auto;color:var(--soft);font:12px "Courier Prime",monospace;text-decoration:none;border-bottom:1px solid var(--line)}
+  #v-cuentas .cu header a:hover{color:var(--ink)}
+  #v-cuentas .dato{display:grid;grid-template-columns:86px 1fr auto;gap:8px;align-items:center;background:var(--paper2);border-radius:10px;padding:6px 6px 6px 12px;min-height:42px}
+  #v-cuentas .dato span{font:12px "Courier Prime",monospace;color:var(--soft)}
+  #v-cuentas .dato code{font:14.5px "Courier Prime",monospace;overflow-wrap:anywhere;color:var(--ink)}
+  #v-cuentas .dato code.vacio{color:var(--soft)}
+  #v-cuentas .dato .bs{display:flex;gap:4px}
+  #v-cuentas .dato button,#v-cuentas .cu .acc button{border:0;background:transparent;color:var(--soft);font:12px "Courier Prime",monospace;padding:7px 8px;border-radius:8px;cursor:pointer}
+  #v-cuentas .dato button:hover,#v-cuentas .cu .acc button:hover{background:var(--paper2);color:var(--ink)}
+  #v-cuentas .dato button:disabled{opacity:.35;cursor:default}
+  #v-cuentas .nota{margin:0;font-size:13.5px;color:var(--soft);white-space:pre-wrap}
+  #v-cuentas .cu .acc{display:flex;gap:4px;justify-content:flex-end;margin-top:auto}
+  #v-cuentas .cu form{display:grid;gap:8px}
+  #v-cuentas .cu form label{display:grid;gap:4px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  #v-cuentas .cu form .row{display:flex;gap:6px}
+  #v-cuentas .cu form .row .in{flex:1}
+  #v-cuentas .cu form textarea.in{min-height:70px;resize:vertical}
+  #v-cuentas .cu form .bts{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+  #v-cuentas .vacio-c{padding:28px;text-align:center;color:var(--soft)}
+  @media(max-width:700px){#v-cuentas .caja form{margin-left:0;width:100%}#v-cuentas .caja form .in{width:100%}#v-cuentas .barra .in{max-width:none;flex:1}}
+  </style>
+  <div class="vh"><h1>Cuentas</h1></div>
+  <div class="card caja" id="cuCaja"></div>
+  <div class="barra"><button type="button" class="btn" id="cuNueva">+ Cuenta</button><input class="in" type="search" id="cuBuscar" placeholder="Buscar" autocomplete="off"></div>
+  <div class="cus" id="cuLista"></div>
+</section>
 <section class="view" id="v-mapa" hidden>
   <style>
   #v-mapa .mp-lead{color:var(--soft);margin:-8px 0 18px;max-width:70ch}
@@ -687,8 +733,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   </div>
   <a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Tienda · panel · mails · página · redes</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de confirmada una compra, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Opiniones →</a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Cargá la venta con el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Inventario <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Cada gasto suma al mes. Lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Gastos <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Lo que entró, lo que salió y cuánto le toca a cada uno, mes a mes.</li></ol><a class="ay-go" href="#numeros">Ir a Números <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del álbum o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
   <p class="ay-vacio" id="ayVacio" hidden>No encontramos nada con esa palabra. Probá con otra o elegí “Todo”.</p>
-  <div class="ay-cu"><h2>Tus cuentas</h2><p>Dónde vive cada cosa y con qué se entra. Las claves nunca van en chats, notas ni capturas.</p>
-    <table><tr><th>Panel</th><td>nuestrario.com.ar/panel</td><td>Clave del panel</td></tr><tr><th>Netlify</th><td>La página y los créditos</td><td>nuestrario@gmail.com con contraseña</td></tr><tr><th>Gmail</th><td>Todos los mails de clientes</td><td>nuestrario@gmail.com</td></tr><tr><th>Mercado Pago</th><td>Cobros</td><td>Tu cuenta de Mercado Pago</td></tr><tr><th>Resend</th><td>Mails automáticos</td><td>nuestrario@gmail.com</td></tr><tr><th>ImprovMX</th><td>Reenvío de mails</td><td>ezepaganini1@gmail.com</td></tr><tr><th>Donweb</th><td>Dominio</td><td>Tu cuenta de Donweb</td></tr><tr><th>GitHub</th><td>Código de la página</td><td>ezepaganini</td></tr></table></div>
+  <div class="ay-cu"><h2>Tus cuentas</h2><p>Cada sitio, con su usuario y su contraseña, está en Cuentas, cifrado en la caja fuerte.</p><a class="pill" href="#cuentas">Ir a Cuentas</a></div>
   <script>
   (() => { const g = document.getElementById("ayGrid"), q = document.getElementById("ayBus"), vac = document.getElementById("ayVacio"), chips = [...document.querySelectorAll("#v-ayuda .ay-chips button")];
     let cat = "todo"; const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -733,6 +778,7 @@ const TILES = [
   {v:"numeros", t:"Números", c:"rgba(242,196,110,.13)", g:"242,196,110", svg:'<svg viewBox="0 0 64 64"><path d="M10 54h46"/><rect x="14" y="34" width="8" height="16" rx="1"/><rect x="28" y="24" width="8" height="26" rx="1"/><rect x="42" y="14" width="8" height="36" rx="1"/><path d="M12 26 24 16l10 6 18-14"/></svg>'},
   {v:"opiniones", t:"Opiniones", c:"rgba(242,196,110,.13)", g:"242,196,110", svg:'<svg viewBox="0 0 64 64"><path d="M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2Z"/></svg>'},
   {v:"consultas", t:"Consultas", c:"rgba(143,188,208,.13)", g:"143,188,208", svg:'<svg viewBox="0 0 64 64"><path d="M10 14h44v28H30l-12 10V42h-8Z"/><path d="M20 25h24M20 32h16"/></svg>'},
+  {v:"cuentas", t:"Cuentas", c:"rgba(185,167,214,.13)", g:"185,167,214", svg:'<svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="5"/><path d="M21 28v-7a11 11 0 0 1 22 0v7"/><circle cx="32" cy="41" r="4"/><path d="M32 45v4"/></svg>'},
   {v:"precios", t:"Precios", c:"rgba(255,96,70,.13)", g:"255,96,70", svg:'<svg viewBox="0 0 64 64"><path d="M34 8h20v20L28 54 10 36Z"/><circle cx="45" cy="17" r="3.5"/><path d="M26 30l8 8M22 36l4 4"/></svg>'}
 ];
 
@@ -745,13 +791,13 @@ const fmtF = f => f ? String(f).split("-").reverse().join("/") : "";
 const ordFecha = (a,b) => ((a.fecha||"")+(a.creado||"")) < ((b.fecha||"")+(b.creado||"")) ? 1 : -1;
 const mesDe = f => { const [y,m] = f.split("-").map(Number); return y*12 + m - 1; };
 
-const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], caja:[], cfg:{}, publico:null, listo:false };
+const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], caja:[], cuentas:[], cfg:{}, publico:null, listo:false };
 let vista = "inicio";
 const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pct:0.043},{medio:"Transferencia",pct:0}], socios:[{nombre:"Socio 1",pct:1}], tipos:[{nombre:"Otros",clase:"Variable"}], umbral:10 };
 const cfg = () => { const c = S.cfg || {}; return {
   precios:{...DEF.precios, ...(c.precios||{})},
   comisiones: c.comisiones?.length ? c.comisiones : DEF.comisiones, socios: c.socios?.length ? c.socios : DEF.socios,
-  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40, costos: c.costos || {}, estrategia: c.estrategia || {} }; };
+  tipos: c.tipos?.length ? c.tipos : DEF.tipos, umbral: c.umbral ?? DEF.umbral, meta: +c.meta > 0 ? +c.meta : 40, costos: c.costos || {}, estrategia: c.estrategia || {}, cajaFuerte: c.cajaFuerte || null }; };
 const comDe = m => +(cfg().comisiones.find(x => x.medio === m)?.pct || 0);
 const claseDe = t => cfg().tipos.find(x => x.nombre === t)?.clase || "Variable";
 
@@ -768,7 +814,7 @@ async function api(body){
   if (!r.ok) throw Object.assign(new Error(j.error || "error"), {code: j.error, status: r.status});
   return j;
 }
-const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], caja:j.caja||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
+const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], caja:j.caja||[], cuentas:j.cuentas||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
 function cargar(j){ Object.assign(S, datos(j)); pintarCampana(); pintar(); }
 async function escribir(body){
   try{ cargar(await api(body)); return true; }
@@ -777,7 +823,7 @@ async function escribir(body){
 const guardar = (col, data, id) => escribir({op:"guardar", col, data, id});
 const borrar = (col, id) => escribir({op:"borrar", col, id});
 
-function salir(msg){ token = ""; try{ localStorage.removeItem(TK); }catch(e){} $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; $("#loginMsg").className = "msg" + (msg ? " err" : ""); }
+function salir(msg){ cerrarCaja(true); token = ""; try{ localStorage.removeItem(TK); }catch(e){} $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; $("#loginMsg").className = "msg" + (msg ? " err" : ""); }
 $("#salir").onclick = () => salir();
 $("#fLogin").addEventListener("submit", async e => {
   e.preventDefault(); const m = $("#loginMsg"), b = e.target.querySelector("button");
@@ -786,7 +832,7 @@ $("#fLogin").addEventListener("submit", async e => {
     const j = await api({op:"entrar", clave:e.target.clave.value});
     token = j.token; try{ localStorage.setItem(TK, token); }catch(x){}
     e.target.reset(); m.textContent = ""; iniciar();
-  }catch(x){ m.className = "msg err"; m.textContent = x.code === "clave" ? "Esa no es la contraseña." : x.code === "sin-clave" ? "Falta configurar la contraseña del panel en Netlify (PANEL_CLAVE)." : "No hay conexión con la página. Probá de nuevo."; }
+  }catch(x){ m.className = "msg err"; m.textContent = x.code === "clave" ? "Esa no es la contraseña." : x.code === "bloqueado" ? "Demasiados intentos. Esperá 15 minutos y probá de nuevo." : x.code === "sin-clave" ? "Falta configurar la contraseña del panel en Netlify (PANEL_CLAVE)." : "No hay conexión con la página. Probá de nuevo."; }
   b.disabled = false;
 });
 async function iniciar(){
@@ -844,7 +890,7 @@ function pintar(){
   if (vista === "menu") pintarInicio();
   if (vista === "inicio") pintarPlaneta();
   if (!S.listo) return;
-  ({opiniones:pintarOp, consultas:pintarCons, inventario:pintarInv, numeros:pintarNum, ventas:pintarVentas, gastos:pintarGastos, precios:() => { if (!prSucio) pintarPrecios(); else prCalc(); }, fijos:pintarFijos, ajustes:() => { if (!ajSucio) pintarAjustes(); }})[vista]?.();
+  ({cuentas:pintarCuentas, opiniones:pintarOp, consultas:pintarCons, inventario:pintarInv, numeros:pintarNum, ventas:pintarVentas, gastos:pintarGastos, precios:() => { if (!prSucio) pintarPrecios(); else prCalc(); }, fijos:pintarFijos, ajustes:() => { if (!ajSucio) pintarAjustes(); }})[vista]?.();
 }
 
 /* ---------- inicio ---------- */
@@ -864,7 +910,8 @@ function pintarInicio(){
     numeros: pesos(R.gan),
     precios: prK ? pesos(prK) : "—",
     opiniones: `${opPub().length}<small>${opPub().length===1?"publicada":"publicadas"}</small>`,
-    consultas: `${S.consultas.length}<small>en total</small>`} : {};
+    consultas: `${S.consultas.length}<small>en total</small>`,
+    cuentas: `${S.cuentas.length}<small>${S.cuentas.length===1?"cuenta":"cuentas"}</small>`} : {};
   const dato = {
     inventario: "En stock real",
     ventas: S.listo ? `Entraron ${pesos(R.ing)} este mes` : "…",
@@ -873,11 +920,135 @@ function pintarInicio(){
     numeros: S.listo ? `En la marca: ${pesos(caja().saldo)}` : "Ganancia del mes",
     precios: precioTile(),
     opiniones: S.listo && opPub().length ? `Promedio ${promTxt()} de 5` : "Solo opina quien compró",
+    cuentas: CF.key ? "Caja abierta" : "Con caja fuerte",
     consultas: S.listo && S.consultas.length ? `Última: ${fmtF(String(S.consultas.sort(porCreado)[0].creado).slice(0,10))}` : "Del formulario de contacto"
   };
   $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}" style="--t:${t.c};--g:${t.g}"><div class="perf"><div class="tc"><span class="ic">${t.svg}</span><h2>${t.t}</h2></div>${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="opiniones"&&opNuevas().length?`<span class="dot">${opNuevas().length} para revisar</span>`:""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}<div class="big">${grande[t.v] ?? "…"}</div><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { location.hash = b.dataset.v; });
 }
+
+
+
+/* ---------- cuentas: caja fuerte ----------
+   Las contraseñas se cifran acá, en el navegador, con la clave de la caja (AES-GCM 256, clave derivada con PBKDF2-SHA256).
+   Esa clave nunca se manda ni se guarda: al servidor solo llega lo cifrado. Si se olvida, las contraseñas no se recuperan. */
+const CF = { key:null, t:null, abierta:{}, edit:null, err:"" };
+const u8b64 = u => btoa(String.fromCharCode(...u)), b64u8 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function derivar(clave, salt, it){
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(clave), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt, iterations:it, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function cifrar(texto, key = CF.key){
+  const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, new TextEncoder().encode(texto)));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return u8b64(out);
+}
+async function descifrar(b64, key = CF.key){
+  const u = b64u8(b64); return new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:u.slice(0,12)}, key, u.slice(12)));
+}
+const CF_MIN = 5;
+function tocarCaja(){ if (!CF.key) return; clearTimeout(CF.t); CF.t = setTimeout(() => { cerrarCaja(); toast("La caja fuerte se cerró sola"); }, CF_MIN*60e3); }
+function cerrarCaja(silencio){ CF.key = null; CF.abierta = {}; clearTimeout(CF.t); if (!silencio && vista === "cuentas") pintarCuentas(); }
+document.addEventListener("visibilitychange", () => { if (document.hidden) CF.oculta = Date.now(); else if (CF.key && CF.oculta && Date.now() - CF.oculta > CF_MIN*60e3) cerrarCaja(); });
+const ICO_CANDADO = a => `<svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="${a ? "M8 10.5V7.5a4 4 0 0 1 7.7-1.5" : "M8 10.5V7.5a4 4 0 0 1 8 0v3"}"/><circle cx="12" cy="15.5" r="1.3"/></svg>`;
+function pintarFuerte(){
+  const box = $("#cuCaja"), cf = cfg().cajaFuerte;
+  box.classList.toggle("abierta", !!CF.key);
+  if (!cf){
+    box.innerHTML = `<span class="ic">${ICO_CANDADO(false)}</span><div class="txt"><h2>Creá la clave de la caja fuerte</h2><p>Cifra las contraseñas. Es distinta a la del panel y no se puede recuperar: anotala en papel.</p></div>
+      <form id="fCaja" autocomplete="off"><input class="in" type="password" name="a" placeholder="Clave nueva (12 o más)" minlength="12" required autocomplete="new-password"><input class="in" type="password" name="b" placeholder="Repetila" required autocomplete="new-password"><button class="btn" type="submit">Crear</button><p class="msgc">${CF.err}</p></form>`;
+    $("#fCaja").onsubmit = async e => {
+      e.preventDefault(); const a = e.target.a.value, b = e.target.b.value;
+      if (a.length < 12){ CF.err = "Tiene que tener 12 caracteres o más."; return pintarFuerte(); }
+      if (a !== b){ CF.err = "Las dos claves no coinciden."; return pintarFuerte(); }
+      const salt = crypto.getRandomValues(new Uint8Array(16)), it = 600000, key = await derivar(a, salt, it);
+      const check = await cifrar("nuestrario-caja", key);
+      if (await escribir({op:"ajustes", data:{cajaFuerte:{v:1, salt:u8b64(salt), it, check}}})){ CF.key = key; CF.err = ""; tocarCaja(); toast("Caja fuerte creada"); pintarCuentas(); }
+    };
+  } else if (!CF.key){
+    box.innerHTML = `<span class="ic">${ICO_CANDADO(false)}</span><div class="txt"><h2>Caja cerrada</h2><p>Las contraseñas están cifradas. Abrila para verlas o cargarlas.</p></div>
+      <form id="fCaja" autocomplete="off"><input class="in" type="password" name="a" placeholder="Clave de la caja" required autocomplete="off"><button class="btn" type="submit">Abrir</button><p class="msgc">${CF.err}</p></form>`;
+    $("#fCaja").onsubmit = async e => {
+      e.preventDefault(); const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Abriendo…";
+      try{
+        const key = await derivar(e.target.a.value, b64u8(cf.salt), cf.it);
+        if (await descifrar(cf.check, key) !== "nuestrario-caja") throw 0;
+        CF.key = key; CF.err = ""; tocarCaja();
+      }catch(x){ CF.err = "Esa no es la clave de la caja."; }
+      pintarCuentas();
+    };
+  } else {
+    box.innerHTML = `<span class="ic">${ICO_CANDADO(true)}</span><div class="txt"><h2>Caja abierta</h2><p>Se cierra sola a los ${CF_MIN} minutos sin usarla.</p></div><form><button class="pill" type="button" id="cuCerrar">Cerrar</button></form>`;
+    $("#cuCerrar").onclick = () => cerrarCaja();
+  }
+}
+const CU_BASE = [
+  ["Panel", "Este panel", "https://nuestrario.com.ar/panel/", ""],
+  ["Netlify", "La página y los créditos", "https://app.netlify.com", "nuestrario@gmail.com"],
+  ["Gmail", "Todos los mails de clientes", "https://mail.google.com", "nuestrario@gmail.com"],
+  ["Mercado Pago", "Cobros", "https://www.mercadopago.com.ar", ""],
+  ["Resend", "Mails automáticos", "https://resend.com", "nuestrario@gmail.com"],
+  ["ImprovMX", "Reenvío de mails", "https://app.improvmx.com", "ezepaganini1@gmail.com"],
+  ["Donweb", "Dominio nuestrario.com.ar", "https://donweb.com", ""],
+  ["GitHub", "Código de la página", "https://github.com", "ezepaganini"],
+  ["ARCA", "Monotributo y facturas", "https://auth.afip.gob.ar", ""]
+];
+const hueDe = t => [...t].reduce((a,c) => (a*31 + c.charCodeAt(0)) % 360, 7);
+const linkOk = u => /^https?:\/\//i.test(u || "") ? u : "";
+function genClave(){ const A = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789-_.!?", r = crypto.getRandomValues(new Uint32Array(20)); return [...r].map(n => A[n % A.length]).join(""); }
+function pintarCuentas(){
+  pintarFuerte();
+  const q = ($("#cuBuscar").value || "").toLowerCase().trim();
+  const lista = S.cuentas.slice().sort((a,b) => String(a.sitio).localeCompare(String(b.sitio), "es")).filter(c => !q || [c.sitio,c.para,c.usuario,c.nota].join(" ").toLowerCase().includes(q));
+  const el = $("#cuLista");
+  if (!S.cuentas.length && CF.edit !== "nueva"){
+    el.innerHTML = `<div class="card vacio-c" style="grid-column:1/-1">Todavía no hay cuentas.<br><br><button type="button" class="btn" id="cuBase">Sumar las de Nuestrario</button></div>`;
+    $("#cuBase").onclick = async () => { $("#cuBase").disabled = true; for (const [sitio,para,link,usuario] of CU_BASE) await escribir({op:"guardar", col:"cuentas", data:{sitio,para,link,usuario,c:"",nota:"",creado:new Date().toISOString()}}); toast("Listo: completá las contraseñas"); };
+    return;
+  }
+  const form = c => `<form class="cuf" data-id="${c.id || ""}" autocomplete="off">
+      <label>Sitio<input class="in" name="sitio" maxlength="40" required value="${esc(c.sitio||"")}"></label>
+      <label>Para qué es<input class="in" name="para" maxlength="80" value="${esc(c.para||"")}"></label>
+      <label>Link<input class="in" name="link" maxlength="200" placeholder="https://" value="${esc(c.link||"")}"></label>
+      <label>Usuario o mail<input class="in" name="usuario" maxlength="120" value="${esc(c.usuario||"")}"></label>
+      <label>Contraseña${CF.key ? "" : " · abrí la caja para cargarla"}<span class="row"><input class="in" name="clave" type="password" maxlength="200" autocomplete="new-password" ${CF.key ? "" : "disabled"} placeholder="${c.c ? "Sin cambios" : ""}"><button type="button" class="pill" data-gen ${CF.key ? "" : "disabled"}>Generar</button></span></label>
+      <label>Nota<textarea class="in" name="nota" maxlength="400">${esc(c.nota||"")}</textarea></label>
+      <div class="bts"><button type="button" class="pill" data-canc>Cancelar</button><button type="submit" class="btn">Guardar</button></div></form>`;
+  const card = c => {
+    if (CF.edit === c.id) return `<article class="cu">${form(c)}</article>`;
+    const ab = CF.abierta[c.id], l = linkOk(c.link);
+    return `<article class="cu" data-id="${c.id}"><header><span class="av" style="--h:${hueDe(c.sitio||"?")}">${esc((c.sitio||"?").trim()[0]?.toUpperCase() || "?")}</span><div><h3>${esc(c.sitio)}</h3>${c.para ? `<small>${esc(c.para)}</small>` : ""}</div>${l ? `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">Abrir ↗</a>` : ""}</header>
+      <div class="dato"><span>Usuario</span><code class="${c.usuario ? "" : "vacio"}">${c.usuario ? esc(c.usuario) : "—"}</code><div class="bs"><button type="button" data-cp="u" ${c.usuario ? "" : "disabled"}>Copiar</button></div></div>
+      <div class="dato"><span>Contraseña</span><code class="${c.c ? "" : "vacio"}">${!c.c ? "Sin cargar" : ab != null ? esc(ab) : "••••••••••"}</code><div class="bs">${c.c ? `<button type="button" data-ver ${CF.key ? "" : "disabled"} title="${CF.key ? "" : "Abrí la caja"}">${ab != null ? "Ocultar" : "Ver"}</button><button type="button" data-cp="c" ${CF.key ? "" : "disabled"}>Copiar</button>` : ""}</div></div>
+      ${c.nota ? `<p class="nota">${esc(c.nota)}</p>` : ""}
+      <div class="acc"><button type="button" data-ed>Editar</button><button type="button" data-del>Borrar</button></div></article>`;
+  };
+  el.innerHTML = (CF.edit === "nueva" ? `<article class="cu">${form({})}</article>` : "") + (lista.length ? lista.map(card).join("") : (q ? `<p class="vacio-c" style="grid-column:1/-1">Nada con “${esc(q)}”.</p>` : ""));
+  el.querySelectorAll("article[data-id]").forEach(a => {
+    const c = S.cuentas.find(x => x.id === a.dataset.id); if (!c) return;
+    a.querySelector("[data-ver]")?.addEventListener("click", async () => { tocarCaja(); if (CF.abierta[c.id] != null) delete CF.abierta[c.id]; else { try{ CF.abierta[c.id] = await descifrar(c.c); }catch(e){ toast("No se pudo leer: ¿se cargó con otra clave?"); } } pintarCuentas(); });
+    a.querySelectorAll("[data-cp]").forEach(b => b.onclick = async () => {
+      tocarCaja(); let t = c.usuario;
+      if (b.dataset.cp === "c"){ try{ t = await descifrar(c.c); }catch(e){ return toast("No se pudo leer la contraseña"); } }
+      try{ await navigator.clipboard.writeText(t); toast(b.dataset.cp === "c" ? "Contraseña copiada" : "Usuario copiado"); }catch(e){ toast("No se pudo copiar"); }
+    });
+    a.querySelector("[data-ed]").onclick = () => { CF.edit = c.id; pintarCuentas(); };
+    a.querySelector("[data-del]").onclick = async () => { if (confirm(`¿Borrar la cuenta de ${c.sitio}?`)) await borrar("cuentas", c.id); };
+  });
+  el.querySelectorAll("form.cuf").forEach(f => {
+    f.querySelector("[data-canc]").onclick = () => { CF.edit = null; pintarCuentas(); };
+    f.querySelector("[data-gen]").onclick = () => { const i = f.clave; i.value = genClave(); i.type = "text"; tocarCaja(); };
+    f.clave.addEventListener("focus", () => { f.clave.type = "text"; }); f.clave.addEventListener("blur", () => { f.clave.type = "password"; });
+    f.onsubmit = async e => {
+      e.preventDefault(); const id = f.dataset.id, prev = S.cuentas.find(x => x.id === id) || {};
+      const data = {sitio:f.sitio.value.trim(), para:f.para.value.trim(), link:f.link.value.trim(), usuario:f.usuario.value.trim(), nota:f.nota.value.trim(), c:prev.c || "", creado:prev.creado || new Date().toISOString()};
+      if (CF.key && f.clave.value){ data.c = await cifrar(f.clave.value); tocarCaja(); }
+      if (await escribir({op:"guardar", col:"cuentas", data, id:id || undefined})){ CF.edit = null; delete CF.abierta[id]; pintarCuentas(); toast("Cuenta guardada"); }
+    };
+  });
+}
+$("#cuNueva").onclick = () => { CF.edit = "nueva"; pintarCuentas(); $("#cuLista input[name=sitio]")?.focus(); };
+$("#cuBuscar").addEventListener("input", () => pintarCuentas());
+$("#v-cuentas").addEventListener("pointerdown", tocarCaja); $("#v-cuentas").addEventListener("keydown", tocarCaja);
 
 /* ---------- inicio: esfera de luz (fondo de pantalla sereno) ---------- */
 const HITOS = ["10% de la meta", "20% de la meta", "30% de la meta", "40% de la meta", "Mitad de la meta",

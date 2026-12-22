@@ -7,7 +7,9 @@
 import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido } from "../lib/opinion.mjs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas"];
+// Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
+const INTENTOS_MAX = 8, INTENTOS_MIN = 15; // después de 8 claves mal en 15 minutos, se bloquea la entrada 15 minutos
 const DIAS_SESION = 30;
 
 const SEED = {
@@ -98,10 +100,16 @@ export default async (req) => {
     try { b = await req.json(); } catch { return json({ error: "datos" }, 400); }
 
     if (b.op === "entrar") {
+      const ahora = Date.now(), vent = INTENTOS_MIN * 6e4;
+      let it = (await leer(s, "intentos")) || { n: 0, desde: 0 };
+      if (ahora - it.desde > vent) it = { n: 0, desde: ahora };
+      if (it.n >= INTENTOS_MAX) return json({ error: "bloqueado" }, 429);
       if (!igual(String(b.clave || ""), process.env.PANEL_CLAVE)) {
+        await s.setJSON("intentos", { n: it.n + 1, desde: it.desde || ahora });
         await new Promise((r) => setTimeout(r, 900));
         return json({ error: "clave" }, 401);
       }
+      if (it.n) await s.setJSON("intentos", { n: 0, desde: 0 });
       const vence = String(Date.now() + DIAS_SESION * 864e5);
       return json({ token: vence + "." + (await firma(vence)) });
     }
