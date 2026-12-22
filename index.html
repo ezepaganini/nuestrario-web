@@ -133,7 +133,13 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
  .pcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
  .pcs::-webkit-scrollbar{display:none}
  .pc{flex:0 0 72%;scroll-snap-align:center}
+ .pc[data-p=combo]{order:-1}
+ .pc .off{top:14px;left:14px;font-size:13px;padding:5px 10px}
+ .pcdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+ .pcdots i{width:6px;height:6px;border-radius:6px;background:var(--lo,#CFD8D6);transition:width .35s ease,background .35s ease}
+ .pcdots i.on{width:20px;background:var(--ink)}
 }
+@media(min-width:761px){.pcdots{display:none}}
 .volver{display:inline-flex;align-items:center;gap:8px;margin:0 0 clamp(14px,2vw,22px);font:700 12.5px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-decoration:none;min-height:40px}
 .volver:hover{color:var(--ink)}
 .otros{padding-block:clamp(50px,7vw,90px) clamp(70px,8vw,110px)}
@@ -193,6 +199,7 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 <a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span><span class="pcu" data-cuotas-c="album" hidden></span></a>
 <a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="pcu" data-cuotas-c="combo" hidden></span></a>
 </div>
+<div class="pcdots" id="pcdots" aria-hidden="true"></div>
 </div>
 </section>
 
@@ -850,6 +857,26 @@ const $=s=>document.querySelector(s);
       if(!calma&&'IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25}).observe(v)}
       else if(!calma)v.play().catch(()=>{})};
     if(document.readyState==='complete')arranca();else addEventListener('load',arranca,{once:true});
+  }
+}
+/* ---------- celu: las tres tarjetas giran solas (combo primero) ---------- */
+{
+  const c=$('#pcs'),dots=$('#pcdots');
+  if(c&&dots){
+    const mq=matchMedia('(max-width:760px)'),calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    let pausa=0,visto=false;
+    const cards=()=>[...c.querySelectorAll('.pc')].sort((a,b)=>a.getBoundingClientRect().left-b.getBoundingClientRect().left);
+    const actual=()=>{const cr=c.getBoundingClientRect(),m=cr.left+cr.width/2;let b=0,d=1e9;cards().forEach((el,k)=>{const r=el.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<d){d=x;b=k}});return b};
+    const ir=n=>{const cs=cards(),el=cs[(n+cs.length)%cs.length],cr=c.getBoundingClientRect(),r=el.getBoundingClientRect();c.scrollTo({left:c.scrollLeft+(r.left-cr.left)-(cr.width-r.width)/2,behavior:'smooth'})};
+    const marcar=()=>{const k=actual();[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))};
+    dots.innerHTML='<i></i>'.repeat(c.querySelectorAll('.pc').length);
+    c.addEventListener('scroll',()=>requestAnimationFrame(marcar),{passive:true});
+    const quieto=()=>{pausa=Date.now()+9000};
+    ['pointerdown','touchstart','wheel'].forEach(ev=>c.addEventListener(ev,quieto,{passive:true}));
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{visto=e.isIntersecting}),{threshold:.6}).observe(c);
+    const empezar=()=>{if(mq.matches){c.scrollLeft=0;marcar()}};
+    if(document.readyState==='complete')empezar();else addEventListener('load',empezar,{once:true});
+    if(!calma)setInterval(()=>{if(mq.matches&&visto&&!document.hidden&&Date.now()>pausa&&document.body.dataset.v!=='prod')ir(actual()+1)},3800);
   }
 }
 /* ---------- franja de relieves: video liviano, solo cuando se ve ---------- */
