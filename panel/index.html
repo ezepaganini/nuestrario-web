@@ -519,7 +519,35 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   @media(max-width:700px){.est{font-size:13.5px}.est td{padding:10px 3px}.est td:first-child b{font-size:14.5px}.est td:first-child small{display:none}.est .q small{font-size:11px}.claves{grid-template-columns:minmax(0,1fr)}.est thead th:nth-child(2),.est td:nth-child(2){display:none}.est .in{width:104px;font-size:18px}}
   .pormedio{margin-top:16px}.pormedio summary{cursor:pointer;font:13px "Courier Prime",monospace;color:var(--soft)}
   .citems .comp{width:86px;text-align:center}
-  .usdin{display:flex;gap:8px;align-items:center}.usdin .in{width:130px}
+  .usdin{display:flex;gap:8px;align-items:center}
+  .lote .cab{flex-wrap:wrap;gap:10px}
+  .ltabs{display:flex;gap:6px;flex-wrap:wrap}
+  .ltabs button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:8px 14px;font:13px Raleway,sans-serif;cursor:pointer;min-height:38px}
+  .ltabs button.sel{background:var(--paper2);color:var(--ink);border-color:transparent}
+  .ltabs button .uso{display:inline-block;width:7px;height:7px;border-radius:7px;background:#7CCFAD;margin-left:7px;vertical-align:middle}
+  .lt-g{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:14px}
+  @media(max-width:900px){.lt-g{grid-template-columns:minmax(0,1fr)}}
+  .lt-f{display:flex;gap:10px 14px;flex-wrap:wrap;margin-bottom:12px}
+  .lt-f label{display:grid;gap:5px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .lt-f .in{width:150px}.lt-f .in.w{width:200px}.lt-f .in.s{width:90px}
+  .lt-it{width:100%;border-collapse:collapse}
+  .lt-it th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:left;padding:4px 4px}
+  .lt-it td{padding:3px 4px}.lt-it .in{width:100%;min-width:0}
+  .lt-it td.x{width:34px}
+  .lt-h{margin:16px 0 8px;font:12px "Courier Prime",monospace;color:var(--soft);letter-spacing:.04em;text-transform:uppercase}
+  .lt-r{background:var(--paper2);border-radius:14px;padding:16px 18px;display:grid;gap:12px;align-content:start}
+  .lt-r .k{font:12px "Courier Prime",monospace;color:var(--soft)}
+  .lt-r .v{font-size:22px;font-weight:300}.lt-r .v small{font-size:13px;color:var(--soft);margin-left:6px}
+  .lt-r .d{font-size:13px;color:var(--soft);margin-top:2px}
+  .lt-r hr{border:0;border-top:1px solid var(--line);margin:2px 0}
+  .lt-meta{display:block;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5}
+  .lt-meta.ok{background:rgba(124,207,173,.12)}.lt-meta.no{background:rgba(240,144,126,.12)}
+  .lt-meta b{display:inline;font-weight:600}
+  .lt-it td:nth-child(2){width:140px}
+  @media(max-width:700px){.lt-it thead{display:none}.lt-it tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 34px;gap:6px;margin-bottom:12px}.lt-it td{padding:0}.lt-it td:first-child{grid-column:1/4}.lt-it td.x{grid-column:4;grid-row:1}.lt-it td:nth-child(2){width:auto}}
+  .lt-acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .dellote{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--paper2);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+  .dellote small{display:block;font:12px "Courier Prime",monospace;color:var(--soft)}.usdin .in{width:130px}
   .citems .mon{display:flex;gap:6px;align-items:center}
   .citems .mon select.in{width:66px;padding-inline:6px;flex:none}
   .citems .mon .in[data-v]{flex:1;min-width:0}
@@ -550,6 +578,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <label>Dólar (USDT)<span class="usdin"><input class="in" type="number" id="prDolar" min="0" step="0.01" inputmode="decimal" placeholder="$"><button type="button" class="pill" id="prDolarHoy">Traer el de hoy</button></span><small id="prDolarF" class="fe"></small></label>
       <label>Comisión por pagar en dólares<span class="pctin"><input class="in" type="number" id="prComUsd" min="0" max="50" step="0.5" inputmode="decimal"><i>%</i></span></label>
     </div>
+  </div>
+  <div class="card lote" id="prLote">
+    <div class="cab"><h2>Lote</h2><div class="ltabs" id="ltTabs"></div></div>
+    <div id="ltBody"></div>
   </div>
   <div class="card estr">
     <div class="cab"><h2>Precios</h2><button type="button" class="pill" id="prMinimos">Usar los mínimos</button></div>
@@ -803,7 +835,7 @@ const fmtF = f => f ? String(f).split("-").reverse().join("/") : "";
 const ordFecha = (a,b) => ((a.fecha||"")+(a.creado||"")) < ((b.fecha||"")+(b.creado||"")) ? 1 : -1;
 const mesDe = f => { const [y,m] = f.split("-").map(Number); return y*12 + m - 1; };
 
-const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], caja:[], cuentas:[], cfg:{}, publico:null, listo:false };
+const S = { ventas:[], gastos:[], fijos:[], movs:[], pedidos:[], opiniones:[], consultas:[], caja:[], cuentas:[], lotes:[], cfg:{}, publico:null, listo:false };
 let vista = "inicio";
 const DEF = { precios:{"Kit":0,"Álbum":0}, comisiones:[{medio:"Mercado Pago",pct:0.043},{medio:"Transferencia",pct:0}], socios:[{nombre:"Socio 1",pct:1}], tipos:[{nombre:"Otros",clase:"Variable"}], umbral:10 };
 const cfg = () => { const c = S.cfg || {}; return {
@@ -826,7 +858,7 @@ async function api(body){
   if (!r.ok) throw Object.assign(new Error(j.error || "error"), {code: j.error, status: r.status});
   return j;
 }
-const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], caja:j.caja||[], cuentas:j.cuentas||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
+const datos = j => ({ventas:j.ventas||[], gastos:j.gastos||[], fijos:j.fijos||[], movs:j.movs||[], pedidos:j.pedidos||[], opiniones:j.opiniones||[], consultas:j.consultas||[], caja:j.caja||[], cuentas:j.cuentas||[], lotes:j.lotes||[], cfg:j.cfg||{}, publico:j.publico||null, listo:true});
 function cargar(j){ Object.assign(S, datos(j)); pintarCampana(); pintar(); }
 async function escribir(body){
   try{ cargar(await api(body)); return true; }
@@ -940,6 +972,133 @@ function pintarInicio(){
 }
 
 
+
+/* ---------- lotes: lo que cuesta traer cada tanda de mercadería ----------
+   Productos en USD (+ comisión por pagar en dólares), flete y aduana repartidos según el valor de lo que va en el kit
+   y en el Nuestrario. Lo que sobra (pinzas, cintas de repuesto) se carga al kit: el kit lo paga todo. */
+const fmtUsd = n => (+n||0).toLocaleString("es-AR",{minimumFractionDigits:2, maximumFractionDigits:2});
+const LT = { sel:null, draft:null, activo:null };
+const ES_MERC = /proveedor|aduana|importaci|troquel|pinza|cinta|cuaderno/i;
+const loteNuevo = () => ({ nombre:`Lote ${S.lotes.length + 1}`, fecha:hoyISO(), dolar: dolarHoy() || "", com:9, comFlete:false,
+  items:[{n:"Troqueladora",en:"kit",usd:"",u:""},{n:"Pinza",en:"kit",usd:"",u:""},{n:"Cinta doble faz",en:"kit",usd:"",u:""},{n:"Cuaderno",en:"nu",usd:"",u:""}],
+  flete:"", aduana:"", otros:"", meta:"" });
+function loteActivo(){
+  if (!LT.activo) return null;
+  if (LT.draft && LT.draft.id === LT.activo) return LT.draft;
+  return S.lotes.find(l => l.id === LT.activo) || null;
+}
+function calcLote(l){
+  const c = Math.max(0, +l.com || 0)/100, r = +l.dolar || 0;
+  const it = (l.items || []).filter(x => +x.usd > 0 && +x.u > 0);
+  const de = g => it.filter(x => x.en === g);
+  const val = g => de(g).reduce((a,x) => a + +x.usd, 0);
+  const vk = val("kit"), vn = val("nu"), vt = vk + vn;
+  const extra = (+l.flete || 0)*(l.comFlete ? 1 + c : 1) + (+l.aduana || 0), otros = +l.otros || 0;
+  const minU = g => { const xs = de(g); if (!xs.length) return {n:0, x:null}; const x = xs.reduce((a,b) => +b.u < +a.u ? b : a); return {n:Math.floor(+x.u), x}; };
+  const K = minU("kit"), N = minU("nu");
+  const grp = (v, n) => { if (!n || !vt) return null; const usd = (v*(1+c) + extra*v/vt)/n; return {usd, ars: Math.round(usd*r + otros*v/vt/n), fleteUsd: extra*v/vt/n, prodUsd: v*(1+c)/n}; };
+  const invUsd = vt*(1+c) + extra;
+  return { kit: grp(vk, K.n), nu: grp(vn, N.n), kits: K.n, nus: N.n, limita: K.x?.n || "", invUsd, invArs: Math.round(invUsd*r + otros), invKitArs: vt ? Math.round((vk*(1+c) + extra*vk/vt)*r + otros*vk/vt) : 0, sinDolar: !r };
+}
+function pintarLote(){
+  const tabs = $("#ltTabs"), body = $("#ltBody");
+  const lotes = S.lotes.slice().sort((a,b) => String(b.fecha).localeCompare(String(a.fecha)));
+  if (LT.sel && LT.sel !== "nuevo" && !S.lotes.some(l => l.id === LT.sel)) LT.sel = null;
+  if (!LT.sel) LT.sel = LT.activo && S.lotes.some(l => l.id === LT.activo) ? LT.activo : lotes[0]?.id || null;
+  if (!LT.draft || LT.draft.id !== (LT.sel === "nuevo" ? undefined : LT.sel)) LT.draft = LT.sel === "nuevo" ? loteNuevo() : LT.sel ? JSON.parse(JSON.stringify(S.lotes.find(l => l.id === LT.sel))) : null;
+  tabs.innerHTML = lotes.map(l => `<button type="button" data-l="${l.id}" class="${LT.sel === l.id ? "sel" : ""}">${esc(l.nombre || "Lote")}${LT.activo === l.id ? '<span class="uso" title="Se usa en los precios"></span>' : ""}</button>`).join("") + `<button type="button" data-l="nuevo" class="${LT.sel === "nuevo" ? "sel" : ""}">+ Lote</button>`;
+  tabs.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { LT.sel = b.dataset.l; LT.draft = null; pintarLote(); prCalc(); });
+  if (!LT.draft){ body.innerHTML = ""; return; }
+  const d = LT.draft, v = x => x === "" || x == null ? "" : esc(String(x));
+  body.innerHTML = `<div class="lt-g"><div>
+    <div class="lt-f">
+      <label>Nombre<input class="in w" data-f="nombre" maxlength="40" value="${v(d.nombre)}"></label>
+      <label>Fecha<input class="in" type="date" data-f="fecha" value="${v(d.fecha)}"></label>
+      <label>Dólar que pagaron<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="dolar" value="${v(d.dolar)}" placeholder="$"></label>
+      <label>Comisión en dólares<input class="in s" type="number" min="0" max="50" step="0.5" inputmode="decimal" data-f="com" value="${v(d.com)}" placeholder="%"></label>
+    </div>
+    <p class="lt-h">Productos</p>
+    <table class="lt-it"><thead><tr><th>Producto</th><th>Va en</th><th>USD del lote</th><th>Unidades</th><th></th></tr></thead><tbody>
+    ${d.items.map((x,i) => `<tr data-i="${i}"><td><input class="in" data-k="n" maxlength="40" value="${v(x.n)}"></td><td><select class="in" data-k="en"><option value="kit"${x.en === "kit" ? " selected" : ""}>Kit</option><option value="nu"${x.en === "nu" ? " selected" : ""}>Nuestrario</option></select></td><td><input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-k="usd" value="${v(x.usd)}" placeholder="USD"></td><td><input class="in" type="number" min="0" step="1" inputmode="numeric" data-k="u" value="${v(x.u)}" placeholder="Unidades"></td><td class="x"><button type="button" class="mini" data-q aria-label="Quitar">×</button></td></tr>`).join("")}
+    </tbody></table>
+    <button type="button" class="pill" id="ltAdd" style="margin-top:6px">+ Producto</button>
+    <p class="lt-h">Traerlo</p>
+    <div class="lt-f">
+      <label>Flete (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="flete" value="${v(d.flete)}"></label>
+      <label class="chk" style="align-self:end;margin:0"><input type="checkbox" data-f="comFlete"${d.comFlete ? " checked" : ""}><span>Con la comisión</span></label>
+      <label>Aduana e impuestos (USD)<input class="in" type="number" min="0" step="0.01" inputmode="decimal" data-f="aduana" value="${v(d.aduana)}"></label>
+      <label>Otros gastos ($)<input class="in" type="number" min="0" step="1" inputmode="numeric" data-f="otros" value="${v(d.otros)}"></label>
+    </div>
+    <p class="lt-h">Meta</p>
+    <div class="lt-f"><label>Queremos ganar con este lote ($)<input class="in w" type="number" min="0" step="1000" inputmode="numeric" data-f="meta" value="${v(d.meta)}"></label></div>
+    <div class="lt-acc"><button type="button" class="btn" id="ltSave">Guardar lote</button>${d.id && LT.activo === d.id ? "" : `<button type="button" class="pill" id="ltUsar">${d.id ? "Usar en los precios" : "Guardar y usar en los precios"}</button>`}${d.id ? '<button type="button" class="pill" id="ltDel">Borrar</button>' : ""}</div>
+  </div><div class="lt-r" id="ltRes"></div></div>`;
+  body.querySelectorAll("[data-f]").forEach(i => i.addEventListener(i.type === "checkbox" ? "change" : "input", () => { d[i.dataset.f] = i.type === "checkbox" ? i.checked : i.value; prCalc(); }));
+  body.querySelectorAll(".lt-it tr[data-i]").forEach(tr => {
+    const x = d.items[+tr.dataset.i];
+    tr.querySelectorAll("[data-k]").forEach(i => i.addEventListener(i.tagName === "SELECT" ? "change" : "input", () => { x[i.dataset.k] = i.value; prCalc(); }));
+    tr.querySelector("[data-q]").onclick = () => { d.items.splice(+tr.dataset.i, 1); pintarLote(); prCalc(); };
+  });
+  $("#ltAdd").onclick = () => { d.items.push({n:"", en:"kit", usd:"", u:""}); pintarLote(); $("#ltBody .lt-it tr:last-child input")?.focus(); };
+  const guardarLote = async () => {
+    const data = {...d}; delete data.id;
+    data.items = d.items.filter(x => x.n || +x.usd || +x.u).map(x => ({n:String(x.n||"").trim(), en:x.en === "nu" ? "nu" : "kit", usd:+x.usd || 0, u:Math.round(+x.u) || 0}));
+    ["dolar","com","flete","aduana","otros","meta"].forEach(k => data[k] = +data[k] || 0);
+    const antes = new Set(S.lotes.map(l => l.id));
+    if (!(await escribir({op:"guardar", col:"lotes", data, id:d.id || undefined}))) return null;
+    const id = d.id || S.lotes.find(l => !antes.has(l.id))?.id;
+    LT.sel = id; LT.draft = null; return id;
+  };
+  $("#ltSave").onclick = async () => { if (await guardarLote()){ toast("Lote guardado"); pintarLote(); prCalc(); } };
+  $("#ltUsar") && ($("#ltUsar").onclick = async () => {
+    const id = await guardarLote(); if (!id) return;
+    LT.activo = id;
+    // la mercadería ahora sale del lote: saco las filas de producto e importación cargadas a mano
+    let saque = 0;
+    $$(".cprod .citems tbody tr").forEach(tr => { const k = tr.querySelector("[data-k]").value; if (tr.querySelector("[data-mon]").value === "USD" || ES_MERC.test(k)){ tr.remove(); saque++; } });
+    if (saque) prSucio = true;
+    await escribir({op:"ajustes", data:{estrategia:{...(cfg().estrategia || {}), lote:id}}});
+    LT.activo = id;
+    toast(saque ? "Lote en uso. Saqué las filas de producto y aduana: tocá Guardar" : "Lote en uso");
+    pintarLote(); prCalc();
+  });
+  $("#ltDel") && ($("#ltDel").onclick = async () => {
+    if (!confirm(`¿Borrar ${d.nombre || "el lote"}?`)) return;
+    if (await borrar("lotes", d.id)){ if (LT.activo === d.id){ LT.activo = null; await escribir({op:"ajustes", data:{estrategia:{...(cfg().estrategia || {}), lote:null}}}); } LT.sel = null; LT.draft = null; pintarLote(); prCalc(); }
+  });
+}
+$("#prLote").addEventListener("input", e => e.stopPropagation());
+$("#prLote").addEventListener("change", e => e.stopPropagation());
+function pintarLoteRes({K, pr, medio, red}){
+  const box = $("#ltRes"); if (!box || !LT.draft) return;
+  const L = calcLote(LT.draft), d = LT.draft;
+  if (!L.kit && !L.nu){ box.innerHTML = `<div class="d">Cargá cuánto pagaron por cada producto y cuántas unidades vinieron.</div>`; return; }
+  const usa = LT.activo && LT.activo === d.id;
+  const q = medio.pct, P = pr.Kit || 0;
+  const otrosKit = K.otros || 0;   // envío al cliente, packaging, costos fijos
+  const costoKit = L.kit ? L.kit.ars + otrosKit : 0, quedaKit = P ? P*(1 - q) - costoKit : null;
+  const r900 = n => red ? red900(n) : arriba100(n);
+  let meta = "";
+  if (L.kit && !L.sinDolar){
+    const total = quedaKit != null ? quedaKit*L.kits : null, M = +d.meta || 0;
+    const recup = P && P*(1-q) - otrosKit > 0 ? Math.ceil(L.invArs/(P*(1-q) - otrosKit)) : null;
+    if (M){
+      const nec = r900((M/L.kits + costoKit)/(1 - q));
+      meta = total != null && total >= M
+        ? `<div class="lt-meta ok">Con el kit a <b>${pesos(P)}</b>, vendiendo los ${L.kits} kits ganan <b>${pesos(total)}</b>: llegan a la meta de ${pesos(M)}.</div>`
+        : `<div class="lt-meta no">Con el kit a ${P ? pesos(P) : "—"} ganan ${total != null ? pesos(total) : "—"} vendiendo los ${L.kits} kits. Para llegar a ${pesos(M)}, el kit tiene que salir <b>${pesos(nec)}</b>.</div>`;
+    } else if (total != null){
+      meta = `<div class="lt-meta ${total > 0 ? "ok" : "no"}">Con el kit a ${pesos(P)}, vendiendo los ${L.kits} kits ganan <b>${pesos(total)}</b>.</div>`;
+    }
+    if (recup) meta += `<div class="d">Recuperan todo lo invertido en el lote con el kit número <b>${Math.min(recup, 99999)}</b>${recup > L.kits ? " (más de los que trajeron)" : ""}. Cuenta con ${esc(medio.medio)}.</div>`;
+  }
+  box.innerHTML = `
+    ${L.kit ? `<div><div class="k">Cada kit</div><div class="v">${L.sinDolar ? "—" : pesos(L.kit.ars)}<small>USD ${fmtUsd(L.kit.usd)}</small></div><div class="d">USD ${fmtUsd(L.kit.prodUsd)} de producto + USD ${fmtUsd(L.kit.fleteUsd)} de traerlo · alcanza para ${L.kits} kits${L.limita ? ` (limita ${esc(L.limita)})` : ""}</div></div>` : ""}
+    ${L.nu ? `<div><div class="k">Cada Nuestrario</div><div class="v">${L.sinDolar ? "—" : pesos(L.nu.ars)}<small>USD ${fmtUsd(L.nu.usd)}</small></div><div class="d">USD ${fmtUsd(L.nu.prodUsd)} de producto + USD ${fmtUsd(L.nu.fleteUsd)} de traerlo · ${L.nus} unidades</div></div>` : ""}
+    <div><div class="k">Todo el lote</div><div class="v">${L.sinDolar ? "—" : pesos(L.invArs)}<small>USD ${fmtUsd(L.invUsd)}</small></div>${L.sinDolar ? '<div class="d">Falta el dólar que pagaron.</div>' : ""}</div>
+    ${meta ? "<hr>" + meta : ""}
+    ${usa ? "" : '<div class="d">Este lote todavía no se usa en los precios.</div>'}`;
+}
 
 /* ---------- cuentas: caja fuerte ----------
    Las contraseñas se cifran acá, en el navegador, con la clave de la caja (AES-GCM 256, clave derivada con PBKDF2-SHA256).
@@ -2218,11 +2377,13 @@ function pintarPrecios(){
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
   $("#prMargen").value = E.margen != null ? Math.round(E.margen*100) : Math.round((c.costos?.Kit?.margen ?? .3)*100);
   $("#prRedondeo").checked = E.redondeo ?? true;
+  LT.activo = E.lote || null; LT.draft = null; pintarLote();
   $("#prDolar").value = E.dolar || "";
   $("#prComUsd").value = E.comUsd != null ? Math.round(E.comUsd*1000)/10 : 9;
   $("#prDolarF").textContent = E.dolarFecha ? `${E.dolarTipo === "MEP" ? "MEP" : "USDT"} del ${new Date(E.dolarFecha).toLocaleDateString("es-AR",{day:"numeric",month:"numeric"})}` : "";
   $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
     <h2>Costos · ${NOM_P[nom] || nom}</h2>
+    <div class="dellote" hidden></div>
     <table class="tabla citems"><tbody></tbody></table>
     <button type="button" class="pill" data-addc style="margin-top:6px">+ Costo</button>
     <label class="chk"><input type="checkbox" data-fijos><span>Sumar una parte de los costos fijos<small data-fijostxt></small></span></label>
@@ -2277,9 +2438,14 @@ function prCalc(){
   sel.value = com.some(c => c.medio === elegido) ? elegido : peor.medio;
   const medio = com.find(c => c.medio === sel.value) || peor, m = Math.min(.9, Math.max(0, (+$("#prMargen").value || 0)/100)), red = $("#prRedondeo").checked;
   const fpv = fijoPorVenta(), C = {};
+  const LA = loteActivo(), LC = LA ? calcLote(LA) : null;
   $$(".cprod").forEach(card => {
-    const d = leerProd(card), unid = d.items.filter(x => !x.pedido).reduce((a,x)=>a+x.monto,0), ped = d.items.filter(x => x.pedido).reduce((a,x)=>a+x.monto,0);
-    C[card.dataset.nom] = {unid, ped, fijos: d.fijos, total: unid + ped + (d.fijos ? fpv : 0)};
+    const g = card.dataset.nom === "Kit" ? LC?.kit : LC?.nu, dl = card.querySelector(".dellote");
+    dl.hidden = !g; if (g) dl.innerHTML = `<span>Mercadería del lote, con flete<small>${esc(LA.nombre || "Lote")} · USD ${fmtUsd(g.usd)} c/u</small></span><b>${pesos(g.ars)}</b>`;
+    const d = leerProd(card), unid = d.items.filter(x => !x.pedido).reduce((a,x)=>a+x.monto,0) + (g ? g.ars : 0), ped = d.items.filter(x => x.pedido).reduce((a,x)=>a+x.monto,0);
+    // "otros": lo que se paga en cada venta además de la mercadería (envío, packaging, costos fijos)
+    const otros = d.items.filter(x => !x.pedido && !(x.moneda === "USD" || ES_MERC.test(x.concepto))).reduce((a,x)=>a+x.monto,0) + ped + (d.fijos ? fpv : 0);
+    C[card.dataset.nom] = {unid, ped, fijos: d.fijos, otros, total: unid + ped + (d.fijos ? fpv : 0)};
     card.querySelector("[data-fijostxt]").textContent = fpv ? `${pesos(fpv)} por venta: ${pesos(totFijos())} de costos fijos por mes ÷ meta de ${cfg().meta}` : "Todavía no hay costos fijos activos con monto";
     card.querySelector("[data-costo]").textContent = unid + ped ? pesos(C[card.dataset.nom].total) : "—";
   });
@@ -2312,6 +2478,7 @@ function prCalc(){
     ["El combo ahorra", ah != null ? pesos(ah) : "—", ah != null && ah > 0 ? `${Math.floor(ah/(pr.Kit + pr["Álbum"])*100)}% OFF frente a comprar los dos por separado` : ah != null && ah <= 0 ? "El combo no es más barato" : ""]
   ].map(([k,v,d]) => `<p><span class="k">${k}</span><span class="v">${v}</span><small>${d}</small></p>`).join("");
   // detalle por medio de pago
+  pintarLoteRes({K: C.Kit || {total:0, otros:0}, pr, medio, red});
   $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
 $("#prDolarHoy").onclick = async () => {
@@ -2336,7 +2503,7 @@ fp.addEventListener("submit", async e => {
   $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
   costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({...leerFila(tr), pedido:false})).filter(x => x.concepto || x.monto || x.usd)};
   $$("#prEst tr[data-k]").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
-  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, dolar: dolarHoy(), comUsd: comUsd(), dolarFecha: $("#prDolar").dataset.fecha || cfg().estrategia?.dolarFecha || "", dolarTipo: $("#prDolar").dataset.tipo || cfg().estrategia?.dolarTipo || ""};
+  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, lote: LT.activo || null, dolar: dolarHoy(), comUsd: comUsd(), dolarFecha: $("#prDolar").dataset.fecha || cfg().estrategia?.dolarFecha || "", dolarTipo: $("#prDolar").dataset.tipo || cfg().estrategia?.dolarTipo || ""};
   $("#prSave").disabled = true;
   const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
   $("#prSave").disabled = false;

@@ -7,7 +7,7 @@
 import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido } from "../lib/opinion.mjs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes"];
 // Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
 const INTENTOS_MAX = 8, INTENTOS_MIN = 15; // después de 8 claves mal en 15 minutos, se bloquea la entrada 15 minutos
 const DIAS_SESION = 30;
@@ -83,10 +83,10 @@ async function estado(s) {
   return out;
 }
 
-const limpio = (d) => {
+const limpio = (d, max = 4000) => {
   if (!d || typeof d !== "object" || Array.isArray(d)) return null;
   const txt = JSON.stringify(d);
-  return txt.length > 4000 ? null : JSON.parse(txt);
+  return txt.length > max ? null : JSON.parse(txt);
 };
 const idNuevo = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const cant = (v) => (v === null || v === "" || v === undefined ? null : Math.max(0, Math.min(99999, Math.round(+v) || 0)));
@@ -128,7 +128,7 @@ export default async (req) => {
       }
       await s.setJSON(b.col, m);
     } else if (b.op === "ajustes") {
-      const d = limpio(b.data);
+      const d = limpio(b.data, 16000);
       if (!d) return json({ error: "datos" }, 400);
       const prev = (await leer(s, "cfg")) || SEED.cfg;
       await s.setJSON("cfg", { ...prev, ...d });
