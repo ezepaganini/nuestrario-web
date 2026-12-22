@@ -64,6 +64,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .btn{text-decoration:none;font:700 14px "Courier Prime",monospace;letter-spacing:.08em;border:0;background:none;cursor:pointer}
 </style>
 
+<div class="aviso"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span><b>3 cuotas sin interés</b> con tarjeta de crédito</span><i aria-hidden="true">·</i><span>Envío gratis a todo el país</span></div>
 <header class="top"><div class="wrap tw">
 <nav class="izq" aria-label="Secciones"><a href="#nosotros">Nosotros</a><a href="#faq">Preguntas</a><a href="#contacto">Contacto</a></nav>
 <a class="brand marca" href="#tienda" aria-label="Nuestrario, inicio"><img src="logo/nuestrario-animado.svg" alt="" width="1120" height="636"></a>
@@ -188,9 +189,9 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 <section class="tienda" id="tienda">
 <div class="wrap">
 <div class="pcs" id="pcs">
-<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="pz"><b data-precio="kit"></b></span></a>
-<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span></a>
-<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span></a>
+<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="pz"><b data-precio="kit"></b></span><span class="pcu" data-cuotas-c="kit" hidden></span></a>
+<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span><span class="pcu" data-cuotas-c="album" hidden></span></a>
+<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="pcu" data-cuotas-c="combo" hidden></span></a>
 </div>
 </div>
 </section>
@@ -265,6 +266,17 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
 .pv{font-weight:500}
 .cuo b{font-weight:600}
 .cuo small{display:block;font-size:13px;color:var(--soft);margin-top:3px;font-weight:400}
+.cuo:not([hidden]){display:flex;gap:12px;align-items:flex-start;margin:14px 0 0!important;padding:12px 16px;border-radius:12px;background:light-dark(#EAF4EF,#1E3A33);font-size:17px!important;max-width:440px}
+.cuo .ico{flex:none;width:24px;height:24px;margin-top:1px;fill:none;stroke:var(--verde);stroke-width:1.6;stroke-linecap:round}
+.cuo b{font-weight:700}
+.aviso{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:light-dark(#172826,#0F1D1B);color:#E9F1EE;font:13px/1.4 Raleway,sans-serif;letter-spacing:.02em;text-align:center}
+.aviso b{font-weight:700;color:#8FE0B8}.aviso i{font-style:normal;opacity:.5}
+.aviso .ico{width:18px;height:18px;fill:none;stroke:#8FE0B8;stroke-width:1.6;stroke-linecap:round}
+@media(max-width:640px){.aviso{font-size:12px;gap:6px;padding:7px 12px}.aviso i,.aviso span:last-child{display:none}}
+.pc{--verde:light-dark(#2F8A5F,#7CD3A8)}
+.pc .pcu{font-size:clamp(13px,.9vw,14.5px);color:var(--verde);font-weight:500;margin-top:1px}
+.pc .pcu b{font-weight:700}
+.pc .pcu[hidden]{display:none}
 .pv .antes{font-size:.45em;color:var(--soft);margin-right:12px;font-weight:400;vertical-align:middle}
 .pv .offp{display:inline-block;vertical-align:middle;margin-left:12px;font:700 13px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 9px;border-radius:7px}
 .ben li.cmb .cpz{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:3px}
@@ -1049,7 +1061,7 @@ function aplicarStock(st){
   });
   save();badge();
 }
-fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<b>Mismo precio en 3 cuotas</b> de <span class="camt">'+fmt(Math.ceil(v/3))+'</span> <span class="cnew" hidden></span><small>sin interés con tarjeta de crédito</small>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cantes]').textContent=fmt(k+a);li.querySelector('[data-coff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';li.hidden=false});document.querySelectorAll('[data-antes]').forEach(e=>e.textContent=fmt(k+a));document.querySelectorAll('[data-off]').forEach(e=>{e.textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';e.hidden=false})}document.querySelectorAll('[data-c3]').forEach(e=>{const v=PRECIOS[e.dataset.c3];if(v)e.textContent='3 cuotas de '+fmt(Math.ceil(v/3))+' sin interés'});fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
+fetch('/api/checkout').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.precios){for(const id in PRECIOS)if(j.precios[id])PRECIOS[id]=+j.precios[id];document.querySelectorAll('[data-precio]').forEach(s=>{const v=PRECIOS[s.dataset.precio];if(v)s.textContent=fmt(v)});document.querySelectorAll('[data-cuotas]').forEach(s=>{const v=PRECIOS[s.dataset.cuotas];if(v){s.innerHTML='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg><span><b>3 cuotas sin interés</b> de <span class="camt">'+fmt(Math.ceil(v/3))+'</span> <span class="cnew" hidden></span><small>Mismo precio que en un pago, con tarjeta de crédito</small></span>';s.hidden=false}});document.querySelectorAll('[data-cuotas-c]').forEach(s=>{const v=PRECIOS[s.dataset.cuotasC];if(v){s.innerHTML='3 cuotas sin interés de <b>'+fmt(Math.ceil(v/3))+'</b>';s.hidden=false}});{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(c&&k&&a&&c<k+a)document.querySelectorAll('[data-combo]').forEach(li=>{li.querySelector('[data-cprecio]').textContent=fmt(c);li.querySelector('[data-cantes]').textContent=fmt(k+a);li.querySelector('[data-coff]').textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';li.hidden=false});document.querySelectorAll('[data-antes]').forEach(e=>e.textContent=fmt(k+a));document.querySelectorAll('[data-off]').forEach(e=>{e.textContent=Math.floor((k+a-c)/(k+a)*100)+'% OFF';e.hidden=false})}document.querySelectorAll('[data-c3]').forEach(e=>{const v=PRECIOS[e.dataset.c3];if(v)e.textContent='3 cuotas de '+fmt(Math.ceil(v/3))+' sin interés'});fbarUpd();if(j.stock)aplicarStock(j.stock);renderCart()}}).catch(()=>{});
 
 const provs=['Buenos Aires','Ciudad Autónoma de Buenos Aires','Catamarca','Chaco','Chubut','Córdoba','Corrientes','Entre Ríos','Formosa','Jujuy','La Pampa','La Rioja','Mendoza','Misiones','Neuquén','Río Negro','Salta','San Juan','San Luis','Santa Cruz','Santa Fe','Santiago del Estero','Tierra del Fuego','Tucumán'];
 const fm=$('#fm');
