@@ -30,12 +30,12 @@ estado={"cfg":{"precios":{"Kit":44900,"Álbum":28500,"Combo":49900},"estrategia"
  "publico":{"kit":50,"album":30,"umbral":10,"fecha":"2026-12-15T12:00:00Z"}}
 mock='''<script>/* VISTA PREVIA en Claude: datos de ejemplo, nada se guarda en el panel real */
 {const E=%s;const lista=c=>Object.entries(E[c]||{}).map(([id,d])=>({id,...d}));
-const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas"),caja:lista("caja")});
+const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas"),caja:lista("caja"),cuentas:lista("cuentas")});
 try{localStorage.setItem("nuestrario-panel","vista-previa");if(!localStorage.getItem("nuestrario-visto"))localStorage.setItem("nuestrario-visto","2026-12-16T00:00:00.000Z")}catch(e){}
 const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).startsWith("/api/panel"))return f0(u,o);
  const b=o&&o.body?JSON.parse(o.body):null;
  if(b&&b.op==="entrar")return new Response(JSON.stringify({token:"vista-previa"}),{headers:{"Content-Type":"application/json"}});
- if(b&&(b.op==="guardar"||b.op==="borrar")){E[b.col]=E[b.col]||{};const id=b.id||Date.now().toString(36);if(b.op==="borrar")delete E[b.col][id];else E[b.col][id]=b.merge&&E[b.col][id]?{...E[b.col][id],...b.data}:b.data}
+ if(b&&(b.op==="guardar"||b.op==="borrar")){E[b.col]=E[b.col]||{};const id=b.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(b.op==="borrar")delete E[b.col][id];else E[b.col][id]=b.merge&&E[b.col][id]?{...E[b.col][id],...b.data}:b.data}
  if(b&&b.op==="linkOpinion")return new Response(JSON.stringify({link:"https://nuestrario.com.ar/opinar/?p="+b.pedido+"&t=ejemplo"}),{headers:{"Content-Type":"application/json"}});
  if(b&&b.op==="ajustes")Object.assign(E.cfg,b.data);
  if(b&&b.op==="publicar")E.publico={...b.web,umbral:b.umbral,fecha:new Date().toISOString()};
