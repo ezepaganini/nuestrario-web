@@ -496,7 +496,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .obj-f{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:flex-end}
   .obj-f label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
   .obj-f select.in{min-width:220px}
-  .pctin{position:relative;display:block}.pctin .in{width:110px;font:300 26px Raleway,sans-serif;padding-right:30px}.pctin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft)}
+  .pctin{position:relative;display:block;width:max-content}.pctin .in{width:110px;font:300 26px Raleway,sans-serif;padding-right:30px}.pctin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--soft)}
   .est{width:100%;border-collapse:collapse;font-size:15px}
   .est th{font:12px "Courier Prime",monospace;color:var(--soft);font-weight:400;text-align:right;padding:6px 6px;border-bottom:1px solid var(--line)}
   .est td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:middle}
@@ -519,6 +519,14 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   @media(max-width:700px){.est{font-size:13.5px}.est td{padding:10px 3px}.est td:first-child b{font-size:14.5px}.est td:first-child small{display:none}.est .q small{font-size:11px}.claves{grid-template-columns:minmax(0,1fr)}.est thead th:nth-child(2),.est td:nth-child(2){display:none}.est .in{width:104px;font-size:18px}}
   .pormedio{margin-top:16px}.pormedio summary{cursor:pointer;font:13px "Courier Prime",monospace;color:var(--soft)}
   .citems .comp{width:86px;text-align:center}
+  .usdin{display:flex;gap:8px;align-items:center}.usdin .in{width:130px}
+  .citems .mon{display:flex;gap:6px;align-items:center}
+  .citems .mon select.in{width:66px;padding-inline:6px;flex:none}
+  .citems .mon .in[data-v]{flex:1;min-width:0}
+  .citems .lote{display:flex;gap:6px;align-items:center;margin-top:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .citems .lote .in{width:74px;min-height:36px;padding:4px 8px;font-size:14px}
+  .citems .cu{display:block;margin-top:4px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .citems .cu b{color:var(--ink);font-weight:400}
   .ccombo .comp{display:none}
   .ccombo{grid-column:1/-1}
   .desg td{padding:9px 4px;border-bottom:1px solid var(--line);font-size:14.5px}.desg td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -537,6 +545,10 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <label>Que nos quede<span class="pctin"><input class="in" type="number" id="prMargen" min="0" max="90" step="1" inputmode="numeric"><i>%</i></span></label>
       <label>Aunque paguen con<select class="in" id="prMedio"></select></label>
       <label class="chk" style="margin:0"><input type="checkbox" id="prRedondeo"><span>Redondear a …900</span></label>
+    </div>
+    <div class="obj-f" style="margin-top:14px">
+      <label>Dólar (USDT)<span class="usdin"><input class="in" type="number" id="prDolar" min="0" step="0.01" inputmode="decimal" placeholder="$"><button type="button" class="pill" id="prDolarHoy">Traer el de hoy</button></span><small id="prDolarF" class="fe"></small></label>
+      <label>Comisión por pagar en dólares<span class="pctin"><input class="in" type="number" id="prComUsd" min="0" max="50" step="0.5" inputmode="decimal"><i>%</i></span></label>
     </div>
   </div>
   <div class="card estr">
@@ -2188,8 +2200,14 @@ function filaCom(c = {}){
 const POR_PEDIDO = /packaging|caja|env[ií]o al cliente|correo/i; // lo que se paga una vez por pedido: en el combo se cuenta una sola vez
 function filaCosto(tb, x = {}){
   const tr = document.createElement("tr");
-  tr.innerHTML = `<td><input class="in" data-k maxlength="50" placeholder="Concepto"></td><td style="width:130px"><input class="in" data-v type="number" min="0" step="0.01" placeholder="$" inputmode="decimal"></td><td class="comp"><label title="Se paga una vez por pedido: en el combo se cuenta una sola vez"><input type="checkbox" data-p>Por pedido</label></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
-  tr.querySelector("[data-k]").value = x.concepto || ""; tr.querySelector("[data-v]").value = x.monto || "";
+  tr.innerHTML = `<td><input class="in" data-k maxlength="50" placeholder="Concepto"></td><td style="width:190px"><span class="mon"><select class="in" data-mon aria-label="Moneda"><option value="ARS">$</option><option value="USD">USD</option></select><input class="in" data-v type="number" min="0" step="0.01" placeholder="$" inputmode="decimal"></span><span class="lote" hidden>por lote de <input class="in" data-u type="number" min="1" step="1" inputmode="numeric" placeholder="1"> u.</span><span class="cu" hidden></span></td><td class="comp"><label title="Se paga una vez por pedido: en el combo se cuenta una sola vez"><input type="checkbox" data-p>Por pedido</label></td><td class="x"><button type="button" class="mini" aria-label="Quitar">×</button></td>`;
+  tr.querySelector("[data-k]").value = x.concepto || "";
+  const usd = x.moneda === "USD";
+  tr.querySelector("[data-mon]").value = usd ? "USD" : "ARS";
+  tr.querySelector("[data-v]").value = (usd ? x.usd : x.monto) || "";
+  tr.querySelector("[data-u]").value = usd && x.unid > 1 ? x.unid : "";
+  const modo = () => { const u = tr.querySelector("[data-mon]").value === "USD"; tr.querySelector(".lote").hidden = tr.querySelector(".cu").hidden = !u; tr.querySelector("[data-v]").placeholder = u ? "USD" : "$"; };
+  tr.querySelector("[data-mon]").addEventListener("change", () => { modo(); prSucio = true; prCalc(); }); modo();
   tr.querySelector("[data-p]").checked = x.pedido ?? POR_PEDIDO.test(x.concepto || "");
   tr.querySelector("button").onclick = () => { tr.remove(); prSucio = true; prCalc(); };
   tb.append(tr);
@@ -2200,6 +2218,9 @@ function pintarPrecios(){
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
   $("#prMargen").value = E.margen != null ? Math.round(E.margen*100) : Math.round((c.costos?.Kit?.margen ?? .3)*100);
   $("#prRedondeo").checked = E.redondeo ?? true;
+  $("#prDolar").value = E.dolar || "";
+  $("#prComUsd").value = E.comUsd != null ? Math.round(E.comUsd*1000)/10 : 9;
+  $("#prDolarF").textContent = E.dolarFecha ? `${E.dolarTipo === "MEP" ? "MEP" : "USDT"} del ${new Date(E.dolarFecha).toLocaleDateString("es-AR",{day:"numeric",month:"numeric"})}` : "";
   $("#prProds").innerHTML = PRODS.map(([k,nom]) => `<div class="card cprod" data-nom="${nom}">
     <h2>Costos · ${NOM_P[nom] || nom}</h2>
     <table class="tabla citems"><tbody></tbody></table>
@@ -2230,8 +2251,19 @@ function pintarPrecios(){
   prCalc();
 }
 function leerCom(){ return [...$("#prCom").querySelectorAll("tr")].map(tr => ({medio: tr.querySelector("[data-m]").value.trim(), pct: Math.round((+tr.querySelector("[data-s]").value||0)*IVA*100)/10000})).filter(x => x.medio); }
+const dolarHoy = () => +$("#prDolar").value || 0, comUsd = () => Math.max(0, +$("#prComUsd").value || 0)/100;
+// Una fila de costo: en pesos por unidad, o en dólares por lote (total ÷ unidades + comisión de pago, al dólar del día)
+function leerFila(tr){
+  const concepto = tr.querySelector("[data-k]").value.trim(), pedido = tr.querySelector("[data-p]").checked, v = +tr.querySelector("[data-v]").value || 0;
+  if (tr.querySelector("[data-mon]").value !== "USD") return {concepto, monto:v, pedido};
+  const unid = Math.max(1, Math.round(+tr.querySelector("[data-u]").value || 1)), usdU = v/unid*(1+comUsd());
+  const monto = Math.round(usdU*dolarHoy());
+  const cu = tr.querySelector(".cu");
+  cu.innerHTML = v ? `USD ${usdU.toLocaleString("es-AR",{maximumFractionDigits:2})} c/u${comUsd() ? " con comisión" : ""} = <b>${dolarHoy() ? pesos(monto) : "falta el dólar"}</b>` : "";
+  return {concepto, moneda:"USD", usd:v, unid, monto, pedido};
+}
 function leerProd(card){
-  return { items: [...card.querySelectorAll(".citems tbody tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0, pedido: tr.querySelector("[data-p]").checked})).filter(x => x.concepto || x.monto),
+  return { items: [...card.querySelectorAll(".citems tbody tr")].map(leerFila).filter(x => x.concepto || x.monto || x.usd),
     fijos: card.querySelector("[data-fijos]").checked };
 }
 const red900 = n => { const m = Math.ceil(n/1000)*1000 - 100; return m >= n ? m : m + 1000; };
@@ -2252,7 +2284,7 @@ function prCalc(){
     card.querySelector("[data-costo]").textContent = unid + ped ? pesos(C[card.dataset.nom].total) : "—";
   });
   const K = C.Kit || {unid:0,ped:0,total:0}, A = C["Álbum"] || {unid:0,ped:0,total:0};
-  const ex = [...$$(".ccombo [data-extra] tr")].map(tr => ({c: tr.querySelector("[data-k]").value.trim(), m: +tr.querySelector("[data-v]").value || 0}));
+  const ex = [...$$(".ccombo [data-extra] tr")].map(tr => { const f = leerFila(tr); return {c:f.concepto, m:f.monto}; });
   const exT = ex.reduce((a,x)=>a+x.m,0), pedC = Math.max(K.ped, A.ped), fijC = (K.fijos || A.fijos) ? fpv : 0;
   C.Combo = {total: K.unid + A.unid + pedC + fijC + exT};
   const sep = K.total + A.total;
@@ -2282,6 +2314,16 @@ function prCalc(){
   // detalle por medio de pago
   $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
+$("#prDolarHoy").onclick = async () => {
+  const b = $("#prDolarHoy"); b.disabled = true; b.textContent = "Buscando…";
+  try{
+    const r = await api({op:"dolar"}); if (!r.dolar) throw 0;
+    const i = $("#prDolar"); i.value = Math.round(r.dolar.valor*100)/100; i.dataset.fecha = r.dolar.fecha; i.dataset.tipo = r.dolar.tipo;
+    $("#prDolarF").textContent = `${r.dolar.tipo === "MEP" ? "MEP" : "USDT"} de hoy, ${new Date(r.dolar.fecha).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})}`;
+    prSucio = true; prCalc();
+  }catch(e){ toast("No se pudo traer el dólar. Cargalo a mano."); }
+  b.disabled = false; b.textContent = "Traer el de hoy";
+};
 $("#prMinimos").onclick = () => { $$("#prEst tr[data-k]").forEach(tr => { if (tr.dataset.min) tr.querySelector("[data-pr]").value = tr.dataset.min; }); prSucio = true; prCalc(); };
 fp.addEventListener("input", () => { prSucio = true; prCalc(); });
 fp.addEventListener("change", () => { prSucio = true; prCalc(); });
@@ -2292,9 +2334,9 @@ fp.addEventListener("submit", async e => {
   if (!comisiones.length){ m.textContent = "Dejá al menos un medio de pago."; m.className = "msg err"; return; }
   const costos = {}, precios = {};
   $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
-  costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({concepto: tr.querySelector("[data-k]").value.trim(), monto: +tr.querySelector("[data-v]").value || 0, pedido: false})).filter(x => x.concepto || x.monto)};
+  costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({...leerFila(tr), pedido:false})).filter(x => x.concepto || x.monto || x.usd)};
   $$("#prEst tr[data-k]").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
-  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked};
+  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, dolar: dolarHoy(), comUsd: comUsd(), dolarFecha: $("#prDolar").dataset.fecha || cfg().estrategia?.dolarFecha || "", dolarTipo: $("#prDolar").dataset.tipo || cfg().estrategia?.dolarTipo || ""};
   $("#prSave").disabled = true;
   const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
   $("#prSave").disabled = false;

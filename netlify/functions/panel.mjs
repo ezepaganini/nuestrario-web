@@ -142,6 +142,17 @@ export default async (req) => {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
       if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);
       return json({ link: await linkOpinion(id) });
+    } else if (b.op === "dolar") {
+      // Cotización del día para la calculadora de precios (USDT/dólar cripto; si no, MEP)
+      for (const [url, nombre] of [["https://dolarapi.com/v1/dolares/cripto", "cripto"], ["https://dolarapi.com/v1/dolares/bolsa", "MEP"]]) {
+        try {
+          const r = await fetch(url, { signal: AbortSignal.timeout(6000) });
+          if (!r.ok) continue;
+          const d = await r.json(), v = +d.venta;
+          if (v > 0) return json({ dolar: { valor: v, tipo: nombre, fecha: d.fechaActualizacion || new Date().toISOString() } });
+        } catch (e) {}
+      }
+      return json({ error: "dolar" }, 502);
     } else if (b.op !== "leer") {
       return json({ error: "datos" }, 400);
     }
