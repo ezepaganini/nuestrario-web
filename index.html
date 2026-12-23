@@ -115,7 +115,7 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 .tienda>.wrap{max-width:1520px}
 .pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
 .pc[data-p=combo]{order:-1}
-.pc[data-p=combo] .ph{box-shadow:0 0 0 2px light-dark(#2F8A5F,#7CD3A8),0 10px 28px light-dark(rgba(31,138,87,.14),rgba(0,0,0,.3))}
+
 .pc .aho{font-size:clamp(13px,.9vw,14.5px);font-weight:600;color:light-dark(#2F8A5F,#7CD3A8)}
 .pc .aho[hidden]{display:none}
 .pc .rec{position:absolute;top:20px;right:20px;font:11px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:light-dark(rgba(23,40,38,.05),rgba(255,255,255,.07));padding:5px 9px;border-radius:6px}
@@ -125,9 +125,12 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
   --s:18px;-webkit-mask:radial-gradient(var(--h),#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
   mask:radial-gradient(var(--h),#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
   transition:--h .45s cubic-bezier(.3,1.5,.5,1),background-color .4s}
+.pc[data-p=combo] .ph{background:light-dark(#E3F1EA,#24453D)}
+.pc[data-p=combo] .rec{background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.2))}
 .pc .ph img{position:absolute;inset:3%;width:94%;height:94%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.9,.2,1)}
 .pc:hover,.pc:focus-visible{--h:6px}
 .pc:hover .ph,.pc:focus-visible .ph{background:light-dark(#FBFCFC,#263F3D)}
+.pc[data-p=combo]:hover .ph,.pc[data-p=combo]:focus-visible .ph{background:light-dark(#D9EDE3,#2A4F46)}
 .pc:hover .ph img,.pc:focus-visible .ph img{transform:scale(1.07) rotate(-1.5deg)}
 .pc .off{position:absolute;top:20px;left:20px;font:700 11.5px Raleway,sans-serif;color:#fff;background:linear-gradient(135deg,#1F8A57,#2FAE6E);padding:4px 8px;border-radius:6px}
 .pc .nm{font:500 clamp(15.5px,1.15vw,19px)/1.3 Raleway,sans-serif}
