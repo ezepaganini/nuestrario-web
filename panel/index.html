@@ -997,7 +997,7 @@ function pintarInicio(){
    y en el Nuestrario. Lo que sobra (pinzas, cintas de repuesto) se carga al kit: el kit lo paga todo. */
 const fmtUsd = n => (+n||0).toLocaleString("es-AR",{minimumFractionDigits:2, maximumFractionDigits:2});
 const LT = { sel:null, draft:null, activo:null };
-const ES_MERC = /proveedor|aduana|importaci|troquel|pinza|cinta|cuaderno/i;
+const ES_MERC = /producto|proveedor|mercader|aduana|importaci|troquel|pinza|cinta|cuaderno/i;   // filas de mercadería: nunca "por pedido"
 const loteNuevo = () => ({ nombre:`Lote ${S.lotes.length + 1}`, fecha:hoyISO(), dolar: dolarHoy() || "", com:9, comFlete:false,
   items:[{n:"Troqueladora",en:"kit",usd:"",u:""},{n:"Pinza",en:"kit",usd:"",u:""},{n:"Cinta doble faz",en:"kit",usd:"",u:""},{n:"Cuaderno",en:"nu",usd:"",u:""}],
   flete:"", aduana:"", otros:"", meta:"" });
@@ -2451,7 +2451,8 @@ function leerCom(){ return [...$("#prCom").querySelectorAll("tr")].map(tr => ({m
 const dolarHoy = () => +$("#prDolar").value || 0, comUsd = () => Math.max(0, +$("#prComUsd").value || 0)/100;
 // Una fila de costo: en pesos por unidad, o en dólares por lote (total ÷ unidades + comisión de pago, al dólar del día)
 function leerFila(tr){
-  const concepto = tr.querySelector("[data-k]").value.trim(), pedido = tr.querySelector("[data-p]").checked, v = +tr.querySelector("[data-v]").value || 0;
+  const concepto = tr.querySelector("[data-k]").value.trim(), v = +tr.querySelector("[data-v]").value || 0;
+  const pedido = tr.querySelector("[data-p]").checked && !ES_MERC.test(concepto) && tr.querySelector("[data-mon]").value !== "USD";
   if (tr.querySelector("[data-mon]").value !== "USD") return {concepto, monto:v, pedido};
   const unid = Math.max(1, Math.round(+tr.querySelector("[data-u]").value || 1)), usdU = v/unid*(1+comUsd());
   const monto = Math.round(usdU*dolarHoy());
