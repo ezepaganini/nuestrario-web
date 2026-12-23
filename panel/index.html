@@ -332,6 +332,19 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .sec-t{margin:26px 0 12px;font:500 13px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
   </style>
   <div class="vh"><h1>Stock</h1></div>
+  <style>
+  .cmb{display:grid;grid-template-columns:auto 1fr;gap:6px 26px;align-items:center;background:linear-gradient(135deg,rgba(124,207,173,.10),rgba(14,24,31,.66) 60%);-webkit-backdrop-filter:var(--vidrio);backdrop-filter:var(--vidrio);box-shadow:inset 0 0 0 1px rgba(124,207,173,.22),0 24px 50px -30px rgba(0,0,0,.8);border-radius:20px;padding:clamp(18px,3vw,26px);margin:0 0 22px}
+  .cmb .k{font:600 12px "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ok)}
+  .cmb .n{font:200 clamp(54px,8vw,76px)/1 Raleway,sans-serif;font-variant-numeric:lining-nums tabular-nums}
+  .cmb .n.neg{color:var(--bad)}
+  .cmb p{margin:0;color:#C9D4D6;font-size:15px;line-height:1.55}
+  .cmb p b{color:var(--ink);font-weight:600}
+  .cmb .sob{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .cmb .sob span{font:13px "Courier Prime",monospace;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.05);color:var(--soft)}
+  .cmb .sob span b{color:var(--ink);font-weight:400}
+  @media(max-width:600px){.cmb{grid-template-columns:1fr}}
+  </style>
+  <div class="cmb" id="combosCard"><div><div class="k">Combos para armar</div><div class="n" id="cmbN">—</div></div><div><p id="cmbTxt"></p><div class="sob" id="cmbSob"></div></div></div>
   <p class="sec-t">Piezas</p>
   <div class="piezas" id="piezas"></div>
   <div class="escena" id="escena" hidden role="dialog" aria-modal="true" aria-label="Pieza"></div>
@@ -1002,7 +1015,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 
   <div class="tu-card paso">
     <div><span class="n">Paso 3 · Stock</span><h3>Mostrar el stock en la página</h3>
-      <ol><li>En <b>Stock → En la página</b> está lo que tenés de verdad y lo que muestra la tienda.</li><li>Poné el número que querés que se vea, o tocá <b>“Igualar”</b>.</li><li>Tocá <b>“Actualizar página”</b>. Si no tocás ese botón, la tienda no cambia.</li></ol>
+      <ol><li>Arriba de todo en <b>Stock</b> ves cuántos <b>combos completos</b> se pueden armar y qué los limita. Es el número que más importa.</li><li>En <b>En la página</b> está lo que tenés de verdad y lo que muestra la tienda.</li><li>Poné el número que querés que se vea, o tocá <b>“Igualar”</b>.</li><li>Tocá <b>“Actualizar página”</b>. Si no tocás ese botón, la tienda no cambia.</li></ol>
       <p class="tip"><b>Consejo:</b> dejá 2 o 3 unidades de colchón por si algo llega roto. Si el cuadro Stock dice <b>“Revisar”</b>, la página muestra más de lo que tenés.</p>
       <a class="donde" href="#inventario">Ir a Stock →</a></div>
     <div class="mq" data-t="Stock · En la página">
@@ -1303,6 +1316,13 @@ const entro = id => S.movs.filter(m => m.producto === id || (m.producto === "Kit
 const stockPieza = id => entro(id) - usadas(id);
 const stockReal = nom => nom === "Kit" ? Math.min(...PIEZAS.filter(x=>x.kit).map(x=>stockPieza(x.id))) : stockPieza(nom);
 const hayMovs = nom => S.movs.some(m => nom === "Kit" ? (m.producto === "Kit" || PIEZAS.some(x=>x.kit && x.id===m.producto)) : m.producto === nom);
+// combos completos: un kit + un Nuestrario (+ una caja si se cargan cajas)
+const combosInfo = () => {
+  const k = stockReal("Kit"), a = stockReal("Álbum"), cj = hayMovs("Caja") ? stockPieza("Caja") : Infinity;
+  const n = Math.max(0, Math.min(k, a, cj));
+  const lim = [k === n && k < a ? "el kit" : "", a === n && a < k ? "los Nuestrarios" : "", cj === n && cj < Math.min(k, a) ? "las cajas" : ""].filter(Boolean);
+  return {n, k, a, cj, lim};
+};
 const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
 
 function pintar(){
@@ -1323,7 +1343,7 @@ function pintarInicio(){
   const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && hayMovs(nom) && P[k] > Math.max(0, stockReal(nom)));
   const kitN = S.listo ? stockReal("Kit") : 0, albN = S.listo ? stockReal("Álbum") : 0, prK = +cfg().precios?.["Kit"] || 0;
   const grande = S.listo ? {
-    inventario: `${kitN}<small>kits</small> ${albN}<small>nuestrarios</small>`,
+    inventario: `${combosInfo().n}<small>${combosInfo().n === 1 ? "combo" : "combos"}</small>`,
     ventas: `${R.v.length}<small>${R.v.length===1?"venta":"ventas"}</small>`,
     gastos: pesos(R.gv+R.gf),
     fijos: `${pesos(totFijos())}<small>/mes</small>`,
@@ -1334,7 +1354,7 @@ function pintarInicio(){
     consultas: `${S.consultas.length}<small>en total</small>`,
     cuentas: `${S.cuentas.length}<small>${S.cuentas.length===1?"cuenta":"cuentas"}</small>`} : {};
   const dato = {
-    inventario: "En stock real",
+    inventario: S.listo ? `${kitN} ${kitN === 1 ? "kit" : "kits"} · ${albN} ${albN === 1 ? "nuestrario" : "nuestrarios"}` : "En stock real",
     ventas: S.listo ? `Entraron ${pesos(R.ing)} este mes` : "…",
     gastos: "Gastado este mes",
     fijos: S.listo ? (prox ? `Próximo: ${prox.concepto} ${fmtF(prox.proximo).slice(0,5)}` : "Costos fijos activos") : "…",
@@ -2252,6 +2272,11 @@ const CAJA_SVG = '<svg viewBox="0 0 64 64"><path d="M8 22 32 10l24 12v22L32 56 8
 const nomPieza = id => PIEZAS.find(x=>x.id===id)?.n || (id === "Kit" ? "Kit completo" : id);
 function pintarInv(){
   const P = S.publico || {}, c = cfg();
+  { const C = combosInfo(), sk = Math.max(0, C.k - C.n), sa = Math.max(0, C.a - C.n);
+    $("#cmbN").textContent = C.n;
+    $("#cmbTxt").innerHTML = C.n ? `Con lo que hay en casa se arman <b>${C.n} ${C.n === 1 ? "combo completo" : "combos completos"}</b> (kit + Nuestrario${C.cj !== Infinity ? " + caja" : ""}).` + (C.lim.length ? ` Lo que limita: <b>${C.lim.join(" y ")}</b>.` : "")
+      : (C.k <= 0 && C.a <= 0 ? "Todavía no hay stock cargado. Cuando llegue el lote, tocá “Llegó: sumar al stock”." : `No alcanza para un combo: falta${C.k <= 0 ? " el kit" : C.a <= 0 ? "n Nuestrarios" : "n cajas"}.`);
+    $("#cmbSob").innerHTML = C.n || C.k > 0 || C.a > 0 ? `<span>Si se venden todos como combo, sobran <b>${sk}</b> ${sk === 1 ? "kit" : "kits"} y <b>${sa}</b> ${sa === 1 ? "Nuestrario" : "Nuestrarios"}</span>` : ""; }
   const kitN = stockReal("Kit"), limita = PIEZAS.filter(x => x.kit && stockPieza(x.id) === kitN && PIEZAS.filter(y=>y.kit).some(y => stockPieza(y.id) !== kitN));
   // piezas (se rearman siempre salvo que estés cargando un número)
   $("#piezas").innerHTML = PIEZAS.map((x, i) => { const n = stockPieza(x.id), u = usadas(x.id);
