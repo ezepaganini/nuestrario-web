@@ -113,7 +113,12 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
 @property --h{syntax:'<length>';inherits:true;initial-value:0px}
 .tienda{padding-block:clamp(26px,3.4vw,56px) clamp(80px,9vw,120px)}
 .tienda>.wrap{max-width:1520px}
-.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,28px)}
+.pcs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.2vw,28px);align-items:end}
+.pc[data-p=combo]{order:-1}
+.pc[data-p=combo] .nm{font-size:clamp(18px,1.45vw,23px)}
+.pc[data-p=combo] .pz{font-size:clamp(17px,1.25vw,20px)}
+.pc .rec{position:absolute;top:20px;right:20px;font:11px "Courier Prime",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:light-dark(rgba(23,40,38,.05),rgba(255,255,255,.07));padding:5px 9px;border-radius:6px}
+.pc .penv{font-size:clamp(12.5px,.85vw,13.5px);color:var(--soft)}
 .pc{--h:0px;display:flex;flex-direction:column;gap:3px;color:var(--ink);text-decoration:none;outline:none}
 .pc .ph{position:relative;display:block;aspect-ratio:4/5;margin-bottom:12px;border-radius:6px;background:light-dark(#FFFFFF,#213836);box-shadow:0 1px 2px light-dark(rgba(23,40,38,.05),rgba(0,0,0,.2));
   --s:18px;-webkit-mask:radial-gradient(var(--h),#0000 97%,#000) round calc(-.5*var(--s)) calc(-.5*var(--s))/var(--s) var(--s),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - var(--s)) calc(100% - var(--s));
@@ -133,6 +138,8 @@ img.e{display:block;width:100%;height:100%;object-fit:contain;-webkit-user-drag:
  .pcs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none}
  .pcs::-webkit-scrollbar{display:none}
  .pc{flex:0 0 72%;scroll-snap-align:center}
+ .pcs{align-items:start}
+ .pc[data-p=combo] .nm{font-size:17px}.pc[data-p=combo] .pz{font-size:16px}
  .pc[data-p=combo]{order:-1}
  .pc .off{top:14px;left:14px;font-size:13px;padding:5px 10px}
  .pcdots{display:flex;justify-content:center;gap:7px;margin-top:14px}
@@ -175,10 +182,11 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 .prow:has(.pnew:not([hidden])){flex-wrap:nowrap;gap:16px}
 .prow .pv{white-space:nowrap}
 .pnew[hidden],.cnew[hidden]{display:none}
-.pnew b{font-size:clamp(34px,3.6vw,44px);line-height:1;font-weight:400;font-variant-numeric:lining-nums}
-.pnew small{font-size:13px;font-weight:500;color:var(--soft);margin-top:6px}
+.pnew b{font-size:clamp(26px,2.7vw,33px);line-height:1;font-weight:500;font-variant-numeric:lining-nums;color:var(--verde,#2F8A5F)}
+.pnew{min-width:0}
+.pnew small{font-size:13px;font-weight:500;color:var(--soft);margin-top:6px;white-space:normal;line-height:1.35}
 .hecho .pnew b{font-weight:500!important}
-.cnew{font-weight:600;color:var(--ink);white-space:nowrap}
+.cnew{font-weight:600;color:var(--verde,#2F8A5F);white-space:nowrap}
 .camt{position:relative;display:inline-block}
 .camt::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
 @keyframes tachar{from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:1}}
@@ -192,9 +200,9 @@ body[data-v=prod] .sheet.prod.on{margin-top:0;border-radius:0;box-shadow:none}
 <section class="tienda" id="tienda">
 <div class="wrap">
 <div class="pcs" id="pcs">
-<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="pz"><b data-precio="kit"></b></span><span class="pcu" data-cuotas-c="kit" hidden></span></a>
-<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span><span class="pcu" data-cuotas-c="album" hidden></span></a>
-<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="pcu" data-cuotas-c="combo" hidden></span></a>
+<a class="pc" href="#kit" data-p="kit"><span class="ph"><img src="f/c/kit.webp" alt="Troqueladora, cinta doble faz y pinza" width="760" height="760"></span><span class="nm">Kit de scrapbooking</span><span class="pz"><b data-precio="kit"></b></span><span class="pcu" data-cuotas-c="kit" hidden></span><span class="penv">Envío gratis a todo el país</span></a>
+<a class="pc" href="#album" data-p="album"><span class="ph"><img src="f/c/nuestrario.webp" alt="Cuaderno Nuestrario Vol. 1" width="760" height="760"></span><span class="nm">Nuestrario Vol. 1</span><span class="pz"><b data-precio="album"></b></span><span class="pcu" data-cuotas-c="album" hidden></span><span class="penv">Envío gratis a todo el país</span></a>
+<a class="pc" href="#combo" data-p="combo"><span class="ph"><img src="f/c/combo.webp" alt="El kit completo junto al Nuestrario" width="760" height="760"><span class="off" data-off hidden></span><span class="rec">Recomendado</span></span><span class="nm">Kit + Nuestrario</span><span class="pz"><s data-antes></s><b data-precio="combo"></b></span><span class="pcu" data-cuotas-c="combo" hidden></span><span class="penv">Envío gratis a todo el país</span></a>
 </div>
 <div class="pcdots" id="pcdots" aria-hidden="true"></div>
 </div>
@@ -295,7 +303,8 @@ details ul{margin:12px 0 4px;padding-left:18px;font-weight:300;line-height:1.9}
  .gal{gap:10px}
  .inf h2{font-size:30px}
  .price .pv{font-size:38px}
- .prow:has(.pnew:not([hidden])) .pv,.prow:has(.pnew:not([hidden])) .pnew b{font-size:31px}
+ .prow:has(.pnew:not([hidden])) .pv{font-size:33px}
+ .prow:has(.pnew:not([hidden])) .pnew b{font-size:25px}
  .cuo{font-size:16.5px!important}
  .ben{margin-top:14px;padding-top:14px;gap:11px;font-size:14.5px}
 }
@@ -1283,7 +1292,7 @@ function comboEstado(sec,estado){
   sec.querySelector('.pnew').hidden=nuevo;const cn=sec.querySelector('.cnew');if(cn)cn.hidden=nuevo;
   if(btn){btn.dataset.prod=estado==='hecho'?'combo':id}
   if(estado==='hecho')elegida.combo=elegida[id]||1;
-  const pt=sec.querySelector('[data-pnewt]');if(pt)pt.textContent=estado==='hecho'?'Los dos: '+fmt(PRECIOS.combo):(id==='kit'?'y te llevás el Nuestrario':'y te llevás el Kit');
+  const pt=sec.querySelector('[data-pnewt]');if(pt)pt.textContent=estado==='hecho'?'Los dos: '+fmt(PRECIOS.combo):(id==='kit'?'y te llevás el Nuestrario (solo sale '+fmt(PRECIOS.album)+')':'y te llevás el Kit para cortar tus estampas');
   if(!estado){tag.hidden=true;tag.classList.remove('aparece')}
 }
 function etiquetaCombo(id){
