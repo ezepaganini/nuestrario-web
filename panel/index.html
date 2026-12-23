@@ -512,7 +512,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .arma{display:flex;gap:10px 16px;align-items:flex-end;flex-wrap:wrap;margin-top:16px}
   .arma label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
   .arma .in{width:160px}
-  .claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+  .claves{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:16px}
   .claves p{margin:0;background:var(--paper2);border-radius:12px;padding:12px 14px}
   .claves .k{display:block;font:12px "Courier Prime",monospace;color:var(--soft)}.claves .v{display:block;font-size:20px;margin-top:3px}.claves small{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
   .est td{white-space:nowrap}.est td:first-child{white-space:normal}
@@ -527,6 +527,13 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .sim-in{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:14px}
   .sim-in label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
   .sim-in .in{width:130px;font:300 22px Raleway,sans-serif;min-height:52px}.sim-in select.in{width:auto;font-size:15px}.sim-in .in.s{width:100px}
+  .sim-mix{margin-top:18px}.sim-mix .k{display:block;font:12px "Courier Prime",monospace;color:var(--soft);margin-bottom:8px}
+  .sim-mx{display:flex;flex-wrap:wrap;gap:10px}
+  .sim-mx label{display:flex;align-items:center;gap:8px;background:var(--paper2);border-radius:12px;padding:6px 8px 6px 14px;font-size:14px}
+  .sim-mx label small{display:block;font:11.5px "Courier Prime",monospace;color:var(--soft)}
+  .sim-mx .in{width:78px;min-height:42px;font:300 18px Raleway,sans-serif;text-align:right}
+  #simMixNota{display:block;margin-top:6px;font-size:13px;color:#F0907E}
+  .sim-cmp{margin-top:22px}.sim-cmp h3{margin:0 0 8px;font:12px "Courier Prime",monospace;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
   .sim-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
   .sim-top>div{background:var(--paper2);border-radius:14px;padding:16px 18px}
   .sim-top .k{font:12px "Courier Prime",monospace;color:var(--soft)}.sim-top .v{font-size:28px;font-weight:300;margin-top:4px}
@@ -622,9 +629,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <label>Combos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Combo" placeholder="0"></label>
       <label>Kits solos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Kit" placeholder="0"></label>
       <label>Nuestrarios solos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Álbum" placeholder="0"></label>
-      <label>Pagan con<select class="in" id="simMedio"></select></label>
       <label>Ingresos brutos (%)<input class="in s" type="number" min="0" max="20" step="0.1" inputmode="decimal" id="simIIBB" placeholder="0"></label>
     </div>
+    <div class="sim-mix"><span class="k">Cómo pagan (% de las ventas)</span><div class="sim-mx" id="simMix"></div><small id="simMixNota"></small></div>
     <div id="simRes"></div>
   </div>
   </div>
@@ -633,6 +640,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <h2>Comisiones <small style="font-size:.6em;color:var(--soft)">sin IVA</small></h2>
     <table class="tabla com"><thead><tr><th>Medio</th><th>Sin IVA (%)</th><th style="text-align:right">Con IVA</th><th></th></tr></thead><tbody id="prCom"></tbody></table>
     <button type="button" class="pill" id="addCom" style="margin-top:8px">+ Medio de pago</button>
+    <div class="obj-f" style="margin-top:18px"><label>Descuento por pagar con transferencia<span class="pctin"><input class="in" type="number" id="prDescT" min="0" max="30" step="1" inputmode="numeric"><i>%</i></span></label></div>
   </div>
   <p class="nota" style="margin-top:12px">Precios de la tienda: PRECIO_KIT, PRECIO_ALBUM y PRECIO_COMBO en Netlify.</p>
   </div>
@@ -1172,7 +1180,7 @@ const SIM_COL = {merc:"#9FB7C9", envio:"#C9B48F", pack:"#B9A7D6", otros:"#8FA3A0
 let SIMD = null;   // lo que calculó prCalc: precios, costos por producto, comisiones
 const SIM_K = "nuestrario-sim";
 function simLeer(){ try{ return JSON.parse(localStorage.getItem(SIM_K) || "{}"); }catch(e){ return {}; } }
-function simGuardar(){ const o = {medio: $("#simMedio").value, iibb: $("#simIIBB").value}; $$("#prSim [data-q]").forEach(i => o[i.dataset.q] = i.value); try{ localStorage.setItem(SIM_K, JSON.stringify(o)); }catch(e){} }
+function simGuardar(){ const o = {iibb: $("#simIIBB").value, mix:{}}; $$("#simMix [data-m]").forEach(i => o.mix[i.dataset.m] = +i.value || 0); $$("#prSim [data-q]").forEach(i => o[i.dataset.q] = i.value); try{ localStorage.setItem(SIM_K, JSON.stringify(o)); }catch(e){} }
 (() => { const o = simLeer(); $$("#prSim [data-q]").forEach(i => i.value = o[i.dataset.q] || ""); $("#simIIBB").value = o.iibb || ""; })();
 $("#prSim").addEventListener("input", e => { e.stopPropagation(); simGuardar(); pintarSim(); });
 $("#prSim").addEventListener("change", e => { e.stopPropagation(); simGuardar(); pintarSim(); });
@@ -1182,49 +1190,68 @@ function desglose(card, lote){
   leerProd(card).items.forEach(x => { const k = x.moneda === "USD" || ES_MERC.test(x.concepto) ? "merc" : /env[ií]o|correo|flete/i.test(x.concepto) ? "envio" : /packag|caja|bolsa|sobre/i.test(x.concepto) ? "pack" : "otros"; d[k] += x.monto; });
   return d;
 }
+function simCalc(q, mix, com, pr, D){
+  // mix: {medio: peso}; se normaliza a 100%
+  const lista = q.Combo*(pr.Combo||0) + q.Kit*(pr.Kit||0) + q["Álbum"]*(pr["Álbum"]||0);
+  const tot = Object.values(mix).reduce((a,b) => a + b, 0) || 1;
+  let entra = 0, comTot = 0, descTot = 0;
+  com.forEach(c => { const sh = (mix[c.medio] || 0)/tot; if (!sh) return; const bruto = lista*sh, desc = esTransf(c) ? bruto*descTr() : 0, paga = bruto - desc; entra += paga; descTot += desc; comTot += paga*c.pct; });
+  const t = {merc:0, envio:0, pack:0, otros:0};
+  ["Combo","Kit","Álbum"].forEach(k => { const c = D[k]; if (c) for (const x in t) t[x] += q[k]*c[x]; });
+  const iibb = entra*Math.max(0, +$("#simIIBB").value || 0)/100, fijos = totFijos();
+  const sale = t.merc + t.envio + t.pack + t.otros + comTot + iibb + fijos;
+  return {lista, entra, descTot, comTot, comSin: comTot/IVA, ivaCom: comTot - comTot/IVA, iibb, fijos, t, sale, queda: entra - sale};
+}
 function pintarSim(){
   const box = $("#simRes"); if (!box || !SIMD) return;
-  const {pr, D, com} = SIMD, sel = $("#simMedio"), antes = sel.value || simLeer().medio;
-  sel.innerHTML = com.map(c => `<option>${esc(c.medio)}</option>`).join("");
-  sel.value = com.some(c => c.medio === antes) ? antes : (com.reduce((a,b) => b.pct > a.pct ? b : a, com[0] || {}).medio || "");
-  const medio = com.find(c => c.medio === sel.value) || {pct:0, medio:""};
+  const {pr, D, com} = SIMD, guardado = simLeer().mix || {};
+  // un campo por medio de pago; si no hay nada guardado, 100% en el que más cobra
+  const mx = $("#simMix"), peor = com.reduce((a,b) => b.pct > a.pct ? b : a, com[0] || {}).medio;
+  const firma = com.map(c => c.medio + c.pct).join("|") + descTr();
+  if (mx.dataset.f !== firma){
+    const hay = com.some(c => +guardado[c.medio] > 0);
+    mx.innerHTML = com.map(c => `<label>${esc(c.medio)}<small>${esTransf(c) && descTr() ? `${pctTxt(descTr())} off` : pctTxt(c.pct)}</small><input class="in" type="number" min="0" max="100" step="5" inputmode="numeric" data-m="${esc(c.medio)}" value="${hay ? (+guardado[c.medio] || 0) : (c.medio === peor ? 100 : 0)}"></label>`).join("");
+    mx.dataset.f = firma;
+  }
+  const mix = {}; mx.querySelectorAll("[data-m]").forEach(i => mix[i.dataset.m] = Math.max(0, +i.value || 0));
+  const suma = Object.values(mix).reduce((a,b) => a + b, 0);
+  $("#simMixNota").textContent = suma && Math.round(suma) !== 100 ? `Suman ${Math.round(suma)}%: lo tomo como proporción.` : !suma ? "Poné cómo pagan." : "";
   const q = {}; $$("#prSim [data-q]").forEach(i => q[i.dataset.q] = Math.max(0, Math.round(+i.value || 0)));
   const ventas = q.Combo + q.Kit + q["Álbum"];
-  if (!ventas){ box.innerHTML = `<p class="nota" style="margin-top:18px">Poné cuántos vendés de cada uno.</p>`; return; }
-  const entra = q.Combo*(pr.Combo||0) + q.Kit*(pr.Kit||0) + q["Álbum"]*(pr["Álbum"]||0);
-  const t = {merc:0, envio:0, pack:0, otros:0};
-  [["Combo","Combo"],["Kit","Kit"],["Álbum","Álbum"]].forEach(([k]) => { const c = D[k]; if (c) for (const x in t) t[x] += q[k]*c[x]; });
-  const comTot = entra*medio.pct, comSin = comTot/IVA, ivaCom = comTot - comSin;
-  const iibb = entra*Math.max(0, +$("#simIIBB").value || 0)/100;
-  const fijos = totFijos();
-  const sale = t.merc + t.envio + t.pack + t.otros + comTot + iibb + fijos, queda = entra - sale;
+  if (!ventas || !suma){ box.innerHTML = `<p class="nota" style="margin-top:18px">Poné cuántos vendés de cada uno.</p>`; return; }
+  const R = simCalc(q, mix, com, pr, D), {entra, t} = R;
   const pc = n => entra ? (n/entra*100).toLocaleString("es-AR",{maximumFractionDigits:1}) + "%" : "";
+  const mp = com.filter(c => (mix[c.medio] || 0) > 0 && c.pct > 0);
   const filas = [
     ["merc","Mercadería", t.merc, "lo que cuesta traer cada producto (lote)"],
     ["envio","Envíos al cliente", t.envio, `${ventas} envíos`],
     ["pack","Packaging", t.pack, ""],
     ["otros","Otros costos por venta", t.otros, ""],
-    ["com","Comisión de " + (medio.medio || "cobro"), comSin, medio.pct ? `${pctTxt(medio.pct/IVA)} sin IVA` : "sin comisión"],
-    ["iva","IVA de la comisión", ivaCom, ""],
-    ["iibb","Ingresos brutos", iibb, ""],
-    ["fijos","Costos fijos del mes", fijos, "dominio, plan, monotributo y los demás activos"]
+    ["com","Comisiones de cobro", R.comSin, mp.map(c => `${c.medio} ${pctTxt(c.pct/IVA)}`).join(" · ") + (mp.length ? " (sin IVA)" : "")],
+    ["iva","IVA de las comisiones", R.ivaCom, ""],
+    ["iibb","Ingresos brutos", R.iibb, ""],
+    ["fijos","Costos fijos del mes", R.fijos, "dominio, plan, monotributo y los demás activos"]
   ].filter(f => f[2] > 0.5);
-  // stock del lote en uso
   const L = loteActivo() && calcLote(loteActivo()), av = [];
   if (L && L.kits && q.Combo + q.Kit > L.kits) av.push(`El lote alcanza para ${L.kits} kits y acá venden ${q.Combo + q.Kit}.`);
   if (L && L.nus && q.Combo + q["Álbum"] > L.nus) av.push(`El lote trae ${L.nus} Nuestrarios y acá venden ${q.Combo + q["Álbum"]}.`);
+  // si todos pagaran con un mismo medio
+  const cmp = com.map(c => ({c, r: simCalc(q, {[c.medio]:1}, com, pr, D)}));
   box.innerHTML = `
     <div class="sim-top">
-      <div><div class="k">Entra</div><div class="v">${pesos(entra)}</div><div class="d">${ventas} ${ventas === 1 ? "venta" : "ventas"}</div></div>
-      <div><div class="k">Se va</div><div class="v">${pesos(sale)}</div><div class="d">${pc(sale)} de lo que entra</div></div>
-      <div><div class="k">Queda</div><div class="v ${queda >= 0 ? "ok" : "mal"}">${pesos(queda)}</div><div class="d">${pc(queda)} de lo que entra · ${pesos(queda/2)} cada uno</div></div>
+      <div><div class="k">Entra</div><div class="v">${pesos(entra)}</div><div class="d">${ventas} ${ventas === 1 ? "venta" : "ventas"}${R.descTot > 0.5 ? ` · ya con ${pesos(R.descTot)} de descuento por transferencia` : ""}</div></div>
+      <div><div class="k">Se va</div><div class="v">${pesos(R.sale)}</div><div class="d">${pc(R.sale)} de lo que entra</div></div>
+      <div><div class="k">Queda</div><div class="v ${R.queda >= 0 ? "ok" : "mal"}">${pesos(R.queda)}</div><div class="d">${pc(R.queda)} de lo que entra · ${pesos(R.queda/2)} cada uno</div></div>
     </div>
-    <div class="sim-bar" aria-hidden="true">${filas.map(f => `<i style="flex:${f[2]};background:${SIM_COL[f[0]]}" title="${f[1]}"></i>`).join("")}${queda > 0 ? `<i style="flex:${queda};background:${SIM_COL.queda}" title="Queda"></i>` : ""}</div>
+    <div class="sim-bar" aria-hidden="true">${filas.map(f => `<i style="flex:${f[2]};background:${SIM_COL[f[0]]}" title="${f[1]}"></i>`).join("")}${R.queda > 0 ? `<i style="flex:${R.queda};background:${SIM_COL.queda}" title="Queda"></i>` : ""}</div>
     <table class="sim-t"><tbody>
       ${filas.map(f => `<tr><td><span class="dot" style="background:${SIM_COL[f[0]]}"></span>${f[1]}${f[3] ? `<small>${esc(f[3])}</small>` : ""}</td><td class="n">− ${pesos(f[2])}</td><td class="p">${pc(f[2])}</td></tr>`).join("")}
-      <tr class="fin"><td><span class="dot" style="background:${SIM_COL.queda}"></span>Queda</td><td class="n">${pesos(queda)}</td><td class="p">${pc(queda)}</td></tr>
+      <tr class="fin"><td><span class="dot" style="background:${SIM_COL.queda}"></span>Queda</td><td class="n">${pesos(R.queda)}</td><td class="p">${pc(R.queda)}</td></tr>
     </tbody></table>
-    ${av.length ? `<div class="sim-av">${av.join(" ")}</div>` : ""}`;
+    ${av.length ? `<div class="sim-av">${av.join(" ")}</div>` : ""}
+    <div class="sim-cmp"><h3>Si todos pagaran con</h3><table class="sim-t"><tbody>
+      ${cmp.map(({c, r}) => `<tr><td>${esc(c.medio)}<small>${esTransf(c) && descTr() ? `pagan ${pctTxt(descTr())} menos, sin comisión` : `${pctTxt(c.pct)} de comisión`}</small></td><td class="n">${pesos(r.queda)}</td><td class="p">${r.entra ? pctTxt(r.queda/r.entra) : ""}</td></tr>`).join("")}
+    </tbody></table></div>`;
 }
 
 /* ---------- cuentas: caja fuerte ----------
@@ -2504,6 +2531,7 @@ function pintarPrecios(){
   $("#prCom").replaceChildren(); c.comisiones.forEach(filaCom);
   $("#prMargen").value = E.margen != null ? Math.round(E.margen*100) : Math.round((c.costos?.Kit?.margen ?? .3)*100);
   $("#prRedondeo").checked = E.redondeo ?? true;
+  $("#prDescT").value = E.descT != null ? Math.round(E.descT*100) : 10;
   LT.activo = E.lote || null; LT.draft = null; pintarLote();
   $("#prDolar").value = E.dolar || "";
   $("#prComUsd").value = E.comUsd != null ? Math.round(E.comUsd*1000)/10 : 9;
@@ -2556,6 +2584,10 @@ function leerProd(card){
     fijos: card.querySelector("[data-fijos]").checked };
 }
 const red900 = n => { const m = Math.ceil(n/1000)*1000 - 100; return m >= n ? m : m + 1000; };
+// transferencia: el cliente paga menos (descuento) y no hay comisión
+const descTr = () => Math.min(.3, Math.max(0, (+$("#prDescT").value || 0)/100));
+const esTransf = c => /transf/i.test(c?.medio || "");
+const pagaCon = (P, c) => esTransf(c) ? Math.round(P*(1 - descTr())) : P;
 function prCalc(){
   const com = leerCom();
   [...$("#prCom").querySelectorAll("tr")].forEach(tr => { const v = +tr.querySelector("[data-s]").value || 0; tr.querySelector("[data-c]").textContent = pctTxt(v*IVA/100); });
@@ -2586,24 +2618,28 @@ function prCalc(){
     .map(([k,v]) => `<tr><td>${k}</td><td class="num">${v ? pesos(v) : "—"}</td></tr>`).join("");
   $(".ccombo [data-ccombo]").textContent = K.unid + A.unid ? pesos(C.Combo.total) : "—";
   $(".ccombo [data-ahorro]").textContent = K.unid + A.unid && sep > C.Combo.total ? `Mandar los dos juntos cuesta ${pesos(sep - C.Combo.total)} menos que venderlos por separado (${pesos(sep)}).` : "";
-  const minimo = costo => { const div = 1 - medio.pct - m; if (!costo || div <= 0) return null; const n = costo/div; return red ? red900(n) : arriba100(n); };
+  const fD = esTransf(medio) ? 1 - descTr() : 1;
+  const minimo = costo => { const div = fD*(1 - medio.pct - m); if (!costo || div <= 0) return null; const n = costo/div; return red ? red900(n) : arriba100(n); };
   const pr = {};
   $$("#prEst tr[data-k]").forEach(tr => {
     const k = tr.dataset.k, cos = C[k]?.total || 0, mn = minimo(cos), P = +tr.querySelector("[data-pr]").value || 0; pr[k] = P;
     tr.dataset.min = mn || "";
     tr.querySelector("[data-c]").textContent = cos ? pesos(cos) : "—";
     tr.querySelector("[data-min]").textContent = mn ? pesos(mn) : (cos ? "—" : "Faltan costos");
-    const q = P && cos ? P*(1 - medio.pct) - cos : null;
+    const Pp = pagaCon(P, medio), q = P && cos ? Pp*(1 - medio.pct) - cos : null, mg = q != null && Pp ? q/Pp : 0;
     const det = $(`#prEst tr[data-det="${k}"] td`);
-    det.innerHTML = q == null ? "" : `${pesos(P)} − ${pesos(P*medio.pct)} de comisión (${esc(medio.medio)}, ${pctTxt(medio.pct)}) − ${pesos(cos)} de costo = <span class="tq">${pesos(q)}</span>, el ${pctTxt(q/P)} del precio`;
-    tr.querySelector("[data-q]").innerHTML = q == null ? "—" : `<b class="${q < 0 ? "mal" : q/P >= m - .0005 ? "ok2" : ""}">${pesos(q)}</b><small class="${q/P >= m - .0005 ? "ok2" : "mal"}">${pctTxt(q/P)}</small>`;
+    det.innerHTML = q == null ? "" : esTransf(medio)
+      ? `${pesos(P)} − ${pesos(P - Pp)} de descuento por transferencia (${pctTxt(descTr())}) − ${pesos(cos)} de costo = <span class="tq">${pesos(q)}</span>, el ${pctTxt(mg)} de lo que paga`
+      : `${pesos(P)} − ${pesos(P*medio.pct)} de comisión (${esc(medio.medio)}, ${pctTxt(medio.pct)}) − ${pesos(cos)} de costo = <span class="tq">${pesos(q)}</span>, el ${pctTxt(mg)} del precio`;
+    tr.querySelector("[data-q]").innerHTML = q == null ? "—" : `<b class="${q < 0 ? "mal" : mg >= m - .0005 ? "ok2" : ""}">${pesos(q)}</b><small class="${mg >= m - .0005 ? "ok2" : "mal"}">${pctTxt(mg)}</small>`;
   });
   // claves de la estrategia
   const ah = pr.Kit && pr["Álbum"] && pr.Combo ? pr.Kit + pr["Álbum"] - pr.Combo : null;
   $("#prClaves").innerHTML = [
     ["Sumar el Nuestrario al kit", pr.Combo && pr.Kit ? pesos(pr.Combo - pr.Kit) : "—", pr["Álbum"] ? `Solo sale ${pesos(pr["Álbum"])}` : ""],
     ["Sumar el kit al Nuestrario", pr.Combo && pr["Álbum"] ? pesos(pr.Combo - pr["Álbum"]) : "—", pr.Kit ? `Solo sale ${pesos(pr.Kit)}` : ""],
-    ["El combo ahorra", ah != null ? pesos(ah) : "—", ah != null && ah > 0 ? `${Math.floor(ah/(pr.Kit + pr["Álbum"])*100)}% OFF frente a comprar los dos por separado` : ah != null && ah <= 0 ? "El combo no es más barato" : ""]
+    ["El combo ahorra", ah != null ? pesos(ah) : "—", ah != null && ah > 0 ? `${Math.floor(ah/(pr.Kit + pr["Álbum"])*100)}% OFF frente a comprar los dos por separado` : ah != null && ah <= 0 ? "El combo no es más barato" : ""],
+    ["Combo con transferencia", pr.Combo && descTr() ? pesos(Math.round(pr.Combo*(1 - descTr()))) : "—", pr.Combo && pr.Kit && pr["Álbum"] && descTr() ? `${Math.floor((1 - Math.round(pr.Combo*(1 - descTr()))/(pr.Kit + pr["Álbum"]))*100 + 1e-6)}% OFF frente a los dos sueltos` : ""]
   ].map(([k,v,d]) => `<p><span class="k">${k}</span><span class="v">${v}</span><small>${d}</small></p>`).join("");
   // detalle por medio de pago
   pintarLoteRes({K: C.Kit || {total:0, otros:0}, pr, medio, red});
@@ -2615,7 +2651,7 @@ function prCalc(){
       D.Combo = {merc: D.Kit.merc + D["Álbum"].merc, envio: Math.max(D.Kit.envio, D["Álbum"].envio), pack: Math.max(D.Kit.pack, D["Álbum"].pack), otros: D.Kit.otros + D["Álbum"].otros + ex}; }
     SIMD = {pr, D, com}; pintarSim();
   }
-  $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
+  $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${esTransf(c) && descTr() ? `${pctTxt(descTr())} de descuento` : pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const Pp = pagaCon(P, c), q = Pp*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/Pp >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/Pp)}</small>${Pp !== P ? `<small class="fe" style="display:block">paga ${pesos(Pp)}</small>` : ""}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
 $("#prDolarHoy").onclick = async () => {
   const b = $("#prDolarHoy"); b.disabled = true; b.textContent = "Buscando…";
@@ -2639,7 +2675,7 @@ fp.addEventListener("submit", async e => {
   $$(".cprod").forEach(card => { costos[card.dataset.nom] = leerProd(card); });
   costos.Combo = {items: [...$$(".ccombo [data-extra] tr")].map(tr => ({...leerFila(tr), pedido:false})).filter(x => x.concepto || x.monto || x.usd)};
   $$("#prEst tr[data-k]").forEach(tr => { precios[tr.dataset.k] = +tr.querySelector("[data-pr]").value || 0; });
-  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, lote: LT.activo || null, dolar: dolarHoy(), comUsd: comUsd(), dolarFecha: $("#prDolar").dataset.fecha || cfg().estrategia?.dolarFecha || "", dolarTipo: $("#prDolar").dataset.tipo || cfg().estrategia?.dolarTipo || ""};
+  const estrategia = {margen: Math.min(.9, Math.max(0, (+$("#prMargen").value||0)/100)), medio: $("#prMedio").value, redondeo: $("#prRedondeo").checked, descT: descTr(), lote: LT.activo || null, dolar: dolarHoy(), comUsd: comUsd(), dolarFecha: $("#prDolar").dataset.fecha || cfg().estrategia?.dolarFecha || "", dolarTipo: $("#prDolar").dataset.tipo || cfg().estrategia?.dolarTipo || ""};
   $("#prSave").disabled = true;
   const ok = await escribir({op:"ajustes", data:{comisiones, costos, precios, estrategia}});
   $("#prSave").disabled = false;
