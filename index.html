@@ -679,7 +679,9 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 @keyframes upin{from{opacity:0;transform:translateY(8px)}}
 .sum .cdesc{color:#2FAE6E;border-radius:6px}
 .sum{margin-top:20px;display:flex;flex-direction:column;gap:8px;font-size:14.5px}
+@media(max-width:400px){.sum{font-size:13px;letter-spacing:-.02em}.sum .alt{font-size:12px}.sum .alt b{font-size:13.5px}.sum .alt .toff{margin-left:4px;padding:2px 6px}}
 .sum div{display:flex;justify-content:space-between;gap:12px}
+.sum div>span:last-child{white-space:nowrap}.sum .alt{font-size:13.5px;color:#2FAE6E;align-items:center}.sum .alt b{font-size:15px}.sum .alt .toff{margin-left:6px}.sum .alt.c3{color:var(--soft,#6b7a7a);margin-top:-2px}
 .sum .tt{margin-top:6px;padding-top:12px;border-top:1px dashed var(--lo);font-size:17px;font-weight:700}
 .empty{text-align:center;padding:60px 10px;color:var(--soft)}
 .empty p{margin:0 0 22px;font-style:italic;font-size:20px}
@@ -1093,6 +1095,9 @@ const unidades=()=>lineas().reduce((a,[,n])=>a+n,0);
 const combo=()=>{const c=PRECIOS.combo,k=PRECIOS.kit,a=PRECIOS.album;if(!(c&&k&&a&&c<k+a))return {pares:0,desc:0};const pares=Math.min(state.items.kit||0,state.items.album||0);return {pares,desc:pares*(k+a-c)}};
 const bruto=()=>lineas().reduce((a,[id,n])=>a+PRECIOS[id]*n,0);
 const descT=()=>{const m=document.querySelector('input[name=pm]:checked');return m&&m.value==='transf'?Math.round((bruto()-combo().desc)*DESC_T):0};
+/* en el carrito: cuánto queda con transferencia y en cuotas, para que nadie piense que no se puede */
+const altPago=()=>{const l=lineas();if(!l.length||l.some(([id])=>!PRECIOS[id])||descT())return '';const b=bruto(),n=b-combo().desc,t=n-Math.round(n*DESC_T),off=Math.floor((1-t/b)*100+1e-6);
+  return '<div class="alt"><span>Con transferencia</span><span><b>'+fmt(t)+'</b><em class="toff">'+off+'% OFF</em></span></div><div class="alt c3"><span>o 3 cuotas sin interés</span><span>'+fmt(Math.ceil(n/3))+' c/u</span></div>'};
 const total=()=>{const l=lineas();if(l.some(([id])=>!PRECIOS[id]))return 'A definir';return fmt(bruto()-combo().desc-descT())};
 function aplicarStock(st){
   for(const id in STOCK){const n=st[id];STOCK[id]=(n===null||n===undefined)?null:Math.max(0,+n||0);}
@@ -1175,7 +1180,7 @@ function renderCart(){
   foot.hidden=false;
   body.innerHTML=l.map(([id,n])=>'<div class="item" data-id="'+id+'"><img src="'+PROD[id].foto+'" alt=""><div><h3>'+PROD[id].nombre+'</h3><div class="u mono">'+(PRECIOS[id]?fmt(PRECIOS[id])+' c/u':'Precio a definir')+'</div><button class="rm" type="button">Quitar</button></div><div class="qty"><button type="button" class="cm" aria-label="Restar">−</button><output class="mono">'+n+'</output><button type="button" class="cp" aria-label="Sumar">+</button></div></div>').join('')+
     upsell()+
-    '<div class="sum mono"><div><span>Subtotal</span><span>'+(l.some(([id])=>!PRECIOS[id])?'A definir':fmt(bruto()))+'</span></div>'+(combo().desc?'<div class="cdesc"><span>Combo Kit + Nuestrario'+(combo().pares>1?' ×'+combo().pares:'')+'</span><span>−'+fmt(combo().desc)+'</span></div>':'')+'<div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div></div>';
+    '<div class="sum mono"><div><span>Subtotal</span><span>'+(l.some(([id])=>!PRECIOS[id])?'A definir':fmt(bruto()))+'</span></div>'+(combo().desc?'<div class="cdesc"><span>Combo Kit + Nuestrario'+(combo().pares>1?' ×'+combo().pares:'')+'</span><span>−'+fmt(combo().desc)+'</span></div>':'')+'<div><span>Envío</span><span>Gratis</span></div><div class="tt"><span>Total</span><span>'+total()+'</span></div>'+altPago()+'</div>';
   const up=body.querySelector('.upsell');if(up)up.querySelector('button').onclick=()=>{const id=up.dataset.id;state.items[id]=Math.min(tope(id),(state.items[id]||0)+(state.items[id==='kit'?'album':'kit']||1));save();renderCart();const n=body.querySelector('.cdesc');if(n)n.animate([{background:'rgba(47,174,110,.25)'},{background:'transparent'}],{duration:1200})};
   body.querySelectorAll('.item').forEach(it=>{const id=it.dataset.id;
     it.querySelector('.cm').onclick=()=>{state.items[id]=Math.max(1,state.items[id]-1);save();renderCart()};
