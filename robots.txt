@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /panel/
+Disallow: /opinar/
+Disallow: /api/
+
+Sitemap: https://nuestrario.com.ar/sitemap.xml
