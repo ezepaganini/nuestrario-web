@@ -9,6 +9,7 @@
 // El stock que se muestra es el que publican desde el panel privado (/panel → Actualizar página).
 
 import { getStore } from "@netlify/blobs";
+import { descTransf } from "../lib/mail.mjs";
 
 const PRODUCTOS = {
   kit: { title: "Kit de scrapbooking", env: "PRECIO_KIT" },
@@ -40,7 +41,7 @@ async function stockPublico() {
 
 export default async (req) => {
   if (req.method === "GET") {
-    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album"), combo: precioCombo() }, stock: await stockPublico() });
+    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album"), combo: precioCombo() }, descTransf: descTransf(), stock: await stockPublico() });
   }
   if (req.method !== "POST") {
     return new Response("Método no permitido", { status: 405 });

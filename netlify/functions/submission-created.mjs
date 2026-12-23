@@ -8,7 +8,7 @@
 //   PRECIO_KIT / PRECIO_ALBUM / PRECIO_COMBO → los mismos del cobro: el total se recalcula acá, no se toma del formulario
 
 import { getStore } from "@netlify/blobs";
-import { PRODUCTOS, esc, pesos, comboDe, emailOk, mailPedido } from "../lib/mail.mjs";
+import { PRODUCTOS, esc, pesos, comboDe, emailOk, mailPedido, descTransf } from "../lib/mail.mjs";
 
 // Guarda el pedido en el panel privado (/panel → Ventas → Pedidos de la web) para confirmarlo con un toque.
 async function guardarPedido(d) {
@@ -23,13 +23,16 @@ async function guardarPedido(d) {
   const store = getStore({ name: "panel", consistency: "strong" });
   const m = (await store.get("pedidos", { type: "json" })) || {};
   if (m[id]) return;
+  const transf = d.metodo === "transf";
+  const bruto = items.kit * precios.kit + items.album * precios.album - comboDe(items, precios).descuento;
+  const descT = transf ? Math.round(bruto * descTransf()) : 0;   // 10% por transferencia
   m[id] = {
     fecha: ar.slice(0, 10), hora: ar.slice(11, 16), creado: new Date().toISOString(), estado: "nuevo",
     nombre: t(d.nombre, 80), email: t(d.email, 254), telefono: t(d.telefono, 40),
     direccion: [t(d.direccion), t(d.piso, 30), t(d.ciudad, 60), t(d.provincia, 60), t(d.cp, 12)].filter(Boolean).join(", "),
-    notas: t(d.notas, 300), metodo: d.metodo === "transf" ? "transf" : "mp", items, precios,
-    descuento: comboDe(items, precios).descuento,
-    total: items.kit * precios.kit + items.album * precios.album - comboDe(items, precios).descuento,
+    notas: t(d.notas, 300), metodo: transf ? "transf" : "mp", items, precios,
+    descuento: comboDe(items, precios).descuento, descTransf: descT,
+    total: bruto - descT,
   };
   await store.setJSON("pedidos", m);
 }

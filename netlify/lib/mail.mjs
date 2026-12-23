@@ -9,6 +9,8 @@ export function comboDe(items, precios){
   const pares = Math.min(items.kit || 0, items.album || 0);
   return { pares, descuento: pares * (precios.kit + precios.album - c), precio: c };
 }
+// Descuento por pagar con transferencia (DESCUENTO_TRANSFERENCIA en Netlify, en %; si no está, 10)
+export const descTransf = () => { const v = Number(process.env.DESCUENTO_TRANSFERENCIA ?? 10); return v > 0 && v <= 30 ? v / 100 : 0; };
 export const emailOk = (e) => /^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,24}$/i.test(e);
 
 
@@ -35,6 +37,7 @@ export async function mailPedido(d, { pagado = false } = {}) {
   }
   if (!lineas.length) return new Response("sin productos");
   const transf = d.metodo === "transf";
+  if (transf && descTransf()) { const dt = Math.round(total * descTransf()); lineas.push([`Descuento por transferencia (${Math.round(descTransf()*100)}%)`, 1, -dt]); total -= dt; }
 
   // los mismos datos que muestra la página al elegir transferencia
   const T = {
@@ -51,7 +54,7 @@ export async function mailPedido(d, { pagado = false } = {}) {
 
   const F = "font-family:Raleway,'Helvetica Neue',Helvetica,Arial,sans-serif";
   const filas = lineas.map(([t, q, s]) =>
-    `<tr><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;${F};font-size:15px;color:#24403D">${esc(t)}<span style="color:#7C8F8C"> × ${q}</span></td><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;text-align:right;${F};font-size:15px;color:#24403D;white-space:nowrap">${pesos(s)}</td></tr>`).join("");
+    `<tr><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;${F};font-size:15px;color:#24403D">${esc(t)}${s < 0 ? "" : `<span style="color:#7C8F8C"> × ${q}</span>`}</td><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;text-align:right;${F};font-size:15px;color:#24403D;white-space:nowrap${s < 0 ? ";color:#1F8A57" : ""}">${s < 0 ? "−" + pesos(-s) : pesos(s)}</td></tr>`).join("");
   const bloqueTransf = transf && hayDatos
     ? `<table role="presentation" width="100%" style="margin:26px 0 0;border-collapse:separate;background:#F1F5F4;border-radius:12px"><tr><td style="padding:18px 20px;font-family:'Courier New',monospace;font-size:14px;line-height:1.9;color:#24403D">
         ${T.alias ? `Alias: <b>${esc(T.alias)}</b><br>` : ""}${T.cbu ? `CVU: <b>${esc(T.cbu)}</b><br>` : ""}${T.titular ? `Titular: ${esc(T.titular)}<br>` : ""}Total: <b>${pesos(total)}</b></td></tr></table>`
@@ -86,7 +89,7 @@ export async function mailPedido(d, { pagado = false } = {}) {
   const text = [
     `¡Gracias${nombre ? ", " + nombre : ""}!`, "",
     `Recibimos tu pedido${pedido ? " " + pedido : ""}. ${pasos}`, "",
-    ...lineas.map(([t, q, s]) => `${t} × ${q}: ${pesos(s)}`), "Envío: gratis", `Total: ${pesos(total)}`, "",
+    ...lineas.map(([t, q, s]) => s < 0 ? `${t}: −${pesos(-s)}` : `${t} × ${q}: ${pesos(s)}`), "Envío: gratis", `Total: ${pesos(total)}`, "",
     ...(transf && hayDatos ? [T.alias && `Alias: ${T.alias}`, T.cbu && `CVU: ${T.cbu}`, T.titular && `Titular: ${T.titular}`, ""].filter((x) => x !== "") : []),
     "Cuando despachemos tu pedido, te mandamos el número de seguimiento.", "Cualquier duda, respondé este mail.", "",
     "Nuestrario · pequeñas cosas de la vida", "nuestrario.com.ar · hola@nuestrario.com.ar",
