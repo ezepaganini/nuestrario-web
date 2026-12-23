@@ -14,7 +14,7 @@ export async function enviarPendientes(ahora = Date.now()) {
   for (const [id, p] of Object.entries(pedidos)) {
     if (enviados >= 40) break;
     if (p.estado !== "cargado" || p.opinion || p.opinionMail || !emailOk(String(p.email || ""))) continue;
-    const base = p.confirmado || p.creado || (p.fecha ? p.fecha + "T12:00:00Z" : "");
+    const base = p.despachado || p.confirmado || p.creado || (p.fecha ? p.fecha + "T12:00:00Z" : "");
     if (!base || base < DESDE || ahora - Date.parse(base) < dias * 864e5) continue;
     const ok = await mailOpinion({ nombre: p.nombre, email: p.email, pedido: id, link: await linkOpinion(id) });
     if (!ok) continue;

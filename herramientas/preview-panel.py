@@ -39,6 +39,7 @@ const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).startsWith("/api/p
  if(b&&(b.op==="guardar"||b.op==="borrar")){E[b.col]=E[b.col]||{};const id=b.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(b.op==="borrar")delete E[b.col][id];else E[b.col][id]=b.merge&&E[b.col][id]?{...E[b.col][id],...b.data}:b.data}
  if(b&&b.op==="linkOpinion")return new Response(JSON.stringify({link:"https://nuestrario.com.ar/opinar/?p="+b.pedido+"&t=ejemplo"}),{headers:{"Content-Type":"application/json"}});
  if(b&&b.op==="dolar")return new Response(JSON.stringify({dolar:{valor:1764.05,tipo:"cripto",fecha:new Date().toISOString()}}),{headers:{"Content-Type":"application/json"}});
+ if(b&&b.op==="despachar"){const pd=E.pedidos&&E.pedidos[b.id];if(pd){pd.despachado=new Date().toISOString().slice(0,10);pd.seguimiento=b.seguimiento}return new Response(JSON.stringify({ok:true,mail:!!b.avisar}),{headers:{"Content-Type":"application/json"}})}
  if(b&&b.op==="ajustes")Object.assign(E.cfg,b.data);
  if(b&&b.op==="publicar")E.publico={...b.web,umbral:b.umbral,fecha:new Date().toISOString()};
  return new Response(JSON.stringify(est()),{headers:{"Content-Type":"application/json"}})};}

@@ -419,6 +419,18 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Ventas</h1><div class="mes mono" data-mes><button type="button" data-d="-1" aria-label="Mes anterior">‹</button><strong data-mestxt>—</strong><button type="button" data-d="1" aria-label="Mes siguiente">›</button></div></div>
   <style>
   .peds{list-style:none;margin:0;padding:0}
+  details.manual>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+  details.manual>summary::-webkit-details-marker{display:none}
+  details.manual>summary h2{margin:0;font-size:18px;color:var(--soft)}
+  details.manual>summary::after{content:"+";font:300 26px Raleway,sans-serif;color:var(--soft)}
+  details.manual[open]>summary::after{content:"−"}
+  details.manual[open]>summary h2{color:var(--ink)}
+  details.manual>form{margin-top:16px}
+  .desp .dir{font-size:15px;line-height:1.5}
+  .desp .dir small{display:block;color:var(--soft);font-size:13px}
+  .desp .acc{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .desp .acc .in{flex:1;min-width:180px;font-family:"Courier Prime",monospace;letter-spacing:.04em}
+  .desp .acc label{display:flex;gap:6px;align-items:center;font-size:13.5px;color:var(--soft)}
   .ped{padding:16px 0;border-bottom:1px solid var(--line);display:grid;gap:10px}
   .ped:last-child{border-bottom:0}
   .ped .l1{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
@@ -431,8 +443,12 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <div class="cab"><h2>Pedidos de la web</h2><span class="fe" id="pedN"></span></div>
     <ul class="peds" id="pedLista"></ul>
   </div>
-  <div class="card">
-    <div class="cab"><h2 id="vTit">Nueva venta</h2><span class="edit" id="vEd" hidden>Editando</span></div>
+  <div class="card" id="despCard" hidden>
+    <div class="cab"><h2>Para despachar</h2><span class="fe" id="despN"></span></div>
+    <ul class="peds" id="despLista"></ul>
+  </div>
+  <details class="card manual" id="vManual">
+    <summary class="cab"><h2 id="vTit">Cargar una venta a mano</h2><span class="edit" id="vEd" hidden>Editando</span></summary>
     <form class="alta" id="fVenta" autocomplete="off">
       <label class="f"><span>Fecha</span><input class="in" type="date" name="fecha" required></label>
       <label class="f c2"><span>Producto</span><select class="in" name="producto"><option>Kit</option><option>Álbum</option></select></label>
@@ -444,7 +460,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <div class="prev c6" id="vPrev"></div>
       <div class="acc c6"><span class="msg" id="vMsg"></span><button type="button" class="btn sec" id="vCancel" hidden>Cancelar</button><button class="btn" id="vSave">Guardar venta</button></div>
     </form>
-  </div>
+  </details>
   <div class="card"><div class="cab"><h2>Del mes</h2><span class="fe" id="vTot"></span></div><ul class="filas" id="vLista"></ul></div>
 </section>
 
@@ -2160,6 +2176,7 @@ function contab(){
   const cap = {Kit: lotes.map(x => x.c.kits || 0), "Álbum": lotes.map(x => x.c.nus || 0)};
   const used = {Kit: lotes.map(() => 0), "Álbum": lotes.map(() => 0)};
   const ep = envPack(), vistos = new Set(), costo = {};   // costo de mercadería y de envío por cada venta
+  const real = {}; S.gastos.forEach(g => { if (g.pedido && /^(env[íi]os?|packaging)$/i.test(g.tipo || "")) real[g.pedido] = (real[g.pedido] || 0) + (+g.monto || 0); });
   S.ventas.slice().sort((a,b) => String(a.fecha).localeCompare(String(b.fecha)) || String(a.creado||"").localeCompare(String(b.creado||""))).forEach(v => {
     const nom = v.producto === "Kit" ? "Kit" : "Álbum", n = +v.cantidad || 0, por = n ? netoV(v)/n : 0;
     let merc = 0, falta = n, primero = -1;
@@ -2170,7 +2187,7 @@ function contab(){
       lotes[i][nom === "Kit" ? "kitV" : "nuV"] += t; lotes[i].neto += t*por;
     }
     if (falta > 0 && ult){ const u = nom === "Kit" ? ult.c.kit : ult.c.nu; merc += falta*(u?.ars || 0); }   // más ventas que lotes: al costo del último
-    const ped = v.pedido || v.id, env = vistos.has(ped) ? 0 : ep.envio + ep.pack; vistos.add(ped);
+    const ped = v.pedido || v.id, env = vistos.has(ped) ? 0 : (real[ped] ?? ep.envio + ep.pack); vistos.add(ped);
     // el envío del pedido se descuenta del lote de esta venta (si se pasó de todos los lotes, del último)
     if (env && lotes.length) lotes[primero >= 0 ? primero : lotes.length - 1].envpack += env;
     costo[v.id] = {merc, env};
@@ -2469,6 +2486,10 @@ function pintarPedidos(){
         if (!await guardar("ventas", { fecha: p.fecha || hoyISO(), producto: nom, cantidad: cant, precio, medio, comisionPct: pc, total, comision: com,
           neto: Math.round((total-com)*100)/100, pedido: p.id, notas: p.nombre || "", creado: new Date().toISOString() }, `${p.id}-${k}`)){ ok.disabled = false; return; }
       }
+      // envío y packaging de este pedido, como gastos (se corrigen si el Correo cobró otra cosa)
+      const ep = envPack(), ahoraI = new Date().toISOString();
+      if (ep.envio) await guardar("gastos", {fecha: p.fecha || hoyISO(), concepto:`Envío del pedido ${p.id}`, tipo:"Envíos", clase:"Variable", monto: ep.envio, notas:"Estimado: corregilo si el Correo cobró otra cosa", pedido: p.id, creado: ahoraI}, `ped-${p.id}-envio`);
+      if (ep.pack) await guardar("gastos", {fecha: p.fecha || hoyISO(), concepto:`Packaging del pedido ${p.id}`, tipo:"Packaging", clase:"Variable", monto: ep.pack, notas:"", pedido: p.id, creado: ahoraI}, `ped-${p.id}-pack`);
       const {id, ...resto} = p;
       if (await guardar("pedidos", {...resto, estado:"cargado", medio, confirmado: new Date().toISOString()}, id)) toast(`Venta de ${p.nombre || "pedido " + id} cargada · ${PRODS.filter(([k]) => p.items?.[k]).map(([,nom]) => quedan(nom)).join(", ")}`);
     };
@@ -2479,7 +2500,7 @@ function pintarPedidos(){
 /* ---------- ventas ---------- */
 const fv = $("#fVenta"); let vEdit = null;
 function vReset(){ fv.reset(); vEdit = null; fv.fecha.value = hoyISO(); fv.cantidad.value = 1; fv.precio.value = cfg().precios[fv.producto.value] || "";
-  set("#vTit", "Nueva venta"); $("#vEd").hidden = true; $("#vCancel").hidden = true; set("#vSave", "Guardar venta"); vPrev(); }
+  set("#vTit", "Cargar una venta a mano"); $("#vEd").hidden = true; $("#vCancel").hidden = true; set("#vSave", "Guardar venta"); vPrev(); }
 function vPrev(){
   const t = (+fv.cantidad.value||0) * (+fv.precio.value||0), p = comDe(fv.medio.value), c = Math.round(t*p*100)/100;
   $("#vPrev").innerHTML = `<span>Total <b>${pesos(t)}</b></span><span>Comisión (${esc(pct1(p))}) <b>${pesos(c)}</b></span><span>Nos queda <b>${pesos(t-c)}</b></span><span>En stock <b>${S.listo ? stockReal(fv.producto.value) : "…"}</b></span>`;
@@ -2497,7 +2518,37 @@ fv.addEventListener("submit", async e => {
   $("#vSave").disabled = false;
   if (ok){ toast(`${ed ? "Venta actualizada" : "Venta guardada"} · ${quedan(d.producto)}`); ym = mesDe(d.fecha); vReset(); pintar(); }
 });
+/* ---------- para despachar: cobrados que todavía no salieron ---------- */
+function pintarDespacho(){
+  const L = S.pedidos.filter(p => p.estado === "cargado" && !p.despachado).sort((a,b) => (a.confirmado||a.creado||"") < (b.confirmado||b.creado||"") ? -1 : 1);
+  $("#despCard").hidden = !L.length; set("#despN", L.length === 1 ? "1 pedido" : `${L.length} pedidos`);
+  const ul = $("#despLista");
+  ul.innerHTML = L.map(p => {
+    const prods = PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom === "Álbum" ? "Nuestrario" : nom} × ${p.items[k]}`).join(" · ");
+    const dias = p.confirmado ? Math.floor((Date.now() - new Date(p.confirmado))/864e5) : 0;
+    return `<li class="ped desp" data-id="${esc(p.id)}">
+      <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="fe">${esc(prods)} · cobrado ${dias ? `hace ${dias} ${dias === 1 ? "día" : "días"}` : "hoy"}</span></div>
+      <div class="dir">${esc(p.direccion || "Sin dirección")}<small>${[p.telefono, p.email].filter(Boolean).map(esc).join(" · ")}${p.notas ? " · " + esc(p.notas) : ""}</small></div>
+      <div class="acc"><button type="button" class="mini" data-cop>Copiar datos</button><input class="in" data-seg maxlength="40" placeholder="Número de seguimiento" autocomplete="off">
+        <label><input type="checkbox" data-av ${p.email ? "checked" : "disabled"}>Avisarle por mail</label><button type="button" class="btn" data-ok>Despachado</button></div>
+    </li>`; }).join("");
+  ul.querySelectorAll(".desp").forEach(li => {
+    const p = S.pedidos.find(x => x.id === li.dataset.id);
+    li.querySelector("[data-cop]").onclick = async () => { try{ await navigator.clipboard.writeText([p.nombre, p.direccion, p.telefono].filter(Boolean).join("\n")); toast("Datos copiados para la etiqueta"); }catch(e){ toast("No se pudo copiar"); } };
+    li.querySelector("[data-ok]").onclick = async () => {
+      const seg = li.querySelector("[data-seg]").value.trim(), av = li.querySelector("[data-av]").checked, b = li.querySelector("[data-ok]");
+      if (!seg && !confirm("¿Despachado sin número de seguimiento?")) return;
+      b.disabled = true;
+      try{
+        const r = await api({op:"despachar", id:p.id, seguimiento:seg, avisar:av});
+        toast(r.mail ? `Despachado. Le avisamos a ${p.nombre || "el cliente"} por mail` : "Despachado");
+        cargar(await api());
+      }catch(e){ b.disabled = false; toast("No se pudo marcar"); }
+    };
+  });
+}
 function pintarVentas(){
+  pintarDespacho();
   pintarPedidos();
   opciones($("#selMedio"), cfg().comisiones.map(c => ({v:c.medio, l:`${c.medio} · ${pct1(c.pct)}`})));
   if (!vEdit && !fv.precio.value) fv.precio.value = cfg().precios[fv.producto.value] || "";
@@ -2509,7 +2560,7 @@ function pintarVentas(){
   v.forEach(x => fila(ul,
     `<span class="fe">${esc(fmtF(x.fecha))}</span><div><div>${esc(x.producto)}${x.cantidad>1?" × "+esc(x.cantidad):""}</div><div class="d">${esc(x.medio)}${x.pedido?" · "+esc(x.pedido):""}${x.notas?" · "+esc(x.notas):""}</div></div><div class="m">${pesos(x.total)}<small>neto ${pesos(x.neto)}</small></div>`,
     () => { vEdit = x; fv.fecha.value = x.fecha; fv.producto.value = x.producto; fv.cantidad.value = x.cantidad; fv.precio.value = x.precio; asegurar(fv.medio, x.medio);
-      fv.pedido.value = x.pedido||""; fv.notas.value = x.notas||""; set("#vTit", "Editar venta"); $("#vEd").hidden = false; $("#vCancel").hidden = false; set("#vSave", "Guardar cambios"); vPrev(); fv.scrollIntoView({behavior:"smooth"}); },
+      fv.pedido.value = x.pedido||""; fv.notas.value = x.notas||""; set("#vTit", "Editar venta"); $("#vManual").open = true; $("#vEd").hidden = false; $("#vCancel").hidden = false; set("#vSave", "Guardar cambios"); vPrev(); fv.scrollIntoView({behavior:"smooth"}); },
     () => borrar("ventas", x.id).then(ok => ok && toast("Venta borrada, el stock vuelve a sumar"))));
 }
 

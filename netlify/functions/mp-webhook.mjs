@@ -6,6 +6,7 @@
 // Variables en Netlify: MP_ACCESS_TOKEN (ya está) y, opcional, MP_WEBHOOK_SECRET (la "clave secreta" de esa pantalla).
 // Nunca se confía en lo que trae el aviso: el estado del pago se consulta directo a Mercado Pago.
 
+import { gastosDelPedido } from "../lib/costos.mjs";
 import { getStore } from "@netlify/blobs";
 import { mailPedido } from "../lib/mail.mjs";
 
@@ -68,6 +69,7 @@ export default async (req) => {
       total, comision: com, neto: Math.round((total - com) * 100) / 100, pedido: ref, notas: (p.nombre || "") + " · confirmado por Mercado Pago", creado: ahora };
   }
   await s.setJSON("ventas", ventas);
+  try { await s.setJSON("gastos", gastosDelPedido((await s.get("gastos", { type: "json" })) || {}, ref, cfg, p.fecha)); } catch (e) { console.error("gastos del pedido", e); }
   pedidos[ref] = { ...p, estado: "cargado", confirmado: ahora, medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount };
   await s.setJSON("pedidos", pedidos);
 

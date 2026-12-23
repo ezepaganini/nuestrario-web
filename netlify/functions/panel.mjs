@@ -6,6 +6,7 @@
 
 import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido } from "../lib/opinion.mjs";
+import { mailDespacho } from "../lib/mail.mjs";
 
 const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes"];
 // Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
@@ -138,6 +139,17 @@ export default async (req) => {
       await s.setJSON("publico", { kit: cant(w.kit), album: cant(w.album), umbral, fecha: new Date().toISOString() });
       const prev = (await leer(s, "cfg")) || SEED.cfg;
       await s.setJSON("cfg", { ...prev, umbral });
+    } else if (b.op === "despachar") {
+      // marca el pedido como despachado, con su número de seguimiento, y (si se pide) le avisa por mail
+      const id = idPedido(b.id), m = (await leer(s, "pedidos")) || {}, p = m[id];
+      if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);
+      const seg = String(b.seguimiento || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
+      const ar = new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+      m[id] = { ...p, despachado: ar, seguimiento: seg };
+      await s.setJSON("pedidos", m);
+      let mail = false;
+      if (b.avisar && p.email) { try { mail = await mailDespacho({ nombre: p.nombre, email: p.email, pedido: id, seguimiento: seg }); } catch (e) { console.error("mail despacho", e); } }
+      return json({ ok: true, mail });
     } else if (b.op === "linkOpinion") {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
       if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);
