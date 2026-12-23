@@ -8,7 +8,7 @@ const fake = path.join(root, "node_modules/@netlify/blobs");
 if (!fs.existsSync(fake + "/index.js")) { fs.mkdirSync(fake, { recursive: true });
   fs.writeFileSync(fake + "/package.json", '{"name":"@netlify/blobs","type":"module","main":"index.js"}');
   fs.writeFileSync(fake + "/index.js", 'const M = globalThis.__BLOBS ||= new Map();\nexport const getStore = () => ({ get: async (k) => M.has(k) ? JSON.parse(M.get(k)) : null, setJSON: async (k, v) => { M.set(k, JSON.stringify(v)); } });\n'); }
-process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "39800"; process.env.PRECIO_ALBUM = "25400"; process.env.PRECIO_COMBO = "55400";
+process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "39800"; process.env.PRECIO_ALBUM = "28200"; process.env.PRECIO_COMBO = "55400";
 const panel = (await import(root + "/netlify/functions/panel.mjs")).default;
 const sub = (await import(root + "/netlify/functions/submission-created.mjs")).default;
 const checkout = (await import(root + "/netlify/functions/checkout.mjs")).default;
