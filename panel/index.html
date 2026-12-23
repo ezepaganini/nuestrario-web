@@ -524,6 +524,24 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .ptabs button{border:0;background:transparent;color:var(--soft);font:500 14.5px Raleway,sans-serif;padding:10px 18px;border-radius:10px;cursor:pointer;white-space:nowrap;min-height:42px}
   .ptabs button.on{background:var(--paper2);color:var(--ink)}
   .ptab{display:grid;gap:16px}.ptab[hidden]{display:none}
+  .sim-in{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;margin-top:14px}
+  .sim-in label{display:grid;gap:6px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .sim-in .in{width:130px;font:300 22px Raleway,sans-serif;min-height:52px}.sim-in select.in{width:auto;font-size:15px}.sim-in .in.s{width:100px}
+  .sim-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+  .sim-top>div{background:var(--paper2);border-radius:14px;padding:16px 18px}
+  .sim-top .k{font:12px "Courier Prime",monospace;color:var(--soft)}.sim-top .v{font-size:28px;font-weight:300;margin-top:4px}
+  .sim-top .v.ok{color:#7CCFAD}.sim-top .v.mal{color:#F0907E}.sim-top .d{font-size:13px;color:var(--soft);margin-top:4px}
+  @media(max-width:800px){.sim-top{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:700px){.sim-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.sim-in .in,.sim-in .in.s,.sim-in select.in{width:100%;min-width:0}.sim-in label:nth-child(4){grid-column:1/3}}
+  .sim-bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:20px 0 6px;gap:2px}
+  .sim-bar i{display:block;height:100%;min-width:2px}
+  .sim-t{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+  .sim-t td{padding:10px 4px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  .sim-t td.n{text-align:right;white-space:nowrap}.sim-t td.p{text-align:right;color:var(--soft);font:12.5px "Courier Prime",monospace;width:70px}
+  .sim-t .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:10px;vertical-align:-1px}
+  .sim-t small{display:block;margin-left:20px;font:12px "Courier Prime",monospace;color:var(--soft)}
+  .sim-t tr.fin td{font-weight:600;border-bottom:0;padding-top:14px}
+  .sim-av{margin-top:14px;padding:10px 14px;border-radius:10px;background:rgba(240,144,126,.12);font-size:14px}
   .lote .cab{flex-wrap:wrap;gap:10px}
   .ltabs{display:flex;gap:6px;flex-wrap:wrap}
   .ltabs button{border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:999px;padding:8px 14px;font:13px Raleway,sans-serif;cursor:pointer;min-height:38px}
@@ -573,7 +591,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   @media(max-width:560px){.com td:nth-child(2),.citems td:nth-child(2){width:96px!important}.com td.civa{padding-right:2px}.com .in,.citems .in{padding:10px 9px}.tabla td.x{width:34px}.res{font-size:14px}}
   </style>
   <div class="vh"><h1>Precios</h1></div>
-  <div class="ptabs" id="prTabs" role="tablist"><button type="button" data-t="precios">Precios</button><button type="button" data-t="lote">Lote</button><button type="button" data-t="costos">Costos</button><button type="button" data-t="comisiones">Comisiones</button></div>
+  <div class="ptabs" id="prTabs" role="tablist"><button type="button" data-t="precios">Precios</button><button type="button" data-t="lote">Lote</button><button type="button" data-t="costos">Costos</button><button type="button" data-t="comisiones">Comisiones</button><button type="button" data-t="simular">Simular</button></div>
   <form id="fPr" autocomplete="off">
   <div class="ptab" data-t="precios">
   <div class="card obj">
@@ -595,6 +613,19 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="card lote" id="prLote">
     <div class="cab"><h2>Lote</h2><div class="ltabs" id="ltTabs"></div></div>
     <div id="ltBody"></div>
+  </div>
+  </div>
+  <div class="ptab" data-t="simular">
+  <div class="card sim" id="prSim">
+    <h2>Simular un mes</h2>
+    <div class="sim-in">
+      <label>Combos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Combo" placeholder="0"></label>
+      <label>Kits solos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Kit" placeholder="0"></label>
+      <label>Nuestrarios solos<input class="in" type="number" min="0" step="1" inputmode="numeric" data-q="Álbum" placeholder="0"></label>
+      <label>Pagan con<select class="in" id="simMedio"></select></label>
+      <label>Ingresos brutos (%)<input class="in s" type="number" min="0" max="20" step="0.1" inputmode="decimal" id="simIIBB" placeholder="0"></label>
+    </div>
+    <div id="simRes"></div>
   </div>
   </div>
   <div class="ptab" data-t="comisiones">
@@ -1093,7 +1124,7 @@ function verTab(t){
   prTab = t; try{ localStorage.setItem("nuestrario-prtab", t); }catch(e){}
   $$("#prTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   $$("#fPr .ptab").forEach(p => p.hidden = p.dataset.t !== t);
-  $("#prAcc").hidden = t === "lote";
+  $("#prAcc").hidden = t === "lote" || t === "simular";
 }
 $$("#prTabs button").forEach(b => b.onclick = () => verTab(b.dataset.t));
 verTab(prTab);
@@ -1134,6 +1165,66 @@ function pintarLoteRes({K, pr, medio, red}){
     <div><div class="k">Cada Nuestrario</div><div class="v">${L.nu && !L.sinDolar ? pesos(L.nu.ars) : "—"}</div><div class="u">${L.nu ? `USD ${fmtUsd(L.nu.usd)}` : ""}</div>${L.nu ? `<div class="d">USD ${fmtUsd(L.nu.prodUsd)} de producto + USD ${fmtUsd(L.nu.fleteUsd)} de traerlo. ${L.nus} unidades.</div>` : ""}</div>
     <div><div class="k">Todo el lote</div><div class="v">${L.sinDolar ? "—" : pesos(L.invArs)}</div><div class="u">USD ${fmtUsd(L.invUsd)}</div>${L.sinDolar ? '<div class="d">Falta el dólar que pagaron.</div>' : ""}</div>
   </div>${meta}${usa ? "" : '<p class="lt-rec">Este lote todavía no se usa en los precios.</p>'}`;
+}
+
+/* ---------- simular un mes: cuánto entra y adónde se va ---------- */
+const SIM_COL = {merc:"#9FB7C9", envio:"#C9B48F", pack:"#B9A7D6", otros:"#8FA3A0", com:"#E3A17C", iva:"#E8C27A", iibb:"#D58A8A", fijos:"#7F8C8B", queda:"#7CCFAD"};
+let SIMD = null;   // lo que calculó prCalc: precios, costos por producto, comisiones
+const SIM_K = "nuestrario-sim";
+function simLeer(){ try{ return JSON.parse(localStorage.getItem(SIM_K) || "{}"); }catch(e){ return {}; } }
+function simGuardar(){ const o = {medio: $("#simMedio").value, iibb: $("#simIIBB").value}; $$("#prSim [data-q]").forEach(i => o[i.dataset.q] = i.value); try{ localStorage.setItem(SIM_K, JSON.stringify(o)); }catch(e){} }
+(() => { const o = simLeer(); $$("#prSim [data-q]").forEach(i => i.value = o[i.dataset.q] || ""); $("#simIIBB").value = o.iibb || ""; })();
+$("#prSim").addEventListener("input", e => { e.stopPropagation(); simGuardar(); pintarSim(); });
+$("#prSim").addEventListener("change", e => { e.stopPropagation(); simGuardar(); pintarSim(); });
+// separa el costo de cada producto en mercadería, envío, packaging y otros (sin costos fijos)
+function desglose(card, lote){
+  const d = {merc: lote ? lote.ars : 0, envio:0, pack:0, otros:0};
+  leerProd(card).items.forEach(x => { const k = x.moneda === "USD" || ES_MERC.test(x.concepto) ? "merc" : /env[ií]o|correo|flete/i.test(x.concepto) ? "envio" : /packag|caja|bolsa|sobre/i.test(x.concepto) ? "pack" : "otros"; d[k] += x.monto; });
+  return d;
+}
+function pintarSim(){
+  const box = $("#simRes"); if (!box || !SIMD) return;
+  const {pr, D, com} = SIMD, sel = $("#simMedio"), antes = sel.value || simLeer().medio;
+  sel.innerHTML = com.map(c => `<option>${esc(c.medio)}</option>`).join("");
+  sel.value = com.some(c => c.medio === antes) ? antes : (com.reduce((a,b) => b.pct > a.pct ? b : a, com[0] || {}).medio || "");
+  const medio = com.find(c => c.medio === sel.value) || {pct:0, medio:""};
+  const q = {}; $$("#prSim [data-q]").forEach(i => q[i.dataset.q] = Math.max(0, Math.round(+i.value || 0)));
+  const ventas = q.Combo + q.Kit + q["Álbum"];
+  if (!ventas){ box.innerHTML = `<p class="nota" style="margin-top:18px">Poné cuántos vendés de cada uno.</p>`; return; }
+  const entra = q.Combo*(pr.Combo||0) + q.Kit*(pr.Kit||0) + q["Álbum"]*(pr["Álbum"]||0);
+  const t = {merc:0, envio:0, pack:0, otros:0};
+  [["Combo","Combo"],["Kit","Kit"],["Álbum","Álbum"]].forEach(([k]) => { const c = D[k]; if (c) for (const x in t) t[x] += q[k]*c[x]; });
+  const comTot = entra*medio.pct, comSin = comTot/IVA, ivaCom = comTot - comSin;
+  const iibb = entra*Math.max(0, +$("#simIIBB").value || 0)/100;
+  const fijos = totFijos();
+  const sale = t.merc + t.envio + t.pack + t.otros + comTot + iibb + fijos, queda = entra - sale;
+  const pc = n => entra ? (n/entra*100).toLocaleString("es-AR",{maximumFractionDigits:1}) + "%" : "";
+  const filas = [
+    ["merc","Mercadería", t.merc, "lo que cuesta traer cada producto (lote)"],
+    ["envio","Envíos al cliente", t.envio, `${ventas} envíos`],
+    ["pack","Packaging", t.pack, ""],
+    ["otros","Otros costos por venta", t.otros, ""],
+    ["com","Comisión de " + (medio.medio || "cobro"), comSin, medio.pct ? `${pctTxt(medio.pct/IVA)} sin IVA` : "sin comisión"],
+    ["iva","IVA de la comisión", ivaCom, ""],
+    ["iibb","Ingresos brutos", iibb, ""],
+    ["fijos","Costos fijos del mes", fijos, "dominio, plan, monotributo y los demás activos"]
+  ].filter(f => f[2] > 0.5);
+  // stock del lote en uso
+  const L = loteActivo() && calcLote(loteActivo()), av = [];
+  if (L && L.kits && q.Combo + q.Kit > L.kits) av.push(`El lote alcanza para ${L.kits} kits y acá venden ${q.Combo + q.Kit}.`);
+  if (L && L.nus && q.Combo + q["Álbum"] > L.nus) av.push(`El lote trae ${L.nus} Nuestrarios y acá venden ${q.Combo + q["Álbum"]}.`);
+  box.innerHTML = `
+    <div class="sim-top">
+      <div><div class="k">Entra</div><div class="v">${pesos(entra)}</div><div class="d">${ventas} ${ventas === 1 ? "venta" : "ventas"}</div></div>
+      <div><div class="k">Se va</div><div class="v">${pesos(sale)}</div><div class="d">${pc(sale)} de lo que entra</div></div>
+      <div><div class="k">Queda</div><div class="v ${queda >= 0 ? "ok" : "mal"}">${pesos(queda)}</div><div class="d">${pc(queda)} de lo que entra · ${pesos(queda/2)} cada uno</div></div>
+    </div>
+    <div class="sim-bar" aria-hidden="true">${filas.map(f => `<i style="flex:${f[2]};background:${SIM_COL[f[0]]}" title="${f[1]}"></i>`).join("")}${queda > 0 ? `<i style="flex:${queda};background:${SIM_COL.queda}" title="Queda"></i>` : ""}</div>
+    <table class="sim-t"><tbody>
+      ${filas.map(f => `<tr><td><span class="dot" style="background:${SIM_COL[f[0]]}"></span>${f[1]}${f[3] ? `<small>${esc(f[3])}</small>` : ""}</td><td class="n">− ${pesos(f[2])}</td><td class="p">${pc(f[2])}</td></tr>`).join("")}
+      <tr class="fin"><td><span class="dot" style="background:${SIM_COL.queda}"></span>Queda</td><td class="n">${pesos(queda)}</td><td class="p">${pc(queda)}</td></tr>
+    </tbody></table>
+    ${av.length ? `<div class="sim-av">${av.join(" ")}</div>` : ""}`;
 }
 
 /* ---------- cuentas: caja fuerte ----------
@@ -2516,6 +2607,14 @@ function prCalc(){
   ].map(([k,v,d]) => `<p><span class="k">${k}</span><span class="v">${v}</span><small>${d}</small></p>`).join("");
   // detalle por medio de pago
   pintarLoteRes({K: C.Kit || {total:0, otros:0}, pr, medio, red});
+  {
+    const D = {}, cards = {}; $$(".cprod").forEach(c => cards[c.dataset.nom] = c);
+    if (cards.Kit) D.Kit = desglose(cards.Kit, LC?.kit);
+    if (cards["Álbum"]) D["Álbum"] = desglose(cards["Álbum"], LC?.nu);
+    if (D.Kit && D["Álbum"]){ const ex = [...$$(".ccombo [data-extra] tr")].reduce((a,tr) => a + leerFila(tr).monto, 0);
+      D.Combo = {merc: D.Kit.merc + D["Álbum"].merc, envio: Math.max(D.Kit.envio, D["Álbum"].envio), pack: Math.max(D.Kit.pack, D["Álbum"].pack), otros: D.Kit.otros + D["Álbum"].otros + ex}; }
+    SIMD = {pr, D, com}; pintarSim();
+  }
   $("#prMed").innerHTML = `<thead><tr><th>Si pagan con</th><th>Kit</th><th>Nuestrario</th><th>Combo</th></tr></thead><tbody>` + com.map(c => `<tr><td>${esc(c.medio)} <small class="fe">${pctTxt(c.pct)}</small></td>${["Kit","Álbum","Combo"].map(k => { const P = pr[k], cos = C[k]?.total; if (!P || !cos) return "<td>—</td>"; const q = P*(1-c.pct) - cos; return `<td class="${q < 0 ? "neg" : q/P >= m - .0005 ? "okk" : ""}">${pesos(q)} <small class="fe">${pctTxt(q/P)}</small></td>`; }).join("")}</tr>`).join("") + "</tbody>";
 }
 $("#prDolarHoy").onclick = async () => {
