@@ -1084,7 +1084,7 @@ document.querySelectorAll('[data-q]').forEach(box=>{
 
 /* ---------- carrito y pago ---------- */
 const PROD={kit:{nombre:'Kit de scrapbooking',foto:'f/troqueladora.webp'},album:{nombre:'Nuestrario Vol. 1',foto:'f/album.webp'}};
-const KEY='nuestrario-carrito';
+const TITULO=document.title;const KEY='nuestrario-carrito';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const state=Object.assign({items:{},datos:{}},load());
 if(state.q){state.items.kit=(state.items.kit||0)+state.q;delete state.q}
@@ -1353,7 +1353,7 @@ function ruta(suave){
   etiquetaCombo(null);
   let t=null;try{t=h.length>1?document.querySelector(h):null}catch(e){}
   if(!(B.dataset.v==='prod'&&t&&!t.closest(SOLO_INICIO)))B.dataset.v='home';
-  document.title='Nuestrario';
+  document.title=TITULO;
   if(t&&t.id!=='tienda')requestAnimationFrame(()=>t.scrollIntoView({behavior:suave&&!calm?'smooth':'auto'}));else if(t)scrollTo({top:0,behavior:'instant'});
   window.__fbar&&window.__fbar();
 }
