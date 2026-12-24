@@ -46,6 +46,7 @@ const COMP="%s";const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).st
  if(b&&b.op==="aprobado"){const pd=E.pedidos[b.id];if(pd&&E.publico)for(const k of ["kit","album"])if(E.publico[k]!=null)E.publico[k]=Math.max(0,E.publico[k]-(pd.items[k]||0));if(pd)pd.avisadoAprobado=new Date().toISOString();return new Response(JSON.stringify({ok:true,mail:true}),{headers:{"Content-Type":"application/json"}})}
  if(b&&b.op==="pedirOtro"){const pd=E.pedidos[b.id];if(pd){pd.estado="otro";pd.pedidoOtro=new Date().toISOString()}return new Response(JSON.stringify({ok:true,mail:true}),{headers:{"Content-Type":"application/json"}})}
  if(b&&b.op==="responder"){const c=E.consultas[b.id];if(c)c.respuestas=[...(c.respuestas||[]),{texto:b.texto,fecha:new Date().toISOString()}];return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json"}})}
+ if(b&&b.op==="push")return new Response(JSON.stringify(b.accion==="clave"?{clave:"BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U",listo:true,lista:[{id:"a1",nombre:"iPhone",tipos:{compra:true,consulta:true,opinion:false},alta:"2026-12-24"}],pendientes:3}:{ok:true,enviados:1,lista:[]}),{headers:{"Content-Type":"application/json"}});
  if(b&&b.op==="ajustes")Object.assign(E.cfg,b.data);
  if(b&&b.op==="publicar")E.publico={...b.web,umbral:b.umbral,fecha:new Date().toISOString()};
  return new Response(JSON.stringify(est()),{headers:{"Content-Type":"application/json"}})};}
@@ -53,6 +54,6 @@ const COMP="%s";const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).st
 meta='\n<meta name="claude:search" content="Vista previa del panel privado de una marca de kits de estampas. La pantalla de inicio es un fondo sereno de estudio con una esfera de partículas en bandas que se llena de luz cálida a medida que se acerca la meta de compras del mes. Debajo hay un menú para ventas, gastos, inventario y precios, con datos de ejemplo.">'
 i=s.index('</title>')+len('</title>')
 s=s[:i]+meta+mock+s[i:]
-s=s.replace('<div class="toast" id="toast" role="status"></div>','<div class="toast" id="toast" role="status"></div>\n<p style="position:fixed;left:12px;bottom:8px;z-index:9;margin:0;font:11px \'Courier Prime\',monospace;opacity:.5;pointer-events:none">Vista previa · datos de ejemplo</p>',1)
+s=s.replace('<div class="toast" id="toast" role="status"></div>','<div class="toast" id="toast" role="status"></div>\n<style>@media(max-width:760px){.vp-mark{bottom:calc(84px + env(safe-area-inset-bottom))!important}}</style><p class="vp-mark" style="position:fixed;left:12px;bottom:8px;z-index:9;margin:0;font:11px \'Courier Prime\',monospace;opacity:.5;pointer-events:none">Vista previa · datos de ejemplo</p>',1)
 open(os.path.join(OUT,'index.html'),'w').write(s)
 print("ok", len(s))

@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 // Panel privado de Nuestrario: números, costos fijos y stock.
 // Los datos se guardan en Netlify Blobs (store "panel"), dentro del mismo sitio.
 // Variable de entorno necesaria en Netlify (secreta):
@@ -8,6 +9,7 @@ import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido, linkComprobante } from "../lib/opinion.mjs";
 import { mailDespacho, mailPedido, mailOtroComprobante, mailRespuesta } from "../lib/mail.mjs";
 import { bajarPublico } from "../lib/pedidos.mjs";
+import { avisar, claves, pendientes } from "../lib/push.mjs";
 
 const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes"];
 // Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
@@ -193,6 +195,25 @@ export default async (req) => {
       m[id] = { ...c, respuestas: [...(c.respuestas || []), { texto, fecha: new Date().toISOString() }].slice(-20) };
       await s.setJSON("consultas", m);
       return json({ ok: true });
+    } else if (b.op === "push") {
+      // notificaciones del celu: clave pública, alta, baja, qué avisos quiere y prueba
+      const subs = (await leer(s, "push")) || {};
+      const idDe = (ep) => crypto.createHash("sha256").update(String(ep || "")).digest("base64url").slice(0, 16);
+      const lista = () => Object.entries(subs).map(([id, x]) => ({ id, nombre: x.nombre, tipos: x.tipos, alta: x.alta }));
+      if (b.accion === "clave") return json({ clave: (await claves(s)).pub, listo: true, lista: lista(), pendientes: await pendientes(s) });
+      if (b.accion === "alta") {
+        const sub = b.sub || {}, ep = String(sub.endpoint || "");
+        if (!/^https:\/\//.test(ep) || ep.length > 800 || !sub.keys?.p256dh || !sub.keys?.auth) return json({ error: "datos" }, 400);
+        const id = idDe(ep);
+        subs[id] = { sub: { endpoint: ep, keys: { p256dh: String(sub.keys.p256dh).slice(0, 200), auth: String(sub.keys.auth).slice(0, 60) } },
+          nombre: String(b.nombre || "Celu").slice(0, 40), tipos: { compra: true, consulta: true, opinion: true, ...(subs[id]?.tipos || {}) }, alta: subs[id]?.alta || new Date().toISOString() };
+        await s.setJSON("push", subs);
+        return json({ ok: true, id, lista: lista() });
+      }
+      if (b.accion === "baja") { delete subs[String(b.id || "")]; if (b.endpoint) delete subs[idDe(b.endpoint)]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
+      if (b.accion === "tipos") { const x = subs[String(b.id || "")]; if (!x) return json({ error: "datos" }, 400); for (const k of ["compra", "consulta", "opinion"]) if (typeof b.tipos?.[k] === "boolean") x.tipos[k] = b.tipos[k]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
+      if (b.accion === "prueba") return json({ enviados: await avisar(s, { tipo: "", titulo: "¡Listo!", cuerpo: "Así te van a llegar los avisos de Nuestrario.", url: "/panel/#hoy" }) });
+      return json({ error: "datos" }, 400);
     } else if (b.op === "linkOpinion") {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
       if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);

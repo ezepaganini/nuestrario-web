@@ -8,6 +8,7 @@ import { getStore } from "@netlify/blobs";
 import { mailPedido, emailOk, pesos } from "../lib/mail.mjs";
 import { armarPedido, limpiarId } from "../lib/pedidos.mjs";
 import { firmaComprobanteOk } from "../lib/opinion.mjs";
+import { avisar } from "../lib/push.mjs";
 
 const MAX = 4 * 1024 * 1024;   // 4 MB ya decodificado (la página achica las fotos antes de mandarlas)
 const TIPOS = { "image/jpeg": [0xff, 0xd8], "image/png": [0x89, 0x50], "image/webp": [0x52, 0x49], "application/pdf": [0x25, 0x50] };
@@ -56,6 +57,7 @@ export default async (req) => {
     await comps.set(id, buf, { metadata: { tipo: b.archivo.tipo } });
     m[id] = { ...p, estado: "revisar", comprobante: { tipo: b.archivo.tipo, subido: new Date().toISOString(), veces: (+p.comprobante?.veces || 1) + 1 }, creado: new Date().toISOString() };
     await panel.setJSON("pedidos", m);
+    try { await avisar(panel, { tipo: "compra", titulo: "Comprobante nuevo para revisar", cuerpo: `${p.nombre || id} volvió a subir el comprobante · ${pesos(p.total)}`, url: "/panel/#ventas" }); } catch (e) { console.error(e); }
     return Response.json({ ok: true });
   }
 
@@ -79,6 +81,7 @@ export default async (req) => {
 
   try { await mailPedido({ ...d, pedido: id, kit: ped.items.kit, album: ped.items.album, metodo: "transf" }, { estado: "revision" }); }
   catch (e) { console.error("mail revisión", e); }
+  try { await avisar(panel, { tipo: "compra", titulo: "Comprobante para revisar", cuerpo: `${ped.nombre || id} · ${pesos(ped.total)} · ${[ped.items.kit && "Kit", ped.items.album && "Nuestrario"].filter(Boolean).join(" + ")}`, url: "/panel/#ventas" }); } catch (e) { console.error(e); }
   return Response.json({ ok: true, total: ped.total });
 };
 

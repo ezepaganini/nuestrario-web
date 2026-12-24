@@ -7,6 +7,7 @@
 import { getStore } from "@netlify/blobs";
 import { firmaOk, idPedido, productosDe } from "../lib/opinion.mjs";
 import { esc, emailOk } from "../lib/mail.mjs";
+import { avisar as avisarPush } from "../lib/push.mjs";
 
 const json = (d, status = 200, cache = "no-store") => Response.json(d, { status, headers: { "Cache-Control": cache } });
 const store = () => getStore({ name: "panel", consistency: "strong" });
@@ -77,6 +78,7 @@ export default async (req) => {
   if (m[id]) return json({ error: "ya" }, 409);
   m[id] = o;
   await s.setJSON("opiniones", m);
+  try { await avisarPush(s, { tipo: "opinion", titulo: `Opinión ${"★".repeat(estrellas)} de ${nombre}`, cuerpo: texto || "Sin comentario", url: "/panel/#opiniones" }); } catch (e) { console.error(e); }
   pedidos[pedido] = { ...p, opinion: id };
   await s.setJSON("pedidos", pedidos);
   await avisar(o, pedido);

@@ -10,6 +10,7 @@
 import { getStore } from "@netlify/blobs";
 import { esc, emailOk } from "../lib/mail.mjs";
 import { armarPedido, limpiarId } from "../lib/pedidos.mjs";
+import { avisar } from "../lib/push.mjs";
 
 // Guarda el pedido en el panel privado. Los de Mercado Pago quedan "sin terminar" hasta que se acredita el pago;
 // los de transferencia ya no pasan por acá: entran con su comprobante por /api/transferencia.
@@ -43,6 +44,7 @@ async function aviso(payload){
     const ids = Object.keys(m).sort((a, b) => (m[a].creado < m[b].creado ? 1 : -1));
     for (const k of ids.slice(150)) delete m[k];
     await st.setJSON("consultas", m);
+    try { await avisar(st, { tipo: "consulta", titulo: arr ? "Pedido de arrepentimiento" : `Consulta de ${t(d.nombre, 40) || email}`, cuerpo: t(arr ? d.motivo : d.mensaje, 160), url: "/panel/#consultas" }); } catch (e) { console.error(e); }
   } catch (e) { console.error("consulta al panel", e); }
   if (!key || !process.env.MAIL_FROM || !para) return new Response("mail apagado");
   const text = campos.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");

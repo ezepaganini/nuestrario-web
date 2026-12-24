@@ -8,6 +8,7 @@
 
 import { gastosDelPedido } from "../lib/costos.mjs";
 import { bajarPublico } from "../lib/pedidos.mjs";
+import { avisar } from "../lib/push.mjs";
 import { getStore } from "@netlify/blobs";
 import { mailPedido } from "../lib/mail.mjs";
 
@@ -74,6 +75,7 @@ export default async (req) => {
   pedidos[ref] = { ...p, estado: "cargado", confirmado: ahora, medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount, avisadoAprobado: ahora };
   await s.setJSON("pedidos", pedidos);
   await bajarPublico(s, p.items);   // la página baja sola con cada venta cobrada
+  try { await avisar(s, { tipo: "compra", titulo: "Compra con Mercado Pago", cuerpo: `${p.nombre || ref} · $${Math.round(p.total || 0).toLocaleString("es-AR")} · ${[p.items?.kit && "Kit", p.items?.album && "Nuestrario"].filter(Boolean).join(" + ")} · para despachar`, url: "/panel/#ventas" }); } catch (e) { console.error(e); }
 
   try { await mailPedido({ nombre: p.nombre, email: p.email, pedido: ref, kit: p.items?.kit, album: p.items?.album, metodo: "mp", entrega: p.entrega, sucursal: p.sucursal }, { pagado: true }); }
   catch (e) { console.error("mail", e); }
