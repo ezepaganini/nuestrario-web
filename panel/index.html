@@ -465,6 +465,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .aviso-banco{margin:-4px 0 4px;color:var(--miel2)}
   .ped .ent{display:inline-block;font:600 11px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(143,188,208,.14);color:var(--cel);margin-right:6px}
   .ped .ent.suc{background:rgba(242,196,110,.16);color:var(--miel2)}
+  .wachip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:99px;text-decoration:none;font:600 13px Raleway,sans-serif;color:#BFEBD3;background:rgba(47,174,110,.14);box-shadow:inset 0 0 0 1px rgba(47,174,110,.35)}
+  .wachip:hover{background:rgba(47,174,110,.24)}
+  .wachip svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
   .ped .otro{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .ped .otro select{flex:1 1 220px}
   .compv{border:0;padding:0;width:min(720px,calc(100% - 24px));max-height:92vh;border-radius:16px;background:#0E171C;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.7)}
@@ -2860,6 +2863,20 @@ setInterval(async () => {
 const nuevos = () => S.pedidos.filter(p => p.estado === "revisar").sort((a,b) => (a.creado||"") < (b.creado||"") ? -1 : 1);
 const esperandoOtro = () => S.pedidos.filter(p => p.estado === "otro");
 const sinTerminar = () => S.pedidos.filter(p => p.estado === "nuevo").sort((a,b) => (a.creado||"") < (b.creado||"") ? 1 : -1);
+// WhatsApp del cliente: número argentino en formato internacional (549 + área + número, sin 0 ni 15)
+function waNum(t){
+  let d = String(t || "").replace(/\D/g, ""); if (!d) return "";
+  d = d.replace(/^00/, "");
+  if (d.startsWith("54")) d = d.slice(2);
+  if (d.startsWith("9") && d.length === 11) d = d.slice(1);
+  d = d.replace(/^0/, "");
+  if (d.length === 12) for (const i of [2,3,4]) if (d.slice(i, i+2) === "15"){ d = d.slice(0,i) + d.slice(i+2); break; }
+  return d.length === 10 ? "549" + d : "";
+}
+const WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>';
+const chatBtn = (p, txt) => { const n = waNum(p.telefono); if (!n) return ""; const nom = String(p.nombre || "").trim().split(/\s+/)[0] || "cliente";
+  const msg = txt || `Hola ${nom}, te escribimos de Nuestrario por tu pedido ${p.id}.`;
+  return `<a class="wachip" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WA_SVG}Chatear con @${esc(nom)}</a>`; };
 const entregaTxt = p => p.entrega === "sucursal" ? `<span class="ent suc">Sucursal</span>` : `<span class="ent">Domicilio</span>`;
 function pintarPedidos(){
   const L = [...nuevos(), ...esperandoOtro()], ul = $("#pedLista");
@@ -2874,10 +2891,10 @@ function pintarPedidos(){
       <div class="fe">${esc(prodsDe(p))} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
       <div class="fe">${entregaTxt(p)}${esc(p.direccion || "")}${p.telefono ? " · " + esc(p.telefono) : ""}${p.email ? " · " + esc(p.email) : ""}</div>
       ${otro ? `<div class="fe" style="color:var(--miel2)">Le pediste otro comprobante el ${esc(cuando(p.pedidoOtro || p.creado))}. Cuando lo suba, vuelve acá.</div>
-        <div class="acc"><button type="button" class="mini" data-ver>Ver el anterior</button><button type="button" class="mini" data-no>Descartar</button></div>`
+        <div class="acc"><button type="button" class="mini" data-ver>Ver el anterior</button><button type="button" class="mini" data-no>Descartar</button>${chatBtn(p)}</div>`
       : `<div class="acc"><button type="button" class="vol" data-ver>Ver comprobante${+p.comprobante?.veces > 1 ? ` (${p.comprobante.veces}º)` : ""}</button>
         <select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
-        <button type="button" class="btn" data-ok>Aprobar</button><button type="button" class="mini" data-otro>Pedir otro</button><button type="button" class="mini" data-no>Descartar</button></div>
+        <button type="button" class="btn" data-ok>Aprobar</button><button type="button" class="mini" data-otro>Pedir otro</button><button type="button" class="mini" data-no>Descartar</button>${chatBtn(p)}</div>
         <div class="otro" hidden><select class="in" aria-label="Por qué"><option>No se ve bien el comprobante.</option><option>El monto no coincide con el total del pedido.</option><option>Todavía no vemos la transferencia en la cuenta.</option><option value="">Sin explicación</option></select><button type="button" class="btn" data-otrook>Mandarle el mail</button><button type="button" class="mini" data-otrox>Cancelar</button></div>`}
     </li>`; }).join("");
   ul.querySelectorAll(".ped").forEach(li => {
@@ -2902,7 +2919,7 @@ function pintarPedidos(){
   st.hidden = !T.length; set("#sinTermN", T.length ? `· ${T.length}` : "");
   $("#sinTermLista").innerHTML = T.map(p => `<li class="ped" data-id="${esc(p.id)}"><div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
     <div class="fe">${esc(prodsDe(p))} · ${p.metodo === "transf" ? "transferencia sin comprobante" : "Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")}${p.email ? " · " + esc(p.email) : ""}</div>
-    <div class="acc"><button type="button" class="mini" data-no>Descartar</button></div></li>`).join("");
+    <div class="acc"><button type="button" class="mini" data-no>Descartar</button>${chatBtn(p, `Hola ${String(p.nombre||"").split(/\s+/)[0]}, te escribimos de Nuestrario: vimos que empezaste una compra y no se completó el pago. ¿Te ayudamos?`)}</div></li>`).join("");
   $("#sinTermLista").querySelectorAll(".ped").forEach(li => { const p = S.pedidos.find(x => x.id === li.dataset.id), no = li.querySelector("[data-no]");
     no.onclick = () => { no.textContent = "¿Seguro? Tocá de nuevo"; no.onclick = () => { const {id, ...resto} = p; guardar("pedidos", {...resto, estado:"descartado"}, id).then(r => r && toast("Descartada")); }; }; });
 }
@@ -2967,7 +2984,7 @@ function pintarDespacho(){
     return `<li class="ped desp" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="fe">${esc(prods)} · cobrado ${dias ? `hace ${dias} ${dias === 1 ? "día" : "días"}` : "hoy"}</span></div>
       <div class="dir">${entregaTxt(p)}${esc(p.direccion || "Sin dirección")}<small>${[p.telefono, p.email].filter(Boolean).map(esc).join(" · ")}${p.notas ? " · " + esc(p.notas) : ""}</small></div>
-      <div class="acc"><button type="button" class="mini" data-cop>Copiar datos</button><input class="in" data-seg maxlength="40" placeholder="Número de seguimiento" autocomplete="off">
+      <div class="acc">${chatBtn(p)}<button type="button" class="mini" data-cop>Copiar datos</button><input class="in" data-seg maxlength="40" placeholder="Número de seguimiento" autocomplete="off">
         <label><input type="checkbox" data-av ${p.email ? "checked" : "disabled"}>Avisarle por mail</label><button type="button" class="btn" data-ok>Despachado</button></div>
     </li>`; }).join("");
   ul.querySelectorAll(".desp").forEach(li => {
