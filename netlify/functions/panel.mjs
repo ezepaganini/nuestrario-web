@@ -6,7 +6,7 @@
 
 import { getStore } from "@netlify/blobs";
 import { linkOpinion, idPedido, linkComprobante } from "../lib/opinion.mjs";
-import { mailDespacho, mailPedido, mailOtroComprobante } from "../lib/mail.mjs";
+import { mailDespacho, mailPedido, mailOtroComprobante, mailRespuesta } from "../lib/mail.mjs";
 import { bajarPublico } from "../lib/pedidos.mjs";
 
 const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes"];
@@ -182,6 +182,17 @@ export default async (req) => {
       let mail = false;
       if (p.email) { try { mail = (await mailOtroComprobante({ nombre: p.nombre, email: p.email, pedido: id, link: await linkComprobante(id), motivo: b.motivo })).ok; } catch (e) { console.error("mail otro", e); } }
       return json({ ok: true, mail });
+    } else if (b.op === "responder") {
+      // respuesta a una consulta escrita en el panel: sale por mail y queda guardada en la consulta
+      const id = String(b.id || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 30), m = (await leer(s, "consultas")) || {}, c = m[id];
+      const texto = String(b.texto || "").trim().slice(0, 4000);
+      if (!c || !c.email || !texto) return json({ error: "datos" }, 400);
+      let r = { ok: false };
+      try { r = await mailRespuesta({ nombre: c.nombre, email: c.email, texto, original: c.texto, arrepentimiento: c.tipo === "arrepentimiento" }); } catch (e) { console.error("respuesta", e); }
+      if (!r.ok) return json({ error: "mail", motivo: r.motivo || "" }, 502);
+      m[id] = { ...c, respuestas: [...(c.respuestas || []), { texto, fecha: new Date().toISOString() }].slice(-20) };
+      await s.setJSON("consultas", m);
+      return json({ ok: true });
     } else if (b.op === "linkOpinion") {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
       if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);

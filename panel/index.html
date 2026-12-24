@@ -465,6 +465,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .aviso-banco{margin:-4px 0 4px;color:var(--miel2)}
   .ped .ent{display:inline-block;font:600 11px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(143,188,208,.14);color:var(--cel);margin-right:6px}
   .ped .ent.suc{background:rgba(242,196,110,.16);color:var(--miel2)}
+  .resp{margin:4px 0 2px;padding:10px 14px;border-left:2px solid rgba(124,207,173,.5);background:rgba(124,207,173,.06);border-radius:0 10px 10px 0}
+  .resp p{margin:4px 0 0;white-space:pre-wrap;font-size:14.5px;line-height:1.5;color:#C9D4D6}
+  .rbox{display:grid;gap:10px;margin-top:4px}.rbox textarea{width:100%;resize:vertical;min-height:96px}
   .wachip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:99px;text-decoration:none;font:600 13px Raleway,sans-serif;color:#BFEBD3;background:rgba(47,174,110,.14);box-shadow:inset 0 0 0 1px rgba(47,174,110,.35)}
   .wachip:hover{background:rgba(47,174,110,.24)}
   .wachip svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -2696,9 +2699,23 @@ function pintarCons(){
   $("#coLista").innerHTML = L.length ? L.map(c => `<li><div class="l1"><b>${esc(c.nombre || c.email || "Sin nombre")}</b><span class="fe">${esc(cuando(c.creado))}</span></div>
     ${c.tipo === "arrepentimiento" ? `<span class="tag p" style="justify-self:start">Arrepentimiento ${esc(c.codigo||"")}</span>` : ""}
     <p class="tx">${esc(c.texto || "")}</p>
-    ${c.email ? `<div class="acc"><a class="vol" style="text-decoration:none" href="mailto:${esc(c.email)}?subject=${encodeURIComponent(c.tipo === "arrepentimiento" ? "Tu pedido de arrepentimiento" : "Tu consulta a Nuestrario")}">Responder por mail</a><span class="fe">${esc(c.email)}</span></div>` : ""}</li>`).join("") : '<li class="vacio">Sin consultas.</li>';
+    ${(c.respuestas || []).map(r => `<div class="resp"><span class="fe">Le respondiste el ${esc(cuando(r.fecha))}</span><p>${esc(r.texto)}</p></div>`).join("")}
+    ${c.email ? `<div class="acc"><button type="button" class="${c.respuestas?.length ? "mini" : "vol"}" data-resp="${esc(c.id)}">${c.respuestas?.length ? "Responder de nuevo" : "Responder"}</button><span class="fe">${esc(c.email)}</span></div>
+    <form class="rbox" data-rbox="${esc(c.id)}" hidden><textarea class="in" rows="4" maxlength="4000" placeholder="Escribí tu respuesta. Le llega por mail desde hola@nuestrario.com.ar" aria-label="Tu respuesta"></textarea>
+      <div class="acc"><button type="submit" class="btn">Enviar respuesta</button><button type="button" class="mini" data-rx>Cancelar</button><a class="mini" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent(c.tipo === "arrepentimiento" ? "Re: tu pedido de arrepentimiento" : "Re: tu consulta a Nuestrario")}">o abrirlo en Gmail</a></div></form>` : ""}</li>`).join("") : '<li class="vacio">Sin consultas.</li>';
 }
 
+$("#coLista").addEventListener("click", e => {
+  const b = e.target.closest("[data-resp]"); if (b){ const f = $(`[data-rbox="${CSS.escape(b.dataset.resp)}"]`); f.hidden = false; b.hidden = true; f.querySelector("textarea").focus(); return; }
+  const x = e.target.closest("[data-rx]"); if (x){ const f = x.closest(".rbox"); f.hidden = true; const bb = $(`[data-resp="${CSS.escape(f.dataset.rbox)}"]`); if (bb) bb.hidden = false; }
+});
+$("#coLista").addEventListener("submit", async e => {
+  const f = e.target.closest(".rbox"); if (!f) return; e.preventDefault();
+  const t = f.querySelector("textarea").value.trim(); if (!t){ f.querySelector("textarea").focus(); return; }
+  const btn = f.querySelector("[type=submit]"); btn.disabled = true; btn.textContent = "Enviando…";
+  try{ await api({op:"responder", id:f.dataset.rbox, texto:t}); toast("Respuesta enviada por mail"); cargar(await api()); }
+  catch(x){ btn.disabled = false; btn.textContent = "Enviar respuesta"; toast(x.code === "mail" ? "El mail no salió. Probá de nuevo o abrilo en Gmail." : "No se pudo enviar."); }
+});
 /* ---------- campanita: compras, opiniones y consultas nuevas ---------- */
 const VK = "nuestrario-visto";
 let visto = ""; try{ visto = localStorage.getItem(VK) || ""; }catch(e){}

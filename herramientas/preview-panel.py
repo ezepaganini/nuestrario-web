@@ -45,6 +45,7 @@ const COMP="%s";const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).st
  if(b&&b.op==="comprobante")return new Response(JSON.stringify({tipo:"image/jpeg",data:COMP}),{headers:{"Content-Type":"application/json"}});
  if(b&&b.op==="aprobado"){const pd=E.pedidos[b.id];if(pd&&E.publico)for(const k of ["kit","album"])if(E.publico[k]!=null)E.publico[k]=Math.max(0,E.publico[k]-(pd.items[k]||0));if(pd)pd.avisadoAprobado=new Date().toISOString();return new Response(JSON.stringify({ok:true,mail:true}),{headers:{"Content-Type":"application/json"}})}
  if(b&&b.op==="pedirOtro"){const pd=E.pedidos[b.id];if(pd){pd.estado="otro";pd.pedidoOtro=new Date().toISOString()}return new Response(JSON.stringify({ok:true,mail:true}),{headers:{"Content-Type":"application/json"}})}
+ if(b&&b.op==="responder"){const c=E.consultas[b.id];if(c)c.respuestas=[...(c.respuestas||[]),{texto:b.texto,fecha:new Date().toISOString()}];return new Response(JSON.stringify({ok:true}),{headers:{"Content-Type":"application/json"}})}
  if(b&&b.op==="ajustes")Object.assign(E.cfg,b.data);
  if(b&&b.op==="publicar")E.publico={...b.web,umbral:b.umbral,fecha:new Date().toISOString()};
  return new Response(JSON.stringify(est()),{headers:{"Content-Type":"application/json"}})};}

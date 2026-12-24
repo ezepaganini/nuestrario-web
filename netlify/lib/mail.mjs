@@ -220,3 +220,33 @@ export async function mailOtroComprobante({ nombre, email, pedido, link, motivo 
   if (!r.ok) console.error("Resend otro comprobante", r.status, (await r.text()).slice(0, 300));
   return { ok: r.ok };
 }
+
+// Respuesta a una consulta, escrita desde el panel. Sale de hola@ y si la persona contesta, llega a Gmail como siempre.
+export async function mailRespuesta({ nombre, email, texto, original, arrepentimiento }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !process.env.MAIL_FROM) return { ok: false, motivo: "mail apagado" };
+  if (!emailOk(String(email || ""))) return { ok: false, motivo: "mail inválido" };
+  const n = String(nombre || "").replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/)[0]?.slice(0, 30) || "";
+  const t = String(texto || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 4000);
+  const o = String(original || "").replace(/[\u0000-\u0008\u000b-\u001f]/g, " ").trim().slice(0, 1500);
+  if (!t) return { ok: false, motivo: "vacío" };
+  const F = "font-family:Raleway,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#E9EFEE">
+<table role="presentation" width="100%" style="background:#E9EFEE"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" style="max-width:540px;border-radius:18px;overflow:hidden;background:#FFFFFF">
+<tr><td align="center" style="background:#172826;padding:26px 24px"><div style="${F};font-weight:300;font-size:24px;letter-spacing:9px;color:#FFFFFF;padding-left:9px">nuestrario</div></td></tr>
+<tr><td style="padding:30px 32px 26px">
+<p style="margin:0 0 16px;${F};font-size:16px;line-height:1.7;color:#24403D">${esc(t).replace(/\n/g, "<br>")}</p>
+${o ? `<div style="margin:22px 0 0;padding:12px 16px;border-left:3px solid #C9D6D3;${F};font-size:14px;line-height:1.6;color:#7C8F8C">${n ? esc(n) + " escribió:" : "Tu mensaje:"}<br>${esc(o).replace(/\n/g, "<br>")}</div>` : ""}
+<p style="margin:24px 0 0;${F};font-size:13px;color:#7C8F8C">Nuestrario · <a href="https://nuestrario.com.ar" style="color:#172826;text-decoration:none">nuestrario.com.ar</a><br>Podés responder este mail directamente.</p>
+</td></tr></table></td></tr></table></body></html>`;
+  const text = `${t}\n\n${o ? (n ? n + " escribió:" : "Tu mensaje:") + "\n> " + o.replace(/\n/g, "\n> ") + "\n\n" : ""}Nuestrario · nuestrario.com.ar\nPodés responder este mail directamente.`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: process.env.MAIL_FROM, to: [email], ...(process.env.MAIL_REPLY_TO ? { reply_to: process.env.MAIL_REPLY_TO } : {}),
+      subject: arrepentimiento ? "Re: tu pedido de arrepentimiento" : "Re: tu consulta a Nuestrario", html, text }),
+  });
+  if (!r.ok) console.error("Resend respuesta", r.status, (await r.text()).slice(0, 300));
+  return { ok: r.ok };
+}
