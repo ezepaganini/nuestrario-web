@@ -820,6 +820,8 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .push .tps{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:6px}
   .push .tps label{display:flex;align-items:center;gap:7px;font-size:14px;color:#C9D4D6;min-height:36px}
   .push .tps input{width:20px;height:20px;accent-color:#7CCFAD}
+  .probar{border-top:1px solid var(--line);margin-top:16px}
+  .probar .acc{justify-content:flex-start}
   .pasos-ios{margin:0;padding-left:20px;display:grid;gap:6px;color:#C9D4D6;font-size:14.5px}
   </style>
   <div class="vh"><h1>Ajustes</h1></div>
@@ -828,6 +830,14 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <p class="fe" id="pushTxt" style="margin:0 0 12px"></p>
     <div class="acc" id="pushAcc"></div>
     <ul class="peds" id="pushLista" style="margin-top:8px"></ul>
+    <div class="probar">
+      <p class="hoy-k" style="margin:18px 0 8px">Probar</p>
+      <p class="fe" style="margin:0 0 10px">Sonidos de la app abierta (subí el volumen y sacá el silencio):</p>
+      <div class="acc"><button type="button" class="vol" data-son="compra">💰 Compra</button><button type="button" class="vol" data-son="opinion">⭐ Opinión</button><button type="button" class="vol" data-son="consulta">💬 Consulta</button></div>
+      <p class="fe" style="margin:14px 0 10px">Avisos al celu (bloqueá la pantalla después de tocar). El sonido del aviso es el del iPhone:</p>
+      <div class="acc"><button type="button" class="vol" data-av="compra">Comprobante</button><button type="button" class="vol" data-av="mp">Pago Mercado Pago</button><button type="button" class="vol" data-av="consulta">Consulta</button><button type="button" class="vol" data-av="opinion">Opinión</button></div>
+      <p class="fe" id="probMsg" style="margin:10px 0 0"></p>
+    </div>
   </div>
   <form id="fAj" autocomplete="off">
   <div class="grid">
@@ -855,6 +865,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="vh"><h1>Consultas</h1><span class="fe" id="coRes"></span></div>
   <div class="card">
     <ul class="opl" id="coLista"></ul></div>
+  <details class="card manual" id="coDesc" hidden style="margin-top:16px"><summary>Descartadas <span class="fe" id="coDescN"></span></summary>
+    <p class="fe" style="margin:10px 0 0">Consultas que no hacía falta responder (repetidas, spam). No cuentan como pendientes.</p>
+    <ul class="opl" id="coDescLista"></ul></details>
 </section>
 <section class="view" id="v-cuentas" hidden>
   <style>
@@ -1402,7 +1415,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 // lo que hay para hacer: comprobantes, despachos, consultas sin responder, opiniones nuevas
 function pendientesLocal(){
   const rev = S.pedidos.filter(p => p.estado === "revisar"), des = S.pedidos.filter(p => p.estado === "cargado" && !p.despachado);
-  const con = S.consultas.filter(c => !(c.respuestas||[]).length && Date.now() - new Date(c.creado) < 14*864e5), op = S.opiniones.filter(o => o.estado === "nueva");
+  const con = S.consultas.filter(c => !c.descartada && !(c.respuestas||[]).length && Date.now() - new Date(c.creado) < 14*864e5), op = S.opiniones.filter(o => o.estado === "nueva");
   return {rev, des, con, op, total: rev.length + des.length + con.length + op.length};
 }
 function pintarBadges(){
@@ -1448,6 +1461,16 @@ function pintarHoy(){
     el.style.opacity = 0; el.style.transform = "translateY(-50px)";
   });
 })();
+
+/* ---------- probar sonidos y avisos (para escucharlos; después se saca) ---------- */
+document.addEventListener("click", async e => {
+  const s1 = e.target.closest("[data-son]"); if (s1){ sonar(s1.dataset.son, true); return; }
+  const a1 = e.target.closest("[data-av]"); if (!a1) return;
+  a1.disabled = true; set("#probMsg", "Mandando…");
+  try{ const r = await api({op:"push", accion:"prueba", tipo:a1.dataset.av}); set("#probMsg", r.enviados ? `Listo: salió a ${r.enviados} ${r.enviados === 1 ? "celu" : "celus"}. Tendría que llegar en unos segundos.` : "No salió: primero activá los avisos en este celu (arriba)."); }
+  catch(x){ set("#probMsg", "No se pudo mandar."); }
+  a1.disabled = false;
+});
 
 /* ---------- avisos push en este celu ---------- */
 const PUSH_ID = "nuestrario-push-id";
@@ -2883,18 +2906,26 @@ function pintarOp(){
 
 /* ---------- consultas ---------- */
 function pintarCons(){
-  const L = [...S.consultas].sort(porCreado);
-  set("#coRes", L.length ? `${L.length} en total` : "");
+  const todas = [...S.consultas].sort(porCreado), L = todas.filter(c => !c.descartada), D = todas.filter(c => c.descartada);
+  const sinResp = L.filter(c => !(c.respuestas||[]).length).length;
+  set("#coRes", L.length ? `${L.length} ${L.length === 1 ? "consulta" : "consultas"}${sinResp ? ` · ${sinResp} sin responder` : ""}` : "");
+  $("#coDesc").hidden = !D.length; set("#coDescN", D.length ? `· ${D.length}` : "");
+  $("#coDescLista").innerHTML = D.map(c => `<li><div class="l1"><b>${esc(c.nombre || c.email || "Sin nombre")}</b><span class="fe">${esc(cuando(c.creado))}</span></div><p class="tx">${esc(c.texto || "")}</p>
+    <div class="acc"><button type="button" class="mini" data-recup="${esc(c.id)}">Recuperar</button></div></li>`).join("");
   $("#coLista").innerHTML = L.length ? L.map(c => `<li><div class="l1"><b>${esc(c.nombre || c.email || "Sin nombre")}</b><span class="fe">${esc(cuando(c.creado))}</span></div>
     ${c.tipo === "arrepentimiento" ? `<span class="tag p" style="justify-self:start">Arrepentimiento ${esc(c.codigo||"")}</span>` : ""}
     <p class="tx">${esc(c.texto || "")}</p>
     ${(c.respuestas || []).map(r => `<div class="resp"><span class="fe">Le respondiste el ${esc(cuando(r.fecha))}</span><p>${esc(r.texto)}</p></div>`).join("")}
-    ${c.email ? `<div class="acc"><button type="button" class="${c.respuestas?.length ? "mini" : "vol"}" data-resp="${esc(c.id)}">${c.respuestas?.length ? "Responder de nuevo" : "Responder"}</button><span class="fe">${esc(c.email)}</span></div>
+    ${c.email ? `<div class="acc"><button type="button" class="${c.respuestas?.length ? "mini" : "vol"}" data-resp="${esc(c.id)}">${c.respuestas?.length ? "Responder de nuevo" : "Responder"}</button>${c.respuestas?.length ? "" : `<button type="button" class="mini" data-desc="${esc(c.id)}">Descartar</button>`}<span class="fe">${esc(c.email)}</span></div>
     <form class="rbox" data-rbox="${esc(c.id)}" hidden><textarea class="in" rows="4" maxlength="4000" placeholder="Escribí tu respuesta. Le llega por mail desde hola@nuestrario.com.ar" aria-label="Tu respuesta"></textarea>
       <div class="acc"><button type="submit" class="btn">Enviar respuesta</button><button type="button" class="mini" data-rx>Cancelar</button><a class="mini" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email)}&su=${encodeURIComponent(c.tipo === "arrepentimiento" ? "Re: tu pedido de arrepentimiento" : "Re: tu consulta a Nuestrario")}">o abrirlo en Gmail</a></div></form>` : ""}</li>`).join("") : '<li class="vacio">Sin consultas.</li>';
 }
 
+const marcarCons = async (id, desc) => { const c = S.consultas.find(x => x.id === id); if (!c) return; const {id: _i, ...resto} = c;
+  if (await guardar("consultas", {...resto, descartada: desc ? new Date().toISOString() : null}, id)) toast(desc ? "Consulta descartada" : "Consulta recuperada"); };
+$("#coDescLista").addEventListener("click", e => { const b = e.target.closest("[data-recup]"); if (b) marcarCons(b.dataset.recup, false); });
 $("#coLista").addEventListener("click", e => {
+  const dd = e.target.closest("[data-desc]"); if (dd){ if (dd.dataset.ok){ marcarCons(dd.dataset.desc, true); } else { dd.dataset.ok = "1"; dd.textContent = "¿Seguro? Tocá de nuevo"; } return; }
   const b = e.target.closest("[data-resp]"); if (b){ const f = $(`[data-rbox="${CSS.escape(b.dataset.resp)}"]`); f.hidden = false; b.hidden = true; f.querySelector("textarea").focus(); return; }
   const x = e.target.closest("[data-rx]"); if (x){ const f = x.closest(".rbox"); f.hidden = true; const bb = $(`[data-resp="${CSS.escape(f.dataset.rbox)}"]`); if (bb) bb.hidden = false; }
 });
@@ -2925,7 +2956,7 @@ function avisos(){
       : {t, k:"compra", tit:`Comprobante para revisar: ${p.nombre || p.id}`, sub:`${pesos(p.total)} · ${prods}`, href:"#ventas"});
   }
   for (const o of S.opiniones) if (o.creado) A.push({t:o.creado, k:"opinion", tit:`Opinión ${"★".repeat(o.estrellas)} de ${o.nombre}`, sub:o.texto || "Sin comentario", href:"#opiniones"});
-  for (const c of S.consultas) if (c.creado) A.push({t:c.creado, k:"consulta", tit:`${c.tipo === "arrepentimiento" ? "Arrepentimiento" : "Consulta"} de ${c.nombre || c.email}`, sub:c.texto || "", href:"#consultas"});
+  for (const c of S.consultas) if (c.creado && !c.descartada) A.push({t:c.creado, k:"consulta", tit:`${c.tipo === "arrepentimiento" ? "Arrepentimiento" : "Consulta"} de ${c.nombre || c.email}`, sub:c.texto || "", href:"#consultas"});
   return A.sort((a,b) => a.t < b.t ? 1 : -1).slice(0, 25);
 }
 /* sonidos de avisos: se generan acá mismo (no son audios de nadie). Compra = caja registradora, opinión = campanita suave, consulta = burbuja */
@@ -2945,8 +2976,10 @@ function ruido(c, t0, dur, vol, fc){
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = fc; f.Q.value = 1.2; g.gain.value = vol;
   s.buffer = b; s.connect(f).connect(g).connect(c.destination); s.start(t0);
 }
-function sonar(k){
-  if (!sonidoOn) return; const c = audio(); if (!c || c.state !== "running") return; const t = c.currentTime + .02;
+function sonar(k, forzar){
+  if (!sonidoOn && !forzar) return; const c = audio(); if (!c) return;
+  if (c.state !== "running"){ c.resume().then(() => c.state === "running" && sonar(k, true)).catch(() => {}); return; }
+  const t = c.currentTime + .02;
   if (k === "compra"){ // cajón que se abre + dos campanas de caja
     ruido(c, t, .09, .35, 2600); ruido(c, t + .05, .12, .2, 900);
     for (const [f, d] of [[2093, 0], [2637, .11]]){ tono(c, f, t + .1 + d, .9, .16); tono(c, f*2.76, t + .1 + d, .35, .05); tono(c, f*5.4, t + .1 + d, .15, .025); }

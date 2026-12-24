@@ -91,7 +91,7 @@ export async function pendientes(store) {
     const C = Object.values((await store.get("consultas", { type: "json" })) || {});
     const O = Object.values((await store.get("opiniones", { type: "json" })) || {});
     return P.filter((p) => p.estado === "revisar" || (p.estado === "cargado" && !p.despachado)).length
-      + C.filter((c) => !(c.respuestas || []).length && Date.now() - new Date(c.creado) < 14 * 864e5).length
+      + C.filter((c) => !c.descartada && !(c.respuestas || []).length && Date.now() - new Date(c.creado) < 14 * 864e5).length
       + O.filter((o) => o.estado === "nueva").length;
   } catch { return 0; }
 }

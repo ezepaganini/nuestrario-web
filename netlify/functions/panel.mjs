@@ -239,7 +239,15 @@ export default async (req) => {
       }
       if (b.accion === "baja") { delete subs[String(b.id || "")]; if (b.endpoint) delete subs[idDe(b.endpoint)]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
       if (b.accion === "tipos") { const x = subs[String(b.id || "")]; if (!x) return json({ error: "datos" }, 400); for (const k of ["compra", "consulta", "opinion"]) if (typeof b.tipos?.[k] === "boolean") x.tipos[k] = b.tipos[k]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
-      if (b.accion === "prueba") return json({ enviados: await avisar(s, { tipo: "", titulo: "¡Listo!", cuerpo: "Así te van a llegar los avisos de Nuestrario.", url: "/panel/#hoy" }) });
+      if (b.accion === "prueba") {
+        const EJ = {
+          compra: { titulo: "Comprobante para revisar", cuerpo: "Lucía Gómez · $ 54.810 · Kit + Nuestrario (prueba)", url: "/panel/#ventas" },
+          mp: { titulo: "Compra con Mercado Pago", cuerpo: "Carla Méndez · $ 60.900 · Kit + Nuestrario · para despachar (prueba)", url: "/panel/#ventas" },
+          consulta: { titulo: "Consulta de Mateo", cuerpo: "¿Hacen envíos a Tierra del Fuego? (prueba)", url: "/panel/#consultas" },
+          opinion: { titulo: "Opinión ★★★★★ de Ana", cuerpo: "Me encantó armarlo con mi hija. (prueba)", url: "/panel/#opiniones" },
+        }[b.tipo] || { titulo: "¡Listo!", cuerpo: "Así te van a llegar los avisos de Nuestrario.", url: "/panel/#hoy" };
+        return json({ enviados: await avisar(s, { tipo: "", ...EJ }) });
+      }
       return json({ error: "datos" }, 400);
     } else if (b.op === "linkOpinion") {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];
