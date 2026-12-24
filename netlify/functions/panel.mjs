@@ -5,8 +5,9 @@
 // La tienda solo ve lo que se publica con "Actualizar página" (clave "publico").
 
 import { getStore } from "@netlify/blobs";
-import { linkOpinion, idPedido } from "../lib/opinion.mjs";
-import { mailDespacho } from "../lib/mail.mjs";
+import { linkOpinion, idPedido, linkComprobante } from "../lib/opinion.mjs";
+import { mailDespacho, mailPedido, mailOtroComprobante } from "../lib/mail.mjs";
+import { bajarPublico } from "../lib/pedidos.mjs";
 
 const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes"];
 // Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
@@ -149,6 +150,37 @@ export default async (req) => {
       await s.setJSON("pedidos", m);
       let mail = false;
       if (b.avisar && p.email) { try { mail = await mailDespacho({ nombre: p.nombre, email: p.email, pedido: id, seguimiento: seg }); } catch (e) { console.error("mail despacho", e); } }
+      return json({ ok: true, mail });
+    } else if (b.op === "comprobante") {
+      // el comprobante de una transferencia, para verlo antes de aprobar
+      const id = idPedido(b.id);
+      const r = await getStore({ name: "comprobantes", consistency: "strong" }).getWithMetadata(id, { type: "arrayBuffer" });
+      if (!r || !r.data) return json({ error: "no-hay" }, 404);
+      return json({ tipo: r.metadata?.tipo || "image/jpeg", data: Buffer.from(r.data).toString("base64") });
+    } else if (b.op === "aprobado") {
+      // la venta ya quedó cargada desde el panel: baja el stock de la página y le avisa al cliente
+      const id = idPedido(b.id), m = (await leer(s, "pedidos")) || {}, p = m[id];
+      if (!p || p.estado !== "cargado") return json({ error: "datos" }, 400);
+      if (!p.avisadoAprobado) {
+        await bajarPublico(s, p.items);
+        let mail = false;
+        if (p.metodo === "transf" && p.email) {
+          try { mail = (await mailPedido({ nombre: p.nombre, email: p.email, pedido: id, kit: p.items?.kit, album: p.items?.album, metodo: "transf", entrega: p.entrega, sucursal: p.sucursal }, { estado: "aprobado" })).ok; }
+          catch (e) { console.error("mail aprobado", e); }
+        }
+        m[id] = { ...p, avisadoAprobado: new Date().toISOString(), mailAprobado: mail };
+        await s.setJSON("pedidos", m);
+        return json({ ok: true, mail });
+      }
+      return json({ ok: true, mail: !!p.mailAprobado });
+    } else if (b.op === "pedirOtro") {
+      // el comprobante no sirve: el pedido espera uno nuevo y al cliente le llega un link para subirlo
+      const id = idPedido(b.id), m = (await leer(s, "pedidos")) || {}, p = m[id];
+      if (!p || p.estado !== "revisar") return json({ error: "datos" }, 400);
+      m[id] = { ...p, estado: "otro", pedidoOtro: new Date().toISOString() };
+      await s.setJSON("pedidos", m);
+      let mail = false;
+      if (p.email) { try { mail = (await mailOtroComprobante({ nombre: p.nombre, email: p.email, pedido: id, link: await linkComprobante(id), motivo: b.motivo })).ok; } catch (e) { console.error("mail otro", e); } }
       return json({ ok: true, mail });
     } else if (b.op === "linkOpinion") {
       const id = idPedido(b.pedido), p = ((await leer(s, "pedidos")) || {})[id];

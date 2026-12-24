@@ -462,12 +462,29 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   .ped .l1 b{font-weight:400;font-size:18px}
   .ped .tt{font:300 20px Raleway,sans-serif}
   .ped .acc{justify-content:flex-start}
+  .aviso-banco{margin:-4px 0 4px;color:var(--miel2)}
+  .ped .ent{display:inline-block;font:600 11px "Courier Prime",monospace;letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;background:rgba(143,188,208,.14);color:var(--cel);margin-right:6px}
+  .ped .ent.suc{background:rgba(242,196,110,.16);color:var(--miel2)}
+  .ped .otro{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ped .otro select{flex:1 1 220px}
+  .compv{border:0;padding:0;width:min(720px,calc(100% - 24px));max-height:92vh;border-radius:16px;background:#0E171C;color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.7)}
+  .compv::backdrop{background:rgba(0,0,0,.6)}
+  .cv-h{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .cv-b{padding:14px;overflow:auto;max-height:calc(92vh - 60px);text-align:center}
+  .cv-b img{max-width:100%;border-radius:8px;background:#fff}
+  .cv-b iframe{width:100%;height:70vh;border:0;border-radius:8px;background:#fff}
   .ped select{width:auto;min-width:200px}
   </style>
   <div class="card" id="pedCard" hidden>
-    <div class="cab"><h2>Pedidos de la web</h2><span class="fe" id="pedN"></span></div>
+    <div class="cab"><h2>Comprobantes para revisar</h2><span class="fe" id="pedN"></span></div>
+    <p class="fe aviso-banco">Aprobá recién cuando veas la plata en la cuenta del banco: un comprobante se puede falsificar.</p>
     <ul class="peds" id="pedLista"></ul>
   </div>
+  <details class="card manual" id="sinTerm" hidden><summary>Compras que no terminaron <span class="fe" id="sinTermN"></span></summary>
+    <p class="fe" style="margin:10px 0 0">Empezaron a pagar con Mercado Pago y no terminaron. No suman ventas ni tocan el stock; si en unos días no aparece el pago, descartalas.</p>
+    <ul class="peds" id="sinTermLista"></ul>
+  </details>
+  <dialog class="compv" id="compV" aria-label="Comprobante"><div class="cv-h"><b id="compT">Comprobante</b><button type="button" class="mini" id="compX">Cerrar</button></div><div id="compB" class="cv-b"></div></dialog>
   <div class="card" id="despCard" hidden>
     <div class="cab"><h2>Para despachar</h2><span class="fe" id="despN"></span></div>
     <ul class="peds" id="despLista"></ul>
@@ -1038,18 +1055,18 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 
   <div class="tu-card paso">
     <div><span class="n">Paso 4 · Ventas</span><h3>Entra una venta</h3>
-      <ul><li><b>Mercado Pago:</b> no hacés nada. Cuando se acredita el pago, la venta se carga sola, al cliente le llega el mail y el envío y el packaging se anotan en Gastos.</li><li><b>Transferencia:</b> al cliente le llegan alias y CVU. Cuando ves la plata en la cuenta, tocá <b>“Cobrado, pasar a ventas”</b>. Ya tiene el 10% OFF descontado.</li><li><b>En mano:</b> abrí <b>“Cargar una venta a mano”</b> abajo de todo.</li></ul>
+      <ul><li><b>Mercado Pago:</b> no hacés nada. Cuando se acredita el pago, la venta se carga sola, al cliente le llega el mail y el envío y el packaging se anotan en Gastos.</li><li><b>Transferencia:</b> el cliente ve alias y CVU en la página, transfiere y adjunta el comprobante. Recién ahí te aparece en <b>“Comprobantes para revisar”</b>. Miralo, fijate que la plata esté en el banco y tocá <b>“Aprobar”</b>: al cliente le llega el mail. Si no sirve, <b>“Pedir otro”</b>.</li><li><b>En mano:</b> abrí <b>“Cargar una venta a mano”</b> abajo de todo.</li></ul>
       <a class="donde" href="#ventas">Ir a Ventas →</a></div>
     <div class="mq" data-t="Cómo entra cada venta">
       <div class="carril"><span class="q">Mercado Pago</span><div class="flujo">Paga <i>→</i> se carga sola <i>→</i> mail al cliente</div></div>
-      <div class="carril"><span class="q t">Transferencia</span><div class="flujo">Mail con alias <i>→</i> ves la plata <i>→</i> <em>tocás “Cobrado”</em></div></div>
+      <div class="carril"><span class="q t">Transferencia</span><div class="flujo">Adjunta el comprobante <i>→</i> ves la plata en el banco <i>→</i> <em>tocás “Aprobar”</em></div></div>
       <div class="carril"><span class="q">En mano</span><div class="flujo"><em>“Cargar una venta a mano”</em></div></div>
     </div>
   </div>
 
   <div class="tu-card paso">
     <div><span class="n">Paso 5 · Ventas</span><h3>Despachar</h3>
-      <ol><li>En <b>Ventas → Para despachar</b> aparece todo lo cobrado que todavía no salió, con hace cuántos días se cobró.</li><li><b>“Copiar datos”</b> te copia nombre, dirección y teléfono para la etiqueta del Correo.</li><li>Pegá el número de seguimiento y tocá <b>“Despachado”</b>. Con “Avisarle por mail” marcado, al cliente le llega el número.</li></ol>
+      <ol><li>En <b>Ventas → Para despachar</b> aparece todo lo cobrado que todavía no salió, con hace cuántos días se cobró.</li><li><b>“Copiar datos”</b> te copia nombre, dirección y teléfono para la etiqueta del Correo.</li><li>Pegá el número de seguimiento y tocá <b>“Despachado”</b>. Con “Avisarle por mail” marcado, al cliente le llega el número. Ahí recién baja del stock: hasta entonces estaba reservado.</li></ol>
       <p class="tip"><b>Si el Correo cobró distinto</b> de lo que estimaste, corregí ese envío en Plata → Gastos. Números usa el monto real.</p>
       <a class="donde" href="#ventas">Ir a Ventas →</a></div>
     <div class="mq" data-t="Ventas · Para despachar">
@@ -1065,7 +1082,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
       <ol><li>12 días después del despacho, al cliente le llega solo un mail para opinar.</li><li>Cuando opina, suena la campanita y el cuadro Clientes dice <b>“para revisar”</b>.</li><li>Leé, respondé si querés y tocá <b>“Publicar”</b>. En la tienda se ven desde 3 opiniones publicadas.</li></ol>
       <a class="donde" href="#opiniones">Ir a Clientes →</a></div>
     <div class="mq" data-t="Del despacho a la opinión">
-      <div class="tl"><div>Cobrado<small>día 0</small></div><div>Despachado<small>Correo</small></div><div>Mail para opinar<small>+12 días</small></div><div>Opina<small>campanita</small></div><div>Publicás<small>en la tienda</small></div></div>
+      <div class="tl"><div>Aprobado<small>día 0</small></div><div>Despachado<small>Correo</small></div><div>Mail para opinar<small>+12 días</small></div><div>Opina<small>campanita</small></div><div>Publicás<small>en la tienda</small></div></div>
     </div>
   </div>
 
@@ -1103,7 +1120,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <h2 class="tu-h" id="tu-rutina">La rutina</h2>
   <p class="tu-sub">Con esto alcanza para que el panel siempre diga la verdad.</p>
   <div class="rut">
-    <div class="tu-card"><h3>Cada día</h3><p class="cu">5 minutos</p><ul><li>Mirá la campanita.</li><li>Transferencias: si entró la plata, “Cobrado”.</li><li>Despachá lo cobrado y cargá el seguimiento.</li></ul></div>
+    <div class="tu-card"><h3>Cada día</h3><p class="cu">5 minutos</p><ul><li>Mirá la campanita.</li><li>Comprobantes: si la plata está en el banco, “Aprobar”.</li><li>Despachá lo cobrado y cargá el seguimiento.</li></ul></div>
     <div class="tu-card"><h3>Cada semana</h3><p class="cu">15 minutos</p><ul><li>Fijate que Stock no diga “Revisar”.</li><li>Publicá las opiniones nuevas.</li><li>Respondé consultas.</li><li>Corregí envíos que salieron distinto.</li></ul></div>
     <div class="tu-card"><h3>Cada mes</h3><p class="cu">30 minutos</p><ul><li>Cargá los gastos sueltos que falten.</li><li>Pagá los costos fijos desde el panel.</li><li>Anotá lo que sacaron para ustedes.</li><li>Mirá “A dónde va cada $100”.</li></ul></div>
     <div class="tu-card"><h3>Cada lote</h3><p class="cu">Cuando compran</p><ul><li>“+ Lote” con los dólares reales.</li><li>“Lo pagamos” el día que pagan.</li><li>“Llegó” cuando está en casa.</li><li>Pasá por Precios → Simular.</li></ul></div>
@@ -1127,8 +1144,9 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
   <div class="tu-card" style="padding-top:6px;padding-bottom:6px">
     <details class="pr"><summary>El cuadro Stock dice “Revisar”</summary><p>La página está mostrando más unidades de las que hay. Entrá a Stock, tocá “Igualar” (o poné un número más bajo) y después “Actualizar página”.</p></details>
     <details class="pr"><summary>El stock real da negativo</summary><p>Se vendió antes de cargar la mercadería. Cargá el lote y tocá “Llegó: sumar al stock”, o abrí la pieza y usá “+ Llegó” o “Contar”.</p></details>
-    <details class="pr"><summary>Un pedido quedó “esperando el pago”</summary><p>Alguien empezó a pagar con Mercado Pago y no terminó. Si en unos días no aparece el pago, descartalo. No descuenta stock ni suma ventas.</p></details>
-    <details class="pr"><summary>Alguien transfirió y no aparece como venta</summary><p>Las transferencias nunca entran solas. Buscá el pedido en Ventas y tocá “Cobrado, pasar a ventas” cuando veas la plata en la cuenta.</p></details>
+    <details class="pr"><summary>¿Qué son las “Compras que no terminaron”?</summary><p>Alguien empezó a pagar con Mercado Pago y no terminó. Quedan aparte, cerradas, y no suman ventas ni tocan el stock. Si en unos días no aparece el pago, descartalas.</p></details>
+    <details class="pr"><summary>Alguien dice que transfirió y no lo veo</summary><p>Una transferencia aparece en el panel recién cuando el cliente adjunta el comprobante en la página. Si no lo adjuntó, pedile que vuelva a la página y termine la compra.</p></details>
+    <details class="pr"><summary>¿Por qué el stock no bajó al aprobar?</summary><p>Porque todavía está en casa. Al aprobar, la venta suma en Plata y la mercadería queda <b>reservada</b>: no se puede vender a otro, pero recién baja del stock cuando tocás “Despachado”.</p></details>
     <details class="pr"><summary>La ganancia del mes me parece rara</summary><p>Mirá Plata → Gastos de ese mes: puede faltar un gasto o haber uno cargado dos veces. El envío y el packaging de cada pedido se cargan solos al cobrar; no los cargues de nuevo a mano.</p></details>
     <details class="pr"><summary>Al cliente no le llegó un mail</summary><p>En Resend → Emails ves cada mail que mandó la página y si se entregó. Si rebotó, revisá que el mail del pedido esté bien escrito.</p></details>
     <details class="pr"><summary>Cambié un precio y la tienda sigue igual</summary><p>Las variables de Netlify recién se toman en la próxima publicación. Pedile a Claude que publique.</p></details>
@@ -1172,7 +1190,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
     <label class="ay-q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="ayBus" type="search" placeholder="Buscá: transferencia, stock, precio, mail…" aria-label="Buscar en la ayuda" autocomplete="off"></label>
     <div class="ay-chips" role="group" aria-label="Temas"><button type="button" data-f="todo" aria-pressed="true">Todo</button><button type="button" data-f="ventas" aria-pressed="false">Ventas y pedidos</button><button type="button" data-f="stock" aria-pressed="false">Stock</button><button type="button" data-f="plata" aria-pressed="false">Plata y precios</button><button type="button" data-f="mails" aria-pressed="false">Mails</button><button type="button" data-f="web" aria-pressed="false">La página</button><button type="button" data-f="cuentas" aria-pressed="false">Cuentas y claves</button></div>
   </div>
-  <a class="mapa-l tut-l" style="margin:0 0 12px" href="#tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg><span><b>Tutorial</b><small>Cómo usar el panel, paso a paso</small></span><i>→</i></a><a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Tienda · panel · mails · página · redes</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de despachado el pedido, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Clientes → Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Clientes <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>Al cliente le llegan el alias y el CVU por mail.</li><li>Cuando te manda el comprobante (llega a nuestrario@gmail.com) y ves la plata en la cuenta, tocá “Cobrado, pasar a ventas”.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Abrí “Cargar una venta a mano” y elegí el medio de pago: calcula la comisión y descuenta el stock.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Despachar un pedido</h3></div><ol><li>En Ventas → “Para despachar” están los pedidos cobrados que todavía no salieron. “Copiar datos” te da nombre, dirección y teléfono para la etiqueta.</li><li>Pegá el número de seguimiento del Correo y tocá “Despachado”. Si dejás marcado “Avisarle por mail”, al cliente le llega el número.</li><li>El envío y el packaging ya quedaron anotados en Gastos cuando se cobró. Si el Correo cobró otra cosa, corregilo ahí.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Compramos un lote nuevo</h3></div><ol><li>En Plata → Lotes: “+ Lote”, cargá cuánto pagaste cada cosa en dólares, el dólar y el flete.</li><li>Cuando lo pagan: “Lo pagamos: pasar a Gastos”, ahí mismo. Cuando llega: en Stock, “Llegó: sumar al stock”.</li><li>Las ventas se descuentan del lote más viejo primero, así cada venta lleva su costo real.</li></ol><a class="ay-go" href="#lotes">Ir a Lotes <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería suelta o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Stock <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Stock <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Plata → Gastos. El envío y el packaging de cada pedido se cargan solos; lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Plata <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Plata → Números: cuánto vamos a favor, cuánto dejaron las ventas del mes, a dónde va cada $100 y cuánto se recuperó de cada lote.</li></ol><a class="ay-go" href="#numeros">Ir a Plata <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del Nuestrario o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
+  <a class="mapa-l tut-l" style="margin:0 0 12px" href="#tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4 9.5 4 12 5.5v14C9.5 18 6.5 18 4 19.5z"/><path d="M20 5.5C17.5 4 14.5 4 12 5.5v14c2.5-1.5 5.5-1.5 8 0z"/></svg><span><b>Tutorial</b><small>Cómo usar el panel, paso a paso</small></span><i>→</i></a><a class="mapa-l" href="#mapa" style="margin:0 0 18px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.3 8.2l4.4 7.6M17.7 8.2l-4.4 7.6"/></svg><span><b>Árbol de Nuestrario</b><small>Tienda · panel · mails · página · redes</small></span><i>→</i></a><div class="ay-grid" id="ayGrid"><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.5 6 .7-4.4 4.1 1.1 6L12 16.4l-5.3 2.9 1.1-6L3.4 9.2l6-.7z"/></svg></span><h3>Opiniones de clientes</h3></div><ol><li>12 días después de despachado el pedido, al cliente le llega solo un mail para opinar. Solo puede opinar quien compró, una vez por pedido.</li><li>Cuando entra una opinión suena la campanita y te llega un mail. Entrá a Clientes → Opiniones, respondé si querés y tocá Publicar.</li><li>Publicá también las críticas: solo se ocultan insultos o spam. En la página se ven desde 3 opiniones publicadas.</li></ol><a class="ay-go" href="#opiniones">Ir a Clientes <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra con Mercado Pago</h3></div><ol><li>No tenés que hacer nada: cuando se acredita el pago, la venta se carga sola y al cliente le llega el mail de confirmación.</li><li>Si alguien no terminó de pagar, el pedido queda “esperando el pago”. Descartalo cuando quieras.</li></ol><a class="ay-go" href="#ventas">Ver en Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Entró una compra por transferencia</h3></div><ol><li>El cliente transfiere y adjunta el comprobante en la página. Recién ahí aparece en Ventas → “Comprobantes para revisar” y suena la caja.</li><li>Tocá “Ver comprobante”, fijate que la plata esté en el banco y tocá “Aprobar”: la venta suma, la página baja su stock y al cliente le llega el mail.</li><li>Si no se ve bien o no coincide, “Pedir otro”: le llega un link para subirlo de nuevo.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Vendimos en mano o por otro lado</h3></div><ol><li>Abrí “Cargar una venta a mano” y elegí el medio de pago: calcula la comisión y descuenta el stock en el momento (se entregó en mano).</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="ventas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><h3>Despachar un pedido</h3></div><ol><li>En Ventas → “Para despachar” están los pedidos cobrados que todavía no salieron. “Copiar datos” te da nombre, dirección (o la sucursal donde retira) y teléfono para la etiqueta.</li><li>Pegá el número de seguimiento del Correo y tocá “Despachado”. Si dejás marcado “Avisarle por mail”, al cliente le llega el número. Recién ahí la mercadería baja del stock.</li><li>El envío y el packaging ya quedaron anotados en Gastos cuando se cobró. Si el Correo cobró otra cosa, corregilo ahí.</li></ol><a class="ay-go" href="#ventas">Ir a Ventas <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Compramos un lote nuevo</h3></div><ol><li>En Plata → Lotes: “+ Lote”, cargá cuánto pagaste cada cosa en dólares, el dólar y el flete.</li><li>Cuando lo pagan: “Lo pagamos: pasar a Gastos”, ahí mismo. Cuando llega: en Stock, “Llegó: sumar al stock”.</li><li>Las ventas se descuentan del lote más viejo primero, así cada venta lleva su costo real.</li></ol><a class="ay-go" href="#lotes">Ir a Lotes <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Llegó mercadería suelta o contamos el stock</h3></div><ol><li>“+ Llegó mercadería” suma unidades. “Contamos de nuevo” corrige el número.</li></ol><a class="ay-go" href="#inventario">Ir a Stock <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="stock"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><h3>Cambiar el stock que muestra la página</h3></div><ol><li>Poné el número en “En la página” y tocá “Actualizar página”. Si no tocás ese botón, la web no cambia.</li></ol><a class="ay-go" href="#inventario">Ir a Stock <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cargar un gasto</h3></div><ol><li>Plata → Gastos. El envío y el packaging de cada pedido se cargan solos; lo que se paga siempre (Netlify, monotributo) va en Costos fijos.</li></ol><a class="ay-go" href="#gastos">Ir a Plata <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Saber si estamos ganando</h3></div><ol><li>Plata → Números: cuánto vamos a favor, cuánto dejaron las ventas del mes, a dónde va cada $100 y cuánto se recuperó de cada lote.</li></ol><a class="ay-go" href="#numeros">Ir a Plata <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Calcular un precio nuevo</h3></div><ol><li>Cargá los costos y el margen: te sugiere el precio para cada medio de pago.</li></ol><a class="ay-go" href="#precios">Ir a Precios <span aria-hidden="true">→</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Cambiar el precio del kit, del Nuestrario o del combo</h3></div><ol><li>En Netlify → Project configuration → Environment variables: PRECIO_KIT, PRECIO_ALBUM o PRECIO_COMBO (solo el número).</li><li>Después hay que publicar para que tome el precio nuevo.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="plata"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.2c-.6-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.9-2.8 2.1 0 2.9 5.8 1.4 5.8 4.3 0 1.2-1.2 2.1-2.9 2.1-1.3 0-2.4-.6-3-1.5M12 6.3v11.4"/></svg></span><h3>Ver cobros y cuándo se libera la plata</h3></div><ol><li>Cada cobro con tarjeta se acredita a los 18 días.</li></ol><a class="ay-go" href="https://www.mercadopago.com.ar/activities" target="_blank" rel="noopener">Mercado Pago <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Leer y responder mails de clientes</h3></div><ol><li>Todo lo que llega a cualquier @nuestrario.com.ar cae en nuestrario@gmail.com.</li><li>Respondé desde ahí: sale como hola@nuestrario.com.ar.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó una consulta de la web</h3></div><ol><li>Te llega un mail “Consulta de…”. Tocá Responder y le contestás directo a la persona.</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Llegó un pedido de arrepentimiento</h3></div><ol><li>Llega por mail con un código. Respondé dentro de las 24 horas explicando cómo devolver el producto (es obligatorio por ley).</li></ol><a class="ay-go" href="https://mail.google.com" target="_blank" rel="noopener">Abrir Gmail <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="mails"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></span><h3>Ver si un mail automático le llegó al cliente</h3></div><ol><li>En Resend → Emails ves cada mail que mandó la página y si se entregó.</li></ol><a class="ay-go" href="https://resend.com/emails" target="_blank" rel="noopener">Abrir Resend <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver la tienda como un cliente</h3></div><ol><li>Lo que ve cualquiera que entra.</li></ol><a class="ay-go" href="https://nuestrario.com.ar" target="_blank" rel="noopener">nuestrario.com.ar <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver si se publicó un cambio o cuántos créditos quedan</h3></div><ol><li>En Netlify: Deploys muestra cada publicación; Usage &amp; billing, los créditos (1000 por mes, cada publicación gasta 15).</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Cambiar textos, fotos o el diseño</h3></div><ol><li>Pedíselo a Claude: lo prueba en una vista previa y se publica solo cuando decís “publicá”.</li></ol><a class="ay-go" href="https://github.com/ezepaganini/nuestrario-web" target="_blank" rel="noopener">Código en GitHub <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="web"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5s1.1-5.9 3.6-8.5z"/></svg></span><h3>Ver Instagram</h3></div><ol><li>@nuestrario</li></ol><a class="ay-go" href="https://www.instagram.com/nuestrario" target="_blank" rel="noopener">Abrir Instagram <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Entrar a Netlify</h3></div><ol><li>Con mail y contraseña: nuestrario@gmail.com. Ojo: con “Google” o “GitHub” entra a otra cuenta vacía.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Cambiar la clave del panel o el token de Mercado Pago</h3></div><ol><li>Netlify → Environment variables: PANEL_CLAVE o MP_ACCESS_TOKEN. Después hay que publicar.</li><li>Nunca las pegues en chats, notas ni capturas.</li></ol><a class="ay-go" href="https://app.netlify.com" target="_blank" rel="noopener">Abrir Netlify <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>Renovar el dominio o tocar el DNS</h3></div><ol><li>nuestrario.com.ar está en Donweb y vence el 14/12/2027. Los registros de la página y del mail no se tocan.</li></ol><a class="ay-go" href="https://donweb.com" target="_blank" rel="noopener">Abrir Donweb <span aria-hidden="true">↗</span></a></article><article class="ay-c" data-cat="cuentas"><div class="ay-h"><span class="ay-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></svg></span><h3>El reenvío de mails dejó de andar</h3></div><ol><li>ImprovMX es el que reenvía @nuestrario.com.ar a Gmail. Fijate que diga “Forwarding” en verde.</li></ol><a class="ay-go" href="https://app.improvmx.com" target="_blank" rel="noopener">Abrir ImprovMX <span aria-hidden="true">↗</span></a></article></div>
   <p class="ay-vacio" id="ayVacio" hidden>No encontramos nada con esa palabra. Probá con otra o elegí “Todo”.</p>
   <div class="ay-cu"><h2>Tus cuentas</h2><p>Cada sitio, con su usuario y su contraseña, está en Cuentas, cifrado en la caja fuerte.</p><a class="pill" href="#cuentas">Ir a Cuentas</a></div>
   <script>
@@ -1193,7 +1211,7 @@ label.f{display:grid;gap:6px;font:13px "Courier Prime",monospace;color:var(--sof
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .volver{margin-bottom:14px}
 </style>
-<div class="avisos" id="avisos" hidden role="dialog" aria-label="Avisos"><div class="av-cab"><b>Avisos</b><button type="button" class="mini" id="avLeer">Marcar todo como visto</button></div><ul id="avLista"></ul></div>
+<div class="avisos" id="avisos" hidden role="dialog" aria-label="Avisos"><div class="av-cab"><b>Avisos</b><span style="display:flex;gap:6px"><button type="button" class="mini" id="avSon" aria-pressed="true">Sonido: sí</button><button type="button" class="mini" id="avLeer">Marcar todo como visto</button></span></div><ul id="avLista"></ul></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1319,8 +1337,12 @@ const PIEZAS = [
   {id:"Álbum", n:"Nuestrarios", img:"/panel/m/album.webp", c:"#C9D8E4"},
   {id:"Caja", n:"Cajas de packaging", img:"/panel/m/caja.webp", c:"#E2B48C"}
 ];
-const vendidos = nom => S.ventas.filter(v=>v.producto===nom).reduce((a,v)=>a+(+v.cantidad||0),0);
-const pedidosVend = () => new Set(S.ventas.map(v => v.pedido || v.id)).size;
+// una venta de la web descuenta stock recién cuando se despacha; mientras tanto queda reservada
+const sinDespachar = () => new Set(S.pedidos.filter(p => p.estado === "cargado" && !p.despachado).map(p => p.id));
+const salio = v => !(v.pedido && sinDespachar().has(v.pedido));
+const vendidos = nom => S.ventas.filter(v=>v.producto===nom && salio(v)).reduce((a,v)=>a+(+v.cantidad||0),0);
+const reservados = nom => S.ventas.filter(v=>v.producto===nom && !salio(v)).reduce((a,v)=>a+(+v.cantidad||0),0);
+const pedidosVend = () => new Set(S.ventas.filter(salio).map(v => v.pedido || v.id)).size;
 const usadas = id => id === "Caja" ? pedidosVend() : id === "Álbum" ? vendidos("Álbum") : PIEZAS.find(x=>x.id===id)?.kit ? vendidos("Kit") : 0;
 // lo que entró de cada pieza (los movimientos viejos de "Kit" cuentan como un juego completo)
 const entro = id => S.movs.filter(m => m.producto === id || (m.producto === "Kit" && PIEZAS.find(x=>x.id===id)?.kit)).reduce((a,m)=>a+(+m.cantidad||0),0);
@@ -1328,11 +1350,13 @@ const stockPieza = id => entro(id) - usadas(id);
 const stockReal = nom => nom === "Kit" ? Math.min(...PIEZAS.filter(x=>x.kit).map(x=>stockPieza(x.id))) : stockPieza(nom);
 const hayMovs = nom => S.movs.some(m => nom === "Kit" ? (m.producto === "Kit" || PIEZAS.some(x=>x.kit && x.id===m.producto)) : m.producto === nom);
 // combos completos: un kit + un Nuestrario (+ una caja si se cargan cajas)
+const disponible = nom => stockReal(nom) - reservados(nom);
 const combosInfo = () => {
-  const k = stockReal("Kit"), a = stockReal("Álbum"), cj = hayMovs("Caja") ? stockPieza("Caja") : Infinity;
+  const rk = reservados("Kit"), ra = reservados("Álbum"), rc = sinDespachar().size;
+  const k = stockReal("Kit") - rk, a = stockReal("Álbum") - ra, cj = hayMovs("Caja") ? stockPieza("Caja") - rc : Infinity;
   const n = Math.max(0, Math.min(k, a, cj));
   const lim = [k === n && k < a ? "el kit" : "", a === n && a < k ? "los Nuestrarios" : "", cj === n && cj < Math.min(k, a) ? "las cajas" : ""].filter(Boolean);
-  return {n, k, a, cj, lim};
+  return {n, k, a, cj, lim, rk, ra};
 };
 const textoWeb = (n, u) => n === null || n === undefined ? "Sin aviso de stock" : n === 0 ? "Agotado" : n <= u ? (n === 1 ? "¡Queda la última unidad!" : `¡Últimas ${n} unidades!`) : `+${n} unidades disponibles`;
 
@@ -1351,7 +1375,7 @@ function pintarInicio(){
   $("#hoyTxt").textContent = `Hoy es ${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}.`;
   const cur = ahora().getFullYear()*12 + ahora().getMonth(), R = resumen(cur), P = S.publico || {};
   const prox = fijosAct().filter(f=>f.proximo && +f.monto).sort((a,b)=>a.proximo<b.proximo?-1:1)[0];
-  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && hayMovs(nom) && P[k] > Math.max(0, stockReal(nom)));
+  const difiere = S.listo && PRODS.some(([k,nom]) => P[k] != null && hayMovs(nom) && P[k] > Math.max(0, disponible(nom)));
   const kitN = S.listo ? stockReal("Kit") : 0, albN = S.listo ? stockReal("Álbum") : 0, prK = +cfg().precios?.["Kit"] || 0;
   const grande = S.listo ? {
     inventario: `${combosInfo().n}<small>${combosInfo().n === 1 ? "combo" : "combos"}</small>`,
@@ -1376,7 +1400,7 @@ function pintarInicio(){
     cuentas: CF.key ? "Caja abierta" : "Con caja fuerte",
     consultas: S.listo && S.consultas.length ? `Última: ${fmtF(String(S.consultas.sort(porCreado)[0].creado).slice(0,10))}` : "Del formulario de contacto"
   };
-  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}" style="--t:${t.c};--g:${t.g}"><div class="perf"><div class="tc"><span class="ic">${t.svg}</span><h2>${t.t}</h2></div>${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="clientes"&&opNuevas().length?`<span class="dot">${opNuevas().length} para revisar</span>`:""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"pedido nuevo":"pedidos nuevos"}</span>`:""}<div class="big">${grande[t.v] ?? "…"}</div><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
+  $("#tiles").innerHTML = TILES.map(t => `<button class="tile" type="button" data-v="${t.v}" style="--t:${t.c};--g:${t.g}"><div class="perf"><div class="tc"><span class="ic">${t.svg}</span><h2>${t.t}</h2></div>${t.v==="inventario"&&difiere?'<span class="dot">Revisar</span>':""}${t.v==="clientes"&&opNuevas().length?`<span class="dot">${opNuevas().length} para revisar</span>`:""}${t.v==="ventas"&&nuevos().length?`<span class="dot">${nuevos().length} ${nuevos().length===1?"comprobante para revisar":"comprobantes para revisar"}</span>`:""}<div class="big">${grande[t.v] ?? "…"}</div><p class="mono">${esc(dato[t.v])}</p></div></button>`).join("");
   $$(".tile").forEach(b => b.onclick = () => { const t = TILES.find(x => x.v === b.dataset.v); location.hash = t.go || t.v; });
 }
 
@@ -1805,7 +1829,15 @@ let quietoT;
 function despertar(){ document.body.classList.remove("quieto"); clearTimeout(quietoT); quietoT = setTimeout(() => { if (vista === "inicio" && !$("#v-inicio").contains(document.activeElement)) document.body.classList.add("quieto"); }, 5000); }
 ["pointermove","pointerdown","keydown","touchstart"].forEach(ev => addEventListener(ev, despertar, {passive:true}));
 addEventListener("pointermove", e => { PL.tpx = e.clientX/innerWidth - .5; PL.tpy = e.clientY/innerHeight - .5; }, {passive:true});
-setInterval(async () => { if (vista === "inicio" && !document.hidden && token){ try{ cargar(await api()); }catch(e){} } }, 90000);
+// cada minuto mira si llegó algo (en cualquier pantalla); solo redibuja si no estás escribiendo
+setInterval(async () => {
+  if (document.hidden || !token || !S.listo) return;
+  try{
+    const j = await api(), escribiendo = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (!escribiendo && vista !== "cuentas" && !document.querySelector("dialog[open]")) cargar(j);
+    else { const D = datos(j); Object.assign(S, {pedidos: D.pedidos, opiniones: D.opiniones, consultas: D.consultas}); pintarCampana(); }
+  }catch(e){}
+}, 60000);
 
 // un hito: la luz sube, una onda suave atraviesa la esfera y una línea lo nombra
 function lanzar(i){ PL.fx.push({tipo:"hito", t0:performance.now(), dur:4200, i}); avisoPl(HITOS[i-1]); }
@@ -2298,9 +2330,10 @@ function pintarInv(){
   const P = S.publico || {}, c = cfg();
   { const C = combosInfo(), sk = Math.max(0, C.k - C.n), sa = Math.max(0, C.a - C.n);
     $("#cmbN").textContent = C.n;
-    $("#cmbTxt").innerHTML = C.n ? `Con lo que hay en casa se arman <b>${C.n} ${C.n === 1 ? "combo completo" : "combos completos"}</b> (kit + Nuestrario${C.cj !== Infinity ? " + caja" : ""}).` + (C.lim.length ? ` Lo que limita: <b>${C.lim.join(" y ")}</b>.` : "")
+    $("#cmbTxt").innerHTML = C.n ? `Con lo que hay en casa${C.rk || C.ra ? ", sin contar lo reservado," : ""} se arman <b>${C.n} ${C.n === 1 ? "combo completo" : "combos completos"}</b> (kit + Nuestrario${C.cj !== Infinity ? " + caja" : ""}).` + (C.lim.length ? ` Lo que limita: <b>${C.lim.join(" y ")}</b>.` : "")
       : (C.k <= 0 && C.a <= 0 ? "Todavía no hay stock cargado. Cuando llegue el lote, tocá “Llegó: sumar al stock”." : `No alcanza para un combo: falta${C.k <= 0 ? " el kit" : C.a <= 0 ? "n Nuestrarios" : "n cajas"}.`);
-    $("#cmbSob").innerHTML = C.n || C.k > 0 || C.a > 0 ? `<span>Si se venden todos como combo, sobran <b>${sk}</b> ${sk === 1 ? "kit" : "kits"} y <b>${sa}</b> ${sa === 1 ? "Nuestrario" : "Nuestrarios"}</span>` : ""; }
+    $("#cmbSob").innerHTML = (C.n || C.k > 0 || C.a > 0 ? `<span>Si se venden todos como combo, sobran <b>${sk}</b> ${sk === 1 ? "kit" : "kits"} y <b>${sa}</b> ${sa === 1 ? "Nuestrario" : "Nuestrarios"}</span>` : "")
+      + (C.rk || C.ra ? `<span>Reservado para despachar: <b>${C.rk}</b> ${C.rk === 1 ? "kit" : "kits"} y <b>${C.ra}</b> ${C.ra === 1 ? "Nuestrario" : "Nuestrarios"} (ya cobrados, siguen en casa)</span>` : ""); }
   const kitN = stockReal("Kit"), limita = PIEZAS.filter(x => x.kit && stockPieza(x.id) === kitN && PIEZAS.filter(y=>y.kit).some(y => stockPieza(y.id) !== kitN));
   // piezas (se rearman siempre salvo que estés cargando un número)
   $("#piezas").innerHTML = PIEZAS.map((x, i) => { const n = stockPieza(x.id), u = usadas(x.id);
@@ -2316,7 +2349,7 @@ function pintarInv(){
     $("#prods").innerHTML = PRODS.map(([k,nom]) => `<article class="vprod prod" data-k="${k}" data-nom="${nom}">
       <div class="t"><span class="mini3">${IMGS[k]}</span><h2>${k === "kit" ? "Kit de scrapbooking" : "Nuestrario"}</h2></div>
       <div class="dos">
-        <div class="caja"><div class="k">${k === "kit" ? "Se pueden armar" : "Tenemos"}</div><p class="big" data-real>0</p><small data-det></small></div>
+        <div class="caja"><div class="k">${k === "kit" ? "Se pueden vender" : "Disponibles"}</div><p class="big" data-real>0</p><small data-det></small></div>
         <label class="caja web"><div class="k">En la página</div><input class="in" type="number" min="0" max="99999" inputmode="numeric" placeholder="—" data-web></label>
       </div>
       <p class="muestra"><span class="chip" data-chip></span><button type="button" class="vol igual" data-igual>Igualar</button></p>
@@ -2327,15 +2360,16 @@ function pintarInv(){
     $$(".prod").forEach(p => {
       const nom = p.dataset.nom;
       p.querySelector("[data-web]").addEventListener("input", () => { invSucio = true; invPrev(); });
-      p.querySelector("[data-igual]").onclick = () => { p.querySelector("[data-web]").value = Math.max(0, stockReal(nom)); invSucio = true; invPrev(); };
+      p.querySelector("[data-igual]").onclick = () => { p.querySelector("[data-web]").value = Math.max(0, disponible(nom)); invSucio = true; invPrev(); };
     });
   }
   $$(".prod").forEach(p => {
-    p.querySelector("[data-real]").textContent = stockReal(p.dataset.nom);
+    p.querySelector("[data-real]").textContent = disponible(p.dataset.nom);
     const det = p.querySelector("[data-det]");
     if (p.dataset.k === "kit") det.textContent = limita.length ? `Limita: ${limita.map(x => x.n.toLowerCase()).join(" y ")}` : "";
     const cj = stockPieza("Caja");
     if (hayMovs("Caja") && cj < Math.max(0, stockReal(p.dataset.nom))) det.textContent += (det.textContent ? " · " : "") + `Cajas: ${cj}`;
+    const rv = reservados(p.dataset.nom); if (rv) det.textContent += (det.textContent ? " · " : "") + `${rv} reservado${rv === 1 ? "" : "s"} para despachar`;
   });
   invPrev();
   const L = [...S.movs.map(m => ({...m, k:"m"})), ...S.ventas.map(v => ({...v, k:"v", tipo:"Venta", cantidad:-(+v.cantidad||0)}))].sort(ordFecha).slice(0, 25);
@@ -2411,7 +2445,7 @@ function webVal(k){ const v = $(`.prod[data-k="${k}"] [data-web]`).value; return
 function invPrev(){
   const u = Math.max(0, Math.round(+$("#umbral").value || 0)), P = S.publico || {};
   $$(".prod").forEach(p => {
-    const k = p.dataset.k, n = webVal(k), real = stockReal(p.dataset.nom), ch = p.querySelector("[data-chip]");
+    const k = p.dataset.k, n = webVal(k), real = disponible(p.dataset.nom), ch = p.querySelector("[data-chip]");
     ch.textContent = textoWeb(n, u); ch.className = "chip" + (n !== null && n > 0 && n <= u ? " poco" : "");
     const a = p.querySelector("[data-alerta]");
     a.hidden = !(n !== null && n > Math.max(0, real));
@@ -2674,17 +2708,46 @@ const ICA = {
 function avisos(){
   const A = [];
   for (const p of S.pedidos){
-    if (p.estado === "descartado") continue;
-    const t = p.confirmado || p.creado; if (!t) continue;
+    if (p.estado === "descartado" || p.estado === "nuevo" || p.estado === "otro") continue;   // sin terminar o esperando otro: no avisan
+    const t = p.estado === "revisar" ? p.creado : (p.confirmado || p.creado); if (!t) continue;
     const prods = PRODS.filter(([k]) => p.items?.[k]).map(([,nom]) => nom === "Álbum" ? "Nuestrario" : nom).join(" + ");
     A.push(p.estado === "cargado"
       ? {t, k:"compra", tit:`Compra confirmada: ${p.nombre || "pedido " + p.id}`, sub:`${pesos(p.total)} · ${prods}`, href:"#ventas"}
-      : {t, k:"compra", tit:`${p.metodo === "transf" ? "Pedido por transferencia" : "Pedido nuevo"}: ${p.nombre || p.id}`, sub:`${pesos(p.total)} · esperando el pago`, href:"#ventas"});
+      : {t, k:"compra", tit:`Comprobante para revisar: ${p.nombre || p.id}`, sub:`${pesos(p.total)} · ${prods}`, href:"#ventas"});
   }
   for (const o of S.opiniones) if (o.creado) A.push({t:o.creado, k:"opinion", tit:`Opinión ${"★".repeat(o.estrellas)} de ${o.nombre}`, sub:o.texto || "Sin comentario", href:"#opiniones"});
   for (const c of S.consultas) if (c.creado) A.push({t:c.creado, k:"consulta", tit:`${c.tipo === "arrepentimiento" ? "Arrepentimiento" : "Consulta"} de ${c.nombre || c.email}`, sub:c.texto || "", href:"#consultas"});
   return A.sort((a,b) => a.t < b.t ? 1 : -1).slice(0, 25);
 }
+/* sonidos de avisos: se generan acá mismo (no son audios de nadie). Compra = caja registradora, opinión = campanita suave, consulta = burbuja */
+const SNK = "nuestrario-sonido";
+let sonidoOn = true; try{ sonidoOn = localStorage.getItem(SNK) !== "0"; }catch(e){}
+let actx = null;
+const audio = () => { try{ actx ||= new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); }catch(e){} return actx; };
+addEventListener("pointerdown", () => audio(), {once:true});
+function tono(c, f, t0, dur, vol, tipo = "sine", f2){
+  const o = c.createOscillator(), g = c.createGain(); o.type = tipo; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur*.6);
+  g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .008); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+  o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + .05);
+}
+function ruido(c, t0, dur, vol, fc){
+  const n = Math.floor(c.sampleRate*dur), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random()*2 - 1) * Math.pow(1 - i/n, 3);
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); f.type = "bandpass"; f.frequency.value = fc; f.Q.value = 1.2; g.gain.value = vol;
+  s.buffer = b; s.connect(f).connect(g).connect(c.destination); s.start(t0);
+}
+function sonar(k){
+  if (!sonidoOn) return; const c = audio(); if (!c || c.state !== "running") return; const t = c.currentTime + .02;
+  if (k === "compra"){ // cajón que se abre + dos campanas de caja
+    ruido(c, t, .09, .35, 2600); ruido(c, t + .05, .12, .2, 900);
+    for (const [f, d] of [[2093, 0], [2637, .11]]){ tono(c, f, t + .1 + d, .9, .16); tono(c, f*2.76, t + .1 + d, .35, .05); tono(c, f*5.4, t + .1 + d, .15, .025); }
+  } else if (k === "opinion"){ tono(c, 659, t, .9, .12); tono(c, 988, t + .16, 1.1, .1); tono(c, 1319, t + .16, .6, .03); }
+  else { tono(c, 520, t, .16, .14, "sine", 880); tono(c, 700, t + .15, .18, .11, "sine", 1100); }
+}
+function pintarSon(){ const b = $("#avSon"); if (!b) return; b.textContent = sonidoOn ? "Sonido: sí" : "Sonido: no"; b.setAttribute("aria-pressed", String(sonidoOn)); }
+$("#avSon").onclick = e => { e.stopPropagation(); sonidoOn = !sonidoOn; try{ localStorage.setItem(SNK, sonidoOn ? "1" : "0"); }catch(x){} pintarSon(); if (sonidoOn) sonar("compra"); };
+pintarSon();
+let oidos = null;   // avisos que ya sonaron (al entrar, los que había no suenan)
 let antesN = -1;
 function pintarCampana(){
   if (!S.listo) return;
@@ -2693,6 +2756,9 @@ function pintarCampana(){
   cb.setAttribute("aria-label", n ? `Avisos: ${n} sin ver` : "Avisos");
   document.title = (n ? `(${n}) ` : "") + "Panel · Nuestrario";
   if (antesN >= 0 && n > antesN){ cb.classList.remove("suena"); void cb.offsetWidth; cb.classList.add("suena"); }
+  const claves = A.map(a => a.k + "|" + a.t + "|" + a.tit);
+  if (oidos){ const nuevosA = A.filter((a, i) => !oidos.has(claves[i]) && a.t > visto); const k = ["compra","consulta","opinion"].find(x => nuevosA.some(a => a.k === x)); if (k) sonar(k); }
+  oidos = new Set([...(oidos || []), ...claves]);
   antesN = n;
   if (!$("#avisos").hidden) listaAvisos();
 }
@@ -2791,43 +2857,82 @@ setInterval(async () => {
 })();
 
 /* ---------- pedidos de la web ---------- */
-const nuevos = () => S.pedidos.filter(p => p.estado === "nuevo").sort((a,b) => (a.creado||"") < (b.creado||"") ? -1 : 1);
+const nuevos = () => S.pedidos.filter(p => p.estado === "revisar").sort((a,b) => (a.creado||"") < (b.creado||"") ? -1 : 1);
+const esperandoOtro = () => S.pedidos.filter(p => p.estado === "otro");
+const sinTerminar = () => S.pedidos.filter(p => p.estado === "nuevo").sort((a,b) => (a.creado||"") < (b.creado||"") ? 1 : -1);
+const entregaTxt = p => p.entrega === "sucursal" ? `<span class="ent suc">Sucursal</span>` : `<span class="ent">Domicilio</span>`;
 function pintarPedidos(){
-  const L = nuevos(), ul = $("#pedLista");
-  $("#pedCard").hidden = !L.length; set("#pedN", L.length === 1 ? "1 sin cargar" : `${L.length} sin cargar`);
+  const L = [...nuevos(), ...esperandoOtro()], ul = $("#pedLista");
+  $("#pedCard").hidden = !L.length; set("#pedN", nuevos().length === 1 ? "1 para revisar" : `${nuevos().length} para revisar`);
   const medios = cfg().comisiones.map(c => c.medio);
+  const prodsDe = p => PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom === "Álbum" ? "Nuestrario" : nom} × ${p.items[k]}`).join(" · ") + (+p.descuento ? " · combo" : "") + (+p.descTransf ? ` · ${pesos(p.descTransf)} off por transferencia` : "");
   ul.innerHTML = L.map(p => {
-    const prods = PRODS.filter(([k]) => p.items?.[k]).map(([k,nom]) => `${nom === "Álbum" ? "Nuestrario" : nom} × ${p.items[k]}`).join(" · ") + (+p.descuento ? " · combo" : "") + (+p.descTransf ? ` · ${pesos(p.descTransf)} off por transferencia` : "");
-    const def = p.metodo === "transf" ? (medios.find(m => /transf/i.test(m)) || medios[0]) : (medios.find(m => m === "Mercado Pago") || medios[0]);
+    const def = medios.find(m => /transf/i.test(m)) || medios[0];
+    const otro = p.estado === "otro";
     return `<li class="ped" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
-      <div class="fe">${esc(prods)} · ${p.metodo === "transf" ? "eligió transferencia" : "eligió Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
-      ${p.metodo === "transf" ? `<div class="fe" style="color:var(--miel2)">Esperando la transferencia</div>` : `<div class="fe" style="color:var(--cel)">Esperando el pago de Mercado Pago</div>`}
-      ${p.direccion || p.telefono ? `<div class="fe">${esc(p.direccion)}${p.telefono ? " · " + esc(p.telefono) : ""}</div>` : ""}
-      <div class="acc"><select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
-        <button type="button" class="${p.metodo === "transf" ? "btn" : "vol"}" data-ok>${p.metodo === "transf" ? "Cobrado, pasar a ventas" : "Ya está cobrado"}</button><button type="button" class="mini" data-no>Descartar</button></div>
+      <div class="fe">${esc(prodsDe(p))} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")} · pedido ${esc(p.id)}</div>
+      <div class="fe">${entregaTxt(p)}${esc(p.direccion || "")}${p.telefono ? " · " + esc(p.telefono) : ""}${p.email ? " · " + esc(p.email) : ""}</div>
+      ${otro ? `<div class="fe" style="color:var(--miel2)">Le pediste otro comprobante el ${esc(cuando(p.pedidoOtro || p.creado))}. Cuando lo suba, vuelve acá.</div>
+        <div class="acc"><button type="button" class="mini" data-ver>Ver el anterior</button><button type="button" class="mini" data-no>Descartar</button></div>`
+      : `<div class="acc"><button type="button" class="vol" data-ver>Ver comprobante${+p.comprobante?.veces > 1 ? ` (${p.comprobante.veces}º)` : ""}</button>
+        <select class="in" aria-label="Cómo nos pagó">${medios.map(m => `<option${m === def ? " selected" : ""}>${esc(m)}</option>`).join("")}</select>
+        <button type="button" class="btn" data-ok>Aprobar</button><button type="button" class="mini" data-otro>Pedir otro</button><button type="button" class="mini" data-no>Descartar</button></div>
+        <div class="otro" hidden><select class="in" aria-label="Por qué"><option>No se ve bien el comprobante.</option><option>El monto no coincide con el total del pedido.</option><option>Todavía no vemos la transferencia en la cuenta.</option><option value="">Sin explicación</option></select><button type="button" class="btn" data-otrook>Mandarle el mail</button><button type="button" class="mini" data-otrox>Cancelar</button></div>`}
     </li>`; }).join("");
   ul.querySelectorAll(".ped").forEach(li => {
     const p = S.pedidos.find(x => x.id === li.dataset.id), ok = li.querySelector("[data-ok]"), no = li.querySelector("[data-no]");
-    ok.onclick = async () => {
-      ok.disabled = true; const medio = li.querySelector("select").value, pc = comDe(medio);
-      // si fue combo, el descuento se reparte entre kit y álbum según su precio
-      const lista = PRODS.reduce((a,[k,nom]) => a + (+p.items?.[k]||0)*(+p.precios?.[k] || cfg().precios[nom] || 0), 0), desc = (+p.descuento || 0) + (+p.descTransf || 0);
-      for (const [k,nom] of PRODS){
-        const cant = +p.items?.[k] || 0; if (!cant) continue;
-        const pl = +p.precios?.[k] || cfg().precios[nom] || 0, total = Math.round((cant*pl - (lista ? desc*cant*pl/lista : 0))*100)/100, precio = Math.round(total/cant*100)/100, com = Math.round(total*pc*100)/100;
-        if (!await guardar("ventas", { fecha: p.fecha || hoyISO(), producto: nom, cantidad: cant, precio, medio, comisionPct: pc, total, comision: com,
-          neto: Math.round((total-com)*100)/100, pedido: p.id, notas: p.nombre || "", creado: new Date().toISOString() }, `${p.id}-${k}`)){ ok.disabled = false; return; }
-      }
-      // envío y packaging de este pedido, como gastos (se corrigen si el Correo cobró otra cosa)
-      const ep = envPack(), ahoraI = new Date().toISOString();
-      if (ep.envio) await guardar("gastos", {fecha: p.fecha || hoyISO(), concepto:`Envío del pedido ${p.id}`, tipo:"Envíos", clase:"Variable", monto: ep.envio, notas:"Estimado: corregilo si el Correo cobró otra cosa", pedido: p.id, creado: ahoraI}, `ped-${p.id}-envio`);
-      if (ep.pack) await guardar("gastos", {fecha: p.fecha || hoyISO(), concepto:`Packaging del pedido ${p.id}`, tipo:"Packaging", clase:"Variable", monto: ep.pack, notas:"", pedido: p.id, creado: ahoraI}, `ped-${p.id}-pack`);
-      const {id, ...resto} = p;
-      if (await guardar("pedidos", {...resto, estado:"cargado", medio, confirmado: new Date().toISOString()}, id)) toast(`Venta de ${p.nombre || "pedido " + id} cargada · ${PRODS.filter(([k]) => p.items?.[k]).map(([,nom]) => quedan(nom)).join(", ")}`);
-    };
+    li.querySelector("[data-ver]").onclick = () => verComprobante(p);
+    if (ok) ok.onclick = () => aprobarPedido(p, li.querySelector(".acc select").value, ok);
+    const ot = li.querySelector("[data-otro]");
+    if (ot){
+      const box = li.querySelector(".otro");
+      ot.onclick = () => { box.hidden = false; ot.disabled = true; };
+      li.querySelector("[data-otrox]").onclick = () => { box.hidden = true; ot.disabled = false; };
+      li.querySelector("[data-otrook]").onclick = async e => {
+        e.target.disabled = true;
+        try{ const r = await api({op:"pedirOtro", id:p.id, motivo: box.querySelector("select").value}); cargar(await api()); toast(r.mail ? `Le mandamos el link a ${p.email}` : "Quedó esperando otro comprobante (el mail no salió: avisale vos)"); }
+        catch(x){ toast("No se pudo. Probá de nuevo."); e.target.disabled = false; }
+      };
+    }
     no.onclick = () => { no.textContent = "¿Seguro? Tocá de nuevo"; no.onclick = () => { const {id, ...resto} = p; guardar("pedidos", {...resto, estado:"descartado"}, id).then(r => r && toast("Pedido descartado")); }; };
   });
+  // Mercado Pago sin terminar: aparte y cerrado
+  const T = sinTerminar(), st = $("#sinTerm");
+  st.hidden = !T.length; set("#sinTermN", T.length ? `· ${T.length}` : "");
+  $("#sinTermLista").innerHTML = T.map(p => `<li class="ped" data-id="${esc(p.id)}"><div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="tt">${pesos(p.total)}</span></div>
+    <div class="fe">${esc(prodsDe(p))} · ${p.metodo === "transf" ? "transferencia sin comprobante" : "Mercado Pago"} · ${esc(fmtF(p.fecha))} ${esc(p.hora||"")}${p.email ? " · " + esc(p.email) : ""}</div>
+    <div class="acc"><button type="button" class="mini" data-no>Descartar</button></div></li>`).join("");
+  $("#sinTermLista").querySelectorAll(".ped").forEach(li => { const p = S.pedidos.find(x => x.id === li.dataset.id), no = li.querySelector("[data-no]");
+    no.onclick = () => { no.textContent = "¿Seguro? Tocá de nuevo"; no.onclick = () => { const {id, ...resto} = p; guardar("pedidos", {...resto, estado:"descartado"}, id).then(r => r && toast("Descartada")); }; }; });
+}
+async function verComprobante(p){
+  const d = $("#compV"); set("#compT", `Comprobante de ${p.nombre || p.id} · ${pesos(p.total)}`); $("#compB").innerHTML = '<p class="fe">Cargando…</p>'; d.showModal();
+  try{
+    const r = await api({op:"comprobante", id:p.id}), url = `data:${r.tipo};base64,${r.data}`;
+    $("#compB").innerHTML = r.tipo === "application/pdf" ? `<iframe title="Comprobante en PDF" src="${url}"></iframe><p class="fe"><a href="${url}" download="comprobante-${esc(p.id)}.pdf">Descargar el PDF</a></p>` : `<img alt="Comprobante" src="${url}">`;
+  }catch(e){ $("#compB").innerHTML = '<p class="fe">No se pudo traer el comprobante.</p>'; }
+}
+$("#compX").onclick = () => $("#compV").close();
+$("#compV").addEventListener("click", e => { if (e.target === $("#compV")) $("#compV").close(); });
+// Aprobar: la venta suma en Números, se anotan envío y packaging, la página baja su stock y al cliente le llega el mail.
+// El stock de casa no se toca hasta despacharlo (queda reservado).
+async function aprobarPedido(p, medio, ok){
+  ok.disabled = true; const pc = comDe(medio);
+  const lista = PRODS.reduce((a,[k,nom]) => a + (+p.items?.[k]||0)*(+p.precios?.[k] || cfg().precios[nom] || 0), 0), desc = (+p.descuento || 0) + (+p.descTransf || 0);
+  for (const [k,nom] of PRODS){
+    const cant = +p.items?.[k] || 0; if (!cant) continue;
+    const pl = +p.precios?.[k] || cfg().precios[nom] || 0, total = Math.round((cant*pl - (lista ? desc*cant*pl/lista : 0))*100)/100, precio = Math.round(total/cant*100)/100, com = Math.round(total*pc*100)/100;
+    if (!await guardar("ventas", { fecha: hoyISO(), producto: nom, cantidad: cant, precio, medio, comisionPct: pc, total, comision: com,
+      neto: Math.round((total-com)*100)/100, pedido: p.id, notas: p.nombre || "", creado: new Date().toISOString() }, `${p.id}-${k}`)){ ok.disabled = false; return; }
+  }
+  const ep = envPack(), ahoraI = new Date().toISOString();
+  if (ep.envio) await guardar("gastos", {fecha: hoyISO(), concepto:`Envío del pedido ${p.id}`, tipo:"Envíos", clase:"Variable", monto: ep.envio, notas:"Estimado: corregilo si el Correo cobró otra cosa", pedido: p.id, creado: ahoraI}, `ped-${p.id}-envio`);
+  if (ep.pack) await guardar("gastos", {fecha: hoyISO(), concepto:`Packaging del pedido ${p.id}`, tipo:"Packaging", clase:"Variable", monto: ep.pack, notas:"", pedido: p.id, creado: ahoraI}, `ped-${p.id}-pack`);
+  const {id, ...resto} = p;
+  if (!await guardar("pedidos", {...resto, estado:"cargado", medio, confirmado: new Date().toISOString()}, id)){ ok.disabled = false; return; }
+  let mail = false; try{ mail = (await api({op:"aprobado", id})).mail; cargar(await api()); }catch(e){}
+  toast(`Aprobado: ${p.nombre || "pedido " + id} · ${mail ? "le avisamos por mail" : "el mail no salió, avisale vos"} · queda para despachar`);
 }
 
 /* ---------- ventas ---------- */
@@ -2861,20 +2966,20 @@ function pintarDespacho(){
     const dias = p.confirmado ? Math.floor((Date.now() - new Date(p.confirmado))/864e5) : 0;
     return `<li class="ped desp" data-id="${esc(p.id)}">
       <div class="l1"><b>${esc(p.nombre || "Sin nombre")}</b><span class="fe">${esc(prods)} · cobrado ${dias ? `hace ${dias} ${dias === 1 ? "día" : "días"}` : "hoy"}</span></div>
-      <div class="dir">${esc(p.direccion || "Sin dirección")}<small>${[p.telefono, p.email].filter(Boolean).map(esc).join(" · ")}${p.notas ? " · " + esc(p.notas) : ""}</small></div>
+      <div class="dir">${entregaTxt(p)}${esc(p.direccion || "Sin dirección")}<small>${[p.telefono, p.email].filter(Boolean).map(esc).join(" · ")}${p.notas ? " · " + esc(p.notas) : ""}</small></div>
       <div class="acc"><button type="button" class="mini" data-cop>Copiar datos</button><input class="in" data-seg maxlength="40" placeholder="Número de seguimiento" autocomplete="off">
         <label><input type="checkbox" data-av ${p.email ? "checked" : "disabled"}>Avisarle por mail</label><button type="button" class="btn" data-ok>Despachado</button></div>
     </li>`; }).join("");
   ul.querySelectorAll(".desp").forEach(li => {
     const p = S.pedidos.find(x => x.id === li.dataset.id);
-    li.querySelector("[data-cop]").onclick = async () => { try{ await navigator.clipboard.writeText([p.nombre, p.direccion, p.telefono].filter(Boolean).join("\n")); toast("Datos copiados para la etiqueta"); }catch(e){ toast("No se pudo copiar"); } };
+    li.querySelector("[data-cop]").onclick = async () => { try{ await navigator.clipboard.writeText([p.nombre, p.entrega === "sucursal" ? "Retira en sucursal" : "", p.direccion, p.telefono].filter(Boolean).join("\n")); toast("Datos copiados para la etiqueta"); }catch(e){ toast("No se pudo copiar"); } };
     li.querySelector("[data-ok]").onclick = async () => {
       const seg = li.querySelector("[data-seg]").value.trim(), av = li.querySelector("[data-av]").checked, b = li.querySelector("[data-ok]");
       if (!seg && !confirm("¿Despachado sin número de seguimiento?")) return;
       b.disabled = true;
       try{
         const r = await api({op:"despachar", id:p.id, seguimiento:seg, avisar:av});
-        toast(r.mail ? `Despachado. Le avisamos a ${p.nombre || "el cliente"} por mail` : "Despachado");
+        toast(r.mail ? `Despachado: bajó del stock y le avisamos a ${p.nombre || "el cliente"} por mail` : "Despachado: bajó del stock");
         cargar(await api());
       }catch(e){ b.disabled = false; toast("No se pudo marcar"); }
     };

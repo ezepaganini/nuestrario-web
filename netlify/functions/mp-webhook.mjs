@@ -7,6 +7,7 @@
 // Nunca se confía en lo que trae el aviso: el estado del pago se consulta directo a Mercado Pago.
 
 import { gastosDelPedido } from "../lib/costos.mjs";
+import { bajarPublico } from "../lib/pedidos.mjs";
 import { getStore } from "@netlify/blobs";
 import { mailPedido } from "../lib/mail.mjs";
 
@@ -70,10 +71,11 @@ export default async (req) => {
   }
   await s.setJSON("ventas", ventas);
   try { await s.setJSON("gastos", gastosDelPedido((await s.get("gastos", { type: "json" })) || {}, ref, cfg, p.fecha)); } catch (e) { console.error("gastos del pedido", e); }
-  pedidos[ref] = { ...p, estado: "cargado", confirmado: ahora, medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount };
+  pedidos[ref] = { ...p, estado: "cargado", confirmado: ahora, medio, auto: true, mpOrden: id, pagado: o.total_paid_amount || o.total_amount, avisadoAprobado: ahora };
   await s.setJSON("pedidos", pedidos);
+  await bajarPublico(s, p.items);   // la página baja sola con cada venta cobrada
 
-  try { await mailPedido({ nombre: p.nombre, email: p.email, pedido: ref, kit: p.items?.kit, album: p.items?.album, metodo: "mp" }, { pagado: true }); }
+  try { await mailPedido({ nombre: p.nombre, email: p.email, pedido: ref, kit: p.items?.kit, album: p.items?.album, metodo: "mp", entrega: p.entrega, sucursal: p.sucursal }, { pagado: true }); }
   catch (e) { console.error("mail", e); }
   return new Response("confirmado");
 };

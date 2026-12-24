@@ -41,7 +41,7 @@ async function stockPublico() {
 
 export default async (req) => {
   if (req.method === "GET") {
-    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album"), combo: precioCombo() }, descTransf: descTransf(), stock: await stockPublico() });
+    return Response.json({ precios: { kit: precioDe("kit"), album: precioDe("album"), combo: precioCombo() }, descTransf: descTransf(), stock: await stockPublico(), whatsapp: String(process.env.WHATSAPP || "").replace(/[^0-9]/g, "").slice(0, 15) || null });
   }
   if (req.method !== "POST") {
     return new Response("Método no permitido", { status: 405 });

@@ -8,32 +8,18 @@
 //   PRECIO_KIT / PRECIO_ALBUM / PRECIO_COMBO → los mismos del cobro: el total se recalcula acá, no se toma del formulario
 
 import { getStore } from "@netlify/blobs";
-import { PRODUCTOS, esc, pesos, comboDe, emailOk, mailPedido, descTransf } from "../lib/mail.mjs";
+import { esc, emailOk } from "../lib/mail.mjs";
+import { armarPedido, limpiarId } from "../lib/pedidos.mjs";
 
-// Guarda el pedido en el panel privado (/panel → Ventas → Pedidos de la web) para confirmarlo con un toque.
+// Guarda el pedido en el panel privado. Los de Mercado Pago quedan "sin terminar" hasta que se acredita el pago;
+// los de transferencia ya no pasan por acá: entran con su comprobante por /api/transferencia.
 async function guardarPedido(d) {
-  const id = String(d.pedido || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
+  const id = limpiarId(d.pedido);
   if (!id) return;
-  const t = (v, n = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
-  const cant = (v) => Math.min(9, Math.max(0, parseInt(v, 10) || 0));
-  const precios = {};
-  for (const [k, [, env]] of Object.entries(PRODUCTOS)) precios[k] = Number(process.env[env] || 0);
-  const items = { kit: cant(d.kit), album: cant(d.album) };
-  const ar = new Date(Date.now() - 3 * 3600e3).toISOString();
   const store = getStore({ name: "panel", consistency: "strong" });
   const m = (await store.get("pedidos", { type: "json" })) || {};
   if (m[id]) return;
-  const transf = d.metodo === "transf";
-  const bruto = items.kit * precios.kit + items.album * precios.album - comboDe(items, precios).descuento;
-  const descT = transf ? Math.round(bruto * descTransf()) : 0;   // 10% por transferencia
-  m[id] = {
-    fecha: ar.slice(0, 10), hora: ar.slice(11, 16), creado: new Date().toISOString(), estado: "nuevo",
-    nombre: t(d.nombre, 80), email: t(d.email, 254), telefono: t(d.telefono, 40),
-    direccion: [t(d.direccion), t(d.piso, 30), t(d.ciudad, 60), t(d.provincia, 60), t(d.cp, 12)].filter(Boolean).join(", "),
-    notas: t(d.notas, 300), metodo: transf ? "transf" : "mp", items, precios,
-    descuento: comboDe(items, precios).descuento, descTransf: descT,
-    total: bruto - descT,
-  };
+  m[id] = armarPedido(d);
   await store.setJSON("pedidos", m);
 }
 
@@ -83,9 +69,9 @@ export default async (req) => {
   const d = payload.data || {};
   if (d.bot) return new Response("bot");
 
+  // las transferencias entran por /api/transferencia, con el comprobante
+  if (d.metodo === "transf") return new Response("las transferencias van por /api/transferencia");
   try { await guardarPedido(d); } catch (e) { console.error("panel", e); }
-
-  // Mercado Pago: el mail sale cuando el pago se acredita (mp-webhook). Transferencia: sale ya, con los datos para transferir.
-  if (d.metodo !== "transf") return new Response("esperando el pago");
-  return mailPedido(d);
+  // Mercado Pago: el mail sale cuando el pago se acredita (mp-webhook)
+  return new Response("esperando el pago");
 };

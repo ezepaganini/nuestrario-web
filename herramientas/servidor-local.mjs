@@ -5,20 +5,28 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // @netlify/blobs falso en memoria (el real solo existe en Netlify)
 const fake = path.join(root, "node_modules/@netlify/blobs");
-if (!fs.existsSync(fake + "/index.js")) { fs.mkdirSync(fake, { recursive: true });
+{ fs.mkdirSync(fake, { recursive: true });   // se reescribe siempre: un store por nombre, JSON o archivos con metadata
   fs.writeFileSync(fake + "/package.json", '{"name":"@netlify/blobs","type":"module","main":"index.js"}');
-  fs.writeFileSync(fake + "/index.js", 'const M = globalThis.__BLOBS ||= new Map();\nexport const getStore = () => ({ get: async (k) => M.has(k) ? JSON.parse(M.get(k)) : null, setJSON: async (k, v) => { M.set(k, JSON.stringify(v)); } });\n'); }
-process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "39800"; process.env.PRECIO_ALBUM = "28200"; process.env.PRECIO_COMBO = "55400";
+  fs.writeFileSync(fake + "/index.js", `const ALL = globalThis.__BLOBS ||= new Map();
+export const getStore = (o) => { const n = typeof o === "string" ? o : (o && o.name) || "x"; if (!ALL.has(n)) ALL.set(n, new Map()); const M = ALL.get(n);
+  return { get: async (k, opt) => { if (!M.has(k)) return null; const v = M.get(k); return "json" in v ? JSON.parse(v.json) : v.buf; },
+    setJSON: async (k, v) => { M.set(k, { json: JSON.stringify(v) }); },
+    set: async (k, data, opt) => { M.set(k, { buf: Buffer.from(data), meta: (opt && opt.metadata) || {} }); },
+    getWithMetadata: async (k) => M.has(k) ? { data: M.get(k).buf, metadata: M.get(k).meta } : null,
+    delete: async (k) => { M.delete(k); } }; };
+`); }
+process.env.PANEL_CLAVE = "prueba-larga-123"; process.env.PRECIO_KIT = "39800"; process.env.PRECIO_ALBUM = "28200"; process.env.PRECIO_COMBO = "55400"; process.env.WHATSAPP = process.env.WHATSAPP || "5493510000000";
 const panel = (await import(root + "/netlify/functions/panel.mjs")).default;
 const sub = (await import(root + "/netlify/functions/submission-created.mjs")).default;
 const checkout = (await import(root + "/netlify/functions/checkout.mjs")).default;
 const opinion = (await import(root + "/netlify/functions/opinion.mjs")).default;
+const transferencia = (await import(root + "/netlify/functions/transferencia.mjs")).default;
 const { enviarPendientes } = await import(root + "/netlify/functions/opiniones-mail.mjs");
 const cron = async (req) => Response.json({ enviados: await enviarPendientes(Date.now() + (+new URL(req.url).searchParams.get("dias") || 0) * 864e5) });
 const types = {".html":"text/html",".webp":"image/webp",".png":"image/png",".jpg":"image/jpeg",".webmanifest":"application/manifest+json",".js":"text/javascript",".svg":"image/svg+xml",".mp4":"video/mp4",".css":"text/css",".json":"application/json"};
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
-  const fn = u.pathname === "/api/panel" ? panel : u.pathname === "/api/checkout" ? checkout : u.pathname === "/api/opinion" ? opinion : u.pathname === "/__sub" ? sub : u.pathname === "/__cron" ? cron : null;  // /__sub = simula el aviso de formularios de Netlify · /__cron?dias=N = corre el mail de opiniones como si pasaran N días
+  const fn = u.pathname === "/api/panel" ? panel : u.pathname === "/api/checkout" ? checkout : u.pathname === "/api/opinion" ? opinion : u.pathname === "/api/transferencia" ? transferencia : u.pathname === "/__sub" ? sub : u.pathname === "/__cron" ? cron : null;  // /__sub = simula el aviso de formularios de Netlify · /__cron?dias=N = corre el mail de opiniones como si pasaran N días
   if (fn) {
     const body = req.method === "POST" ? await new Promise(r => { let d = ""; req.on("data", c => d += c); req.on("end", () => r(d)); }) : undefined;
     const r = await fn(new Request("http://localhost" + req.url, { method: req.method, headers: req.headers, body }));
