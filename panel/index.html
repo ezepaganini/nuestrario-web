@@ -1359,6 +1359,7 @@ async function api(body){
     throw Object.assign(new Error("red"), {code:"red"});
   }
   document.body.classList.remove("sin-red");
+  const nueva = r.headers.get("X-Sesion"); if (nueva){ token = nueva; try{ localStorage.setItem(TK, token); }catch(e){} }
   if (r.status === 401 && body?.op !== "entrar"){ salir("Tu sesión venció. Entrá de nuevo."); throw new Error("sesion"); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j.error || "error"), {code: j.error, status: r.status});
@@ -1374,7 +1375,7 @@ async function escribir(body){
 const guardar = (col, data, id) => escribir({op:"guardar", col, data, id});
 const borrar = (col, id) => escribir({op:"borrar", col, id});
 
-function salir(msg){ cerrarCaja(true); token = ""; try{ localStorage.removeItem(TK); }catch(e){} $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; $("#loginMsg").className = "msg" + (msg ? " err" : ""); }
+function salir(msg){ cerrarCaja(true); if (!msg && token) fetch("/api/panel", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({op:"salir"})}).catch(() => {}); token = ""; try{ localStorage.removeItem(TK); }catch(e){} $("#app").hidden = true; $("#login").hidden = false; $("#loginMsg").textContent = msg || ""; $("#loginMsg").className = "msg" + (msg ? " err" : ""); }
 $("#salir").onclick = () => salir();
 $("#fLogin").addEventListener("submit", async e => {
   e.preventDefault(); const m = $("#loginMsg"), b = e.target.querySelector("button");
@@ -3536,7 +3537,15 @@ fa.addEventListener("submit", async e => {
 });
 
 vReset(); gReset();
-if (token) iniciar(); else salir();
+// si no hay sesión guardada, probamos con la cookie de respaldo antes de pedir la clave
+(async () => {
+  if (token) return iniciar();
+  try{
+    const r = await fetch("/api/panel", {headers:{"Content-Type":"application/json"}});
+    if (r.ok){ const j = await r.json(); const n = r.headers.get("X-Sesion"); if (n){ token = n; try{ localStorage.setItem(TK, token); }catch(e){} } else token = "cookie"; $("#login").hidden = true; $("#app").hidden = false; ruta(); cargar(j); return; }
+  }catch(e){}
+  salir();
+})();
 }
 </script>
 </body>

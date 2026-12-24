@@ -60,11 +60,36 @@ function igual(a, b) {
   for (let i = 0; i < Math.max(x.length, y.length); i++) d |= (x[i] || 0) ^ (y[i] || 0);
   return d === 0;
 }
-async function sesionValida(req) {
-  const t = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
-  const [vence, f] = t.split(".");
+// La sesión viaja en el encabezado (lo que guarda el panel) o en una cookie segura de respaldo:
+// en el iPhone, la app instalada a veces pierde lo guardado por la página pero conserva las cookies.
+const COOKIE = "np_sesion";
+const deCookie = (req) => (String(req.headers.get("cookie") || "").match(new RegExp("(?:^|;\\s*)" + COOKIE + "=([^;]+)")) || [])[1] || "";
+async function tokenValido(t) {
+  const [vence, f] = String(t || "").split(".");
   if (!vence || !f || !(+vence > Date.now())) return false;
   return igual(f, await firma(vence));
+}
+async function sesionDe(req) {
+  const h = (req.headers.get("authorization") || "").replace(/^Bearer /, "");
+  if (await tokenValido(h)) return h;
+  const c = decodeURIComponent(deCookie(req));
+  return (await tokenValido(c)) ? c : "";
+}
+const sesionValida = async (req) => !!(await sesionDe(req));
+async function tokenNuevo() { const vence = String(Date.now() + DIAS_SESION * 864e5); return vence + "." + (await firma(vence)); }
+const cookieDe = (t, dias = DIAS_SESION) => `${COOKIE}=${encodeURIComponent(t)}; Max-Age=${dias * 86400}; Path=/api/panel; Secure; HttpOnly; SameSite=Strict`;
+// si la sesión ya tiene más de 2 días, se renueva sola (mientras se use, no vence nunca)
+async function conSesion(req, res) {
+  const t = await sesionDe(req), vence = +String(t).split(".")[0];
+  const porCookie = t && t !== (req.headers.get("authorization") || "").replace(/^Bearer /, "");
+  if (!t || vence - Date.now() > (DIAS_SESION - 2) * 864e5) {
+    if (t && !deCookie(req)) res.headers.append("Set-Cookie", cookieDe(t));
+    if (porCookie) res.headers.set("X-Sesion", t);   // el panel había perdido la sesión: se la devolvemos
+    return res;
+  }
+  const n = await tokenNuevo();
+  res.headers.append("Set-Cookie", cookieDe(n)); res.headers.set("X-Sesion", n);
+  return res;
 }
 
 const store = () => getStore({ name: "panel", consistency: "strong" });
@@ -114,9 +139,11 @@ export default async (req) => {
         return json({ error: "clave" }, 401);
       }
       if (it.n) await s.setJSON("intentos", { n: 0, desde: 0 });
-      const vence = String(Date.now() + DIAS_SESION * 864e5);
-      return json({ token: vence + "." + (await firma(vence)) });
+      const tk = await tokenNuevo(), r = json({ token: tk });
+      r.headers.append("Set-Cookie", cookieDe(tk));
+      return r;
     }
+    if (b.op === "salir") { const r = json({ ok: true }); r.headers.append("Set-Cookie", cookieDe("", 0)); return r; }
 
     if (!(await sesionValida(req))) return json({ error: "sesion" }, 401);
 
@@ -237,7 +264,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     if (!(await sesionValida(req))) return json({ error: "sesion" }, 401);
-    return json(await estado(s));
+    return conSesion(req, json(await estado(s)));
   }
   return json({ error: "metodo" }, 405);
 };

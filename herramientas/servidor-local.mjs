@@ -30,7 +30,7 @@ http.createServer(async (req, res) => {
   if (fn) {
     const body = req.method === "POST" ? await new Promise(r => { let d = ""; req.on("data", c => d += c); req.on("end", () => r(d)); }) : undefined;
     const r = await fn(new Request("http://localhost" + req.url, { method: req.method, headers: req.headers, body }));
-    res.writeHead(r.status, { "content-type": "application/json" }); res.end(await r.text()); return;
+    const hs = { "content-type": "application/json" }; const sc = r.headers.getSetCookie ? r.headers.getSetCookie() : []; if (sc.length) hs["set-cookie"] = sc; if (r.headers.get("x-sesion")) hs["x-sesion"] = r.headers.get("x-sesion"); res.writeHead(r.status, hs); res.end(await r.text()); return;
   }
   if (req.method === "POST") { res.writeHead(200); res.end("ok"); return; }
   let p = path.join(root, u.pathname); if (p.endsWith("/")) p += "index.html";
