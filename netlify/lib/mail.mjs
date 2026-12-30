@@ -250,3 +250,37 @@ ${o ? `<div style="margin:22px 0 0;padding:12px 16px;border-left:3px solid #C9D6
   if (!r.ok) console.error("Resend respuesta", r.status, (await r.text()).slice(0, 300));
   return { ok: r.ok };
 }
+
+// Recordatorio de carrito sin terminar: uno solo, 2 h después de que se fue. Con link para retomar y otro para no recibir más.
+export async function mailCarrito({ nombre, email, cid, items = {}, link, baja }) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key || !process.env.MAIL_FROM) return { ok: false, motivo: "mail apagado" };
+  if (!emailOk(String(email || ""))) return { ok: false, motivo: "mail inválido" };
+  const n = String(nombre || "").replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/)[0]?.slice(0, 30) || "";
+  const prods = [items.kit > 0 && "el Kit de scrapbooking", items.album > 0 && "el Nuestrario"].filter(Boolean);
+  const que = items.kit > 0 && items.album > 0 ? "el combo: el Kit de scrapbooking y el Nuestrario" : prods[0] || "tu pedido";
+  const F = "font-family:Raleway,'Helvetica Neue',Helvetica,Arial,sans-serif";
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="color-scheme" content="light"></head><body style="margin:0;padding:0;background:#E9EFEE">
+<table role="presentation" width="100%" style="background:#E9EFEE"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" style="max-width:540px;border-radius:18px;overflow:hidden;background:#FFFFFF">
+<tr><td align="center" style="background:#172826;padding:30px 24px"><div style="${F};font-weight:300;font-size:26px;letter-spacing:9px;color:#FFFFFF;padding-left:9px">nuestrario</div><div style="${F};font-size:11px;letter-spacing:4px;color:#A3B6B3;margin-top:6px;padding-left:4px">PEQUEÑAS COSAS DE LA VIDA</div></td></tr>
+<tr><td style="padding:34px 32px 30px">
+<h1 style="margin:0 0 12px;${F};font-weight:300;font-size:26px;color:#172826">Hola${n ? ", " + esc(n) : ""}</h1>
+<p style="margin:0 0 14px;${F};font-size:16px;line-height:1.65;color:#4A5F5C">Te guardamos el carrito tal como lo dejaste, con ${esc(que)}.</p>
+<p style="margin:0 0 24px;${F};font-size:16px;line-height:1.65;color:#4A5F5C">Cuando quieras, lo retomás desde acá. Tus datos ya están cargados.</p>
+<a href="${esc(link)}" style="display:inline-block;background:#1F8A57;color:#FFFFFF;text-decoration:none;${F};font-weight:600;font-size:15px;padding:14px 22px;border-radius:10px">Retomar mi compra</a>
+<p style="margin:22px 0 0;${F};font-size:14px;line-height:1.6;color:#4A5F5C">Envío gratis a todo el país · 3 cuotas sin interés con tarjeta · ${Math.round(descTransf() * 100)}% off por transferencia</p>
+<p style="margin:26px 0 0;${F};font-size:13px;line-height:1.6;color:#7C8F8C">¿Te quedó alguna duda? Respondé este mail y te contestamos.</p>
+<p style="margin:14px 0 0;${F};font-size:12px;line-height:1.6;color:#9AAAA7">Te escribimos una sola vez. Si no querés recibir este recordatorio, <a href="${esc(baja)}" style="color:#9AAAA7">tocá acá</a>.</p>
+</td></tr></table></td></tr></table></body></html>`;
+  const text = `Hola${n ? ", " + n : ""}.\n\nTe guardamos el carrito tal como lo dejaste, con ${que}. Cuando quieras, lo retomás desde acá (tus datos ya están cargados):\n${link}\n\nEnvío gratis a todo el país · 3 cuotas sin interés con tarjeta · ${Math.round(descTransf() * 100)}% off por transferencia\n\n¿Te quedó alguna duda? Respondé este mail.\n\nTe escribimos una sola vez. Para no recibir este recordatorio: ${baja}\nNuestrario · nuestrario.com.ar`;
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + key, "Content-Type": "application/json", "Idempotency-Key": `carrito-${String(cid).slice(0, 24)}` },
+    body: JSON.stringify({ from: process.env.MAIL_FROM, to: [email], ...(process.env.MAIL_REPLY_TO ? { reply_to: process.env.MAIL_REPLY_TO } : {}),
+      subject: "Tu carrito te está esperando", html, text,
+      headers: { "List-Unsubscribe": `<${baja}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } }),
+  });
+  if (!r.ok) console.error("Resend carrito", r.status, (await r.text()).slice(0, 300));
+  return { ok: r.ok };
+}

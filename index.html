@@ -813,6 +813,7 @@ mark.tbd{background:#F3E3B5;color:#4A3F1E;padding:0 4px;border-radius:3px;font-s
 <input type="hidden" name="lat"><input type="hidden" name="lon">
 </div>
 <label class="w">Notas para el envío (opcional)<textarea name="notas"></textarea></label>
+<p class="w sucnota guardanota">Guardamos tu carrito y tus datos para que puedas retomar la compra si se corta.</p>
 </form></div>
 <div class="df"><a class="btn verde" href="#" data-act="to-pago" data-check="datos">Ir a pagar</a><button class="back" type="button" data-go="cart">← Volver al carrito</button></div>
 </div>
@@ -1183,7 +1184,7 @@ const TITULO=document.title;const KEY='nuestrario-carrito';
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
 const state=Object.assign({items:{},datos:{}},load());
 if(state.q){state.items.kit=(state.items.kit||0)+state.q;delete state.q}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}try{programarCarrito()}catch(e){}};
 const PRECIOS={kit:null,album:null,combo:null};let DESC_T=.10;   // descuento por transferencia (lo confirma /api/checkout)
 const fmt=v=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0}).format(v);window.__fmt=fmt;window.__precios=PRECIOS;
 const lineas=()=>Object.entries(state.items).filter(([id,n])=>PROD[id]&&n>0);
@@ -1228,6 +1229,36 @@ function entrega(){
 fm.addEventListener('change',e=>{if(e.target.name==='entrega'){entrega();state.datos=Object.fromEntries(new FormData(fm));save()}});
 fm.addEventListener('input',e=>{if(/^(cp|ciudad|provincia)$/.test(e.target.name))entrega()});
 entrega();
+
+/* ---------- carrito guardado ----------
+   Si deja un mail o un WhatsApp y no paga, el carrito queda en el panel ("Carritos sin terminar") para poder retomarlo.
+   Sin mail ni WhatsApp no se manda nada. Cuando compra, sale de esa lista solo. */
+const contacto=d=>/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(String(d.email||'').trim())||String(d.telefono||'').replace(/\D/g,'').length>=8;
+let carT=0,carPaso='datos';
+function enviarCarrito(paso,extra){
+  clearTimeout(carT);carT=0;const d=state.datos||{};
+  if(!unidades()||!contacto(d))return;
+  // solo si cambió algo (o avanzó de paso): abrir la página no cuenta como actividad
+  const firma=JSON.stringify([state.items,d]);if(!paso&&state.carFirma===firma)return;state.carFirma=firma;
+  if(!state.cid)state.cid='C'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,8).toUpperCase();
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}
+  try{fetch('/api/carrito',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({cid:state.cid,items:state.items,datos:d,paso:paso||carPaso,...extra})}).catch(()=>{})}catch(e){}
+}
+function programarCarrito(paso){if(paso)carPaso=paso;clearTimeout(carT);carT=setTimeout(()=>enviarCarrito(),2500)}
+addEventListener('pagehide',()=>{if(carT)enviarCarrito()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&carT)enviarCarrito()});
+/* link del mail o del WhatsApp "retomá tu compra": /?carrito=<id>&t=<firma> */
+(async()=>{
+  const q=new URLSearchParams(location.search),cid=q.get('carrito'),t=q.get('t');if(!cid||!t)return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  let j=null;try{const r=await fetch('/api/carrito?c='+encodeURIComponent(cid)+'&t='+encodeURIComponent(t));j=r.ok?await r.json():null}catch(e){}
+  if(!j||j.compro||!j.items)return openD('cart');
+  state.items={};for(const k of ['kit','album'])if(+j.items[k]>0)state.items[k]=+j.items[k];
+  state.datos={...(state.datos||{}),...(j.datos||{})};state.cid=cid;state.tx=null;
+  for(const [k,v] of Object.entries(state.datos))if(fm.elements[k]&&fm.elements[k].type!=='radio')fm.elements[k].value=v;
+  fm.querySelectorAll('input[name=entrega]').forEach(r=>r.checked=r.value===(state.datos.entrega||'domicilio'));entrega();
+  save();badge();renderCart();openD(fm.checkValidity()?'pago':'datos');
+})();
 
 /* ---------- mapa de la dirección ---------- */
 const mapBox=$('#mapBox'),mapStatus=$('#mapStatus');let map=null,pin=null,mapT=0;
@@ -1306,8 +1337,8 @@ function view(v){
   drawer.querySelectorAll('#steps b').forEach(b=>b.toggleAttribute('aria-current',b.dataset.s===v||((v==='wait'||v==='transf')&&b.dataset.s==='pago')));
   drawer.querySelectorAll('#steps b[aria-current]').forEach(b=>b.setAttribute('aria-current','step'));
   if(v==='cart')renderCart();
-  if(v==='pago')renderResumen();
-  if(v==='transf')renderTransf();
+  if(v==='pago'){renderResumen();enviarCarrito('pago')}
+  if(v==='transf'){renderTransf();enviarCarrito('transf')}
   const f=drawer.querySelector('.view:not([hidden]) input,.view:not([hidden]) .btn');if(f&&drawer.classList.contains('on'))setTimeout(()=>f.focus({preventScroll:true}),50);
 }
 function openD(v){lastFocus=document.activeElement;view(v||'cart');drawer.classList.add('on');ov.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(()=>$('#close').focus(),80)}
@@ -1340,7 +1371,7 @@ function done(kind,id){
   const mailTxt=kind==='transf'&&d0.email?'<p class="n">Te mandamos la confirmación a <b>'+esc(d0.email)+'</b>.</p>':'';
   $('#doneBody').innerHTML='<div class="done"><img class="sello" src="'+src(nextN())+'" alt=""><h3>'+msgs[0]+'</h3><p>'+msgs[1]+'</p>'+(kind==='transf'?mailTxt:tf)+(id?'<p class="n mono">Pedido '+esc(id)+'</p>':'')+'</div>';
   $('#doneBody').querySelectorAll('[data-copiar]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copiar);b.textContent='Copiado'}catch(e){b.textContent='Mantené apretado para copiar'}setTimeout(()=>b.textContent='Copiar',2000)});
-  if(kind==='ok'||kind==='transf'||kind==='pendiente_cobro'){state.items={};save();badge()}
+  if(kind==='ok'||kind==='transf'||kind==='pendiente_cobro'){state.items={};state.cid=null;state.carFirma=null;save();clearTimeout(carT);carT=0;badge()}
   view('done');
 }
 async function pay(){
@@ -1348,6 +1379,7 @@ async function pay(){
   // transferencia: primero los datos y el comprobante; el pedido se registra recién al adjuntarlo
   if(metodo==='transf'){if(!state.tx||!state.tx.id){state.tx={id:'N'+Date.now().toString(36).toUpperCase(),t:Date.now()};save()}return view('transf')}
   const id='N'+Date.now().toString(36).toUpperCase();
+  enviarCarrito('mp',{pedido:id});
   view('wait');
   try{const r=await fetch('/api/checkout');const j=r.ok?await r.json():null;if(j&&j.stock){const antes=JSON.stringify(state.items);aplicarStock(j.stock);if(JSON.stringify(state.items)!==antes){renderCart();return done('sinstock','')}}}catch(e){}
   let guardado=false;
@@ -1434,7 +1466,7 @@ async function finTransf(){
   const d=state.datos||{},id=(state.tx&&state.tx.id)||'N'+Date.now().toString(36).toUpperCase(),b=$('#txFin');
   b.setAttribute('aria-disabled','true');$('#txMsg').textContent='';const tIn=b.querySelector('.in')||b,antes=tIn.textContent;tIn.textContent='Enviando…';
   let r,j={};
-  try{r=await fetch('/api/transferencia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pedido:{...d,pedido:id,kit:state.items.kit||0,album:state.items.album||0},archivo:{tipo:txArch.tipo,data:txArch.data}})});j=await r.json().catch(()=>({}))}catch(e){}
+  try{r=await fetch('/api/transferencia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cid:state.cid||'',pedido:{...d,pedido:id,kit:state.items.kit||0,album:state.items.album||0},archivo:{tipo:txArch.tipo,data:txArch.data}})});j=await r.json().catch(()=>({}))}catch(e){}
   tIn.textContent=antes;b.setAttribute('aria-disabled','false');
   if(r&&r.status===409&&j.error==='sin-stock'){try{const x=await fetch('/api/checkout');const k=x.ok?await x.json():null;if(k&&k.stock)aplicarStock(k.stock)}catch(e){}renderCart();return done('sinstock','')}
   if(!r||!r.ok){$('#txMsg').textContent=j.error==='archivo'?'Ese archivo no se pudo leer. Probá con una captura de pantalla o un PDF.':'No pudimos enviar el pedido. Revisá la conexión y probá de nuevo.';return}

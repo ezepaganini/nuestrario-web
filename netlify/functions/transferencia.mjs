@@ -9,6 +9,7 @@ import { mailPedido, emailOk, pesos } from "../lib/mail.mjs";
 import { armarPedido, limpiarId } from "../lib/pedidos.mjs";
 import { firmaComprobanteOk } from "../lib/opinion.mjs";
 import { avisar } from "../lib/push.mjs";
+import { marcarComprado } from "../lib/carritos.mjs";
 
 const MAX = 4 * 1024 * 1024;   // 4 MB ya decodificado (la página achica las fotos antes de mandarlas)
 const TIPOS = { "image/jpeg": [0xff, 0xd8], "image/png": [0x89, 0x50], "image/webp": [0x52, 0x49], "application/pdf": [0x25, 0x50] };
@@ -78,6 +79,7 @@ export default async (req) => {
   await comps.set(id, buf, { metadata: { tipo: b.archivo.tipo } });
   m[id] = ped;
   await panel.setJSON("pedidos", m);
+  await marcarComprado(panel, { cid: b.cid, pedido: id });   // sale de "carritos sin terminar"
 
   try { await mailPedido({ ...d, pedido: id, kit: ped.items.kit, album: ped.items.album, metodo: "transf" }, { estado: "revision" }); }
   catch (e) { console.error("mail revisión", e); }

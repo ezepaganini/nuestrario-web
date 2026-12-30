@@ -33,7 +33,11 @@ estado={"cfg":{"precios":{"Kit":39800,"Álbum":28200,"Combo":55400},"estrategia"
  "publico":{"kit":50,"album":30,"umbral":10,"fecha":"2026-12-15T12:00:00Z"}}
 mock='''<script>/* VISTA PREVIA en Claude: datos de ejemplo, nada se guarda en el panel real */
 {const E=%s;const lista=c=>Object.entries(E[c]||{}).map(([id,d])=>({id,...d}));
-const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas"),caja:lista("caja"),cuentas:lista("cuentas"),lotes:lista("lotes")});
+const hh=h=>new Date(Date.now()-h*3600e3).toISOString();
+E.carritos={CPREV1:{creado:hh(3.2),actualizado:hh(3),nombre:"Bruno Díaz",telefono:"3564 658721",entrega:"sucursal",direccion:"Sucursal del Correo: Sucursal Centro, San Francisco, Córdoba, 2400",items:{kit:1},total:39800,paso:"datos",link:"https://nuestrario.com.ar/?carrito=CPREV1&t=ejemplo",datos:{}},
+ CPREV2:{creado:hh(.6),actualizado:hh(.5),nombre:"Caro Ruiz",email:"caro@ejemplo.com",telefono:"11 4444 5555",entrega:"domicilio",direccion:"Av. Corrientes 1200, CABA, 1043",items:{album:1},total:28200,paso:"mp",link:"https://nuestrario.com.ar/?carrito=CPREV2&t=ejemplo",datos:{email:"caro@ejemplo.com"}},
+ CPREV3:{creado:hh(26),actualizado:hh(26),nombre:"Dolores Paz",email:"dolo@ejemplo.com",telefono:"0351 15 444 2211",entrega:"domicilio",direccion:"San Martín 450, Rosario, Santa Fe, 2000",items:{kit:1,album:1},total:55400,paso:"pago",mail:hh(24),avisado:hh(20),link:"https://nuestrario.com.ar/?carrito=CPREV3&t=ejemplo",datos:{email:"dolo@ejemplo.com"}}};
+const est=()=>({cfg:E.cfg,publico:E.publico,ventas:lista("ventas"),gastos:lista("gastos"),fijos:lista("fijos"),movs:lista("movs"),pedidos:lista("pedidos"),opiniones:lista("opiniones"),consultas:lista("consultas"),caja:lista("caja"),cuentas:lista("cuentas"),lotes:lista("lotes"),carritos:lista("carritos")});
 try{localStorage.setItem("nuestrario-panel","vista-previa");if(!localStorage.getItem("nuestrario-visto"))localStorage.setItem("nuestrario-visto","2026-12-16T00:00:00.000Z")}catch(e){}
 const COMP="%s";const f0=window.fetch;window.fetch=async(u,o)=>{if(!String(u).startsWith("/api/panel"))return f0(u,o);
  const b=o&&o.body?JSON.parse(o.body):null;

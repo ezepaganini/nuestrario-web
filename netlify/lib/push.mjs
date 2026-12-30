@@ -1,4 +1,5 @@
 // Notificaciones push al panel instalado en el celu (Web Push: RFC 8291 para cifrar, RFC 8292 para firmar).
+import { paraAvisar } from "./carritos.mjs";
 // Las claves de firma se generan solas la primera vez y quedan en Blobs ("panel" → "vapid"): nadie tiene que copiarlas.
 // Si algún día se cargan VAPID_PUBLICA y VAPID_PRIVADA en Netlify, se usan esas.
 //   VAPID_MAIL → opcional, contacto para los servicios de push (por defecto hola@nuestrario.com.ar)
@@ -90,7 +91,9 @@ export async function pendientes(store) {
     const P = Object.values((await store.get("pedidos", { type: "json" })) || {});
     const C = Object.values((await store.get("consultas", { type: "json" })) || {});
     const O = Object.values((await store.get("opiniones", { type: "json" })) || {});
-    return P.filter((p) => p.estado === "revisar" || (p.estado === "cargado" && !p.despachado)).length
+    const PM = (await store.get("pedidos", { type: "json" })) || {};
+    const K = Object.values((await store.get("carritos", { type: "json" })) || {}).filter((c) => paraAvisar(c, PM)).length;
+    return K + P.filter((p) => p.estado === "revisar" || (p.estado === "cargado" && !p.despachado)).length
       + C.filter((c) => !c.descartada && !(c.respuestas || []).length && Date.now() - new Date(c.creado) < 14 * 864e5).length
       + O.filter((o) => o.estado === "nueva").length;
   } catch { return 0; }
