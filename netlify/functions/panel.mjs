@@ -229,27 +229,31 @@ export default async (req) => {
       // notificaciones del celu: clave pública, alta, baja, qué avisos quiere y prueba
       const subs = (await leer(s, "push")) || {};
       const idDe = (ep) => crypto.createHash("sha256").update(String(ep || "")).digest("base64url").slice(0, 16);
-      const lista = () => Object.entries(subs).map(([id, x]) => ({ id, nombre: x.nombre, tipos: x.tipos, alta: x.alta }));
+      const lista = () => Object.entries(subs).map(([id, x]) => ({ id, nombre: x.nombre, tipos: { compra: true, consulta: true, opinion: true, carrito: true, ...(x.tipos || {}) }, alta: x.alta, visto: x.visto, ultimo: x.ultimo || null, ultimoOk: x.ultimoOk || null }));
       if (b.accion === "clave") return json({ clave: (await claves(s)).pub, listo: true, lista: lista(), pendientes: await pendientes(s) });
       if (b.accion === "alta") {
         const sub = b.sub || {}, ep = String(sub.endpoint || "");
         if (!/^https:\/\//.test(ep) || ep.length > 800 || !sub.keys?.p256dh || !sub.keys?.auth) return json({ error: "datos" }, 400);
         const id = idDe(ep);
         subs[id] = { sub: { endpoint: ep, keys: { p256dh: String(sub.keys.p256dh).slice(0, 200), auth: String(sub.keys.auth).slice(0, 60) } },
-          nombre: String(b.nombre || "Celu").slice(0, 40), tipos: { compra: true, consulta: true, opinion: true, ...(subs[id]?.tipos || {}) }, alta: subs[id]?.alta || new Date().toISOString() };
+          nombre: String(b.nombre || subs[id]?.nombre || "Celu").slice(0, 40), tipos: { compra: true, consulta: true, opinion: true, carrito: true, ...(subs[id]?.tipos || {}) },
+          alta: subs[id]?.alta || new Date().toISOString(), visto: new Date().toISOString(), ultimo: subs[id]?.ultimo, ultimoOk: subs[id]?.ultimoOk };   // "visto": la app la renovó al abrirse
         await s.setJSON("push", subs);
         return json({ ok: true, id, lista: lista() });
       }
       if (b.accion === "baja") { delete subs[String(b.id || "")]; if (b.endpoint) delete subs[idDe(b.endpoint)]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
-      if (b.accion === "tipos") { const x = subs[String(b.id || "")]; if (!x) return json({ error: "datos" }, 400); for (const k of ["compra", "consulta", "opinion"]) if (typeof b.tipos?.[k] === "boolean") x.tipos[k] = b.tipos[k]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
+      if (b.accion === "tipos") { const x = subs[String(b.id || "")]; if (!x) return json({ error: "datos" }, 400); for (const k of ["compra", "consulta", "opinion", "carrito"]) if (typeof b.tipos?.[k] === "boolean") x.tipos[k] = b.tipos[k]; await s.setJSON("push", subs); return json({ ok: true, lista: lista() }); }
       if (b.accion === "prueba") {
         const EJ = {
           compra: { titulo: "Comprobante para revisar", cuerpo: "Lucía Gómez · $ 54.810 · Kit + Nuestrario (prueba)", url: "/panel/#ventas" },
           mp: { titulo: "Compra con Mercado Pago", cuerpo: "Carla Méndez · $ 60.900 · Kit + Nuestrario · para despachar (prueba)", url: "/panel/#ventas" },
           consulta: { titulo: "Consulta de Mateo", cuerpo: "¿Hacen envíos a Tierra del Fuego? (prueba)", url: "/panel/#consultas" },
           opinion: { titulo: "Opinión ★★★★★ de Ana", cuerpo: "Me encantó armarlo con mi hija. (prueba)", url: "/panel/#opiniones" },
-        }[b.tipo] || { titulo: "¡Listo!", cuerpo: "Así te van a llegar los avisos de Nuestrario.", url: "/panel/#hoy" };
-        return json({ enviados: await avisar(s, { tipo: "", ...EJ }) });
+          carrito: { titulo: "Carrito sin terminar", cuerpo: "Bruno Díaz · $ 43.400 · Kit · dejó su WhatsApp hace 1 h (prueba)", url: "/panel/#ventas" },
+        }[b.tipo] || { titulo: "Avisos activos", cuerpo: "Así te van a llegar los avisos de Nuestrario.", url: "/panel/#hoy" };
+        const det = await avisar(s, { tipo: "", ...EJ }, { detalle: true });
+        const s2 = (await leer(s, "push")) || {}; Object.keys(subs).forEach(k => delete subs[k]); Object.assign(subs, s2);
+        return json({ enviados: det.filter(x => x.ok).length, detalle: det, lista: lista() });
       }
       return json({ error: "datos" }, 400);
     } else if (b.op === "linkOpinion") {

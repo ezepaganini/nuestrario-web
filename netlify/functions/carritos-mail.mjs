@@ -3,7 +3,8 @@
 
 import { getStore } from "@netlify/blobs";
 import { mailCarrito } from "../lib/mail.mjs";
-import { leerCarritos, linkCarrito, linkBaja, comproPorOtroLado, HORAS_MAIL, HORAS_MAIL_MAX, DIAS_ARCHIVO } from "../lib/carritos.mjs";
+import { leerCarritos, linkCarrito, linkBaja, comproPorOtroLado, paraAvisar, HORAS_MAIL, HORAS_MAIL_MAX, DIAS_ARCHIVO } from "../lib/carritos.mjs";
+import { avisar } from "../lib/push.mjs";
 
 export async function revisarCarritos(store, ahora = Date.now()) {
   const m = await leerCarritos(store);
@@ -18,6 +19,12 @@ export async function revisarCarritos(store, ahora = Date.now()) {
     }
     const edad = ahora - new Date(c.actualizado || c.creado).getTime();
     if (!c.archivado && edad > DIAS_ARCHIVO * 864e5) { m[cid] = { ...c, archivado: new Date(ahora).toISOString() }; cambio = true; continue; }
+    // aviso al celu: pasó 1 hora, dejó WhatsApp y nadie le escribió todavía (uno solo por carrito)
+    if (!c.pushAvisado && paraAvisar(c, P, ahora)){
+      const prods = [c.items?.kit > 0 && "Kit", c.items?.album > 0 && "Nuestrario"].filter(Boolean).join(" + ");
+      try { await avisar(store, { tipo: "carrito", titulo: "Carrito sin terminar", cuerpo: `${c.nombre || c.telefono} · $${Math.round(c.total || 0).toLocaleString("es-AR")} · ${prods} · dejó su WhatsApp`, url: "/panel/#ventas" }); } catch (e) { console.error(e); }
+      m[cid] = { ...m[cid], pushAvisado: new Date(ahora).toISOString() }; cambio = true;
+    }
     if (c.email && !c.mail && !c.noMail && (c.mailIntentos || 0) < 3 && edad >= HORAS_MAIL * 3600e3 && edad < HORAS_MAIL_MAX * 3600e3) {
       const r = await mailCarrito({ nombre: c.nombre, email: c.email, cid, items: c.items, link: await linkCarrito(cid), baja: await linkBaja(cid) });
       // si no salió, se reintenta en la próxima vuelta (hasta 3 veces); "mail apagado" o un mail inválido no se reintentan

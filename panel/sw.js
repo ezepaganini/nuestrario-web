@@ -1,5 +1,5 @@
 // Panel de Nuestrario instalado en el celu: notificaciones y que abra aunque no haya señal.
-const CACHE = "panel-v1";
+const CACHE = "panel-v2";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
@@ -22,14 +22,17 @@ self.addEventListener("fetch", (e) => {
 });
 
 // Avisos: { titulo, cuerpo, url, tipo, badge }
+// Siempre se muestra la notificación del sistema (el iPhone corta los avisos si alguno llega sin mostrarse).
+// Si la app está abierta, además le avisa para que se actualice al instante y suene su propio sonido.
 self.addEventListener("push", (e) => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch { d = { titulo: "Nuestrario", cuerpo: e.data ? e.data.text() : "" }; }
   e.waitUntil((async () => {
     if (typeof d.badge === "number" && self.navigator.setAppBadge) { try { d.badge ? await self.navigator.setAppBadge(d.badge) : await self.navigator.clearAppBadge(); } catch {} }
     await self.registration.showNotification(d.titulo || "Nuestrario", {
-      body: d.cuerpo || "", icon: "/panel/icono-192.png", badge: "/panel/icono-192.png",
-      tag: d.tipo ? d.tipo + "-" + Date.now() : undefined, data: { url: d.url || "/panel/#hoy" },
+      body: d.cuerpo || "", icon: "/panel/icono-192.png", badge: "/panel/icono-192.png", timestamp: Date.now(),
+      tag: (d.tipo || "aviso") + "-" + Date.now(), renotify: true, vibrate: [120, 60, 120], data: { url: d.url || "/panel/#hoy" },
     });
+    for (const c of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) c.postMessage({ push: { tipo: d.tipo || "", titulo: d.titulo, cuerpo: d.cuerpo, url: d.url } });
   })());
 });
 

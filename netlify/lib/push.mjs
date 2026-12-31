@@ -59,30 +59,33 @@ function vapid(endpoint, K) {
 
 
 // Manda un aviso a todos los celus suscriptos que quieren ese tipo. aviso: { tipo, titulo, cuerpo, url }
-// tipo: "compra" (comprobante o pago), "consulta", "opinion". Las suscripciones vencidas se borran solas.
-export async function avisar(store, aviso) {
+// tipo: "compra" (comprobante o pago), "consulta", "opinion", "carrito". Las suscripciones vencidas se borran solas.
+// De cada celu queda guardado el último intento (entregado o con qué error), para ver en el panel si los avisos llegan.
+export async function avisar(store, aviso, { detalle = false } = {}) {
   let subs;
   try { subs = (await store.get("push", { type: "json" })) || {}; } catch { return 0; }
-  if (!Object.keys(subs).length) return 0;
+  if (!Object.keys(subs).length) return detalle ? [] : 0;
   const K = await claves(store);
   const badge = await pendientes(store);
   const texto = JSON.stringify({ titulo: String(aviso.titulo || "Nuestrario").slice(0, 80), cuerpo: String(aviso.cuerpo || "").slice(0, 180), url: aviso.url || "/panel/#hoy", tipo: aviso.tipo || "", badge });
   let enviados = 0, cambio = false;
+  const res = [], ahora = new Date().toISOString();
   await Promise.all(Object.entries(subs).map(async ([id, s]) => {
     if (s.tipos && aviso.tipo && s.tipos[aviso.tipo] === false) return;
+    const anotar = (ok, status, motivo = "") => { s.ultimo = { t: ahora, ok, status, motivo: String(motivo).slice(0, 140), tipo: aviso.tipo || "prueba" }; if (ok) s.ultimoOk = ahora; cambio = true; res.push({ id, nombre: s.nombre, ok, status, motivo: s.ultimo.motivo }); };
     try {
       const r = await fetch(s.sub.endpoint, {
         method: "POST",
         headers: { Authorization: vapid(s.sub.endpoint, K), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream", TTL: "86400", Urgency: "high" },
         body: cifrar(s.sub, texto), signal: AbortSignal.timeout(8000),
       });
-      if (r.status === 404 || r.status === 410) { delete subs[id]; cambio = true; }
-      else if (r.ok) enviados++;
-      else console.error("push", r.status, (await r.text()).slice(0, 200));
-    } catch (e) { console.error("push", e.message); }
+      if (r.status === 404 || r.status === 410) { res.push({ id, nombre: s.nombre, ok: false, status: r.status, motivo: "La suscripción venció: se borró. Volvé a abrir la app para renovarla." }); delete subs[id]; cambio = true; }
+      else if (r.ok) { enviados++; anotar(true, r.status); }
+      else { const t = (await r.text()).slice(0, 200); console.error("push", r.status, t); anotar(false, r.status, r.status === 403 ? "Clave de avisos distinta: abrí la app para renovarla." : t || "Error del servicio de avisos"); }
+    } catch (e) { console.error("push", e.message); anotar(false, 0, "No se pudo conectar con el servicio de avisos"); }
   }));
   if (cambio) { try { await store.setJSON("push", subs); } catch {} }
-  return enviados;
+  return detalle ? res : enviados;
 }
 
 // lo que hay para hacer (numerito del ícono de la app)
