@@ -7,7 +7,7 @@ export function envPackDe(cfg) {
 }
 export function gastosDelPedido(gastos, ref, cfg, fecha) {
   const { envio, pack } = envPackDe(cfg), ahora = new Date().toISOString();
-  if (envio && !gastos[`ped-${ref}-envio`]) gastos[`ped-${ref}-envio`] = { fecha, concepto: `Envío del pedido ${ref}`, tipo: "Envíos", clase: "Variable", monto: envio, notas: "Estimado: corregilo si el Correo cobró otra cosa", pedido: ref, creado: ahora };
+  if (envio && !gastos[`ped-${ref}-envio`]) gastos[`ped-${ref}-envio`] = { fecha, concepto: `Envío del pedido ${ref}`, tipo: "Envíos", clase: "Variable", monto: envio, notas: "Estimado: corregilo si Andreani cobró otra cosa", pedido: ref, creado: ahora };
   if (pack && !gastos[`ped-${ref}-pack`]) gastos[`ped-${ref}-pack`] = { fecha, concepto: `Packaging del pedido ${ref}`, tipo: "Packaging", clase: "Variable", monto: pack, notas: "", pedido: ref, creado: ahora };
   return gastos;
 }

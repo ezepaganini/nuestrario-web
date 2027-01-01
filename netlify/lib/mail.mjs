@@ -60,7 +60,7 @@ export async function mailPedido(d, { pagado = false, estado = "" } = {}) {
   const filas = lineas.map(([t, q, s]) =>
     `<tr><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;${F};font-size:15px;color:#24403D">${esc(t)}${s < 0 ? "" : `<span style="color:#7C8F8C"> × ${q}</span>`}</td><td style="padding:12px 0;border-bottom:1px solid #E3E9E8;text-align:right;${F};font-size:15px;color:#24403D;white-space:nowrap${s < 0 ? ";color:#1F8A57" : ""}">${s < 0 ? "−" + pesos(-s) : pesos(s)}</td></tr>`).join("");
   const suc = d.entrega === "sucursal", sucursal = String(d.sucursal || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120);
-  const envioTxt = suc ? `Retiro en sucursal del Correo${sucursal ? ": " + sucursal : ""}` : "Envío a domicilio por Correo Argentino";
+  const envioTxt = suc ? `Retiro en sucursal de Andreani${sucursal ? ": " + sucursal : ""}` : "Envío a domicilio por Andreani";
   const bloqueTransf = transf && hayDatos && !revision && !aprobado
     ? `<table role="presentation" width="100%" style="margin:26px 0 0;border-collapse:separate;background:#F1F5F4;border-radius:12px"><tr><td style="padding:18px 20px;font-family:'Courier New',monospace;font-size:14px;line-height:1.9;color:#24403D">
         ${T.alias ? `Alias: <b>${esc(T.alias)}</b><br>` : ""}${T.cbu ? `CVU: <b>${esc(T.cbu)}</b><br>` : ""}${T.titular ? `Titular: ${esc(T.titular)}<br>` : ""}Total: <b>${pesos(total)}</b></td></tr></table>`
@@ -154,7 +154,7 @@ export async function mailOpinion({ nombre, email, pedido, link }) {
   return r.ok;
 }
 
-// Aviso de despacho con el número de seguimiento del Correo
+// Aviso de despacho con el número de seguimiento de Andreani
 export async function mailDespacho({ nombre, email, pedido, seguimiento }) {
   const key = process.env.RESEND_API_KEY;
   if (!key || !process.env.MAIL_FROM) return false;
@@ -162,7 +162,7 @@ export async function mailDespacho({ nombre, email, pedido, seguimiento }) {
   const n = String(nombre || "").replace(/[^\p{L}\s'-]/gu, "").trim().split(/\s+/)[0]?.slice(0, 30) || "";
   const seg = String(seguimiento || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 40);
   const ped = String(pedido || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 20);
-  const link = "https://www.correoargentino.com.ar";
+  const link = "https://www.andreani.com";
   const F = "font-family:Raleway,'Helvetica Neue',Helvetica,Arial,sans-serif";
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"></head>
 <body style="margin:0;padding:0;background:#E9EFEE">
@@ -171,15 +171,15 @@ export async function mailDespacho({ nombre, email, pedido, seguimiento }) {
   <tr><td align="center" style="background:#172826;padding:30px 24px 26px"><div style="${F};font-weight:300;font-size:24px;letter-spacing:9px;color:#FFFFFF;padding-left:9px">nuestrario</div></td></tr>
   <tr><td style="padding:34px 32px 8px">
     <h1 style="margin:0 0 12px;${F};font-weight:300;font-size:28px;line-height:1.2;color:#172826">Tu pedido ya salió${n ? ", " + esc(n) : ""}</h1>
-    <p style="margin:0 0 22px;${F};font-size:16px;line-height:1.65;color:#4A5F5C">Lo despachamos por Correo Argentino. Suele tardar entre 3 y 7 días hábiles en llegar.</p>
+    <p style="margin:0 0 22px;${F};font-size:16px;line-height:1.65;color:#4A5F5C">Lo despachamos por Andreani. Suele tardar entre 3 y 7 días hábiles en llegar.</p>
     ${seg ? `<table role="presentation" width="100%" style="border-collapse:separate;background:#F1F5F4;border-radius:12px"><tr><td style="padding:18px 20px;font-family:'Courier New',monospace;font-size:14px;line-height:1.8;color:#172826">Número de seguimiento<br><b style="font-size:18px;letter-spacing:1px">${esc(seg)}</b>${ped ? `<br><span style="color:#7C8F8C">Pedido ${esc(ped)}</span>` : ""}</td></tr></table>
-    <p style="margin:18px 0 0;${F};font-size:15px;line-height:1.6;color:#4A5F5C">Podés seguirlo con ese número en <a href="${link}" style="color:#1F8A57">correoargentino.com.ar</a>, en “Seguimiento de envíos”.</p>` : ""}
+    <p style="margin:18px 0 0;${F};font-size:15px;line-height:1.6;color:#4A5F5C">Podés seguirlo con ese número en <a href="${link}" style="color:#1F8A57">andreani.com</a>, en “Seguí tu envío”.</p>` : ""}
     <p style="margin:24px 0 0;${F};font-size:14px;line-height:1.6;color:#7C8F8C">Si tenés alguna duda, respondé este mail.</p>
   </td></tr>
   <tr><td style="padding:24px 32px 30px"><div style="border-top:1px solid #E3E9E8;padding-top:18px;${F};font-size:13px;line-height:1.7;color:#7C8F8C"><a href="https://nuestrario.com.ar" style="color:#172826;text-decoration:none;letter-spacing:3px">nuestrario.com.ar</a></div></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [`Tu pedido ya salió${n ? ", " + n : ""}`, "", "Lo despachamos por Correo Argentino. Suele tardar entre 3 y 7 días hábiles en llegar.", "",
-    ...(seg ? [`Número de seguimiento: ${seg}`, ped ? `Pedido ${ped}` : "", `Seguilo en ${link} (Seguimiento de envíos)`, ""] : []), "Si tenés alguna duda, respondé este mail.", "", "Nuestrario · nuestrario.com.ar"].join("\n");
+  const text = [`Tu pedido ya salió${n ? ", " + n : ""}`, "", "Lo despachamos por Andreani. Suele tardar entre 3 y 7 días hábiles en llegar.", "",
+    ...(seg ? [`Número de seguimiento: ${seg}`, ped ? `Pedido ${ped}` : "", `Seguilo en ${link} (Seguí tu envío)`, ""] : []), "Si tenés alguna duda, respondé este mail.", "", "Nuestrario · nuestrario.com.ar"].join("\n");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: "Bearer " + key, "Content-Type": "application/json", "Idempotency-Key": "despacho-" + ped + "-" + seg },

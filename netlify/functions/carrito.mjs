@@ -51,7 +51,7 @@ export default async (req) => {
   const datos = {};
   for (const [k, n] of Object.entries(CAMPOS)) if (b.datos?.[k] != null && b.datos[k] !== "") datos[k] = t(b.datos[k], n);
   if (!contactable(datos)) return Response.json({ ok: false, motivo: "sin-contacto" });   // no hay forma de volver a escribirle
-  const p = armarPedido({ ...datos, kit: b.items?.kit, album: b.items?.album, metodo: b.paso === "transf" ? "transf" : "mp" });
+  const p = armarPedido({ ...datos, kit: b.items?.kit, album: b.items?.album, metodo: b.paso === "transf" ? "transf" : "mp", origen: b.origen });
   if (!p.items.kit && !p.items.album) return Response.json({ ok: false, motivo: "vacio" });
 
   const m = await leerCarritos(store), ahora = new Date().toISOString(), viejo = m[cid] || {};
@@ -61,7 +61,7 @@ export default async (req) => {
   m[cid] = {
     ...viejo, creado: viejo.creado || ahora, actualizado: ahora, datos,
     nombre: p.nombre, email: p.email, telefono: p.telefono, entrega: p.entrega, direccion: p.direccion,
-    items: p.items, total: p.total, descuento: p.descuento, paso: pasoMax,
+    items: p.items, total: p.total, descuento: p.descuento, paso: pasoMax, origen: viejo.origen?.canal && viejo.origen.canal !== "directo" && p.origen.canal === "directo" ? viejo.origen : p.origen,
     ...(paso === "mp" && b.pedido ? { pedido: String(b.pedido).replace(/[^A-Za-z0-9]/g, "").slice(0, 20) } : {}),
   };
   // limpieza: lo muy viejo se borra (los compradores ya quedaron como pedidos)

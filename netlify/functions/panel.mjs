@@ -12,7 +12,7 @@ import { bajarPublico } from "../lib/pedidos.mjs";
 import { linkCarrito } from "../lib/carritos.mjs";
 import { avisar, claves, pendientes } from "../lib/push.mjs";
 
-const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes", "carritos"];
+const COLS = ["ventas", "gastos", "fijos", "movs", "pedidos", "opiniones", "consultas", "caja", "cuentas", "lotes", "carritos", "campanas", "visitas"];
 // Cuentas: la contraseña de cada sitio llega ya cifrada desde el navegador (caja fuerte); acá nunca se ve en claro.
 const INTENTOS_MAX = 8, INTENTOS_MIN = 15; // después de 8 claves mal en 15 minutos, se bloquea la entrada 15 minutos
 const DIAS_SESION = 30;

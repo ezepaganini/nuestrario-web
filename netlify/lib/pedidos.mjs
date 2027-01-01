@@ -5,7 +5,9 @@ export const limpiarId = (v) => String(v || "").replace(/[^A-Za-z0-9]/g, "").sli
 const t = (v, n = 120) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 const cant = (v) => Math.min(9, Math.max(0, parseInt(v, 10) || 0));
 
-// entrega: "domicilio" (dirección completa) o "sucursal" (la sucursal del Correo que eligió, más ciudad, provincia y CP)
+// entrega: "domicilio" (dirección completa) o "sucursal" (la sucursal de Andreani que eligió, más ciudad, provincia y CP)
+import { limpiarOrigen } from "./origen.mjs";
+
 export function armarPedido(d, extra = {}) {
   const precios = {};
   for (const [k, [, env]] of Object.entries(PRODUCTOS)) precios[k] = Number(process.env[env] || 0);
@@ -20,11 +22,12 @@ export function armarPedido(d, extra = {}) {
     fecha: ar.slice(0, 10), hora: ar.slice(11, 16), creado: new Date().toISOString(), estado: "nuevo",
     nombre: t(d.nombre, 80), email: t(d.email, 254), telefono: t(d.telefono, 40),
     entrega: suc ? "sucursal" : "domicilio", sucursal: suc ? t(d.sucursal, 120) : "",
-    direccion: suc ? [`Sucursal del Correo: ${t(d.sucursal, 120)}`, lugar].filter(Boolean).join(", ")
+    direccion: suc ? [`Sucursal Andreani: ${t(d.sucursal, 120)}`, lugar].filter(Boolean).join(", ")
                    : [t(d.direccion), t(d.piso, 30), lugar].filter(Boolean).join(", "),
+    ciudad: t(d.ciudad, 60), provincia: t(d.provincia, 60),
     notas: t(d.notas, 300), metodo: transf ? "transf" : "mp", items, precios,
     descuento: comboDe(items, precios).descuento, descTransf: descT,
-    total: bruto - descT, ...extra,
+    total: bruto - descT, origen: limpiarOrigen(d.origen), ...extra,
   };
 }
 
